@@ -1,0 +1,183 @@
+import React from 'react'
+import PwCLogo from "./../../Utilities/Images/PwCLogo/logo3.png";
+import Styled from "styled-components";
+import Colors from "./../../Utilities/Styles/Colors";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { connect } from 'react-redux';
+
+const Navigation = (props) => {
+
+    const historyModalHandler = (e) => {
+        e.preventDefault();
+        props.HISTORY_MODAL(true);
+    }
+
+    return (
+            <NavWrapper className="navbar navbar-expand-lg navbar-light bg-light">
+                <div className="container">
+
+                    <a className="navbar-brand" href="test.html">
+                        <img src={PwCLogo} alt="" className="d-inline-block align-text-top me-2"/>
+                        <span>Hoteling</span>
+                    </a>
+
+                    <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span className="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div className="collapse navbar-collapse" id="navbarSupportedContent">
+
+                        <ul className="navbar-nav ms-auto mb-2 mb-lg-0 d-sm-block d-md-flex align-items-md-center">
+                            <li className="nav-item">
+                                <a className="nav-link active" aria-current="page" href="text.html">Home</a>
+                            </li>
+                            <li className="nav-item">
+                                <a className="nav-link" aria-current="page" href="history"
+                                onClick={(e) => historyModalHandler(e)}>Booking history</a>
+                            </li>
+                            <div className="vr ms-4 me-4 d-none d-md-block"></div>
+                            <li className="nav-item dropdown profileWrapper">
+                                <div className="nav-link" id="profileMenu" data-bs-toggle="dropdown">
+                                    <button className='btn profileMenu me-2'>
+                                        MD
+                                    </button>
+                                    <FontAwesomeIcon icon="angle-down" />
+                                </div>
+                                <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuClickableOutside">
+                                    <div>
+                                        <div className='profileDivWrapper'>
+                                            <div className='nameWrapper'>
+                                                <div className='circleIntial mb-3'>
+                                                    <p className='textInitial'>MD</p>
+                                                </div>
+                                                <p className='textName'>Mark Joseph Dagami</p>
+                                            </div>
+                                        </div>
+                                        <div className='signOutWrapper'>
+                                            <button className='btn'>
+                                                <FontAwesomeIcon icon="right-from-bracket" className='me-2'/>
+                                                Sign out
+                                            </button>
+                                        </div>
+                                        <div className='termsNConditions'>
+                                            <span>Privacy policy</span>
+                                            <span className='dot ms-2 me-2'></span>
+                                            <span>Terms and conditions</span>
+                                        </div>
+                                    </div>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+            </NavWrapper>
+    )
+}
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        // modalStatus: state.history.modalStatus,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        HISTORY_MODAL: (data) => dispatch({
+            type: "HISTORY_MODAL",
+            payload: data
+        }),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(Navigation)
+
+
+const NavWrapper = Styled.nav`
+    /* padding: 0; */
+    .navbar-brand{
+        display: flex;
+        align-items: end;
+        img{
+            width: 60px;
+        }
+    }
+    .navbar-nav{
+        .nav-link{
+            color: ${Colors.black};
+            &.active{
+                /* color: ${Colors.darkPastelRed}; */
+            }
+        }
+    }
+    .profileWrapper{
+        #profileMenu{
+            &:hover{
+                cursor: pointer;
+            }
+        }
+        .profileMenu{
+            background: ${Colors.darkPastelRed};
+            border-radius: 50%;
+            color: ${Colors.white};
+            text-align: center;
+            padding: 0;
+            width: 42px;
+            height: 40px;
+        }
+        .dropdown-menu{
+            min-width: 15rem;
+        }
+        .profileDivWrapper{
+            .nameWrapper{
+                text-align: center;
+                padding-top: 25px;
+                padding-bottom: 15px;
+                .circleIntial{
+                    .textInitial{
+                        background: ${Colors.darkPastelRed};
+                        color: ${Colors.white};
+                        width: 55px;
+                        height: 55px;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin: auto;
+                    }
+                }
+                p.textName{
+                    font-weight: 600;
+                }
+            }
+        }
+        .signOutWrapper{
+            text-align: center;
+            border-top: 1px solid ${Colors.gray};
+            border-bottom: 1px solid ${Colors.gray};
+            padding: 10px;
+            button{
+                background: ${Colors.white};
+                color: ${Colors.black};
+                border: 1px solid ${Colors.gray};
+            }
+        }
+        .termsNConditions{
+            font-size: 12px;
+            text-align: center;
+            padding-top: 10px;
+            color: ${Colors.muted};
+            .dot {
+                height: 5px;
+                width: 5px;
+                background-color: ${Colors.muted};
+                border-radius: 50%;
+                display: inline-block;
+            }
+        }
+    }
+    .vr{
+        height: 30px;
+        margin: auto;
+    }
+`

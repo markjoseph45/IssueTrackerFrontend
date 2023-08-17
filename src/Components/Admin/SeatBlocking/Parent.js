@@ -1,0 +1,25 @@
+import React from 'react'
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+import Navigation from "./../../Boilerplate/Navigation";
+import BldgBackdrop from "./../Shared/BldgBackDrop";
+import Form from "./Form";
+import Colors from "./../../../Utilities/Styles/Colors";
+import OfficeLayout from "./../../Shared/OfficeLayout";
+import Footer from "./../../Boilerplate/Footer";
+
+const Parent = () => {
+    return (
+        <HelmetProvider>
+            <Navigation />
+            <BldgBackdrop />
+            <Form />
+            <OfficeLayout />
+            <Footer />
+            <Helmet>
+                <style>{`body { background-color: ${Colors.whiteSolid} }`}</style>
+            </Helmet>
+        </HelmetProvider>
+    )
+}
+
+export default Parent

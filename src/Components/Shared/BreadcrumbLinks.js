@@ -1,0 +1,39 @@
+import React from 'react';
+import Styled from "styled-components";
+import Colors from "./../../Utilities/Styles/Colors";
+
+const BreadcrumbLinks = () => {
+  return (
+    <MainWrapper className='container-fluid'>
+        <div className='container'>
+              <nav aria-label="breadcrumb">
+                <ol className="breadcrumb">
+                    <li className="breadcrumb-item">
+                        <a href="test.html">Home</a>
+                    </li>
+                    <li className="breadcrumb-item">
+                        <a href="test.html" className='active'>Request form</a>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </MainWrapper>
+  )
+}
+
+const MainWrapper = Styled.div`
+    border-top: 1px solid ${Colors.gray};
+    --bs-breadcrumb-divider: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxwYXRoIGQ9Ik0yLjUgMEwxIDEuNSAzLjUgNCAxIDYuNSAyLjUgOGw0LTQtNC00eiIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9zdmc+);
+    nav{
+        margin-top: 15px;
+    }
+    a{
+        color: ${Colors.black};
+        text-decoration: none;
+        &.active{
+            color: ${Colors.grenadier};
+        }
+    }
+`
+
+export default BreadcrumbLinks

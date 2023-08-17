@@ -1,0 +1,375 @@
+new tab
+
+<!DOCTYPE html>
+<html>
+<title>W3.CSS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<head>
+<style>
+* {box-sizing: border-box}
+body {font-family: Verdana, sans-serif; margin:0}
+.mySlides {display: none}
+img {vertical-align: middle;}
+
+/* Slideshow container */
+.slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  padding: 16px;
+  margin-top: -22px;
+  color: red;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #000000;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  -webkit-animation-name: fade;
+  -webkit-animation-duration: 1.5s;
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@-webkit-keyframes fade {
+  from {opacity: .4} 
+  to {opacity: 1}
+}
+
+@keyframes fade {
+  from {opacity: .4} 
+  to {opacity: 1}
+}
+
+/* On smaller screens, decrease text size */
+@media only screen and (max-width: 300px) {
+  .prev, .next,.text {font-size: 11px}
+}
+</style>
+
+<style>
+.responsive {
+  width: 100%;
+  height: 80%;
+}
+</style>
+
+<style>
+.zoom {
+  padding: 50px;
+  transition: transform .2s; /* Animation */
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.zoom:hover {
+  transform: scale(1.5); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+}
+</style>
+
+</head>
+<body>
+
+<div class="w3-row w3-border">
+<div class="w3-twothird w3-container "> 
+  
+  <br>
+  
+  <div class="w3-rest w3-container">
+  
+<div class="slideshow-container">
+
+<!-- CONS 45th -->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1LWIEuzrzZCCdsC-vGbYRR6Fj-E5OlMZC">
+    <img src="https://drive.google.com/uc?export=view&id=1LWIEuzrzZCCdsC-vGbYRR6Fj-E5OlMZC" alt="" class="responsive">
+  </a>
+  </div>
+  
+  
+<!-- Deals 30th Floor -->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=17Ri4e_eUiif2SI1NLOe_b2DW9g6EmiZL">
+      <img src="https://drive.google.com/uc?export=view&id=17Ri4e_eUiif2SI1NLOe_b2DW9g6EmiZL" alt="" class="responsive">
+  </a>
+</div>
+
+
+<!-- Oracle 30th -->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=10GShD2rWKkxgN6BsS-x6nfF_3BBW5b8E">
+      <img src="https://drive.google.com/uc?export=view&id=10GShD2rWKkxgN6BsS-x6nfF_3BBW5b8E" alt="" class="responsive">
+  </a>
+</div>
+
+
+<!-- GroupA 29th Floor -->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1TNjH-vvlPesBSyJRLh84ikLYJsLvQbpO">
+      <img src="https://drive.google.com/uc?export=view&id=1TNjH-vvlPesBSyJRLh84ikLYJsLvQbpO" alt="" class="responsive">
+  </a>
+</div>
+
+<!-- GroupB 29th Floor -->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1QWt0-6DXZ3ktV2RCRpraCfrIIKQMGTf0">
+      <img src="https://drive.google.com/uc?export=view&id=1QWt0-6DXZ3ktV2RCRpraCfrIIKQMGTf0" alt="" class="responsive">
+  </a>
+</div>
+
+<!-- GroupC 29th Floor -->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=10zMx9NCeVWqbId28wljVdbT6OIK8SAlb">
+      <img src="https://drive.google.com/uc?export=view&id=10zMx9NCeVWqbId28wljVdbT6OIK8SAlb" alt="" class="responsive">
+  </a>
+</div>
+
+
+<!-- Tax Co 28th Floor-->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1JT5sXGf8RaF8mqfqTgXlerrD3hjiNBol">
+      <img src="https://drive.google.com/uc?export=view&id=1JT5sXGf8RaF8mqfqTgXlerrD3hjiNBol" alt="" class="responsive">
+  </a>
+</div>
+
+<!-- Tax Con-Ass 28th Floor -->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1w-BCQi095YwwSGhhWOZ3AanP4puPOwMt">
+      <img src="https://drive.google.com/uc?export=view&id=1w-BCQi095YwwSGhhWOZ3AanP4puPOwMt" alt="" class="responsive">
+  </a>
+</div>
+
+
+<!-- Tax Con-IT 28th Floor-->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1al6Id9o1GDEFafU6SM7QtJHOANkBc7Li">
+      <img src="https://drive.google.com/uc?export=view&id=1al6Id9o1GDEFafU6SM7QtJHOANkBc7Li" alt="" class="responsive">
+  </a>
+</div>
+
+
+<!-- Tax Con-TP 28th Floor-->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1VvyaNH_AfXU7BeC0QOtdEb8LuzeB7Piw">
+      <img src="https://drive.google.com/uc?export=view&id=1VvyaNH_AfXU7BeC0QOtdEb8LuzeB7Piw" alt="" class="responsive">
+  </a>
+</div>
+
+<!-- CAS 28th Floor -->
+<div class="mySlides fade">
+<a target="_blank" href="https://drive.google.com/uc?export=view&id=1c6cYl_4yY78BSw7n1Ai3djkMistWIZbz">
+    <img src="https://drive.google.com/uc?export=view&id=1c6cYl_4yY78BSw7n1Ai3djkMistWIZbz" alt="" class="responsive">
+</a>
+</div>
+
+<!-- RA Area 25th Floor -->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1zbPSXHnH1NkMAh4Z1cdQg4AN392NTmiP">
+      <img src="https://drive.google.com/uc?export=view&id=1zbPSXHnH1NkMAh4Z1cdQg4AN392NTmiP" alt="" class="responsive">
+  </a>
+</div>
+
+
+<!-- 17. Tax HSO 25th Floor-->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1PZ4DhCLmIQvYDxjVckxHGhIiwREWaRvI">
+      <img src="https://drive.google.com/uc?export=view&id=1PZ4DhCLmIQvYDxjVckxHGhIiwREWaRvI" alt="" class="responsive">
+  </a>
+</div>
+
+<!-- 18. Tax VISA 25th Floor-->
+<div class="mySlides fade">
+  <a target="_blank" href="https://drive.google.com/uc?export=view&id=1fc2Qn3b7Y6GgCXvMV4n6-IeS4jpeh2Qz">
+      <img src="https://drive.google.com/uc?export=view&id=1fc2Qn3b7Y6GgCXvMV4n6-IeS4jpeh2Qz" alt="" class="responsive">
+  </a>
+</div>
+
+
+<!-- ConsExtension2ndFloor -->
+<div class="mySlides fade">
+<a target="_blank" href="https://drive.google.com/uc?export=view&id=1_hNATQtpOS8oHgd36u1cFz4PYez0-pCg">
+  <img src="https://drive.google.com/uc?export=view&id=1_hNATQtpOS8oHgd36u1cFz4PYez0-pCg" alt="" class="responsive">
+</a>
+</div>
+
+<!-- ConsProd2ndFloor -->
+<div class="mySlides fade">
+<a target="_blank" href="https://drive.google.com/uc?export=view&id=1ThIYqunonKMjAsivmCDzma_WhWLaz0qD">
+  <img src="https://drive.google.com/uc?export=view&id=1ThIYqunonKMjAsivmCDzma_WhWLaz0qD" alt="" class="responsive">
+</a>
+</div>
+
+<!-- ConsProd6 2ndFloor -->
+<div class="mySlides fade">
+<a target="_blank" href="https://drive.google.com/uc?export=view&id=1pdGhmaxcI5DCDPc3qOsnjGra3M0NAMVJ">
+    <img src="https://drive.google.com/uc?export=view&id=1pdGhmaxcI5DCDPc3qOsnjGra3M0NAMVJ" alt="" class="responsive">
+</a>
+</div>
+
+
+<!-- ConsProd6 2ndFloor -->
+<div class="mySlides fade">
+<a target="_blank" href="https://drive.google.com/uc?export=view&id=1Zq89aFaRbMvqJJFVFhT9Ekl_g28Q2cZm">
+    <img src="https://drive.google.com/uc?export=view&id=1Zq89aFaRbMvqJJFVFhT9Ekl_g28Q2cZm" alt="" class="responsive">
+</a>
+</div>
+
+
+
+<a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+<a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+</div>
+<br>
+
+<div style="text-align:center">
+  <span class="dot" onclick="currentSlide(1)"></span> 
+  <span class="dot" onclick="currentSlide(2)"></span> 
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+  <span class="dot" onclick="currentSlide(5)"></span>
+  <span class="dot" onclick="currentSlide(6)"></span>
+  <span class="dot" onclick="currentSlide(7)"></span>
+  <span class="dot" onclick="currentSlide(8)"></span>
+  <span class="dot" onclick="currentSlide(9)"></span>
+  <span class="dot" onclick="currentSlide(10)"></span>
+  <span class="dot" onclick="currentSlide(11)"></span>
+  <span class="dot" onclick="currentSlide(12)"></span>
+  <span class="dot" onclick="currentSlide(13)"></span>
+  <span class="dot" onclick="currentSlide(14)"></span>
+  <span class="dot" onclick="currentSlide(15)"></span>
+  <span class="dot" onclick="currentSlide(16)"></span>
+  <span class="dot" onclick="currentSlide(17)"></span>
+  <span class="dot" onclick="currentSlide(18)"></span> 
+</div>
+  
+  </div>
+</div>
+
+
+
+<div class="w3-third w3-container w3-light-grey">
+  <h3>Warning! Access to PricewaterhouseCoopers authorized staff only. [DC-02]</h3>
+  <p>Information stored or processed in this system is the property of Isla Lipana & Co./PricewaterhouseCoopers</p>
+  <p>By accessing and using this system, you are consenting to system monitoring for law enforcement and other purposes.</p>
+  <p>Unauthorized use of this application may subject you to criminal prosecution and penalties.</p>
+</div>
+</div>
+
+<script>
+var slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  var i;
+  var slides = document.getElementsByClassName("mySlides");
+  var dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+      dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+</script>
+
+<script>
+$('img[data-enlargable]').addClass('img-enlargable').click(function(){
+    var src = $(this).attr('src');
+    var modal;
+    function removeModal(){ modal.remove(); $('body').off('keyup.modal-close'); }
+    modal = $('<div>').css({
+        background: 'RGBA(0,0,0,.5) url('+src+') no-repeat center',
+        backgroundSize: 'contain',
+        width:'100%', height:'100%',
+        position:'fixed',
+        zIndex:'10000',
+        top:'0', left:'0',
+        cursor: 'zoom-out'
+    }).click(function(){
+        removeModal();
+    }).appendTo('body');
+    //handling ESC
+    $('body').on('keyup.modal-close', function(e){
+      if(e.key==='Escape'){ removeModal(); } 
+    });
+});
+</script>
+
+
+
+</body>
+</html>

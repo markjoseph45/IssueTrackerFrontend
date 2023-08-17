@@ -1,24 +1,35 @@
-import logo from './logo.svg';
 import './App.css';
+import React from 'react';
+import { HashRouter, BrowserRouter, Routes, Route } from "react-router-dom";
+
+// User Components
+import UserSeatBookingParent from "./Components/User/SeatBooking/Parent";
+import UserSeatBookingOverviewParent from "./../src/Components/User/SeatBooking/BookingOverview/Parent";
+import UserParkingSlotParent from "./Components/User/ParkingSlot/Parent";
+
+// Admin Components
+import AdminSeatBookingParent from "./../src/Components/Admin/SeatBooking/Parent";
+import AdminSeatBookingOverviewParent from "./../src/Components/Admin/SeatBooking/BookingOverview/Parent";
+import AdminSeatBlockingParent from "./../src/Components/Admin/SeatBlocking/Parent";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+
+        {/* Admin */}
+        <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
+        <Route path="/admin/seat_booking/overview" element={<AdminSeatBookingOverviewParent />} />
+        <Route path="/admin/seat_blocking" element={<AdminSeatBlockingParent />} />
+
+        {/* User */}
+        <Route path="/user/seat_booking" element={<UserSeatBookingParent />} />
+        <Route path="/user/seat_booking/overview" element={<UserSeatBookingOverviewParent />} />
+        <Route path="/user/parking_slot" element={<UserParkingSlotParent />} />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 

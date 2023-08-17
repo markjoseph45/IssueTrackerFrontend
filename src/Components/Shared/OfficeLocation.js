@@ -1,0 +1,149 @@
+import React, { useState, useEffect, useRef } from 'react'
+import Styled from "styled-components";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import OutlineBldg from "./../../Utilities/Images/Homepage/OutlineBldg.png";
+import Colors from "./../../Utilities/Styles/Colors";
+import { connect } from 'react-redux';
+import { getOffices } from "./../../Store/Actions/User/SeatActions";
+
+
+
+const OfficeLocation = (props) => {
+
+    const { officeList, activeOffice } = props;
+
+    const scrollRef = useRef(null);
+
+    const Scroll = (scrollOffset) => {
+        scrollRef.current.scrollLeft += scrollOffset;
+    };
+
+    const officeHandler = (item) => {
+        props.ACTIVE_OFFICE(item.OfficeName)
+    }
+
+    useEffect(() => {
+      props.getOffices();
+    }, [])
+    
+
+    const OfficeList = () => {
+        return officeList.map((item, i) => (
+            <div className={`card ${activeOffice === item.OfficeName ? 'active' : ''}`} key={i}
+            onClick={() => officeHandler(item)}>
+                <div className='card-body'>
+                    <div className='row'>
+                        <FontAwesomeIcon icon='check' className={`checkedOfficeIcon ${activeOffice === item.OfficeName ? '' : 'd-none'}`} />
+                        <div className='col-2'>
+                            <img src={OutlineBldg} alt="" sizes="" srcSet="" />
+                        </div>
+                        <div className='col text-start'>
+                            <strong>{ item.OfficeName }</strong>
+                            <small className='d-block'><b>{ item.AvailSeats }</b> available seats</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        ));
+    }
+
+    return (
+            <MainWrapper className='row'>
+                <div className='col-12'>
+                    <div className='tab-content'>
+                        <p className='text-start titleLabel'>Available office location</p>
+                        <div className='d-flex align-items-center'>
+                            <div className='me-3'>
+                                <button className='btn arrowBtn'
+                                    onClick={() => Scroll(-100)}>
+                                    <FontAwesomeIcon icon='angle-left' />
+                                </button>
+                            </div>
+                            <div className='d-flex gap-3 menuOffice' ref={scrollRef}>
+                                {OfficeList()}
+                            </div>
+                            <div className='ms-3'>
+                                <button className='btn arrowBtn'
+                                    onClick={() => Scroll(+100)}>
+                                    <FontAwesomeIcon icon='angle-right' />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </MainWrapper>
+    )
+}
+
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        officeList: state.offices.officeList,
+        activeOffice: state.offices.activeOffice,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        getOffices: (data) => dispatch(
+            getOffices(data)
+        ),
+        ACTIVE_OFFICE: (data) => dispatch({
+            type: "ACTIVE_OFFICE",
+            payload: data
+        }),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(OfficeLocation)
+
+const MainWrapper = Styled.div`
+    .tab-content{
+        background: ${Colors.white};
+        padding: 2rem;
+        border: 1px solid ${Colors.platinumSolid};
+        border-top: none;
+        border-bottom-left-radius: 25px;
+        border-bottom-right-radius: 25px;
+        border-top-right-radius: 25px;
+        .titleLabel{
+            font-weight: 600;
+            color: ${Colors.charlestonGreen};
+        }
+    }
+    div{
+        &.active{
+            border: 1px solid ${Colors.darkPastelRed} !important;
+        }
+    }
+    .checkedOfficeIcon{
+        background: ${Colors.darkPastelRed};
+        position: absolute;
+        width: 20px;
+        height: 18px;
+        left: 0;
+        top: 0;
+        font-size: 15px;
+        padding: 2px;
+        color: ${Colors.white};
+    }
+    .card{
+        min-width: 16rem;
+        border: 1px solid ${Colors.gray};
+        background: ${Colors.white};
+        &:hover{
+            cursor: pointer;
+        }
+    }
+    .arrowBtn{
+        border-radius: 50%;
+        padding: 2px 10px;
+        background: ${Colors.gainsboroSolid};
+        color: ${Colors.white};
+    }
+    .menuOffice{
+        width: 100%;
+        overflow: hidden;
+        scroll-behavior: smooth;
+    }
+`
