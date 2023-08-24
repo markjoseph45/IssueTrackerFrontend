@@ -11,6 +11,7 @@ const initState = {
     },
     seatLocationList: [],
     seatCodeList: [],
+    paginationData: {},
 };
 
 const HistoryReducer = (state = initState, action) => {
@@ -29,6 +30,11 @@ const HistoryReducer = (state = initState, action) => {
             return {
                 ...state,
                 seatCodeList: action.payload
+            };
+        case "SEAT_PAGINATION":
+            return {
+                ...state,
+                paginationData: action.payload
             };
         default:
             return state;

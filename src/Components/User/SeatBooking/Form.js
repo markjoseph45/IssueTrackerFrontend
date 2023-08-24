@@ -6,7 +6,7 @@ import AvailableSeats from "./AvailableSeats";
 import { CalendarPicker } from 'appkit-react-datepicker';
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import { connect } from 'react-redux';
-import { getSeatCode, getSeatlocations, saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
+import { getSeatCode, getSeatCodePagination, getSeatlocations, saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
 import moment from "moment";
 import Select from 'react-select'
 
@@ -21,6 +21,24 @@ const meridianOptions = [
     { value: 'PM', label: 'PM' }
 ];
 
+const mileStone = [
+    {
+        circle_display: 1,
+        text: 'Request form',
+        status: 'active',
+    },
+    {
+        circle_display: 2,
+        text: 'Booking confirmed',
+        status: 'inactive',
+    },
+    {
+        circle_display: 3,
+        text: 'Completed',
+        status: 'inactive',
+    }
+];
+
 
 const Form = (props) => {
 
@@ -31,6 +49,8 @@ const Form = (props) => {
     const [seatLocationOptions, setSeatLocationOptions] = useState([])
     const [seatCodeOptions, setSeatCodeOptions] = useState([])
     const [seatID, setSeatID] = useState('')
+    const [reqSeatLocation, setReqSeatLocation] = useState('')
+    const [submitStatus, setSubmitStatus] = useState(false)
 
     const [startTime, setStartTime] = useState({
         hh: { label: '00', value: '00' },
@@ -44,6 +64,7 @@ const Form = (props) => {
         aa: { label: 'AM', value: 'AM' }
     })
 
+    // Start react-select styles
     const globalTimeStyles = {
         background: Colors.white,
         borderColor: Colors.cottonSeed,
@@ -82,6 +103,7 @@ const Form = (props) => {
     const handleSelectChange = (selected) => {
         setSeatID(selected);
     };
+
 
     const minuteTimeStyles = {
         control: (provided, state) => ({
@@ -130,7 +152,6 @@ const Form = (props) => {
         }),
     };
 
-
     const defaultSelectStyles = {
         control: (provided, state) => ({
             ...provided,
@@ -146,14 +167,26 @@ const Form = (props) => {
         }),
     };
 
-    const seatLocationHandler = (e) => {
+    // End react-select styles
+
+    // Start Handlers
+    const seatLocationHandler = (selected) => {
+
+        setReqSeatLocation(selected);
+
         props.SEAT_DATA({
             ...seatData,
-            reqSeatLocation: e.value,
-            seatID: ''
+            reqSeatLocation: selected.value,
+            seatID: '' // uncomment
         });
         setSeatID("");
-        props.getSeatCode(e.value);
+        props.getSeatCode(selected.value); // uncomment
+
+        // get seat pagination
+        props.getSeatCodePagination({
+            seatlocation: selected.value,
+            page: 1
+        })
     }
 
     const dateHandler = (e) => {
@@ -166,9 +199,10 @@ const Form = (props) => {
     }
 
     const submitHandler = () => {
-        console.log({ seatData })
+        setSubmitStatus(true)
         props.saveSeatBooking(seatData)
         .then(res => {
+            setSubmitStatus(false)
             if(res.data.passed === false){
                 setErrors(res.data.errors);
             }else{
@@ -177,9 +211,29 @@ const Form = (props) => {
         })
     }
 
+    const submitReadyHandler = () => {
+        return Object.values(seatData).every(v => v);
+    }
+
+    // End Handlers
+
+
+    // Start useEffect
+
     useEffect(() => {
-        props.getSeatlocations();
-    }, [])
+        if (Object.keys(activeOffice).length){
+            setReqSeatLocation("");
+            setSeatID("");
+            props.SEAT_DATA({
+                ...seatData,
+                reqSeatLocation: '',
+                seatID: ''
+            });
+            props.SEAT_PAGINATION({})
+            props.getSeatlocations(activeOffice.OfficeLoc)
+        }
+    }, [activeOffice])
+    
 
     useEffect(() => {
         let hourArray = [];
@@ -245,6 +299,13 @@ const Form = (props) => {
             });
         }
     }, [seatID])
+
+    useEffect(() => {
+      props.MILESTONE_LIST(mileStone)
+    }, [])
+
+    // End useEffect
+
     
   return (
     <MainWrapper className='container-fluid'>
@@ -270,7 +331,7 @@ const Form = (props) => {
                                     <span className='asterisk'>*</span>
                                 </label>
                                 <CalendarPicker format="mm/dd/yyyy" placeholder="MM/DD/YYYY" editable
-                                onChange={(e) => dateHandler(e)} disabled={!activeOffice} />
+                                onChange={(e) => dateHandler(e)} disabled={!Object.keys(activeOffice).length} />
                                 <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>
                             </div>
                             <div className='col-sm-12 col-md-4 col-lg-4 mb-3 timepickerWrapper'>
@@ -387,8 +448,8 @@ const Form = (props) => {
                                       placeholder='Select seat location'
                                       styles={defaultSelectStyles}
                                       isSearchable={false}
-                                      onChange={(e) => seatLocationHandler(e)}
-                                      defaultValue={seatData.reqSeatLocation}
+                                      onChange={seatLocationHandler}
+                                      value={reqSeatLocation}
                                       isDisabled={!seatData.reqDate} />
                             </div>
 
@@ -421,16 +482,14 @@ const Form = (props) => {
 
                 <AvailableSeats/>
 
-                {/* <div className='row mt-5 mb-5 text-center noSeatsWrapper'>
-                    <div className='col'>
-                        <p>To view available seats , please selact a location.</p>
-                    </div>
-                </div> */}
-
                 <div className='row submitBtn mt-5'>
                     <div className='col text-end'>
                         <button type='button' className='btn btn-inline'
-                              onClick={() => submitHandler()}>
+                              onClick={() => submitHandler()}
+                              disabled={!submitReadyHandler()}>
+                              {
+                                (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
+                              }
                             Submit request
                         </button>
                     </div>
@@ -446,7 +505,6 @@ const Form = (props) => {
 const mapStateToProps = (state, ownProps) => {
     return {
         seatData: state.seats.seatData,
-        seatDataErrors: state.seats.seatDataErrors,
         seatLocationList: state.seats.seatLocationList,
         seatCodeList: state.seats.seatCodeList,
         activeOffice: state.offices.activeOffice,
@@ -461,6 +519,9 @@ const mapDispatchToProps = (dispatch) => {
         getSeatCode: (data) => dispatch(
             getSeatCode(data)
         ),
+        getSeatCodePagination: (data) => dispatch(
+            getSeatCodePagination(data)
+        ),
         SEAT_DATA: (data) => dispatch({
             type: "SEAT_DATA",
             payload: data
@@ -468,6 +529,14 @@ const mapDispatchToProps = (dispatch) => {
         saveSeatBooking: (data) => dispatch(
             saveSeatBooking(data)
         ),
+        SEAT_PAGINATION: (data) => dispatch({
+            type: "SEAT_PAGINATION",
+            payload: data
+        }),
+        MILESTONE_LIST: (data) => dispatch({
+            type: "MILESTONE_LIST",
+            payload: data
+        }),
     }
 }
 

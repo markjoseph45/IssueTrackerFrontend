@@ -1,6 +1,6 @@
 const initState = {
     officeList: [],
-    activeOffice: ''
+    activeOffice: {}
 };
 
 const OfficesReducer = (state = initState, action) => {

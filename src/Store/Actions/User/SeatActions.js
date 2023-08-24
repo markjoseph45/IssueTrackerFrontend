@@ -22,7 +22,29 @@ export const getSeatlocations = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `SeatsLocation`
+            url: `SeatsLocationFilter?officeLocation=${data}`,
+        })
+            .then(res => {
+                return dispatch({
+                    type: 'OFFICE_LOCATION',
+                    payload: res.data
+                })
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
+export const getSeatlocationsPagination = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'get',
+            url: `Seats/Avail/LocationPagi?page=${data.pageNumber}`,
+            data: {
+                seatlocation: ''
+            }
         })
             .then(res => {
                 return dispatch({
@@ -41,11 +63,30 @@ export const getSeatCode = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `Seats/Avail/Location?seatlocation=${data}`,
+            url: `Seats/Avail/LocationList?seatlocation=${data}`,
         })
             .then(res => {
                 return dispatch({
                     type: 'SEAT_CODE',
+                    payload: res.data
+                })
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
+export const getSeatCodePagination = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'get',
+            url: `Seats/Avail/Location?page=${data.page}&seatlocation=${data.seatlocation}`,
+        })
+            .then(res => {
+                return dispatch({
+                    type: 'SEAT_PAGINATION',
                     payload: res.data
                 })
             })

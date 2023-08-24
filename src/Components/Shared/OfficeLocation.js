@@ -10,7 +10,7 @@ import { getOffices } from "./../../Store/Actions/User/SeatActions";
 
 const OfficeLocation = (props) => {
 
-    const { officeList, activeOffice } = props;
+    const { officeList, activeOffice, seatData } = props;
 
     const scrollRef = useRef(null);
 
@@ -19,7 +19,11 @@ const OfficeLocation = (props) => {
     };
 
     const officeHandler = (item) => {
-        props.ACTIVE_OFFICE(item.OfficeName)
+        props.ACTIVE_OFFICE(item)
+        props.SEAT_DATA({
+            ...seatData,
+            reqOffice: item.OfficeName // uncomment
+        })
     }
 
     useEffect(() => {
@@ -29,11 +33,11 @@ const OfficeLocation = (props) => {
 
     const OfficeList = () => {
         return officeList.map((item, i) => (
-            <div className={`card ${activeOffice === item.OfficeName ? 'active' : ''}`} key={i}
+            <div className={`card ${activeOffice.OfficeName === item.OfficeName ? 'active' : ''}`} key={i}
             onClick={() => officeHandler(item)}>
                 <div className='card-body'>
                     <div className='row'>
-                        <FontAwesomeIcon icon='check' className={`checkedOfficeIcon ${activeOffice === item.OfficeName ? '' : 'd-none'}`} />
+                        <FontAwesomeIcon icon='check' className={`checkedOfficeIcon ${activeOffice.OfficeName === item.OfficeName ? '' : 'd-none'}`} />
                         <div className='col-2'>
                             <img src={OutlineBldg} alt="" sizes="" srcSet="" />
                         </div>
@@ -80,6 +84,7 @@ const mapStateToProps = (state, ownProps) => {
     return {
         officeList: state.offices.officeList,
         activeOffice: state.offices.activeOffice,
+        seatData: state.seats.seatData,
     }
 }
 
@@ -90,6 +95,10 @@ const mapDispatchToProps = (dispatch) => {
         ),
         ACTIVE_OFFICE: (data) => dispatch({
             type: "ACTIVE_OFFICE",
+            payload: data
+        }),
+        SEAT_DATA: (data) => dispatch({
+            type: "SEAT_DATA",
             payload: data
         }),
     }
