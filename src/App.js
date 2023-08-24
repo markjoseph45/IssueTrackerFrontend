@@ -18,7 +18,6 @@ function App() {
     <BrowserRouter>
       <Routes>
 
-
         {/* Admin */}
         <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
         <Route path="/admin/seat_booking/overview" element={<AdminSeatBookingOverviewParent />} />
