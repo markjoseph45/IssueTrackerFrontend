@@ -482,6 +482,7 @@ const Form = (props) => {
 
                 <AvailableSeats/>
 
+
                 <div className='row submitBtn mt-5'>
                     <div className='col text-end'>
                         <button type='button' className='btn btn-inline'
