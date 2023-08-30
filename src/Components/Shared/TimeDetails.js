@@ -1,33 +1,32 @@
 import React from 'react';
 import Styled from "styled-components";
 import Colors from "./../../Utilities/Styles/Colors";
+import moment from "moment";
+import { connect } from 'react-redux';
 
-const TimeDetails = () => {
+const TimeDetails = (props) => {
+
+    const { timeDetails } = props;
+
     return (
 
-        <MainWrapper className="row mb-3">
-            <div className='col-md-8 m-auto'>
-                <div className='DateTimeDetails'>
-                    <div className='row mb-2'>
-                        <h4>Time in confirmation details</h4>
+        <MainWrapper className="row m-0 mb-3">
+            <div className='DateTimeDetails'>
+                <div className='row mb-2'>
+                    <h4>Time {timeDetails.label} confirmation details</h4>
+                </div>
+                <div className="mb-1 row">
+                    <div className='col'>
+                        <span>Date and time</span>
+                        <span className='m-3'>:</span>
+                        <strong>{moment(timeDetails.date).format('DD MMM YYYY hh:mm:ss A')}</strong>
                     </div>
-                    <div className="mb-1 row">
-                        <div className='col-sm-2'>
-                            <span>Date and time</span>
-                        </div>
-                        <div className="col-sm-10">
-                            <span className='me-3'>:</span>
-                            <strong> 26 May 2023, 06:50:04 AM</strong>
-                        </div>
-                    </div>
-                    <div className="mb-3 row">
-                        <div className='col-sm-2'>
-                            <span>Location</span>
-                        </div>
-                        <div className="col-sm-10">
-                            <span className='me-3'>:</span>
-                            <strong> Paseo de Roxas, Makati City</strong>
-                        </div>
+                </div>
+                <div className="mb-3 row">
+                    <div className='col'>
+                        <span>Location</span>
+                        <span className='m-3'>:</span>
+                        <strong>{timeDetails.location}</strong>
                     </div>
                 </div>
             </div>
@@ -35,6 +34,23 @@ const TimeDetails = () => {
     )
 }
 
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        timeDetails: state.seats.timeDetails,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        MARK_PRESENT: (data) => dispatch({
+            type: "MARK_PRESENT",
+            payload: data
+        }),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(TimeDetails)
 
 const MainWrapper = Styled.div`
     .DateTimeDetails{
@@ -48,5 +64,3 @@ const MainWrapper = Styled.div`
         font-weight: bold;
     }
 `
-
-export default TimeDetails

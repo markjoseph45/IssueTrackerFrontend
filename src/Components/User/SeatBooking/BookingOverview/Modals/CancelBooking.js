@@ -2,13 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { connect } from 'react-redux';
 import Styled from "styled-components";
 import Colors from "./../../../../../Utilities/Styles/Colors";
+import { bookingCancellation } from '../../../../../Store/Actions/User/OverviewActions';
 
 
 const CancelBooking = (props) => {
 
-    const { cancelBooking } = props;
+    const { cancelBooking, cancelData } = props;
 
     const [show, setShow] = useState(cancelBooking);
+    const [submitStatus, setSubmitStatus] = useState(false)
 
     useEffect(() => {
         setShow(cancelBooking)
@@ -18,6 +20,26 @@ const CancelBooking = (props) => {
         props.CANCEL_BOOKING(false);
     }
 
+    const changeHandler = (e) => {
+        props.CANCEL_DATA({
+            ...cancelData,
+            reasonForCancel: e.target.value
+        })
+    }
+
+    const submitCancel = () => {
+        setSubmitStatus(true)
+        props.bookingCancellation(cancelData)
+        .then(res => {
+            hideModal()
+            setSubmitStatus(false)
+            props.showCancelAlert(true)
+            props.reloadOverview(true)
+            // window.location.reload()
+        })
+    }
+    
+
   return (
     <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
         <div className="modal-dialog">
@@ -25,12 +47,19 @@ const CancelBooking = (props) => {
                 <div className="modal-body p-4">
                     <div className='bodyWrapper'>
                         <p className='fw-bold mb-2'>Are you sure you want to cancel this booking?</p>
-                        <textarea name="" id="" cols="30" rows="5" className='form-control shadow-none'></textarea>
+                        <textarea name="" id="" cols="30" rows="5" className='form-control shadow-none'
+                              value={cancelData.reasonForCancel} onChange={(e) => changeHandler(e)}></textarea>
                         <div className='btnWrapper mt-5'>
-                            <button className='btn goBack' onClick={() => hideModal()}>
+                            <button className='btn goBack' onClick={() => hideModal()}
+                                  disabled={submitStatus}>
                                 Cancel
                             </button>
-                            <button className='btn confirm'>
+                            <button className='btn confirm'
+                                  onClick={() => submitCancel()}
+                                  disabled={submitStatus}>
+                                  {
+                                      (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
+                                  }
                                 Confirm
                             </button>
                         </div>
@@ -45,6 +74,7 @@ const CancelBooking = (props) => {
 const mapStateToProps = (state, ownProps) => {
     return {
         cancelBooking: state.seat_booking_overview.cancelBooking,
+        cancelData: state.seats.cancelData,
     }
 }
 
@@ -54,6 +84,13 @@ const mapDispatchToProps = (dispatch) => {
             type: "CANCEL_BOOKING",
             payload: data
         }),
+        CANCEL_DATA: (data) => dispatch({
+            type: "CANCEL_DATA",
+            payload: data
+        }),
+        bookingCancellation: (data) => dispatch(
+            bookingCancellation(data)
+        ),
     }
 }
 

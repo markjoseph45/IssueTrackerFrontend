@@ -114,3 +114,19 @@ export const saveSeatBooking = (data) => {
             })
     }
 }
+
+
+export const getFloatingNotif = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'get',
+            url: `Booking/Overview/Alert?reqGUID=rcontreras012`
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}

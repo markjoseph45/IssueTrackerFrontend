@@ -11,7 +11,7 @@ import Colors from "./../../Utilities/Styles/Colors";
 
 const MenuBtn = () => {
 
-    const [activeMenu, setActiveMenu] = useState('parking');
+    const [activeMenu, setActiveMenu] = useState('seat');
 
     return (
             <MainWrapper className='row menuBtnWrapper'>

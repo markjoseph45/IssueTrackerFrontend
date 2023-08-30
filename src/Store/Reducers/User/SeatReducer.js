@@ -12,6 +12,20 @@ const initState = {
     seatLocationList: [],
     seatCodeList: [],
     paginationData: {},
+    cancelData: {
+        bookingType: '',
+        transID: '',
+        reasonForCancel: ''
+    },
+    markPresentData: {
+        bookingType: '',
+        transID: '',
+    },
+    timeDetails: {
+        label: 'in',
+        date: new Date(),
+        location: ''
+    }
 };
 
 const HistoryReducer = (state = initState, action) => {
@@ -35,6 +49,21 @@ const HistoryReducer = (state = initState, action) => {
             return {
                 ...state,
                 paginationData: action.payload
+            };
+        case "CANCEL_DATA":
+            return {
+                ...state,
+                cancelData: action.payload
+            };
+        case "MARK_PRESENT_DATA":
+            return {
+                ...state,
+                markPresentData: action.payload
+            };
+        case "TIME_DETAILS":
+            return {
+                ...state,
+                timeDetails: action.payload
             };
         default:
             return state;

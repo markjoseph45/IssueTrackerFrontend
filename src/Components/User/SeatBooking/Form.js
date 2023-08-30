@@ -9,6 +9,7 @@ import { connect } from 'react-redux';
 import { getSeatCode, getSeatCodePagination, getSeatlocations, saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
 import moment from "moment";
 import Select from 'react-select'
+import { useNavigate } from "react-router-dom";
 
 
 const minuteOptions = [
@@ -43,6 +44,8 @@ const mileStone = [
 const Form = (props) => {
 
     const { seatData, seatLocationList, seatCodeList, activeOffice } = props;
+
+    const navigate = useNavigate();
 
     const [timeOptions, setTimeOptions] = useState([]);
     const [errors, setErrors] = useState({});
@@ -207,9 +210,11 @@ const Form = (props) => {
                 setErrors(res.data.errors);
             }else{
                 setErrors({});
+                return navigate(`/user/seat_booking/overview/${seatData.reqDate}`)
             }
         })
     }
+
 
     const submitReadyHandler = () => {
         return Object.values(seatData).every(v => v);
