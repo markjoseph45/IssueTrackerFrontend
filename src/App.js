@@ -25,7 +25,7 @@ function App() {
 
         {/* User */}
         <Route path="/user/seat_booking" element={<UserSeatBookingParent />} />
-        <Route path="/user/seat_booking/overview" element={<UserSeatBookingOverviewParent />} />
+        <Route path="/user/seat_booking/overview/:reqDate" element={<UserSeatBookingOverviewParent />} />
         <Route path="/user/parking_slot" element={<UserParkingSlotParent />} />
 
       </Routes>
