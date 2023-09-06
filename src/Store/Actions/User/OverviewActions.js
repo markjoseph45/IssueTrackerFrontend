@@ -64,11 +64,60 @@ export const bookingCancellation = (data) => {
 }
 
 
+export const bookingAutoCancellation = (data) => {
+    console.log({ data })
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `Booking/AutoCancel?bookingType=${data.bookingType}&transID=${data.transID}&reasonForCancel=${data.reasonForCancel}`
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
 export const markAsPresent = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
             url: `Booking/MarkPresent?bookingType=${data.bookingType}&transID=${data.transID}`
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
+export const leavingOffice = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `Booking/EarlyOut?bookingType=${data.bookingType}&transID=${data.transID}`
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
+export const getPosition = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'get',
+            url: `https://geocode.maps.co/reverse?lat=${data.lat}&lon=${data.lon}`
         })
             .then(res => {
                 return res;

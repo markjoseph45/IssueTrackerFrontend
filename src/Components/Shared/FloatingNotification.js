@@ -124,13 +124,13 @@ const FloatingNotification = (props) => {
 
                 <div className='row m-0 p-4 pt-0'>
                     <div className='col p-3 detailsWrapper' onClick={() => clickHandler(item)}>
-                        <div className='mb-3'>
+                        <div className='mb-2'>
                             <span className='d-block'>Date</span>
                             <strong>
                                 {moment(item.Reqdate).format('DD MMM YYYY')}
                             </strong>
                         </div>
-                        <div className='mb-3'>
+                        <div className='mb-2'>
                             <span className='d-block'>Reservation booking number</span>
                             <strong>{item.BookingRefNo}</strong>
                         </div>

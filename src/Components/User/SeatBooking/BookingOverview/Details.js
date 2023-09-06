@@ -9,10 +9,11 @@ import Bldg from "./../../../../Utilities/Images/Overview/Bldg.svg";
 import TimeDetails from "./../../../Shared/TimeDetails";
 import CancelBooking from "./Modals/CancelBooking";
 import MarkPresent from "./Modals/MarkPresent";
-import { bookingCancellation, bookingOverviewList, userInformation } from '../../../../Store/Actions/User/OverviewActions';
+import { bookingAutoCancellation, bookingCancellation, bookingOverviewList, leavingOffice, userInformation } from '../../../../Store/Actions/User/OverviewActions';
 import moment from "moment";
 import Countdown, { zeroPad } from "react-countdown";
 import { useParams } from "react-router-dom";
+import LocationTracker from '../../../Elements/LocationTracker';
 
 
 const mileStone = [
@@ -42,18 +43,20 @@ const Details = (props) => {
     // console.log('width: ', windowWidth.current);
     // console.log('height: ', windowHeight.current);
 
-    const { cancelData, seatData, markPresentData } = props;
+    const { cancelData, markPresentData } = props;
 
     const { reqDate } = useParams()
 
     const [overviewList, setOverviewList] = useState([])
     const [userInfo, setUserInfo] = useState({})
-    const [markPresentItem, setMarkPresentItem] = useState({})
-    const [canceltItem, setCancelItem] = useState({})
+    const [markPresentStatus, setMarkPresentStatus] = useState(false)
+    const [leavingStatus, setLeavingStatus] = useState(false)
+    const [showLocationStatus, setShowLocationStatus] = useState(true)
+    const [timeLabelType, setTimeLabelType] = useState('')
+    const [cancelItem, setCancelItem] = useState({})
 
     // Start Handlers
     const markPresentModalHandler = (item) => {
-        setMarkPresentItem(item)
         props.MARK_PRESENT(true)
         props.MARK_PRESENT_DATA({
             ...markPresentData,
@@ -71,7 +74,6 @@ const Details = (props) => {
         })
         props.CANCEL_BOOKING(true)
     }
-
 
     const bookingTypeHandler = (BookingType) => {
         switch (BookingType) {
@@ -116,7 +118,7 @@ const Details = (props) => {
     // }
 
     const autoCancel = (item) => {
-        props.bookingCancellation({
+        props.bookingAutoCancellation({
             bookingType: item.BookingType,
             transID: item.TransID,
             reasonForCancel: 'Auto Cancel'
@@ -127,24 +129,26 @@ const Details = (props) => {
     }
 
     const leavingOfficeHandler = (item) => {
-        props.TIME_DETAILS({
-            label: 'out',
-            date: new Date(),
-            location: ''
+        props.leavingOffice({
+            bookingType: item.BookingType,
+            transID: item.TransID
         })
-        const newState = overviewList.map(obj => {
-            if (obj.TransID === item.TransID) {
-                return { ...obj, leavingState: true };
-            }
-            return obj;
-        });
-        setOverviewList(newState);
+        .then(res => {
+            setLeavingStatus(true);
+            setTimeLabelType('out');
+            setShowLocationStatus(true);
+            reloadTimeout();
+        })
     }
 
+    const showLocationHandler = () => {
+        setTimeLabelType('in');
+        setShowLocationStatus(true);
+    }
 
     const showCancelAlertHandler = () => {
         const newState = overviewList.map(obj => {
-            if (obj.TransID === canceltItem.TransID) {
+            if (obj.TransID === cancelItem.TransID) {
                 return { ...obj, cancelState: true };
             }
             return obj;
@@ -153,13 +157,7 @@ const Details = (props) => {
     }
 
     const showPresentAlertHandler = () => {
-        const newState = overviewList.map(obj => {
-            if (obj.TransID === markPresentItem.TransID) {
-                return { ...obj, presentState: true };
-            }
-            return obj;
-        });
-        setOverviewList(newState);
+        setMarkPresentStatus(true)
     }
 
     const timeDisplayChecker = (item, oras) => {
@@ -207,32 +205,6 @@ const Details = (props) => {
                                             : null
                                         }
 
-                                        {
-                                            (item.presentState) ?
-                                            <React.Fragment>
-                                                <div className="alert alert-success successBooking" role="alert">
-                                                    <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
-                                                    <span className='text-dark'>Lorem, ipsum dolor sit amet consectetur adipis</span>
-                                                </div>
-                                                <TimeDetails />
-                                            </React.Fragment>
-                                            : null
-                                        }
-
-                                        {
-                                            (item.leavingState) ?
-                                            <React.Fragment>
-                                                <div className="alert alert-success successBooking" role="alert">
-                                                    <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
-                                                    <span className='text-dark'>
-                                                        You have successfully logged out and made the seat available to other users.
-                                                    </span>
-                                                </div>
-                                                <TimeDetails />
-                                            </React.Fragment>
-                                            : null
-                                        }
-
                                         <div className='col-sm-12 col-md-5'>
                                             <h5>
                                                 {bookingTypeHandler(item.BookingType)}
@@ -271,18 +243,16 @@ const Details = (props) => {
                                                     }
 
                                                     {
-                                                        (item.isPresent === '1' && !item.leavingState) ?
+                                                        (item.isPresent === '1' && !item.isEarlyOutDate) ?
                                                         <button className='btn leavingOffice' onClick={() => leavingOfficeHandler(item)}>
                                                             <FontAwesomeIcon icon='check' className='' />
                                                             <span className='ms-2'>I am leaving the office</span>
                                                         </button>
                                                         : null
                                                     }
-                                                    
+
                                                 </React.Fragment>
                                             }
-                                            
-                                            
 
                                         </div>
                                     </div>
@@ -379,6 +349,38 @@ const Details = (props) => {
         return (
             <div className='detailsMainWrapper mb-4'>
 
+
+                {
+                    (markPresentStatus) ?
+                    <div className='row'>
+                        <div className='col-md-8 m-auto'>
+                            <div className="alert alert-success successBooking" role="alert">
+                                <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
+                                <span className='text-dark'>You have successfully marked yourself as present, below are the gathered details for this action.</span>
+                            </div>
+                            <TimeDetails />
+                        </div>
+                    </div>
+                    : null
+                }
+
+                {
+                    (leavingStatus) ?
+                        <div className='row'>
+                            <div className='col-md-8 m-auto'>
+                                <div className="alert alert-success successBooking" role="alert">
+                                    <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
+                                    <span className='text-dark'>
+                                        You have successfully logged out and made the seat available to other users.
+                                    </span>
+                                </div>
+                                <TimeDetails />
+                            </div>
+                        </div>
+                    : null
+                }
+                
+
                 <div className="row ReservationDetails">
                     <div className='col-md-8 m-auto'>
 
@@ -394,11 +396,6 @@ const Details = (props) => {
                                             <img src={Download} alt="" />
                                             <span className='ms-2'>Download</span>
                                         </button>
-
-                                        {/* <button className='btn leavingOffice'>
-                                            <FontAwesomeIcon icon='check' className='' />
-                                            <span className='ms-2'>I am leaving the office</span>
-                                        </button> */}
 
                                     </div>
                                 </div>
@@ -448,6 +445,8 @@ const Details = (props) => {
 
                 {overviewListHandler()}
 
+                
+
             </div>
         )
     }
@@ -459,7 +458,7 @@ const Details = (props) => {
         })
         .then(res => {
             const newArray = res.data.map(object => {
-                return { ...object, cancelState: false, presentState: false, leavingState: false };
+                return { ...object, cancelState: false };
             });
             setOverviewList(newArray)
         })
@@ -494,14 +493,20 @@ const Details = (props) => {
     
 
     // End useEffect
-    
 
     return (
         <MainWrapper className='container-fluid mb-5'>
             <div className='container'>
 
+                {
+                    (showLocationStatus) ?
+                    <LocationTracker timeLabel={timeLabelType} />
+                    : null
+                }
+
                 <CancelBooking reloadOverview={() => reloadTimeout()} showCancelAlert={() => showCancelAlertHandler()} />
-                <MarkPresent reloadOverview={() => reloadTimeout()} showPresentAlert={() => showPresentAlertHandler()}/>
+                <MarkPresent reloadOverview={() => reloadTimeout()} showPresentAlert={() => showPresentAlertHandler()}
+                    showLocation={() => showLocationHandler()}/>
 
                 <div className='row mb-5 mt-5'>
                     <h3>Booking details</h3>
@@ -555,6 +560,9 @@ const mapDispatchToProps = (dispatch) => {
         bookingCancellation: (data) => dispatch(
             bookingCancellation(data)
         ),
+        bookingAutoCancellation: (data) => dispatch(
+            bookingAutoCancellation(data)
+        ),
         TIME_DETAILS: (data) => dispatch({
             type: "TIME_DETAILS",
             payload: data
@@ -563,6 +571,9 @@ const mapDispatchToProps = (dispatch) => {
             type: "MILESTONE_LIST",
             payload: data
         }),
+        leavingOffice: (data) => dispatch(
+            leavingOffice(data)
+        ),
     }
 }
 

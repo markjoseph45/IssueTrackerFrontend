@@ -18,6 +18,8 @@ function App() {
     <BrowserRouter>
       <Routes>
 
+        <Route path="/" element={<UserSeatBookingParent />} />
+
         {/* Admin */}
         <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
         <Route path="/admin/seat_booking/overview" element={<AdminSeatBookingOverviewParent />} />
