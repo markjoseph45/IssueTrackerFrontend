@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Styled from 'styled-components';
 import { connect } from 'react-redux';
 import Colors from "./../../../../../Utilities/Styles/Colors";
-import { markAsPresent } from '../../../../../Store/Actions/User/OverviewActions';
+import { getPosition, markAsPresent } from '../../../../../Store/Actions/User/OverviewActions';
 
 const MarkPresent = (props) => {
 
@@ -17,20 +17,73 @@ const MarkPresent = (props) => {
 
     const submitHandler = () => {
         setSubmitStatus(true)
-        console.log(markPresentData)
         props.markAsPresent(markPresentData)
         .then(res => {
             hideModal()
+
+            // locatePosition()
+
             setSubmitStatus(false)
+            props.showLocation(true)
+            props.showPresentAlert(true)
+            props.reloadOverview(true)
+        })
+    }
+    
+
+    const locatePosition = () => {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition, showError);
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+    }
+
+    const showError = (error) => {
+        let errorText = '';
+        switch (error.code) {
+            case error.PERMISSION_DENIED:
+                errorText = "User denied the request for Geolocation."
+                break;
+            case error.POSITION_UNAVAILABLE:
+                errorText = "Location information is unavailable."
+                break;
+            case error.TIMEOUT:
+                errorText = "The request to get user location timed out."
+                break;
+            case error.UNKNOWN_ERROR:
+                errorText = "An unknown error occurred."
+                break;
+            default:
+                errorText = "Error on finding location."
+                break;
+        }
+        props.TIME_DETAILS({
+            ...timeDetails,
+            label: 'in',
+            date: new Date(),
+            location: errorText
+        })
+    }
+
+    const showPosition = (position) => {
+        props.getPosition({
+            lat: position.coords.latitude,
+            lon: position.coords.longitude
+        })
+        .then( res => {
+            let location = '';
+            if (res.data.hasOwnProperty('error')){
+                location = 'Error on finding location.'
+            }else{
+                location = res.data.display_name
+            }
             props.TIME_DETAILS({
                 ...timeDetails,
                 label: 'in',
                 date: new Date(),
-                location: 'My location'
+                location: location
             })
-            props.showPresentAlert(true)
-            props.reloadOverview(true)
-            // window.location.reload()
         })
     }
 
@@ -89,6 +142,9 @@ const mapDispatchToProps = (dispatch) => {
             type: "TIME_DETAILS",
             payload: data
         }),
+        getPosition: (data) => dispatch(
+            getPosition(data)
+        ),
     }
 }
 
