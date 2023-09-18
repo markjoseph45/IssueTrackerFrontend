@@ -27,11 +27,16 @@ const mileStone = [
         text: 'Booking confirmed',
         status: 'active',
     },
-    {
-        circle_display: 3,
-        text: 'Completed',
-        status: 'inactive',
-    }
+    // {
+    //     circle_display: 3,
+    //     text: 'Completed',
+    //     status: 'inactive',
+    // },
+    // {
+    //     circle_display: 'xmark',
+    //     text: 'Cancelled',
+    //     status: 'cancelled',
+    // }
 ];
 
 
@@ -45,7 +50,7 @@ const Details = (props) => {
 
     const { cancelData, markPresentData } = props;
 
-    const { reqDate } = useParams()
+    const { reqDate, bookingType, transID } = useParams()
 
     const [overviewList, setOverviewList] = useState([])
     const [userInfo, setUserInfo] = useState({})
@@ -55,6 +60,46 @@ const Details = (props) => {
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
 
+    const milestoneHandler = () => {
+        let newMilestone;
+        if (overviewList.length === 1){
+            switch (overviewList[0].BookingStatus) {
+                case 'Completed':
+                    newMilestone = {
+                        circle_display: 3,
+                        text: 'Completed',
+                        status: 'active',
+                    };
+                    break;
+                case 'Cancelled':
+                    newMilestone = {
+                        circle_display: 'xmark',
+                        text: 'Cancelled',
+                        status: 'cancelled',
+                    };
+                    break;
+                default:
+                    newMilestone = {
+                        circle_display: 3,
+                        text: 'Completed',
+                        status: 'inactive',
+                    };
+                    break;
+            }
+        }else{
+            newMilestone = {
+                circle_display: 3,
+                text: 'Completed',
+                status: 'inactive',
+            };
+        }
+        props.MILESTONE_LIST([
+            ...mileStone,
+            newMilestone
+        ])
+    }
+
+    
     // Start Handlers
     const markPresentModalHandler = (item) => {
         props.MARK_PRESENT(true)
@@ -453,8 +498,14 @@ const Details = (props) => {
 
 
     const getOverViewList = () => {
+        let url;
+        if (reqDate){ // all overview
+            url = `Booking/Overview/NewBook?reqGUID=rcontreras012&reqDate=${reqDate}`;
+        }else{ // individual overview
+            url = `Booking/History/Overview?reqGUID=rcontreras012&bookingType=${bookingType}&transID=${transID}`;
+        }
         props.bookingOverviewList({
-            reqDate: reqDate
+            url: url
         })
         .then(res => {
             const newArray = res.data.map(object => {
@@ -488,8 +539,8 @@ const Details = (props) => {
     }, [])
 
     useEffect(() => {
-        props.MILESTONE_LIST(mileStone)
-    }, [])
+        milestoneHandler()
+    }, [overviewList])
     
 
     // End useEffect

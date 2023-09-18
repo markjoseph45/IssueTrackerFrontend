@@ -3,30 +3,156 @@ import Styled from 'styled-components';
 import { connect } from 'react-redux';
 import Download from "./../../Utilities/Images/Homepage/Icons-Outline-Download.svg";
 import Colors from "./../../Utilities/Styles/Colors";
+import { _getBookingHistory } from '../../Store/Actions/User/SeatActions';
+import Select from 'react-select'
+import { CalendarPicker } from 'appkit-react-datepicker';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import moment from "moment";
+import { useNavigate } from "react-router-dom";
+import Pagination from "./Pagination";
+
+
+const typeOptions = [
+    { value: 1, label: 'All types' },
+    { value: 2, label: 'Seats' },
+    { value: 3, label: 'Meeting' },
+    { value: 4, label: 'Parking' }
+]
 
 const BookingHistory = (props) => {
 
-    const { modalStatus } = props;
+    const { modalStatus, historyList } = props;
+
+    const navigate = useNavigate();
 
     const [show, setShow] = useState(modalStatus);
-
-    useEffect(() => {
-        setShow(modalStatus)
-    }, [modalStatus])
+    const [historyParams, setHistoryParams] = useState({
+        searchType: { value: 1, label: 'All types' },
+        searchDate: null
+    });
 
     const hideModal = () => {
         props.HISTORY_MODAL(false);
     }
 
+    const selectStyles = {
+        control: (provided, state) => ({
+            ...provided,
+            background: Colors.white,
+            borderColor: Colors.cottonSeed,
+            minHeight: '45px',
+            height: '45px',
+            boxShadow: 'none',
+            '&:hover': {
+                borderColor: Colors.cottonSeed
+            }
+        }),
+        indicatorSeparator: state => ({
+            display: 'none',
+        }),
+        option: (provided, state) => ({
+            ...provided,
+            backgroundColor: state.isSelected ? Colors.grenadier : Colors.white,
+        }),
+    };
+
+
+    const tableList = () => {
+        if (Object.keys(historyList).length){
+            if (historyList.data.length){
+                return historyList.data.map((item, i) => (
+                    <tr key={i} className='trWrapper' onClick={() => historyOverviewHandler(item)}>
+                        <td>{item.BookingRefNo}</td>
+                        <td>{item.BookingTypeDesc}</td>
+                        <td>
+                            <span className='dateWrapper'>
+                                {moment(item.ReqDate).format('DD MMM YYYY')}
+                            </span>
+                        </td>
+                        <td>{moment(`${item.ReqDate} ${item.ReqTimeIn}`).format('HH:MM A')}</td>
+                        <td>{moment(`${item.ReqDate} ${item.ReqTimeOUt}`).format('HH:MM A')}</td>
+                        <td>{item.BookingStatus}</td>
+                    </tr>
+                ));
+            }else{
+                return (
+                    <tr>
+                        <td colSpan={6} className='text-center'>
+                            <strong className='text-danger'>No results found.</strong>
+                        </td>
+                    </tr>
+                )
+            }
+        }
+    }
+
+
+    const historyOverviewHandler = (item) => {
+        return navigate(`/user/history_booking/overview/${item.BookingType}/${item.TransID}`)
+    }
+
+
+    const dateHandler = (e) => {
+        var date = new Date(e);
+        setHistoryParams({
+            ...historyParams,
+            searchDate: moment(date).format('YYYY-MM-DD')
+        })
+    }
+
+    const pageHandler = (page) => {
+        props._getBookingHistory({
+            searchDate: historyParams.searchDate ?? '2019-01-01',
+            searchType: historyParams.searchType.value,
+            page: page
+        })
+    }
+
+    const searchTypeHandler = (selected) => {
+        setHistoryParams({
+            ...historyParams,
+            searchType: selected
+        });
+    }
+
+    useEffect(() => {
+        setShow(modalStatus)
+    }, [modalStatus])
+
+    useEffect(() => {
+        pageHandler(1)
+    }, [historyParams])
+
+
     return (
         <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
-            <div className="modal-dialog modal-lg">
+            <div className="modal-dialog modal-xl">
                 <div className="modal-content">
                     <div className="modal-body p-4">
                         <div className='contentWrapper'>
                             <div className='row mb-4 d-flex align-items-center'>
-                                <div className='col'>
-                                    <h4 className='m-0'>Booking History</h4>
+                                <div className='col-8'>
+                                    
+                                    <div className='row'>
+                                        <div className='col-4 d-flex align-items-center'>
+                                            <h4 className='m-0'>Booking History</h4>
+                                        </div>
+                                        <div className='col'>
+                                            <Select options={typeOptions}
+                                                placeholder='Select type'
+                                                styles={selectStyles}
+                                                isSearchable={false}
+                                                value={historyParams.searchType}
+                                                onChange={searchTypeHandler}
+                                                />
+                                        </div>
+                                        <div className='col datePickerWrapper'>
+                                            <CalendarPicker format="mm/dd/yyyy" placeholder="MM/DD/YYYY" editable
+                                                onChange={dateHandler} />
+                                        </div>
+                                    </div>
+                                    
+
                                 </div>
                                 <div className='col text-end downloadAllWrapper'>
                                     <button className='btn'>
@@ -50,33 +176,21 @@ const BookingHistory = (props) => {
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {
-                                                    (
-                                                        Array.from(Array(8), (e, i) => {
-                                                            return (
-                                                                <tr key={i}>
-                                                                    <td>HTKDLAS090</td>
-                                                                    <td>Seat</td>
-                                                                    <td>
-                                                                        <span className='dateWrapper'>26 May 2023</span>
-                                                                    </td>
-                                                                    <td>0754 AM</td>
-                                                                    <td>0754 PM</td>
-                                                                    <td>Active</td>
-                                                                </tr>
-                                                            )
-                                                        })
-                                                    )
-                                                }
+                                                {tableList()}
                                             </tbody>
                                         </table>
                                     </div>
 
-                                    <div className='closeBtn text-center mt-4'>
-                                        <button className='btn' onClick={() => hideModal()}>
-                                            Close
-                                        </button>
-                                    </div>
+                                </div>
+                            </div>
+
+                            <Pagination paginationData={historyList} changePage={(page) => pageHandler(page)}/>
+
+                            <div className='row'>
+                                <div className='col closeBtn text-center mt-4'>
+                                    <button className='btn' onClick={hideModal}>
+                                        Close
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -90,6 +204,7 @@ const BookingHistory = (props) => {
 const mapStateToProps = (state, ownProps) => {
     return {
         modalStatus: state.history.modalStatus,
+        historyList: state.history.historyList,
     }
 }
 
@@ -99,6 +214,9 @@ const mapDispatchToProps = (dispatch) => {
             type: "HISTORY_MODAL",
             payload: data
         }),
+        _getBookingHistory: (data) => dispatch(
+            _getBookingHistory(data)
+        ),
     }
 }
 
@@ -107,6 +225,42 @@ export default connect(mapStateToProps, mapDispatchToProps)(BookingHistory)
 const MainWrapper = Styled.div`
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
+    .datePickerWrapper{
+        .a-calendar{
+            height: 45px;
+            .react-date-picker{
+                width: 100%;
+                height: 45px;
+                .a-date-picker-header{
+                    width: 100%;
+                    height: 45px !important;
+                    .a-date-picker-header-date-input{
+                        &.open{
+                            box-shadow: none;
+                        }
+                    }
+                }
+                .a-date-picker-header-date-input{
+                    height: 45px;
+                    background: ${Colors.white};
+                    border-radius: 4px;
+                    border: 1px solid ${Colors.cottonSeed};
+                    padding-left: 35px;
+                    &:focus{
+                        box-shadow: none;
+                    }
+                }
+                .a-calender-picker-button{
+                    right: initial;
+                    bottom: 35%;
+                    left: 10px;
+                    span{
+                        color: ${Colors.grenadier};
+                    }
+                }
+            }
+        }
+    }
     table{
         thead{
             height: 50px;
@@ -119,6 +273,11 @@ const MainWrapper = Styled.div`
         tbody{
             tr{
                 height: 49px;
+                &.trWrapper{
+                    &:hover{
+                        cursor: pointer;
+                    }
+                }
                 td{
                     vertical-align: middle;
                     .dateWrapper{

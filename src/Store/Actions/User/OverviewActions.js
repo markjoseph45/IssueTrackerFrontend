@@ -4,7 +4,8 @@ export const bookingOverviewList = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `Booking/Overview/NewBook?reqGUID=rcontreras012&reqDate=${data.reqDate}`
+            // url: `Booking/Overview/NewBook?reqGUID=rcontreras012&reqDate=${data.reqDate}`
+            url: data.url
         })
             .then(res => {
                 return res;

@@ -1,6 +1,7 @@
 import React from 'react';
 import Styled from "styled-components";
 import Colors from "./../../Utilities/Styles/Colors";
+import { Link } from "react-router-dom";
 
 const BreadcrumbLinks = () => {
   return (
@@ -9,10 +10,10 @@ const BreadcrumbLinks = () => {
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb">
                     <li className="breadcrumb-item">
-                        <a href="test.html">Home</a>
+                        <Link to="/user/seat_booking">Home</Link>
                     </li>
                     <li className="breadcrumb-item">
-                        <a href="test.html" className='active'>Request form</a>
+                        <Link to="" className='active'>Request form</Link>
                     </li>
                 </ol>
             </nav>
