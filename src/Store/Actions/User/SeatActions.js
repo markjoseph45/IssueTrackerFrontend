@@ -130,3 +130,22 @@ export const getFloatingNotif = (data) => {
             })
     }
 }
+
+
+export const _getBookingHistory = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'get',
+            url: `Booking/History/All?reqGUID=rcontreras012&searchDate=${data.searchDate}&searchType=${data.searchType}&page=${data.page}`
+        })
+            .then(res => {
+                return dispatch({
+                    type: 'HISTORY_LIST',
+                    payload: res.data
+                })
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}

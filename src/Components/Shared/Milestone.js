@@ -9,6 +9,8 @@ const Milestone = (props) => {
 
     const { milestone_list } = props;
 
+    console.log({ milestone_list })
+
     const DotHandler = () => {
         return (
             <DotWrapper>

@@ -21,15 +21,19 @@ function App() {
         <Route path="/" element={<UserSeatBookingParent />} />
 
 
+
         {/* Admin */}
         <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
         <Route path="/admin/seat_booking/overview" element={<AdminSeatBookingOverviewParent />} />
         <Route path="/admin/seat_blocking" element={<AdminSeatBlockingParent />} />
 
+
         {/* User */}
         <Route path="/user/seat_booking" element={<UserSeatBookingParent />} />
         <Route path="/user/seat_booking/overview/:reqDate" element={<UserSeatBookingOverviewParent />} />
+        <Route path="/user/history_booking/overview/:bookingType/:transID" element={<UserSeatBookingOverviewParent />} />
         <Route path="/user/parking_slot" element={<UserParkingSlotParent />} />
+
 
       </Routes>
     </BrowserRouter>
