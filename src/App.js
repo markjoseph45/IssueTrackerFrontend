@@ -34,6 +34,7 @@ function App() {
         <Route path="/user/history_booking/overview/:bookingType/:transID" element={<UserSeatBookingOverviewParent />} />
         <Route path="/user/parking_slot" element={<UserParkingSlotParent />} />
 
+
       </Routes>
     </BrowserRouter>
   );
