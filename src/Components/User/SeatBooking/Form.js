@@ -9,8 +9,7 @@ import { connect } from 'react-redux';
 import { getSeatCode, getSeatCodePagination, getSeatlocations, saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
 import moment from "moment";
 import Select from 'react-select'
-import { useNavigate } from "react-router-dom";
-
+import { useNavigate, Link } from "react-router-dom";
 
 const minuteOptions = [
     { value: '00', label: '00' },
@@ -40,6 +39,16 @@ const mileStone = [
     }
 ];
 
+const seatDataInit = {
+    reqEmail: 'ronald.reyuez.contreras@pwc.com',
+    reqGUID: 'rcontreras012',
+    reqOffice: '',
+    reqDate: '',
+    reqTimeIn: '',
+    reqTimeOut: '',
+    reqSeatLocation: '',
+    seatID: ''
+};
 
 const Form = (props) => {
 
@@ -309,6 +318,11 @@ const Form = (props) => {
       props.MILESTONE_LIST(mileStone)
     }, [])
 
+    useEffect(() => {
+        props.SEAT_DATA(seatDataInit);
+        setSeatCodeOptions([])
+    }, [])
+
     // End useEffect
 
     
@@ -322,6 +336,7 @@ const Form = (props) => {
 
                 <div className='row formHeader'>
                     <div className='col mt-5'>
+                        {/* <Link to={'/user/seat_booking/overview/2023-09-21'}>Link</Link> */}
                         <h4>Book a seat</h4>
                         <p>Fill out the required data to be able to proceed with the reservation.</p>
                     </div>
@@ -455,7 +470,7 @@ const Form = (props) => {
                                       isSearchable={false}
                                       onChange={seatLocationHandler}
                                       value={reqSeatLocation}
-                                      isDisabled={!seatData.reqDate} />
+                                      isDisabled={!seatData.reqDate || !seatData.reqTimeIn || !seatData.reqTimeOut} />
                             </div>
 
                             <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
@@ -470,7 +485,7 @@ const Form = (props) => {
                                       isSearchable={false}
                                       onChange={handleSelectChange}
                                       value={seatID}
-                                      isDisabled={!seatData.reqSeatLocation} />
+                                      isDisabled={!seatData.reqSeatLocation && !seatCodeOptions.length} />
 
                                   <small className='text-danger'>{('seatID' in errors) ? errors.seatID[0] : null}</small>
 
@@ -585,6 +600,9 @@ const MainWrapper = Styled.div`
                                 &.open{
                                     box-shadow: none;
                                 }
+                            }
+                            &.disabled input{
+                                cursor: default !important;
                             }
                         }
                         .a-date-picker-header-date-input{

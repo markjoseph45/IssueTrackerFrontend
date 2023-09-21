@@ -11,7 +11,7 @@ import Colors from "./../../Utilities/Styles/Colors";
 
 const MenuBtn = () => {
 
-    const [activeMenu, setActiveMenu] = useState('seat');
+    const activeMenu = 'seat';
 
     return (
             <MainWrapper className='row menuBtnWrapper'>
@@ -32,6 +32,8 @@ const MenuBtn = () => {
             </MainWrapper>
     )
 }
+
+export default MenuBtn
 
 const MainWrapper = Styled.div`
     .menuBtn{
@@ -60,5 +62,3 @@ const MainWrapper = Styled.div`
         }
     }
 `
-
-export default MenuBtn

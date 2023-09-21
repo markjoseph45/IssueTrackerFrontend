@@ -1,14 +1,5 @@
 const initState = {
-    seatData: {
-        reqEmail: 'ronald.reyuez.contreras@pwc.com',
-        reqGUID: 'rcontreras012',
-        reqOffice: '',
-        reqDate: '',
-        reqTimeIn: '',
-        reqTimeOut: '',
-        reqSeatLocation: '',
-        seatID: ''
-    },
+    seatData: {},
     seatLocationList: [],
     seatCodeList: [],
     paginationData: {},
