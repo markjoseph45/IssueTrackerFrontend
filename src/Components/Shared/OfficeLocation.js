@@ -29,6 +29,11 @@ const OfficeLocation = (props) => {
     useEffect(() => {
       props.getOffices();
     }, [])
+
+    useEffect(() => {
+        props.ACTIVE_OFFICE({})
+    }, [])
+    
     
 
     const OfficeList = () => {

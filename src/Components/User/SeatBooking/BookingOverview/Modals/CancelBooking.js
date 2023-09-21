@@ -27,6 +27,11 @@ const CancelBooking = (props) => {
         })
     }
 
+    const countChar = () => {
+        let charLength = cancelData.reasonForCancel.length;
+        return charLength ?? 0;
+    }
+
     const submitCancel = () => {
         setSubmitStatus(true)
         props.bookingCancellation(cancelData)
@@ -48,7 +53,11 @@ const CancelBooking = (props) => {
                     <div className='bodyWrapper'>
                         <p className='fw-bold mb-2'>Are you sure you want to cancel this booking?</p>
                         <textarea name="" id="" cols="30" rows="5" className='form-control shadow-none'
-                              value={cancelData.reasonForCancel} onChange={(e) => changeHandler(e)}></textarea>
+                              value={cancelData.reasonForCancel} 
+                              onChange={(e) => changeHandler(e)}
+                              onKeyUp={countChar}
+                              maxLength={140}></textarea>
+                        <p className='text-end'>{countChar()}/140</p>
                         <div className='btnWrapper mt-5'>
                             <button className='btn goBack' onClick={() => hideModal()}
                                   disabled={submitStatus}>
@@ -56,7 +65,7 @@ const CancelBooking = (props) => {
                             </button>
                             <button className='btn confirm'
                                   onClick={() => submitCancel()}
-                                  disabled={submitStatus}>
+                                  disabled={submitStatus || !cancelData.reasonForCancel}>
                                   {
                                       (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
                                   }

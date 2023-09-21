@@ -6,7 +6,6 @@ import Colors from "./../../Utilities/Styles/Colors";
 import { _getBookingHistory } from '../../Store/Actions/User/SeatActions';
 import Select from 'react-select'
 import { CalendarPicker } from 'appkit-react-datepicker';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import Pagination from "./Pagination";
@@ -69,8 +68,8 @@ const BookingHistory = (props) => {
                                 {moment(item.ReqDate).format('DD MMM YYYY')}
                             </span>
                         </td>
-                        <td>{moment(`${item.ReqDate} ${item.ReqTimeIn}`).format('HH:MM A')}</td>
-                        <td>{moment(`${item.ReqDate} ${item.ReqTimeOUt}`).format('HH:MM A')}</td>
+                        <td>{moment(`${item.ReqDate} ${item.ReqTimeIn}`).format('hh:mm A')}</td>
+                        <td>{moment(`${item.ReqDate} ${item.ReqTimeOUt}`).format('hh:mm A')}</td>
                         <td>{item.BookingStatus}</td>
                     </tr>
                 ));
