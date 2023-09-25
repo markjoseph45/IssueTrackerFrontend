@@ -4,6 +4,7 @@ import SeatBookingOverviewReducer from "./SeatBookingOverviewReducer";
 import HistoryReducer from "./HistoryReducer";
 import OfficesReducer from './OfficesReducer';
 import SeatReducer from "./User/SeatReducer";
+import SeatBookingReducer from "./Admin/SeatBookingReducer";
 
 const appReducer = combineReducers({
     milestone: MilestoneReducer,
@@ -11,6 +12,7 @@ const appReducer = combineReducers({
     history: HistoryReducer,
     offices: OfficesReducer,
     seats: SeatReducer,
+    admin_seats: SeatBookingReducer,
 });
 
 const RootReducer = (state, action) => {

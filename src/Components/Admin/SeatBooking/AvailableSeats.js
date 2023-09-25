@@ -1,112 +1,161 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
+import { connect } from 'react-redux';
+import { getSeatCodes } from '../../../Store/Actions/Admin/SeatBookingActions';
+import Pagination from "./../../Shared/Pagination";
+import ReserveTo from "./ReserveTo";
 
-const AvailableSeats = () => {
+const AvailableSeats = (props) => {
 
-    const trHandler = () => {
-        return (
-            Array.from(Array(10), (e, i) => {
-                return (
-                    <tr key={i}>
-                        <td>MDAKDJSAKD78</td>
-                        <td>-</td>
-                        <td>-</td>
-                        <td>-</td>
-                        <td></td>
-                    </tr>
-                )
-            })
-        )
+    const { seatBookingData, seatsList } = props;
+
+    const [editItem, setEditItem] = useState({})
+
+    const pageHandler = (page) => {
+        let data = {
+            reqDate: seatBookingData.reqDate,
+            reqTimeIn: seatBookingData.reqTimeIn,
+            reqTimeOut: seatBookingData.reqTimeOut,
+            seatLocation: seatBookingData.reqSeatLocation,
+            page: page
+        }
+        props.getSeatCodes(data)
     }
+
+    const editHandler = (item) => {
+        setEditItem(item)
+    }
+
+    const listHandler = () => {
+        if (Object.keys(seatsList).length) {
+            if (seatsList.data.length) {
+                return seatsList.data.map((item, i) => (
+                    <tr key={i} className='trWrapper'>
+                        <td>{item.SeatID}</td>
+                        <td>{(item.EmpName) ? item.EmpName : '-'}</td>
+                        <td>{(item.vcGroupDesc) ? item.vcGroupDesc : '-'}</td>
+                        <td>{(item.BookingStatus) ? item.BookingStatus : '-'}</td>
+                        <td>
+                            <button className='btn' onClick={() => editHandler(item)}>
+                                <FontAwesomeIcon icon="pencil" />
+                            </button>
+                            <button className='btn'>
+                                <FontAwesomeIcon icon="trash" />
+                            </button>
+                        </td>
+                    </tr>
+                ));
+            }
+        }
+    }
+
+
+    // start useEffect
+    useEffect(() => {
+      if(seatBookingData.reqSeatLocation){
+          pageHandler(1)
+      }else{
+          props.ADMIN_SEAT_CODES([])
+      }
+    }, [seatBookingData.reqSeatLocation])
+    
+    // end useEffect
 
     return (
         <MainWrapper className='row mt-4'>
-            <div className='col-12 tableTitle'>
-                <h3>Available seats</h3>
-                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
-            </div>
-            <div className='col-12 mb-3'>
-                <div className='row'>
-                    <div className='col-sm-12 col-md-4 searchWrapper'>
-                        <div className="input-group">
-                            <span className="input-group-text" >
-                                <FontAwesomeIcon icon='search' />
-                            </span>
-                            <input type="text" className="form-control" placeholder="Search for seat no." />
+        {
+            (Object.keys(seatsList).length) ?
+                (seatsList.data.length) ?
+                    <React.Fragment>
+                        
+                        <ReserveTo editItem={editItem} />
+                        
+                        <div className='col-12 tableTitle'>
+                            <h3>Available seats</h3>
+                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
                         </div>
-                    </div>
+                        <div className='col-12 mb-3'>
+                            <div className='row'>
+                                <div className='col-sm-12 col-md-4 searchWrapper'>
+                                    <div className="input-group">
+                                        <span className="input-group-text" >
+                                            <FontAwesomeIcon icon='search' />
+                                        </span>
+                                        <input type="text" className="form-control" placeholder="Search for seat no." />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className='col tableWrapper'>
+                            <div className='table-responsive'>
+                                <table className="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Seat number</th>
+                                            <th>Employee name</th>
+                                            <th>Group</th>
+                                            <th>Status</th>
+                                            <th width="15%" className='text-center'>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {listHandler()}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <Pagination paginationData={seatsList} changePage={(page) => pageHandler(page)} />
+
+                        </div>
+                        <div className='col-sm-12 col-md-5'>
+                            <div className='floorWrapper'>
+                                <img src={FloorImg} alt="" />
+                            </div>
+                            <div className='floorName'>
+                                <p>29 Floor Segment 1</p>
+                            </div>
+                        </div>
+                    </React.Fragment>
+                : null
+            : 
+            <React.Fragment>
+                <div className='col-12 tableTitle'>
+                    <h3>Available seats</h3>
                 </div>
-            </div>
-            <div className='col tableWrapper'>
-                <div className='table-responsive'>
-                    <table className="table">
-                        <thead>
-                            <tr>
-                                <th>Seat number</th>
-                                <th>Employee name</th>
-                                <th>Group</th>
-                                <th>Status</th>
-                                <th width="15%" className='text-center'>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>JDLKAJD8091</td>
-                                <td>Ronald Reyuez Contreras</td>
-                                <td>Digital Solutions Development</td>
-                                <td>Reserved</td>
-                                <td>
-                                    <button className='btn'>
-                                        <FontAwesomeIcon icon="pencil" />
-                                    </button>
-                                    <button className='btn'>
-                                        <FontAwesomeIcon icon="trash" />
-                                    </button>
-                                </td>
-                            </tr>
-                            {trHandler()}
-                        </tbody>
-                    </table>
+                <div className='col-12 mt-5 noDisplay'>
+                    <p>To view available seats, please select a seat location</p>
                 </div>
-                <div className='row'>
-                    <div className='col showingPageDisplay'>
-                        <p>Showing 1 to 10</p>
-                    </div>
-                    <div className='col paginationWrapper'>
-                        <nav aria-label="Page navigation example">
-                            <ul className="pagination justify-content-end">
-                                <li className="page-item me-3">
-                                    <a className="page-link disabled arrowsLink" href="test.html" aria-label="Previous">
-                                        <FontAwesomeIcon icon="chevron-left" />
-                                    </a>
-                                </li>
-                                <li className="page-item active"><a className="page-link" href="test.html">1</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">2</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">3</a></li>
-                                <li className="page-item ms-3">
-                                    <a className="page-link arrowsLink" href="test.html" aria-label="Next">
-                                        <FontAwesomeIcon icon="chevron-right" />
-                                    </a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div>
-            </div>
-            <div className='col-sm-12 col-md-5'>
-                <div className='floorWrapper'>
-                    <img src={FloorImg} alt="" />
-                </div>
-                <div className='floorName'>
-                    <p>29 Floor Segment 1</p>
-                </div>
-            </div>
+            </React.Fragment>
+        }
         </MainWrapper>
     )
 }
+
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        seatBookingData: state.admin_seats.seatBookingData,
+        activeOffice: state.offices.activeOffice,
+        seatsList: state.admin_seats.seatsList,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        getSeatCodes: (data) => dispatch(
+            getSeatCodes(data)
+        ),
+        ADMIN_SEAT_CODES: (data) => dispatch({
+            type: "ADMIN_SEAT_CODES",
+            payload: data
+        }),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(AvailableSeats)
 
 
 const MainWrapper = Styled.div`
@@ -124,6 +173,20 @@ const MainWrapper = Styled.div`
                     font-weight: 600;
                 }
             }
+            tbody{
+                td{
+                    padding-top: 2px;
+                    padding-bottom: 2px;
+                }
+            }
+        }
+    }
+    .noDisplay{
+        p{
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: ${Colors.blackCow};
         }
     }
     .showingPageDisplay{
@@ -183,5 +246,3 @@ const MainWrapper = Styled.div`
         }
     }
 `
-
-export default AvailableSeats
