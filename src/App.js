@@ -12,13 +12,14 @@ import AdminSeatBookingParent from "./../src/Components/Admin/SeatBooking/Parent
 import AdminSeatBookingOverviewParent from "./../src/Components/Admin/SeatBooking/BookingOverview/Parent";
 import AdminSeatBlockingParent from "./../src/Components/Admin/SeatBlocking/Parent";
 
+import Login from "./Components/Auth/Login";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
 
-        <Route path="/" element={<UserSeatBookingParent />} />
+        <Route path="/" element={<Login />} />
 
 
         {/* Admin */}

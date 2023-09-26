@@ -10,7 +10,7 @@ import { getOffices } from "./../../Store/Actions/User/SeatActions";
 
 const OfficeLocation = (props) => {
 
-    const { officeList, activeOffice, seatData } = props;
+    const { officeList, activeOffice, seatData, seatBookingData, type } = props;
 
     const scrollRef = useRef(null);
 
@@ -20,10 +20,18 @@ const OfficeLocation = (props) => {
 
     const officeHandler = (item) => {
         props.ACTIVE_OFFICE(item)
-        props.SEAT_DATA({
-            ...seatData,
-            reqOffice: item.OfficeName // uncomment
-        })
+        if(type === 'admin'){
+            props.SEAT_BOOKING_DATA({
+                ...seatBookingData,
+                reqOffice: item.OfficeName // uncomment
+            })
+        }else{
+            props.SEAT_DATA({
+                ...seatData,
+                reqOffice: item.OfficeName // uncomment
+            })
+        }
+        
     }
 
     useEffect(() => {
@@ -33,7 +41,6 @@ const OfficeLocation = (props) => {
     useEffect(() => {
         props.ACTIVE_OFFICE({})
     }, [])
-    
     
 
     const OfficeList = () => {
@@ -90,6 +97,7 @@ const mapStateToProps = (state, ownProps) => {
         officeList: state.offices.officeList,
         activeOffice: state.offices.activeOffice,
         seatData: state.seats.seatData,
+        seatBookingData: state.admin_seats.seatBookingData,
     }
 }
 
@@ -104,6 +112,10 @@ const mapDispatchToProps = (dispatch) => {
         }),
         SEAT_DATA: (data) => dispatch({
             type: "SEAT_DATA",
+            payload: data
+        }),
+        SEAT_BOOKING_DATA: (data) => dispatch({
+            type: "SEAT_BOOKING_DATA",
             payload: data
         }),
     }

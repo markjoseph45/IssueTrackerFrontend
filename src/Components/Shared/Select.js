@@ -1,0 +1,130 @@
+import React, { useState, useEffect } from 'react'
+import Sel from 'react-select';
+import { connect } from 'react-redux';
+import Colors from "./../../Utilities/Styles/Colors";
+import { getSeatCode, getSeatCodePagination, getSeatlocations } from '../../Store/Actions/User/SeatActions';
+import { getSeatCodes } from '../../Store/Actions/Admin/SeatBookingActions';
+import SelectStyles from "./../../Utilities/Styles/SelectStyles";
+
+const Select = (props) => {
+
+    const { seats, type, activeOffice, seatLocationList, seatBookingData } = props;
+
+    const [seatLocationOptions, setSeatLocationOptions] = useState([])
+    const [reqSeatLocation, setReqSeatLocation] = useState('')
+
+
+    // start handlers
+    const seatLocationHandler = (selected) => {
+        setReqSeatLocation(selected);
+    }
+    // end handlers
+
+
+    // start useEffect
+    useEffect(() => {
+        if (Object.keys(reqSeatLocation).length){
+            let newData = {
+                ...seats,
+                reqSeatLocation: reqSeatLocation.value,
+                seatID: '' // uncomment
+            }
+            if (type === 'admin') {
+                props.SEAT_BOOKING_DATA(newData);
+                props.getSeatCodes({
+                    reqDate: seatBookingData.reqDate,
+                    reqTimeIn: seatBookingData.reqTimeIn,
+                    reqTimeOut: seatBookingData.reqTimeOut,
+                    seatLocation: reqSeatLocation.value,
+                    page: 1
+                })
+            } else {
+                props.SEAT_DATA(newData);
+                props.getSeatCode(reqSeatLocation.value); // uncomment
+                // get seat pagination
+                props.getSeatCodePagination({
+                    seatlocation: reqSeatLocation.value,
+                    page: 1
+                })
+            }
+        }
+    }, [reqSeatLocation])
+
+
+    useEffect(() => {
+        let locationArray = []
+        seatLocationList.forEach(item => {
+            locationArray.push({ label: item.SeatLocation, value: item.SeatLocation })
+        });
+        setSeatLocationOptions(locationArray)
+    }, [seatLocationList])
+
+    useEffect(() => {
+        if (Object.keys(activeOffice).length) {
+            setReqSeatLocation("");
+            let newData = {
+                ...seats,
+                reqSeatLocation: '',
+                seatID: ''
+            }
+            if (type === 'admin') {
+                props.SEAT_BOOKING_DATA(newData);
+            } else {
+                props.SEAT_DATA(newData);
+                props.SEAT_PAGINATION({})
+            }
+            props.getSeatlocations(activeOffice.OfficeLoc)
+        }
+    }, [activeOffice])
+    // end useEffect
+    
+  return (
+      <Sel options={seatLocationOptions}
+          placeholder='Select seat location'
+          styles={SelectStyles}
+          isSearchable={false}
+          onChange={seatLocationHandler}
+          value={reqSeatLocation}
+          isDisabled={!seats.reqDate || !seats.reqTimeIn || !seats.reqTimeOut} 
+          />
+  )
+}
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        seatLocationList: state.seats.seatLocationList,
+        seatBookingData: state.admin_seats.seatBookingData,
+        activeOffice: state.offices.activeOffice,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        getSeatlocations: (data) => dispatch(
+            getSeatlocations(data)
+        ),
+        getSeatCodePagination: (data) => dispatch(
+            getSeatCodePagination(data)
+        ),
+        getSeatCode: (data) => dispatch(
+            getSeatCode(data)
+        ),
+        getSeatCodes: (data) => dispatch(
+            getSeatCodes(data)
+        ),
+        SEAT_BOOKING_DATA: (data) => dispatch({
+            type: "SEAT_BOOKING_DATA",
+            payload: data
+        }),
+        SEAT_DATA: (data) => dispatch({
+            type: "SEAT_DATA",
+            payload: data
+        }),
+        SEAT_PAGINATION: (data) => dispatch({
+            type: "SEAT_PAGINATION",
+            payload: data
+        })
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(Select)

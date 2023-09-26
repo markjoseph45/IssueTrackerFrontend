@@ -17,7 +17,7 @@ const BldgBackdrop = () => {
                 </div>
 
                 <MenuBtn />
-                <OfficeLocation />
+                <OfficeLocation type='admin' />
 
             </div>
         </MainWrapper>
