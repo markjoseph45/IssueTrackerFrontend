@@ -4,7 +4,7 @@ import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { searchEmployee } from '../../../Store/Actions/Admin/SeatBookingActions';
-
+import auth from "./../../../Utilities/Shared/Auth";
 
 const ReserveTo = (props) => {
 
@@ -13,9 +13,7 @@ const ReserveTo = (props) => {
     const [show, setShow] = useState(false);
     const [resData, setResData] = useState({
         type: 1,
-        name: '',
-        loginUser: 'Juan Dela Cruz',
-        group: 'Assurance'
+        name: ''
     })
     const [employees, setEmployees] = useState([])
     const [submitStatus, setSubmitStatus] = useState(false)
@@ -129,13 +127,13 @@ const ReserveTo = (props) => {
                             <div className="mb-3">
                                 <label className="form-label">Admin in charge</label>
                                 <input type="text" className="form-control" disabled
-                                value={resData.loginUser} />
+                                    value={auth.StaffName} />
                             </div>
 
                             <div className="mb-3">
                                 <label className="form-label">Group</label>
                                 <input type="text" className="form-control" disabled
-                                value={resData.group} />
+                                value={auth.vcGroupDesc} />
                             </div>
 
                             <div className='btnWrapper mt-5'>
