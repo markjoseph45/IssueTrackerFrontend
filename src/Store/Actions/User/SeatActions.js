@@ -1,5 +1,6 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
 import auth from "./../../../Utilities/Shared/Auth";
+const guid = (auth) ? auth.GUID : 'rcontreras012';
 
 export const getOffices = (data) => {
     return (dispatch, getState) => {
@@ -121,7 +122,7 @@ export const getFloatingNotif = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `Booking/Overview/Alert?reqGUID=${auth.GUID}`
+            url: `Booking/Overview/Alert?reqGUID=${guid}`
         })
             .then(res => {
                 return res;
@@ -137,7 +138,7 @@ export const _getBookingHistory = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `Booking/History/All?reqGUID=${auth.GUID}&searchDate=${data.searchDate}&searchType=${data.searchType}&page=${data.page}`
+            url: `Booking/History/All?reqGUID=${guid}&searchDate=${data.searchDate}&searchType=${data.searchType}&page=${data.page}`
         })
             .then(res => {
                 return dispatch({
@@ -156,7 +157,7 @@ export const _login = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `/Booking/Users/Info?reqGUID=${data.guid}`
+            url: `/Booking/Users/Info?reqGUID=${guid}`
         })
             .then(res => {
                 return res;
