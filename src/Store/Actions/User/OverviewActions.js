@@ -2,7 +2,6 @@ import axios from "../../../Utilities/HTTPClient/Axios";
 import auth from "./../../../Utilities/Shared/Auth";
 const guid = (auth) ? auth.GUID : 'rcontreras012';
 
-
 export const bookingOverviewList = (data) => {
     return (dispatch, getState) => {
         return axios({
