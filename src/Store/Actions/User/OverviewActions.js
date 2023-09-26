@@ -1,5 +1,6 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
 import auth from "./../../../Utilities/Shared/Auth";
+const guid = (auth) ? auth.GUID : 'rcontreras012';
 
 
 export const bookingOverviewList = (data) => {
@@ -38,7 +39,7 @@ export const userInformation = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `Booking/Users/Info?reqGUID=${auth.GUID}`
+            url: `Booking/Users/Info?reqGUID=${guid}`
         })
             .then(res => {
                 return res;
