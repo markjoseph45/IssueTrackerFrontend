@@ -16,7 +16,8 @@ const Login = (props) => {
     .then( res => {
       if(res.data.length){
         localStorage.setItem('user', JSON.stringify(res.data[0]));
-        return navigate(`/user/seat_booking`)
+        // return navigate(`/user/seat_booking`)
+        window.location.href = '/user/seat_booking';
       }else{
         alert('Credentials not found')
       }

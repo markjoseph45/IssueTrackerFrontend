@@ -157,7 +157,7 @@ export const _login = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `/Booking/Users/Info?reqGUID=${guid}`
+            url: `/Booking/Users/Info?reqGUID=${data.guid}`
         })
             .then(res => {
                 return res;
