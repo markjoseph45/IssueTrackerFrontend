@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
 import Select from "./../../Shared/Select";
 import SelectStyles from "./../../../Utilities/Styles/SelectStyles";
+import auth from "./../../../Utilities/Shared/Auth";
 
 const mileStone = [
     {
@@ -32,7 +33,7 @@ const mileStone = [
 
 const seatDataInit = {
     reqEmail: 'ronald.reyuez.contreras@pwc.com',
-    reqGUID: 'rcontreras012',
+    reqGUID: auth.GUID,
     reqOffice: '',
     reqDate: '',
     reqTimeIn: '',
@@ -203,7 +204,7 @@ const mapStateToProps = (state, ownProps) => {
         seatData: state.seats.seatData,
         seatLocationList: state.seats.seatLocationList,
         seatCodeList: state.seats.seatCodeList,
-        activeOffice: state.offices.activeOffice,
+        activeOffice: state.shared.activeOffice,
     }
 }
 

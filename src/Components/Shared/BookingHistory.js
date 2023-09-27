@@ -202,8 +202,8 @@ const BookingHistory = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        modalStatus: state.history.modalStatus,
-        historyList: state.history.historyList,
+        modalStatus: state.shared.modalStatus,
+        historyList: state.shared.historyList,
     }
 }
 

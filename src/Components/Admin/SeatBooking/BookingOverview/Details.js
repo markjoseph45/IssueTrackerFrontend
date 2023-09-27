@@ -195,7 +195,7 @@ const Details = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        markPresent: state.seat_booking_overview.markPresent,
+        markPresent: state.shared.markPresent,
     }
 }
 

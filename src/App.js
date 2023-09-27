@@ -12,6 +12,7 @@ import AdminSeatBookingParent from "./../src/Components/Admin/SeatBooking/Parent
 import AdminSeatBookingOverviewParent from "./../src/Components/Admin/SeatBooking/BookingOverview/Parent";
 import AdminSeatBlockingParent from "./../src/Components/Admin/SeatBlocking/Parent";
 
+// Auth
 import Login from "./Components/Auth/Login";
 
 function App() {

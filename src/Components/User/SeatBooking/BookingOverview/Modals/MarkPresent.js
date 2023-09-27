@@ -123,7 +123,7 @@ const MarkPresent = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        markPresent: state.seat_booking_overview.markPresent,
+        markPresent: state.shared.markPresent,
         markPresentData: state.seats.markPresentData,
         timeDetails: state.seats.timeDetails,
     }
