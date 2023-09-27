@@ -14,7 +14,7 @@ import moment from "moment";
 import Countdown, { zeroPad } from "react-countdown";
 import { useParams } from "react-router-dom";
 import LocationTracker from '../../../Elements/LocationTracker';
-
+import auth from "./../../../../Utilities/Shared/Auth";
 
 const mileStone = [
     {
@@ -500,9 +500,9 @@ const Details = (props) => {
     const getOverViewList = () => {
         let url;
         if (reqDate){ // all overview
-            url = `Booking/Overview/NewBook?reqGUID=rcontreras012&reqDate=${reqDate}`;
+            url = `Booking/Overview/NewBook?reqGUID=${auth.GUID}&reqDate=${reqDate}`;
         }else{ // individual overview
-            url = `Booking/History/Overview?reqGUID=rcontreras012&bookingType=${bookingType}&transID=${transID}`;
+            url = `Booking/History/Overview?reqGUID=${auth.GUID}&bookingType=${bookingType}&transID=${transID}`;
         }
         props.bookingOverviewList({
             url: url
@@ -576,7 +576,7 @@ const Details = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        markPresent: state.seat_booking_overview.markPresent,
+        markPresent: state.shared.markPresent,
         cancelData: state.seats.cancelData,
         seatData: state.seats.seatData,
         markPresentData: state.seats.markPresentData,

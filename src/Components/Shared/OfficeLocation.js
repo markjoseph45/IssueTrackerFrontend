@@ -94,8 +94,8 @@ const OfficeLocation = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        officeList: state.offices.officeList,
-        activeOffice: state.offices.activeOffice,
+        officeList: state.shared.officeList,
+        activeOffice: state.shared.activeOffice,
         seatData: state.seats.seatData,
         seatBookingData: state.admin_seats.seatBookingData,
     }

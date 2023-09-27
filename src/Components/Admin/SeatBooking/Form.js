@@ -7,6 +7,8 @@ import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import { connect } from 'react-redux';
 import FormDate from "./../../Shared/FormDate";
 import Select from "./../../Shared/Select";
+import auth from "./../../../Utilities/Shared/Auth";
+
 
 const mileStone = [
     {
@@ -28,7 +30,7 @@ const mileStone = [
 
 const seatDataInit = {
     reqEmail: 'ronald.reyuez.contreras@pwc.com',
-    reqGUID: 'rcontreras012',
+    reqGUID: auth.GUID,
     reqOffice: '',
     reqDate: '',
     reqTimeIn: '',
@@ -121,7 +123,7 @@ const mapStateToProps = (state, ownProps) => {
     return {
         seatBookingData: state.admin_seats.seatBookingData,
         seatLocationList: state.seats.seatLocationList,
-        activeOffice: state.offices.activeOffice,
+        activeOffice: state.shared.activeOffice,
     }
 }
 

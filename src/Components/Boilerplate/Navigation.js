@@ -78,7 +78,7 @@ const Navigation = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        // modalStatus: state.history.modalStatus,
+        // modalStatus: state.shared.modalStatus,
     }
 }
 

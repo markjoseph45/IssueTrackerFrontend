@@ -89,7 +89,7 @@ const mapStateToProps = (state, ownProps) => {
     return {
         seatData: state.seats.seatData,
         paginationData: state.seats.paginationData,
-        activeOffice: state.offices.activeOffice,
+        activeOffice: state.shared.activeOffice,
     }
 }
 

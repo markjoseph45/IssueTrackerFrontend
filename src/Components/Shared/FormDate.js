@@ -182,7 +182,7 @@ const FormDate = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        activeOffice: state.offices.activeOffice,
+        activeOffice: state.shared.activeOffice,
     }
 }
 

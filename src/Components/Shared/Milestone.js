@@ -62,7 +62,7 @@ const Milestone = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        milestone_list: state.milestone.milestone_list,
+        milestone_list: state.shared.milestone_list,
     }
 }
 

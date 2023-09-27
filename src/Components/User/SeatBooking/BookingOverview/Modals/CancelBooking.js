@@ -82,7 +82,7 @@ const CancelBooking = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        cancelBooking: state.seat_booking_overview.cancelBooking,
+        cancelBooking: state.shared.cancelBooking,
         cancelData: state.seats.cancelData,
     }
 }

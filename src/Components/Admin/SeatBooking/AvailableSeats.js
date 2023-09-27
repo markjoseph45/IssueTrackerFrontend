@@ -138,7 +138,7 @@ const AvailableSeats = (props) => {
 const mapStateToProps = (state, ownProps) => {
     return {
         seatBookingData: state.admin_seats.seatBookingData,
-        activeOffice: state.offices.activeOffice,
+        activeOffice: state.shared.activeOffice,
         seatsList: state.admin_seats.seatsList,
     }
 }
