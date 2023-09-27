@@ -8,6 +8,8 @@ import { connect } from 'react-redux';
 import FormDate from "./../../Shared/FormDate";
 import Select from "./../../Shared/Select";
 import auth from "./../../../Utilities/Shared/Auth";
+const guid = (auth) ? auth.GUID : '';
+const email = (auth) ? auth.CloudEmail : '';
 
 
 const mileStone = [
@@ -29,8 +31,8 @@ const mileStone = [
 ];
 
 const seatDataInit = {
-    reqEmail: 'ronald.reyuez.contreras@pwc.com',
-    reqGUID: auth.GUID,
+    reqEmail: email,
+    reqGUID: guid,
     reqOffice: '',
     reqDate: '',
     reqTimeIn: '',
