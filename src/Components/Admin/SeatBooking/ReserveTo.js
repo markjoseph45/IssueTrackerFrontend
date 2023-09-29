@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { searchEmployee } from '../../../Store/Actions/Admin/SeatBookingActions';
+import { _getAllEmployees } from '../../../Store/Actions/Admin/SeatBookingActions';
 import auth from "./../../../Utilities/Shared/Auth";
 
 const ReserveTo = (props) => {
@@ -11,60 +11,100 @@ const ReserveTo = (props) => {
     const { editItem } = props;
 
     const [show, setShow] = useState(false);
-    const [resData, setResData] = useState({
-        type: 1,
-        name: ''
-    })
+    const [resData, setResData] = useState({})
+    const [tempEmp, setTempEmp] = useState([])
     const [employees, setEmployees] = useState([])
     const [submitStatus, setSubmitStatus] = useState(false)
     const [dropdownStatus, setDropdownStatus] = useState(false)
-
+    const [searchKey, setSearchKey] = useState('')
+    
+    
     const hideModal = () => {
         setShow(false)
     }
 
     const focusHandler = () => {
+        searchHandler()
         setDropdownStatus(true)
     }
 
     const blurHandler = () => {
-        console.log('blur')
+        if (resData.EmpName) {
+            setSearchKey(resData.EmpName)
+        }
         setTimeout(() => {
             setDropdownStatus(false)
-        }, 100);
+        }, 500);
     }
 
     const searchHandler = () => {
-        props.searchEmployee({
-            searchKey: resData.name
+        let updatedList = [...tempEmp]
+        updatedList = updatedList.filter(item => {
+            return (item.EmployeeName).toLowerCase().indexOf((searchKey).toLowerCase()) !== -1;
         })
+        setEmployees(updatedList)
+    }
+
+    const getAllEmployeesHandler = () => {
+        props._getAllEmployees()
         .then(res => {
-            setEmployees(res.data)
+            setTempEmp(res.data)
         })
     }
 
     const clickHandlerOpt = (item) => {
         setResData({
             ...resData,
-            name: item.title
+            EmpCode: item['Employee Code'],
+            EmpName: item.EmployeeName,
+            vcGroupDesc: item.vcGroupDesc
         })
-        setDropdownStatus(false)
+        setSearchKey(item.EmployeeName)
     }
 
     const listHandler = () => {
-        return employees.map((item, i) => (
-            <span className="dropdown-item" key={i} onClick={() => clickHandlerOpt(item)}>{item.title}</span>
-        ));
+        if(employees.length){
+            return employees.map((item, i) => (
+                <span key={i} onClick={() => clickHandlerOpt(item)}
+                    className={`dropdown-item ${(resData.EmpCode === item['Employee Code']) ? 'active' : ''}`}>
+                    {item.EmployeeName}
+                </span>
+            ));
+        }
+    }
+
+    const submitReadyHandler = () => {
+        return (resData.EmpCode && resData.EmpType) ?  true : false;
+    }
+
+    const addHandler = () => {
+        props.addEmployee(resData)
+        hideModal()
+    }
+
+    const radioHandler = (e) => {
+        setResData({
+            ...resData,
+            EmpType: e.target.value
+        })
     }
 
     useEffect(() => {
         if(Object.keys(editItem).length){
             setShow(true)
+            setResData({
+                ...editItem,
+                EmpCode: '',
+                EmpType: '',
+                vcGroupDesc: ''
+            })
+            setSearchKey('');
         }
     }, [editItem])
-    
+
+
     useEffect(() => {
-        searchHandler()
+        getAllEmployeesHandler()
     }, [])
 
 
@@ -80,22 +120,16 @@ const ReserveTo = (props) => {
                             <div className='mb-3'>
                                 <div className="form-check form-check-inline">
                                     <input className="form-check-input" type="radio" name='userType' id="employee" 
-                                    value={1}
-                                    selected={resData.type === 1}
-                                    onChange={(e) => setResData({
-                                        ...resData,
-                                        type: e.target.value
-                                    })} />
+                                    value={'1'}
+                                    checked={resData.EmpType === '1'}
+                                    onChange={radioHandler}/>
                                     <label className="form-check-label" htmlFor="employee">Employee</label>
                                 </div>
                                 <div className="form-check form-check-inline">
                                     <input className="form-check-input" type="radio" name='userType' id="visitor"
-                                        value={2}
-                                        selected={resData.type === 2}
-                                        onChange={(e) => setResData({
-                                            ...resData,
-                                            type: e.target.value
-                                        })} />
+                                        value={'2'}
+                                        checked={resData.EmpType === '2'}
+                                        onChange={radioHandler} />
                                     <label className="form-check-label" htmlFor="visitor">Visitor</label>
                                 </div>
                             </div>
@@ -103,16 +137,15 @@ const ReserveTo = (props) => {
                             <div className="mb-3 searchWrapper">
                                 <label htmlFor="name" className="form-label">Employee name</label>
                                 <div className="input-group">
-                                    <span className="input-group-text">
+                                    <span className="input-group-text" >
                                         <FontAwesomeIcon icon="search" />
                                     </span>
-                                    <input type="text" className="form-control" id="name" placeholder="Search employee name"
+                                    <input type="text" className="form-control" id="name" 
+                                    placeholder={`${(tempEmp.length) ? 'Search employee name' : 'Please wait...'}`}
+                                    disabled={!tempEmp.length}
                                     autoComplete='off'
-                                    onChange={(e) => setResData({
-                                        ...resData,
-                                        name: e.target.value
-                                    })}
-                                    value={resData.name}
+                                    onChange={(e) => setSearchKey(e.target.value)}
+                                    value={searchKey}
                                     onFocus={focusHandler} 
                                     onBlur={blurHandler}
                                     onKeyUp={searchHandler} />
@@ -141,7 +174,9 @@ const ReserveTo = (props) => {
                                     disabled={submitStatus}>
                                     Cancel
                                 </button>
-                                <button className='btn confirm'>
+                                <button className='btn confirm'
+                                onClick={addHandler}
+                                disabled={!submitReadyHandler()}>
                                     Add
                                 </button>
                             </div>
@@ -160,8 +195,8 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        searchEmployee: (data) => dispatch(
-            searchEmployee(data)
+        _getAllEmployees: (data) => dispatch(
+            _getAllEmployees(data)
         ),
     }
 }
@@ -195,6 +230,11 @@ const MainWrapper = Styled.div`
             overflow-x: hidden;
             &:hover{
                 cursor: pointer;
+            }
+            .dropdown-item{
+                &.active{
+                    background: ${Colors.grenadier};
+                }
             }
         }
         .searchWrapper{

@@ -11,6 +11,22 @@ export const getSeatCodes = (data) => {
             url: `Admin/Seat/CodeChecking?reqGUID=${guid}&reqDate=${data.reqDate}&reqTimeIn=${data.reqTimeIn}&reqTimeOut=${data.reqTimeOut}&seatLocation=${data.seatLocation}&page=${data.page}`
         })
             .then(res => {
+                let addedEmp = [];
+                if (Object.keys(res.data).length){
+                    if (res.data.data.length){
+                        res.data.data.forEach(obj => {
+                            obj.EmpCode = null;
+                            obj.EmpType = null;
+                        })
+                        addedEmp = res.data.data.filter(obj => obj.EmpName !== null);
+                    }
+                }
+                if (addedEmp){
+                    dispatch({
+                        type: 'ADDED_EMP',
+                        payload: addedEmp
+                    })
+                }
                 return dispatch({
                     type: 'ADMIN_SEAT_CODES',
                     payload: res.data
@@ -23,11 +39,11 @@ export const getSeatCodes = (data) => {
 }
 
 
-export const searchEmployee = (data) => {
+export const _getAllEmployees = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
-            url: `https://jsonplaceholder.typicode.com/posts`
+            url: `/Admin/User/InfoChecking`
         })
             .then(res => {
                 return res

@@ -168,3 +168,19 @@ export const _login = (data) => {
     }
 }
 
+
+export const _checkBooking = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'get',
+            url: `/Seats/Avail/CheckBooking?reqGUID=${guid}&reqDate=${data.reqDate}&reqTimeIn=${data.reqTimeIn}&reqTimeOut=${data.reqTimeOut}`
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+

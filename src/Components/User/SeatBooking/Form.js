@@ -5,7 +5,7 @@ import Milestone from "./../../Shared/Milestone";
 import AvailableSeats from "./AvailableSeats";
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import { connect } from 'react-redux';
-import { getSeatCode, getSeatCodePagination, getSeatlocations, saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
+import { _checkBooking, getSeatCode, getSeatCodePagination, getSeatlocations, saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
 import Sel from 'react-select'
 import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
@@ -54,13 +54,14 @@ const Form = (props) => {
     const [seatCodeOptions, setSeatCodeOptions] = useState([])
     const [seatID, setSeatID] = useState('')
     const [submitStatus, setSubmitStatus] = useState(false)
+    const [duplicate, setDuplicate] = useState(false)
 
     const handleSelectChange = (selected) => {
         setSeatID(selected);
     };
 
-    const submitHandler = () => {
-        setSubmitStatus(true)
+
+    const saveHandler = () => {
         props.saveSeatBooking(seatData)
         .then(res => {
             setSubmitStatus(false)
@@ -68,7 +69,22 @@ const Form = (props) => {
                 setErrors(res.data.errors);
             }else{
                 setErrors({});
+                setDuplicate(false);
                 return navigate(`/user/seat_booking/overview/${seatData.reqDate}`)
+            }
+        })
+    }
+
+    const submitHandler = () => {
+        setSubmitStatus(true)
+        props._checkBooking(seatData)
+        .then(res => {
+            let hasPrevBooking = res.data[0].hasPrevBooking;
+            if (hasPrevBooking === '1'){
+                setDuplicate(true);
+                setSubmitStatus(false)
+            }else{
+                saveHandler();
             }
         })
     }
@@ -132,9 +148,16 @@ const Form = (props) => {
 
                 <div className='row formContent mt-4'>
                     <div className='col-sm-12 col-md-9'>
-
-                        <FormDate seats={seatData} type={'user'} />
                         
+                        {
+                            (duplicate) ?
+                            <div className='alert alert-danger'>
+                                Sorry but a booking request with this timestamp has already been saved previously.
+                            </div>
+                            : null
+                        }
+
+                        <FormDate seats={seatData} type={'user'} errors={errors} />
                     </div>
 
                     <div className='col-12 hrWrapper'>
@@ -149,7 +172,7 @@ const Form = (props) => {
                                     Seat location
                                     <span className='asterisk'>*</span>
                                 </label>
-                                  <Select seats={seatData} type={'user'} />
+                                  <Select seats={seatData} type={'user'} errors={errors} />
                             </div>
 
                             <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
@@ -220,6 +243,9 @@ const mapDispatchToProps = (dispatch) => {
         ),
         getSeatCodePagination: (data) => dispatch(
             getSeatCodePagination(data)
+        ),
+        _checkBooking: (data) => dispatch(
+            _checkBooking(data)
         ),
         SEAT_DATA: (data) => dispatch({
             type: "SEAT_DATA",

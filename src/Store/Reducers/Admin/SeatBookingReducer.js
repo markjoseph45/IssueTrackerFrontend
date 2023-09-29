@@ -1,9 +1,10 @@
 const initState = {
     seatBookingData: {},
     seatsList: [],
+    addedEmp: [],
 };
 
-const HistoryReducer = (state = initState, action) => {
+const SeatBookingReducer = (state = initState, action) => {
     switch (action.type) {
         case "SEAT_BOOKING_DATA":
             return {
@@ -15,9 +16,14 @@ const HistoryReducer = (state = initState, action) => {
                 ...state,
                 seatsList: action.payload
             };
+        case "ADDED_EMP":
+            return {
+                ...state,
+                addedEmp: action.payload
+            };
         default:
             return state;
     }
 }
 
-export default HistoryReducer;
+export default SeatBookingReducer;
