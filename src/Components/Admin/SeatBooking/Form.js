@@ -46,6 +46,9 @@ const Form = (props) => {
 
     const { seatBookingData, activeOffice, seatLocationList } = props;
 
+    const [errors, setErrors] = useState({});
+
+
     // Start useEffect
 
     useEffect(() => {
@@ -78,7 +81,7 @@ const Form = (props) => {
                 <div className='row formContent mt-4'>
                     <div className='col-9'>
                         
-                        <FormDate seats={seatBookingData} type={'admin'} />
+                        <FormDate seats={seatBookingData} type={'admin'} errors={errors} />
 
                     </div>
 
@@ -93,7 +96,7 @@ const Form = (props) => {
                                     Seat location
                                     <span className='asterisk'>*</span>
                                 </label>
-                                  <Select seats={seatBookingData} type={'admin'} />
+                                  <Select seats={seatBookingData} type={'admin'} errors={errors} />
                             </div>
                         </div>
                     </div>

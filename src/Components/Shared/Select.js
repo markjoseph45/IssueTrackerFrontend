@@ -8,7 +8,7 @@ import SelectStyles from "./../../Utilities/Styles/SelectStyles";
 
 const Select = (props) => {
 
-    const { seats, type, activeOffice, seatLocationList, seatBookingData } = props;
+    const { seats, type, activeOffice, seatLocationList, seatBookingData, errors } = props;
 
     const [seatLocationOptions, setSeatLocationOptions] = useState([])
     const [reqSeatLocation, setReqSeatLocation] = useState('')
@@ -79,6 +79,7 @@ const Select = (props) => {
     // end useEffect
     
   return (
+    <React.Fragment>
       <Sel options={seatLocationOptions}
           placeholder='Select seat location'
           styles={SelectStyles}
@@ -87,6 +88,8 @@ const Select = (props) => {
           value={reqSeatLocation}
           isDisabled={!seats.reqDate || !seats.reqTimeIn || !seats.reqTimeOut} 
           />
+        <small className='text-danger'>{('reqSeatLocation' in errors) ? errors.reqSeatLocation[0] : null}</small>
+    </React.Fragment>
   )
 }
 

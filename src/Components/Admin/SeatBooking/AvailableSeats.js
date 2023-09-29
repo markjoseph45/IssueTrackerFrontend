@@ -10,7 +10,7 @@ import ReserveTo from "./ReserveTo";
 
 const AvailableSeats = (props) => {
 
-    const { seatBookingData, seatsList } = props;
+    const { seatBookingData, seatsList, addedEmp } = props;
 
     const [editItem, setEditItem] = useState({})
 
@@ -39,10 +39,12 @@ const AvailableSeats = (props) => {
                         <td>{(item.vcGroupDesc) ? item.vcGroupDesc : '-'}</td>
                         <td>{(item.BookingStatus) ? item.BookingStatus : '-'}</td>
                         <td>
-                            <button className='btn' onClick={() => editHandler(item)}>
+                            <button className='btn' onClick={() => editHandler(item)}
+                                disabled={item.BookingStatus}>
                                 <FontAwesomeIcon icon="pencil" />
                             </button>
-                            <button className='btn'>
+                            <button className='btn'
+                                disabled={item.BookingStatus}>
                                 <FontAwesomeIcon icon="trash" />
                             </button>
                         </td>
@@ -52,8 +54,39 @@ const AvailableSeats = (props) => {
         }
     }
 
+    const addEmployeeHandler = (item) => {
+        let updatedList = [...seatsList.data];
+        let arrayIndex = seatsList.data.findIndex(seats => seats.SeatID === item.SeatID);
+        updatedList[arrayIndex] = item;
+        console.log({ item })
+        console.log({ updatedList })
+        props.ADMIN_SEAT_CODES({
+            ...seatsList,
+            data: updatedList
+        })
+    }
+
+    console.log({ seatsList })
+    console.log({ addedEmp })
+
+    const addedEmpList = () => {
+        // if (Object.keys(seatsList).length){
+        //     if (seatsList.data.length) {
+        //         let addedEmp = seatsList.data.filter(obj => obj.EmpName !== null);
+        //         console.log({ addedEmp })
+        //     }
+        // }
+    }
+    // end Handler
+
 
     // start useEffect
+
+    useEffect(() => {
+      addedEmpList()
+    }, [seatsList])
+
+
     useEffect(() => {
       if(seatBookingData.reqSeatLocation){
           pageHandler(1)
@@ -66,12 +99,15 @@ const AvailableSeats = (props) => {
 
     return (
         <MainWrapper className='row mt-4'>
+
+            {/* <ReserveTo editItem={editItem} /> */}
+
         {
             (Object.keys(seatsList).length) ?
                 (seatsList.data.length) ?
                     <React.Fragment>
                         
-                        <ReserveTo editItem={editItem} />
+                        <ReserveTo editItem={editItem} addEmployee={(item) => addEmployeeHandler(item)} />
                         
                         <div className='col-12 tableTitle'>
                             <h3>Available seats</h3>
@@ -140,6 +176,7 @@ const mapStateToProps = (state, ownProps) => {
         seatBookingData: state.admin_seats.seatBookingData,
         activeOffice: state.shared.activeOffice,
         seatsList: state.admin_seats.seatsList,
+        addedEmp: state.admin_seats.addedEmp,
     }
 }
 
@@ -177,6 +214,9 @@ const MainWrapper = Styled.div`
                 td{
                     padding-top: 2px;
                     padding-bottom: 2px;
+                    button:disabled{
+                        border-color: transparent;
+                    }
                 }
             }
         }

@@ -20,7 +20,7 @@ const initEndTime = {
 
 const FormDate = (props) => {
 
-    const { activeOffice, seats, type } = props;
+    const { activeOffice, seats, type, errors } = props;
 
     const [startTime, setStartTime] = useState(initStartTime)
 
@@ -91,7 +91,7 @@ const FormDate = (props) => {
                 </label>
                 <CalendarPicker format="mm/dd/yyyy" placeholder="MM/DD/YYYY" editable
                     onChange={(e) => dateHandler(e)} disabled={!Object.keys(activeOffice).length} />
-                {/* <small className='text-danger'>Date error</small> */}
+                <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>
             </div>
             <div className='col-sm-12 col-md-4 col-lg-4 mb-3 timepickerWrapper'>
                 <label className="form-label">
@@ -131,7 +131,7 @@ const FormDate = (props) => {
                         timeStyles={'meridian'}
                         isDisabled={startTime.hh.value === '00'} />
                 </div>
-                {/* <small className='text-danger'>{('reqTimeIn' in errors) ? errors.reqTimeIn[0] : null}</small> */}
+                <small className='text-danger'>{('reqTimeIn' in errors) ? errors.reqTimeIn[0] : null}</small>
 
             </div>
 
@@ -173,6 +173,7 @@ const FormDate = (props) => {
                         timeStyles={'meridian'}
                         isDisabled={endTime.hh.value === '00'} />
                 </div>
+                <small className='text-danger'>{('reqTimeOut' in errors) ? errors.reqTimeOut[0] : null}</small>
 
             </div>
 
