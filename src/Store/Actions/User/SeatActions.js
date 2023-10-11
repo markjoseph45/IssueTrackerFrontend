@@ -2,7 +2,7 @@ import axios from "../../../Utilities/HTTPClient/Axios";
 import auth from "./../../../Utilities/Shared/Auth";
 const guid = (auth) ? auth.GUID : 'rcontreras012';
 
-export const getOffices = (data) => {
+export const _getOffices = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
@@ -20,7 +20,7 @@ export const getOffices = (data) => {
     }
 }
 
-export const getSeatlocations = (data) => {
+export const _getSeatlocations = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
@@ -39,7 +39,7 @@ export const getSeatlocations = (data) => {
 }
 
 
-export const getSeatlocationsPagination = (data) => {
+export const _getSeatlocationsPagination = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
@@ -61,7 +61,7 @@ export const getSeatlocationsPagination = (data) => {
 }
 
 
-export const getSeatCode = (data) => {
+export const _getSeatCode = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
@@ -80,7 +80,7 @@ export const getSeatCode = (data) => {
 }
 
 
-export const getSeatCodePagination = (data) => {
+export const _getSeatCodePagination = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
@@ -99,7 +99,7 @@ export const getSeatCodePagination = (data) => {
 }
 
 
-export const saveSeatBooking = (data) => {
+export const _saveSeatBooking = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
@@ -118,7 +118,7 @@ export const saveSeatBooking = (data) => {
 }
 
 
-export const getFloatingNotif = (data) => {
+export const _getFloatingNotif = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',

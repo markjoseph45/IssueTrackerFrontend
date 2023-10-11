@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react'
 import Sel from 'react-select';
 import { connect } from 'react-redux';
 import Colors from "./../../Utilities/Styles/Colors";
-import { getSeatCode, getSeatCodePagination, getSeatlocations } from '../../Store/Actions/User/SeatActions';
-import { getSeatCodes } from '../../Store/Actions/Admin/SeatBookingActions';
+import { _getSeatCode, _getSeatCodePagination, _getSeatlocations } from '../../Store/Actions/User/SeatActions';
+import { _getSeatCodes } from '../../Store/Actions/Admin/SeatBookingActions';
 import SelectStyles from "./../../Utilities/Styles/SelectStyles";
 
 const Select = (props) => {
@@ -31,7 +31,7 @@ const Select = (props) => {
             }
             if (type === 'admin') {
                 props.SEAT_BOOKING_DATA(newData);
-                props.getSeatCodes({
+                props._getSeatCodes({
                     reqDate: seatBookingData.reqDate,
                     reqTimeIn: seatBookingData.reqTimeIn,
                     reqTimeOut: seatBookingData.reqTimeOut,
@@ -40,9 +40,9 @@ const Select = (props) => {
                 })
             } else {
                 props.SEAT_DATA(newData);
-                props.getSeatCode(reqSeatLocation.value); // uncomment
+                props._getSeatCode(reqSeatLocation.value); // uncomment
                 // get seat pagination
-                props.getSeatCodePagination({
+                props._getSeatCodePagination({
                     seatlocation: reqSeatLocation.value,
                     page: 1
                 })
@@ -73,7 +73,7 @@ const Select = (props) => {
                 props.SEAT_DATA(newData);
                 props.SEAT_PAGINATION({})
             }
-            props.getSeatlocations(activeOffice.OfficeLoc)
+            props._getSeatlocations(activeOffice.OfficeLoc)
         }
     }, [activeOffice])
     // end useEffect
@@ -103,17 +103,17 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        getSeatlocations: (data) => dispatch(
-            getSeatlocations(data)
+        _getSeatlocations: (data) => dispatch(
+            _getSeatlocations(data)
         ),
-        getSeatCodePagination: (data) => dispatch(
-            getSeatCodePagination(data)
+        _getSeatCodePagination: (data) => dispatch(
+            _getSeatCodePagination(data)
         ),
-        getSeatCode: (data) => dispatch(
-            getSeatCode(data)
+        _getSeatCode: (data) => dispatch(
+            _getSeatCode(data)
         ),
-        getSeatCodes: (data) => dispatch(
-            getSeatCodes(data)
+        _getSeatCodes: (data) => dispatch(
+            _getSeatCodes(data)
         ),
         SEAT_BOOKING_DATA: (data) => dispatch({
             type: "SEAT_BOOKING_DATA",

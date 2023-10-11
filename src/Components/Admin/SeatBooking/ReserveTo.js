@@ -3,24 +3,27 @@ import { connect } from 'react-redux';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { _getAllEmployees } from '../../../Store/Actions/Admin/SeatBookingActions';
 import auth from "./../../../Utilities/Shared/Auth";
+let emp = localStorage.getItem('emp');
 
 const ReserveTo = (props) => {
 
+    // const { editItem, tempEmp } = props; // uncomment true
     const { editItem } = props;
 
     const [show, setShow] = useState(false);
     const [resData, setResData] = useState({})
-    const [tempEmp, setTempEmp] = useState([])
     const [employees, setEmployees] = useState([])
     const [submitStatus, setSubmitStatus] = useState(false)
     const [dropdownStatus, setDropdownStatus] = useState(false)
     const [searchKey, setSearchKey] = useState('')
+
+    const [tempEmp, setTempEmp] = useState(emp ? JSON.parse(emp) : []) // COMMENT TRUE
     
     
     const hideModal = () => {
         setShow(false)
+        props.removeEditItem();
     }
 
     const focusHandler = () => {
@@ -45,18 +48,14 @@ const ReserveTo = (props) => {
         setEmployees(updatedList)
     }
 
-    const getAllEmployeesHandler = () => {
-        props._getAllEmployees()
-        .then(res => {
-            setTempEmp(res.data)
-        })
-    }
 
     const clickHandlerOpt = (item) => {
         setResData({
             ...resData,
-            EmpCode: item['Employee Code'],
+            'Employee Code' : item['Employee Code'],
             EmpName: item.EmployeeName,
+            ReqGUID: item.GUID,
+            reqEmail: item.Email,
             vcGroupDesc: item.vcGroupDesc
         })
         setSearchKey(item.EmployeeName)
@@ -66,7 +65,7 @@ const ReserveTo = (props) => {
         if(employees.length){
             return employees.map((item, i) => (
                 <span key={i} onClick={() => clickHandlerOpt(item)}
-                    className={`dropdown-item ${(resData.EmpCode === item['Employee Code']) ? 'active' : ''}`}>
+                    className={`dropdown-item ${(resData['Employee Code'] === item['Employee Code']) ? 'active' : ''}`}>
                     {item.EmployeeName}
                 </span>
             ));
@@ -74,7 +73,7 @@ const ReserveTo = (props) => {
     }
 
     const submitReadyHandler = () => {
-        return (resData.EmpCode && resData.EmpType) ?  true : false;
+        return (resData['Employee Code'] && resData.EmpType) ?  true : false;
     }
 
     const addHandler = () => {
@@ -94,18 +93,13 @@ const ReserveTo = (props) => {
             setShow(true)
             setResData({
                 ...editItem,
-                EmpCode: '',
+                'Employee Code': '',
                 EmpType: '',
                 vcGroupDesc: ''
             })
             setSearchKey('');
         }
     }, [editItem])
-
-
-    useEffect(() => {
-        getAllEmployeesHandler()
-    }, [])
 
 
     return (
@@ -190,14 +184,12 @@ const ReserveTo = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
+        // tempEmp: state.admin_seats.tempEmp, // uncomment true
     }
 }
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        _getAllEmployees: (data) => dispatch(
-            _getAllEmployees(data)
-        ),
     }
 }
 

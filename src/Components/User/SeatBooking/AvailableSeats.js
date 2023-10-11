@@ -3,7 +3,7 @@ import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
 import { connect } from 'react-redux';
-import { getSeatCodePagination } from '../../../Store/Actions/User/SeatActions';
+import { _getSeatCodePagination } from '../../../Store/Actions/User/SeatActions';
 import Pagination from "./../../Shared/Pagination";
 
 const AvailableSeats = (props) => {
@@ -12,7 +12,7 @@ const AvailableSeats = (props) => {
 
     // Start Handlers
     const pageHandler = (page) => {
-        props.getSeatCodePagination({
+        props._getSeatCodePagination({
             seatlocation: seatData.reqSeatLocation,
             page: page
         })
@@ -95,8 +95,8 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        getSeatCodePagination: (data) => dispatch(
-            getSeatCodePagination(data)
+        _getSeatCodePagination: (data) => dispatch(
+            _getSeatCodePagination(data)
         ),
     }
 }

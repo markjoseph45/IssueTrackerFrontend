@@ -6,10 +6,10 @@ import Car from "./../../Utilities/Images/Homepage/CarBlk.png";
 import Meeting from "./../../Utilities/Images/Homepage/MeetRoomBlk.png";
 import Colors from "./../../Utilities/Styles/Colors";
 import { connect } from 'react-redux';
-import { getFloatingNotif } from '../../Store/Actions/User/SeatActions';
+import { _getFloatingNotif } from '../../Store/Actions/User/SeatActions';
 import moment from "moment";
 import Countdown, { zeroPad } from "react-countdown";
-import { bookingCancellation } from '../../Store/Actions/User/OverviewActions';
+import { _bookingCancellation } from '../../Store/Actions/User/OverviewActions';
 import { useNavigate } from "react-router-dom";
 
 
@@ -29,7 +29,7 @@ const FloatingNotification = (props) => {
     // Start Handler
 
     const getFloatingNotifHandler = () => {
-        props.getFloatingNotif({})
+        props._getFloatingNotif({})
         .then(res => {
             const seatsArray = res.data.filter(obj => {
                 if (obj.BookingType === 'STS') {
@@ -71,7 +71,7 @@ const FloatingNotification = (props) => {
 
 
     const autoCancel = (item) => {
-        props.bookingCancellation({
+        props._bookingCancellation({
             bookingType: item.BookingType,
             transID: item.TransID,
             reasonForCancel: 'Auto Cancel'
@@ -302,11 +302,11 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        getFloatingNotif: (data) => dispatch(
-            getFloatingNotif(data)
+        _getFloatingNotif: (data) => dispatch(
+            _getFloatingNotif(data)
         ),
-        bookingCancellation: (data) => dispatch(
-            bookingCancellation(data)
+        _bookingCancellation: (data) => dispatch(
+            _bookingCancellation(data)
         ),
     }
 }

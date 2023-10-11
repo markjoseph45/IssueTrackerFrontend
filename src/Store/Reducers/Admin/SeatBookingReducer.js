@@ -1,7 +1,7 @@
 const initState = {
     seatBookingData: {},
-    seatsList: [],
-    addedEmp: [],
+    // seatsList: [],
+    tempEmp: [],
 };
 
 const SeatBookingReducer = (state = initState, action) => {
@@ -11,15 +11,15 @@ const SeatBookingReducer = (state = initState, action) => {
                 ...state,
                 seatBookingData: action.payload
             }; 
-        case "ADMIN_SEAT_CODES":
+        // case "ADMIN_SEAT_CODES":
+        //     return {
+        //         ...state,
+        //         seatsList: action.payload
+        //     };
+        case "ADDED_TEMP_EMP":
             return {
                 ...state,
-                seatsList: action.payload
-            };
-        case "ADDED_EMP":
-            return {
-                ...state,
-                addedEmp: action.payload
+                tempEmp: action.payload
             };
         default:
             return state;

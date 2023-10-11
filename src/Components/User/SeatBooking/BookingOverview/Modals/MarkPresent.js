@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Styled from 'styled-components';
 import { connect } from 'react-redux';
 import Colors from "./../../../../../Utilities/Styles/Colors";
-import { getPosition, markAsPresent } from '../../../../../Store/Actions/User/OverviewActions';
+import { _getPosition, _markAsPresent } from '../../../../../Store/Actions/User/OverviewActions';
 
 const MarkPresent = (props) => {
 
@@ -17,7 +17,7 @@ const MarkPresent = (props) => {
 
     const submitHandler = () => {
         setSubmitStatus(true)
-        props.markAsPresent(markPresentData)
+        props._markAsPresent(markPresentData)
         .then(res => {
             hideModal()
 
@@ -67,7 +67,7 @@ const MarkPresent = (props) => {
     }
 
     const showPosition = (position) => {
-        props.getPosition({
+        props._getPosition({
             lat: position.coords.latitude,
             lon: position.coords.longitude
         })
@@ -135,15 +135,15 @@ const mapDispatchToProps = (dispatch) => {
             type: "MARK_PRESENT",
             payload: data
         }),
-        markAsPresent: (data) => dispatch(
-            markAsPresent(data)
+        _markAsPresent: (data) => dispatch(
+            _markAsPresent(data)
         ),
         TIME_DETAILS: (data) => dispatch({
             type: "TIME_DETAILS",
             payload: data
         }),
-        getPosition: (data) => dispatch(
-            getPosition(data)
+        _getPosition: (data) => dispatch(
+            _getPosition(data)
         ),
     }
 }

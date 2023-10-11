@@ -25,7 +25,7 @@ function App() {
 
         {/* Admin */}
         <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
-        <Route path="/admin/seat_booking/overview" element={<AdminSeatBookingOverviewParent />} />
+        <Route path="/admin/seat_booking/overview/:reqDate" element={<AdminSeatBookingOverviewParent />} />
         <Route path="/admin/seat_blocking" element={<AdminSeatBlockingParent />} />
 
 
