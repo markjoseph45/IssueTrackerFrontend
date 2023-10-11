@@ -3,7 +3,7 @@ import auth from "./../../../Utilities/Shared/Auth";
 const guid = (auth) ? auth.GUID : 'rcontreras012';
 
 
-export const bookingOverviewList = (data) => {
+export const _bookingOverviewList = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
@@ -20,7 +20,7 @@ export const bookingOverviewList = (data) => {
 }
 
 
-export const bookingTimers = (data) => {
+export const _bookingTimers = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
@@ -35,7 +35,7 @@ export const bookingTimers = (data) => {
     }
 }
 
-export const userInformation = (data) => {
+export const _userInformation = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',
@@ -51,7 +51,7 @@ export const userInformation = (data) => {
 }
 
 
-export const bookingCancellation = (data) => {
+export const _bookingCancellation = (data) => {
     console.log({data})
     return (dispatch, getState) => {
         return axios({
@@ -68,7 +68,7 @@ export const bookingCancellation = (data) => {
 }
 
 
-export const bookingAutoCancellation = (data) => {
+export const _bookingAutoCancellation = (data) => {
     console.log({ data })
     return (dispatch, getState) => {
         return axios({
@@ -85,7 +85,7 @@ export const bookingAutoCancellation = (data) => {
 }
 
 
-export const markAsPresent = (data) => {
+export const _markAsPresent = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
@@ -101,7 +101,7 @@ export const markAsPresent = (data) => {
 }
 
 
-export const leavingOffice = (data) => {
+export const _leavingOffice = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
@@ -117,7 +117,7 @@ export const leavingOffice = (data) => {
 }
 
 
-export const getPosition = (data) => {
+export const _getPosition = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'get',

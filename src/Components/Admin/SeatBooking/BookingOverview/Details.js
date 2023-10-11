@@ -1,177 +1,218 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import Styled from 'styled-components'
 import Colors from "./../../../../Utilities/Styles/Colors";
 import Download from "./../../../../Utilities/Images/Overview/Download.svg"
 import Bldg from "./../../../../Utilities/Images/Overview/Bldg.svg";
+import { _bookingOverview } from '../../../../Store/Actions/Admin/SeatBookingActions';
+import moment from "moment";
+import { useParams } from "react-router-dom";
+import auth from "./../../../../Utilities/Shared/Auth";
+const guid = (auth) ? auth.GUID : '';
 
 const Details = (props) => {
 
+    const { reqDate } = useParams()
 
-    const accordionHandler = () => {
-        return (
-            Array.from(Array(5), (e, i) => {
-                return (
-                    <div className='row justify-content-md-center accordionContainer' key={i}>
-                        <div className='col-sm-12 col-md-10 col-lg-10'>
+    const [overviewList, setOverviewList] = useState([])
 
-                            <div className='accordionWrapper mb-4'>
-                                <strong className='me-3'>MDASJDK232JDSA</strong>
-                                <div>
-                                    <hr />
-                                </div>
-                                <button className='btn ms-3'>
-                                    <FontAwesomeIcon icon='angle-down' />
-                                </button>
-                            </div>
-
-                            <div className='detailsMainWrapper mb-4'>
-                                <div className="row ReservationDetails">
-                                    <div className='col-md-10 m-auto'>
-
-                                        <div className="box">
-                                            <div className="boxBorder">
-                                                <div className='row RowDownload'>
-                                                    <div className='col'>
-                                                        <h5>Reservation details</h5>
-                                                    </div>
-                                                    <div className='col text-end DownloadBtnWrapper'>
-                                                        <button className='btn me-2'>
-                                                            <img src={Download} alt="" />
-                                                            <span className='ms-2'>Download</span>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="scoop scoop3"></div>
-                                            <div className="scoop scoop4"></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="row EmployeeDetails">
-                                    <div className='col-md-10 m-auto'>
-                                        <div className="box">
-                                            <div className="boxBorder">
-                                                <div className='row RowDownload'>
-                                                    <div className='row mb-4'>
-                                                        <div className='col-12'>
-                                                            <h5>Employee details</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div className='row'>
-                                                        <div className='col'>
-                                                            <span className='text-secondary'>Employee name:</span>
-                                                            <p className='detailValue'>Mark Joseph Dagami</p>
-
-                                                            <span className='text-secondary'>Department:</span>
-                                                            <p className='detailValue'>Digital Solutions Development</p>
-                                                        </div>
-                                                        <div className='col'>
-                                                            <span className='text-secondary'>Position:</span>
-                                                            <p className='detailValue'>Senior Associate</p>
-                                                        </div>
-                                                        <div className='col'>
-                                                            <span className='text-secondary'>Line of Service:</span>
-                                                            <p className='detailValue'>Internal Firm Services</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div className="scoop scoop1"></div>
-                                            <div className="scoop scoop2"></div>
-                                            <div className="scoop scoop3"></div>
-                                            <div className="scoop scoop4"></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-
-                                <div className="row SeatReservation">
-                                    <div className='col-md-10 m-auto'>
-                                        <div className="box">
-                                            <div className="boxBorder">
-                                                <div className='row RowDownload'>
-                                                    <div className='row m-0 mb-4'>
-                                                        <div className='col-12'>
-                                                            <h5>Seat reservation</h5>
-                                                        </div>
-                                                    </div>
-                                                    <div className='row m-0 mb-5'>
-                                                        <div className='col SeatInfo'>
-                                                            <div className='BookingIcon'>
-                                                                <img src={Bldg} alt="" />
-                                                            </div>
-                                                            <div className='BookingNumberWrapper'>
-                                                                <p className='text-secondary'>Reservation booking number</p>
-                                                                <strong>HT20000G</strong>
-                                                            </div>
-                                                        </div>
-                                                        <div className='col'>
-                                                            <div>
-                                                                <span className='me-2 text-secondary'>Office location:</span>
-                                                                <strong>PwC BSP Ortigas</strong>
-                                                            </div>
-                                                            <div>
-                                                                <span className='me-2 text-secondary'>Seat location:</span>
-                                                                <strong>Digital Solutions Development</strong>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='row m-0 align-items-center'>
-                                                        <div className='col'>
-                                                            <div className='CalendarWrapper'>
-                                                                <div className='DateWrapper  me-4'>
-                                                                    <span className='month'>MAY</span>
-                                                                    <span className='day'>26</span>
-                                                                </div>
-                                                                <div className='TimeWrapper'>
-                                                                    <div className='StartTime'>
-                                                                        <small>Start time</small>
-                                                                        <div className='FullTimeWrapper'>
-                                                                            <strong className='me-1 TimeText'>07:54</strong>
-                                                                            <small>AM</small>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div className='DividerLine'>
-                                                                        <hr />
-                                                                    </div>
-                                                                    <div className='EndTime'>
-                                                                        <small>End time</small>
-                                                                        <div className='FullTimeWrapper'>
-                                                                            <strong className='me-1 TimeText'>10:34</strong>
-                                                                            <small>PM</small>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div className='col'>
-                                                            <div>
-                                                                <span className='me-2 text-secondary d-block'>Seat number:</span>
-                                                                <strong>MKHDSAD32109371</strong>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                            <div className="scoop scoop1"></div>
-                                            <div className="scoop scoop2"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                )
-            })
-        )
+    const accordionStatusHandler = (item) => {
+        let resIndex = overviewList.findIndex(obj => obj.BookingID === item.BookingID);
+        let newList = [...overviewList];
+        newList[resIndex] = {
+            ...item,
+            show: !item.show
+        };
+        setOverviewList(newList);
     }
 
+    const accordionHandler = () => {
+        if (overviewList.length) {
+            return overviewList.map((item, i) => (
+                <div className='row justify-content-md-center accordionContainer' key={i}>
+                    <div className='col-sm-12 col-md-10 col-lg-10'>
+
+                        <div className='accordionWrapper mb-4' onClick={() => accordionStatusHandler(item)}>
+                            <strong className='me-3'>{item.BookingID}</strong>
+                            <div>
+                                <hr />
+                            </div>
+                            <button className='btn ms-3'>
+                                <FontAwesomeIcon icon='angle-down' />
+                            </button>
+                        </div>
+
+                        <div className={`detailsMainWrapper mb-4 ${item.show ? 'd-block' : 'd-none'} `}>
+                            <div className="row ReservationDetails">
+                                <div className='col-md-10 m-auto'>
+
+                                    <div className="box">
+                                        <div className="boxBorder">
+                                            <div className='row RowDownload'>
+                                                <div className='col'>
+                                                    <h5>Reservation details</h5>
+                                                </div>
+                                                <div className='col text-end DownloadBtnWrapper'>
+                                                    <button className='btn me-2'>
+                                                        <img src={Download} alt="" />
+                                                        <span className='ms-2'>Download</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="scoop scoop3"></div>
+                                        <div className="scoop scoop4"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="row EmployeeDetails">
+                                <div className='col-md-10 m-auto'>
+                                    <div className="box">
+                                        <div className="boxBorder">
+                                            <div className='row RowDownload'>
+                                                <div className='row mb-4'>
+                                                    <div className='col-12'>
+                                                        <h5>Employee details</h5>
+                                                    </div>
+                                                </div>
+                                                <div className='row'>
+                                                    <div className='col'>
+                                                        <span className='text-secondary'>Employee name:</span>
+                                                        <p className='detailValue'>{item.FullName}</p>
+
+                                                        <span className='text-secondary'>Department:</span>
+                                                        <p className='detailValue'>{item.vcGroupDesc}</p>
+                                                    </div>
+                                                    <div className='col'>
+                                                        <span className='text-secondary'>Position:</span>
+                                                        <p className='detailValue'>{item.Position}</p>
+                                                    </div>
+                                                    <div className='col'>
+                                                        <span className='text-secondary'>Line of Service:</span>
+                                                        <p className='detailValue'>{item.LoS}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="scoop scoop1"></div>
+                                        <div className="scoop scoop2"></div>
+                                        <div className="scoop scoop3"></div>
+                                        <div className="scoop scoop4"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div className="row SeatReservation">
+                                <div className='col-md-10 m-auto'>
+                                    <div className="box">
+                                        <div className="boxBorder">
+                                            <div className='row RowDownload'>
+                                                <div className='row m-0 mb-4'>
+                                                    <div className='col-12'>
+                                                        <h5>Seat reservation</h5>
+                                                    </div>
+                                                </div>
+                                                <div className='row m-0 mb-5'>
+                                                    <div className='col SeatInfo'>
+                                                        <div className='BookingIcon'>
+                                                            <img src={Bldg} alt="" />
+                                                        </div>
+                                                        <div className='BookingNumberWrapper'>
+                                                            <p className='text-secondary'>Reservation booking number</p>
+                                                            <strong>{item.BookingRefNo}</strong>
+                                                        </div>
+                                                    </div>
+                                                    <div className='col'>
+                                                        <div>
+                                                            <span className='me-2 text-secondary'>Office location:</span>
+                                                            <strong>{item.OfficeName}</strong>
+                                                        </div>
+                                                        <div>
+                                                            <span className='me-2 text-secondary'>Seat location:</span>
+                                                            <strong>{item.Loc}</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className='row m-0 align-items-center'>
+                                                    <div className='col'>
+                                                        <div className='CalendarWrapper'>
+                                                            <div className='DateWrapper  me-4'>
+                                                                <span className='month'>
+                                                                    {moment(item.Reqdate).format('MMM')}
+                                                                </span>
+                                                                <span className='day'>
+                                                                    {moment(item.Reqdate).format('DD')}
+                                                                </span>
+                                                            </div>
+                                                            <div className='TimeWrapper'>
+                                                                <div className='StartTime'>
+                                                                    <small>Start time</small>
+                                                                    <div className='FullTimeWrapper'>
+                                                                        <strong className='me-1 TimeText'>
+                                                                            {moment(`${item.Reqdate} ${item.ReqTimeIn}`).format('hh:mm')}
+                                                                        </strong>
+                                                                        <small>
+                                                                            {moment(`${item.Reqdate} ${item.ReqTimeIn}`).format('a')}
+                                                                        </small>
+                                                                    </div>
+                                                                </div>
+                                                                <div className='DividerLine'>
+                                                                    <hr />
+                                                                </div>
+                                                                <div className='EndTime'>
+                                                                    <small>End time</small>
+                                                                    <div className='FullTimeWrapper'>
+                                                                        <strong className='me-1 TimeText'>
+                                                                            {moment(`${item.Reqdate} ${item.ReqTimeOUt}`).format('hh:mm')}
+                                                                        </strong>
+                                                                        <small>
+                                                                            {moment(`${item.Reqdate} ${item.ReqTimeOUt}`).format('a')}
+                                                                        </small>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div className='col'>
+                                                        <div>
+                                                            <span className='me-2 text-secondary d-block'>Seat number:</span>
+                                                            <strong>{item.BookingID}</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div className="scoop scoop1"></div>
+                                        <div className="scoop scoop2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            ));
+        }
+    }
+
+
+    console.log()
+    useEffect(() => {
+      props._bookingOverview({
+        adminGUID: guid,
+        reqDate: reqDate
+      })
+      .then(res => {
+          console.log({ res })
+          setOverviewList(res.data)
+      })
+    }, [])
+    
 
     return (
         <MainWrapper className='container-fluid mb-5'>
@@ -180,9 +221,7 @@ const Details = (props) => {
                 <div className='row mb-5 mt-5'>
                     <h3>Booking details</h3>
                     <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa cupiditate aliquam, 
-                        amet soluta saepe explicabo necessitatibus doloremque numquam debitis, ea eos. 
-                        Dolore autem hic error modi officia tempore, deserunt fugiat?
+                        Below are the details of the reservatio's. Notification email are sent to the employee's reserved by the admin.
                     </p>
                 </div>
 
@@ -201,14 +240,17 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        MARK_PRESENT: (data) => dispatch({
-            type: "MARK_PRESENT",
-            payload: data
-        }),
-        CANCEL_BOOKING: (data) => dispatch({
-            type: "CANCEL_BOOKING",
-            payload: data
-        }),
+        // MARK_PRESENT: (data) => dispatch({
+        //     type: "MARK_PRESENT",
+        //     payload: data
+        // }),
+        // CANCEL_BOOKING: (data) => dispatch({
+        //     type: "CANCEL_BOOKING",
+        //     payload: data
+        // }),
+        _bookingOverview: (data) => dispatch(
+            _bookingOverview(data)
+        ),
     }
 }
 
@@ -266,6 +308,9 @@ const MainWrapper = Styled.div`
             align-items: center;
             strong{
                 font-size: 20px;
+                &:hover{
+                    cursor: pointer;
+                }
             }
             div{
                 width: 100%;
@@ -375,19 +420,27 @@ const MainWrapper = Styled.div`
                 align-items: center;
                 .month{
                     background: ${Colors.grenadier};
-                    padding: 10px 20px;
                     border-top-left-radius: 10px;
                     border-top-right-radius: 10px;
                     font-weight: 600;
                     color: ${Colors.white};
+                    width: 75px;
+                    height: 40px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
                 }
                 .day{
                     border: 1px solid ${Colors.gray};;
-                    padding: 8px 25px;
                     border-bottom-left-radius: 10px;
                     border-bottom-right-radius: 10px;
                     font-weight: 700;
                     font-size: 20px;
+                    width: 75px;
+                    height: 40px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
                 }
             }
             .TimeWrapper{

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { connect } from 'react-redux';
-import { getPosition } from '../../Store/Actions/User/OverviewActions';
+import { _getPosition } from '../../Store/Actions/User/OverviewActions';
 
 
 const LocationTracker = (props) => {
@@ -16,7 +16,7 @@ const LocationTracker = (props) => {
     }
 
     const showPosition = (position) => {
-        props.getPosition({
+        props._getPosition({
             lat: position.coords.latitude,
             lon: position.coords.longitude
         })
@@ -76,8 +76,8 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        getPosition: (data) => dispatch(
-            getPosition(data)
+        _getPosition: (data) => dispatch(
+            _getPosition(data)
         ),
         TIME_DETAILS: (data) => dispatch({
             type: "TIME_DETAILS",

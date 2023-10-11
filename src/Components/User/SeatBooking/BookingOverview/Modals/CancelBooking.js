@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { connect } from 'react-redux';
 import Styled from "styled-components";
 import Colors from "./../../../../../Utilities/Styles/Colors";
-import { bookingCancellation } from '../../../../../Store/Actions/User/OverviewActions';
+import { _bookingCancellation } from '../../../../../Store/Actions/User/OverviewActions';
 
 
 const CancelBooking = (props) => {
@@ -34,7 +34,7 @@ const CancelBooking = (props) => {
 
     const submitCancel = () => {
         setSubmitStatus(true)
-        props.bookingCancellation(cancelData)
+        props._bookingCancellation(cancelData)
         .then(res => {
             hideModal()
             setSubmitStatus(false)
@@ -97,8 +97,8 @@ const mapDispatchToProps = (dispatch) => {
             type: "CANCEL_DATA",
             payload: data
         }),
-        bookingCancellation: (data) => dispatch(
-            bookingCancellation(data)
+        _bookingCancellation: (data) => dispatch(
+            _bookingCancellation(data)
         ),
     }
 }

@@ -8,6 +8,8 @@ import { connect } from 'react-redux';
 import FormDate from "./../../Shared/FormDate";
 import Select from "./../../Shared/Select";
 import auth from "./../../../Utilities/Shared/Auth";
+import { _saveMultipleBooking } from '../../../Store/Actions/Admin/SeatBookingActions';
+import { useNavigate } from "react-router-dom";
 const guid = (auth) ? auth.GUID : '';
 const email = (auth) ? auth.CloudEmail : '';
 
@@ -43,11 +45,58 @@ const seatDataInit = {
 
 const Form = (props) => {
 
+    const navigate = useNavigate();
 
     const { seatBookingData, activeOffice, seatLocationList } = props;
 
     const [errors, setErrors] = useState({});
+    const [addedEmp, setAddedEmp] = useState([])
+    const [submitStatus, setSubmitStatus] = useState(false)
 
+    const dataHandler = () => {
+        let ReqSeatIDArray = addedEmp.map(item => {
+            return {
+                EmpName: item.EmpName,
+                EmpType: item.EmpType,
+                reqGUID: item.ReqGUID,
+                reqEmail: item.reqEmail,
+                ReqSeatID: item.SeatID
+            }
+        })
+        let data = {
+            reqDate: seatBookingData.reqDate,
+            reqTimeIn: seatBookingData.reqTimeIn,
+            reqTimeOut: seatBookingData.reqTimeOut,
+            adminGUID: guid,
+            ReqSeatIDArray: ReqSeatIDArray
+        }
+        return data;
+    }
+
+    const submitReadyHandler = () => {
+        let data = dataHandler();
+        return Object.values(data).every(v => {
+            if(v){
+                return (v.length) ? true : false
+            }
+            return false;
+        });
+    }
+
+    const submitHandler = () => {
+        setSubmitStatus(true)
+        let data = dataHandler();
+        props._saveMultipleBooking(data)
+        .then(res => {
+            setSubmitStatus(false)
+            if (res.data.passed === false) {
+                setErrors(res.data.errors);
+            } else {
+                setErrors({});
+                return navigate(`/admin/seat_booking/overview/${seatBookingData.reqDate}`)
+            }
+        })
+    }
 
     // Start useEffect
 
@@ -107,11 +156,16 @@ const Form = (props) => {
 
                 </div>
 
-                <AvailableSeats />
+                <AvailableSeats newAddedEmp={(item) => setAddedEmp(item)} errors={errors} />
 
                 <div className='row submitBtn mt-5'>
                     <div className='col text-end'>
-                        <button type='button' className='btn btn-inline'>
+                        <button type='button' className='btn btn-inline'
+                        onClick={submitHandler}
+                        disabled={!submitReadyHandler() || submitStatus}>
+                            {
+                                (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
+                            }
                             Submit request
                         </button>
                     </div>
@@ -142,6 +196,9 @@ const mapDispatchToProps = (dispatch) => {
             type: "SEAT_BOOKING_DATA",
             payload: data
         }),
+        _saveMultipleBooking: (data) => dispatch(
+            _saveMultipleBooking(data)
+        ),
     }
 }
 

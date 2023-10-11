@@ -9,7 +9,7 @@ import Bldg from "./../../../../Utilities/Images/Overview/Bldg.svg";
 import TimeDetails from "./../../../Shared/TimeDetails";
 import CancelBooking from "./Modals/CancelBooking";
 import MarkPresent from "./Modals/MarkPresent";
-import { bookingAutoCancellation, bookingCancellation, bookingOverviewList, leavingOffice, userInformation } from '../../../../Store/Actions/User/OverviewActions';
+import { _bookingAutoCancellation, _bookingCancellation, _bookingOverviewList, _leavingOffice, _userInformation } from '../../../../Store/Actions/User/OverviewActions';
 import moment from "moment";
 import Countdown, { zeroPad } from "react-countdown";
 import { useParams } from "react-router-dom";
@@ -163,7 +163,7 @@ const Details = (props) => {
     // }
 
     const autoCancel = (item) => {
-        props.bookingAutoCancellation({
+        props._bookingAutoCancellation({
             bookingType: item.BookingType,
             transID: item.TransID,
             reasonForCancel: 'Auto Cancel'
@@ -174,7 +174,7 @@ const Details = (props) => {
     }
 
     const leavingOfficeHandler = (item) => {
-        props.leavingOffice({
+        props._leavingOffice({
             bookingType: item.BookingType,
             transID: item.TransID
         })
@@ -504,7 +504,7 @@ const Details = (props) => {
         }else{ // individual overview
             url = `Booking/History/Overview?reqGUID=${auth.GUID}&bookingType=${bookingType}&transID=${transID}`;
         }
-        props.bookingOverviewList({
+        props._bookingOverviewList({
             url: url
         })
         .then(res => {
@@ -532,7 +532,7 @@ const Details = (props) => {
 
 
     useEffect(() => {
-        props.userInformation()
+        props._userInformation()
         .then(res => {
             setUserInfo(res.data[0])
         })
@@ -593,11 +593,11 @@ const mapDispatchToProps = (dispatch) => {
             type: "CANCEL_BOOKING",
             payload: data
         }),
-        bookingOverviewList: (data) => dispatch(
-            bookingOverviewList(data)
+        _bookingOverviewList: (data) => dispatch(
+            _bookingOverviewList(data)
         ),
-        userInformation: (data) => dispatch(
-            userInformation(data)
+        _userInformation: (data) => dispatch(
+            _userInformation(data)
         ),
         CANCEL_DATA: (data) => dispatch({
             type: "CANCEL_DATA",
@@ -607,11 +607,11 @@ const mapDispatchToProps = (dispatch) => {
             type: "MARK_PRESENT_DATA",
             payload: data
         }),
-        bookingCancellation: (data) => dispatch(
-            bookingCancellation(data)
+        _bookingCancellation: (data) => dispatch(
+            _bookingCancellation(data)
         ),
-        bookingAutoCancellation: (data) => dispatch(
-            bookingAutoCancellation(data)
+        _bookingAutoCancellation: (data) => dispatch(
+            _bookingAutoCancellation(data)
         ),
         TIME_DETAILS: (data) => dispatch({
             type: "TIME_DETAILS",
@@ -621,8 +621,8 @@ const mapDispatchToProps = (dispatch) => {
             type: "MILESTONE_LIST",
             payload: data
         }),
-        leavingOffice: (data) => dispatch(
-            leavingOffice(data)
+        _leavingOffice: (data) => dispatch(
+            _leavingOffice(data)
         ),
     }
 }

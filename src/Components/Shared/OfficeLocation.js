@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import OutlineBldg from "./../../Utilities/Images/Homepage/OutlineBldg.png";
 import Colors from "./../../Utilities/Styles/Colors";
 import { connect } from 'react-redux';
-import { getOffices } from "./../../Store/Actions/User/SeatActions";
+import { _getOffices } from "./../../Store/Actions/User/SeatActions";
 
 
 
@@ -35,7 +35,7 @@ const OfficeLocation = (props) => {
     }
 
     useEffect(() => {
-      props.getOffices();
+      props._getOffices();
     }, [])
 
     useEffect(() => {
@@ -103,8 +103,8 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        getOffices: (data) => dispatch(
-            getOffices(data)
+        _getOffices: (data) => dispatch(
+            _getOffices(data)
         ),
         ACTIVE_OFFICE: (data) => dispatch({
             type: "ACTIVE_OFFICE",

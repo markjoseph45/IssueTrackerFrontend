@@ -5,7 +5,7 @@ import Milestone from "./../../Shared/Milestone";
 import AvailableSeats from "./AvailableSeats";
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import { connect } from 'react-redux';
-import { _checkBooking, getSeatCode, getSeatCodePagination, getSeatlocations, saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
+import { _checkBooking, _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
 import Sel from 'react-select'
 import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
@@ -62,7 +62,7 @@ const Form = (props) => {
 
 
     const saveHandler = () => {
-        props.saveSeatBooking(seatData)
+        props._saveSeatBooking(seatData)
         .then(res => {
             setSubmitStatus(false)
             if(res.data.passed === false){
@@ -235,14 +235,14 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        getSeatlocations: (data) => dispatch(
-            getSeatlocations(data)
+        _getSeatlocations: (data) => dispatch(
+            _getSeatlocations(data)
         ),
-        getSeatCode: (data) => dispatch(
-            getSeatCode(data)
+        _getSeatCode: (data) => dispatch(
+            _getSeatCode(data)
         ),
-        getSeatCodePagination: (data) => dispatch(
-            getSeatCodePagination(data)
+        _getSeatCodePagination: (data) => dispatch(
+            _getSeatCodePagination(data)
         ),
         _checkBooking: (data) => dispatch(
             _checkBooking(data)
@@ -251,8 +251,8 @@ const mapDispatchToProps = (dispatch) => {
             type: "SEAT_DATA",
             payload: data
         }),
-        saveSeatBooking: (data) => dispatch(
-            saveSeatBooking(data)
+        _saveSeatBooking: (data) => dispatch(
+            _saveSeatBooking(data)
         ),
         SEAT_PAGINATION: (data) => dispatch({
             type: "SEAT_PAGINATION",
