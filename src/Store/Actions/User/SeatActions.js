@@ -8,7 +8,7 @@ export const _getOffices = (data) => {
         return axios({
             method: 'post',
             // url: `Seats/Avail`
-            url: `/getOffice`,
+            url: `/user/getOffice`,
             data: { ...data }
         })
             .then(res => {
