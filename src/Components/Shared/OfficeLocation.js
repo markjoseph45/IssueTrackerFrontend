@@ -35,7 +35,9 @@ const OfficeLocation = (props) => {
     }
 
     useEffect(() => {
-      props._getOffices();
+      props._getOffices({
+        booking_type: 1
+      });
     }, [])
 
     useEffect(() => {

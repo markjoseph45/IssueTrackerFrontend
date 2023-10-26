@@ -10,8 +10,7 @@ import Select from "./../../Shared/Select";
 import auth from "./../../../Utilities/Shared/Auth";
 import { _saveMultipleBooking } from '../../../Store/Actions/Admin/SeatBookingActions';
 import { useNavigate } from "react-router-dom";
-const guid = (auth) ? auth.GUID : '';
-const email = (auth) ? auth.CloudEmail : '';
+// const email = (auth) ? auth.CloudEmail : '';
 
 
 const mileStone = [
@@ -33,8 +32,8 @@ const mileStone = [
 ];
 
 const seatDataInit = {
-    reqEmail: email,
-    reqGUID: guid,
+    // reqEmail: email,
+    // reqGUID: guid,
     reqOffice: '',
     reqDate: '',
     reqTimeIn: '',
@@ -60,14 +59,15 @@ const Form = (props) => {
                 EmpType: item.EmpType,
                 reqGUID: item.ReqGUID,
                 reqEmail: item.reqEmail,
-                ReqSeatID: item.SeatID
+                ReqSeatID: item.SeatID,
+                ['Employee Code']: item['Employee Code']
             }
         })
         let data = {
             reqDate: seatBookingData.reqDate,
             reqTimeIn: seatBookingData.reqTimeIn,
             reqTimeOut: seatBookingData.reqTimeOut,
-            adminGUID: guid,
+            // adminGUID: guid,
             ReqSeatIDArray: ReqSeatIDArray
         }
         return data;
@@ -93,7 +93,7 @@ const Form = (props) => {
                 setErrors(res.data.errors);
             } else {
                 setErrors({});
-                return navigate(`/admin/seat_booking/overview/${seatBookingData.reqDate}`)
+                return navigate(`/admin/seat_booking/overview/${res.data.booking.id}`)
             }
         })
     }

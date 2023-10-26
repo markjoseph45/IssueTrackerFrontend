@@ -3,8 +3,9 @@ import { connect } from 'react-redux';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import auth from "./../../../Utilities/Shared/Auth";
+// import auth from "./../../../Utilities/Shared/Auth";
 let emp = localStorage.getItem('emp');
+let user = JSON.parse(localStorage.getItem('user'));
 
 const ReserveTo = (props) => {
 
@@ -101,7 +102,6 @@ const ReserveTo = (props) => {
         }
     }, [editItem])
 
-
     return (
         <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
             <div className="modal-dialog">
@@ -154,13 +154,13 @@ const ReserveTo = (props) => {
                             <div className="mb-3">
                                 <label className="form-label">Admin in charge</label>
                                 <input type="text" className="form-control" disabled
-                                    value={auth.StaffName} />
+                                    value={`${user.first_name} ${user.family_name}`} />
                             </div>
 
                             <div className="mb-3">
                                 <label className="form-label">Group</label>
                                 <input type="text" className="form-control" disabled
-                                value={auth.vcGroupDesc} />
+                                value={user.vcGroupDesc} />
                             </div>
 
                             <div className='btnWrapper mt-5'>

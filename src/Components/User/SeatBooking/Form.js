@@ -11,9 +11,6 @@ import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
 import Select from "./../../Shared/Select";
 import SelectStyles from "./../../../Utilities/Styles/SelectStyles";
-import auth from "./../../../Utilities/Shared/Auth";
-const guid = (auth) ? auth.GUID : 'rcontreras012';
-const email = (auth) ? auth.CloudEmail : '';
 
 const mileStone = [
     {
@@ -34,8 +31,6 @@ const mileStone = [
 ];
 
 const seatDataInit = {
-    reqEmail: email,
-    reqGUID: guid,
     reqOffice: '',
     reqDate: '',
     reqTimeIn: '',

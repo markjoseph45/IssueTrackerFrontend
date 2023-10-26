@@ -14,8 +14,9 @@ const Login = (props) => {
   const submitHandler = () => {
     props._login({ guid })
     .then( res => {
-      if(res.data.length){
-        localStorage.setItem('user', JSON.stringify(res.data[0]));
+      if(res.data.passed){
+        localStorage.setItem('user', JSON.stringify(res.data.result.user));
+        localStorage.setItem('token', JSON.stringify(res.data.result.token));
         // return navigate(`/user/seat_booking`)
         window.location.href = '/user/seat_booking';
       }else{
@@ -30,7 +31,7 @@ const Login = (props) => {
         <div className='col-4 mt-4'>
             <h3 className='mb-4'>Login</h3>
             <div className="form-group mb-3">
-              <input type="email" className="form-control" placeholder="Enter guid"
+              <input type="text" className="form-control" placeholder="Enter email"
               value={guid}
               onChange={(e) => setguid(e.target.value)} />
             </div>

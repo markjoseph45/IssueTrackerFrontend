@@ -101,7 +101,7 @@ const BookingHistory = (props) => {
 
     const pageHandler = (page) => {
         props._getBookingHistory({
-            searchDate: historyParams.searchDate ?? '2019-01-01',
+            searchDate: historyParams.searchDate,
             searchType: historyParams.searchType.value,
             page: page
         })

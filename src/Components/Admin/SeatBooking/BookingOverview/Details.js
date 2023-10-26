@@ -8,12 +8,28 @@ import Bldg from "./../../../../Utilities/Images/Overview/Bldg.svg";
 import { _bookingOverview } from '../../../../Store/Actions/Admin/SeatBookingActions';
 import moment from "moment";
 import { useParams } from "react-router-dom";
-import auth from "./../../../../Utilities/Shared/Auth";
-const guid = (auth) ? auth.GUID : '';
+
+const mileStone = [
+    {
+        circle_display: 1,
+        text: 'Request form',
+        status: 'active',
+    },
+    {
+        circle_display: 2,
+        text: 'Booking confirmed',
+        status: 'active',
+    },
+    {
+        circle_display: 3,
+        text: 'Completed',
+        status: 'inactive',
+    }
+];
 
 const Details = (props) => {
 
-    const { reqDate } = useParams()
+    const { id } = useParams()
 
     const [overviewList, setOverviewList] = useState([])
 
@@ -201,16 +217,17 @@ const Details = (props) => {
     }
 
 
-    console.log()
     useEffect(() => {
       props._bookingOverview({
-        adminGUID: guid,
-        reqDate: reqDate
+        id: id
       })
       .then(res => {
-          console.log({ res })
           setOverviewList(res.data)
       })
+    }, [])
+
+    useEffect(() => {
+        props.MILESTONE_LIST(mileStone)
     }, [])
     
 
@@ -240,17 +257,13 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        // MARK_PRESENT: (data) => dispatch({
-        //     type: "MARK_PRESENT",
-        //     payload: data
-        // }),
-        // CANCEL_BOOKING: (data) => dispatch({
-        //     type: "CANCEL_BOOKING",
-        //     payload: data
-        // }),
         _bookingOverview: (data) => dispatch(
             _bookingOverview(data)
         ),
+        MILESTONE_LIST: (data) => dispatch({
+            type: "MILESTONE_LIST",
+            payload: data
+        }),
     }
 }
 

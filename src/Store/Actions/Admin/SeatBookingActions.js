@@ -1,14 +1,15 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
-import auth from "./../../../Utilities/Shared/Auth";
-const guid = (auth) ? auth.GUID : 'rcontreras012';
+// import auth from "./../../../Utilities/Shared/Auth";
 
 
-
+// getAllSeats
 export const _getSeatCodes = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `Admin/Seat/CodeChecking?reqGUID=${guid}&reqDate=${data.reqDate}&reqTimeIn=${data.reqTimeIn}&reqTimeOut=${data.reqTimeOut}&seatLocation=${data.seatLocation}&page=${data.page}`
+            method: 'post',
+            // url: `Admin/Seat/CodeChecking?reqGUID=${guid}&reqDate=${data.reqDate}&reqTimeIn=${data.reqTimeIn}&reqTimeOut=${data.reqTimeOut}&seatLocation=${data.seatLocation}&page=${data.page}`
+            url: `/admin/booking/getAllSeats`,
+            data: { ...data }
         })
             .then(res => {
                 return res;
@@ -19,12 +20,13 @@ export const _getSeatCodes = (data) => {
     }
 }
 
-
+// getAllEmployees
 export const _getAllEmployees = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `/Admin/User/InfoChecking`
+            method: 'post',
+            // url: `/Admin/User/InfoChecking`
+            url: `/admin/booking/getAllEmployees`
         })
             .then(res => {
                 // comment start
@@ -44,11 +46,13 @@ export const _getAllEmployees = (data) => {
     }
 }
 
+// admin/saveBooking
 export const _saveMultipleBooking = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
-            url: `/Admin/MultipleBooking/Save`,
+            // url: `/Admin/MultipleBooking/Save`,
+            url: `/admin/booking/saveBooking`,
             data: data
         })
             .then(res => {
@@ -60,11 +64,14 @@ export const _saveMultipleBooking = (data) => {
     }
 }
 
+// admin/bookingOverview
 export const _bookingOverview = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `/Admin/Overview/NewBook?adminGUID=${data.adminGUID}&reqDate=${data.reqDate}`,
+            method: 'post',
+            // url: `/Admin/Overview/NewBook?adminGUID=${data.adminGUID}&reqDate=${data.reqDate}`,
+            url: `/admin/booking/bookingOverview`,
+            data: { ...data }
         })
             .then(res => {
                 res.data.forEach((item, i) => {

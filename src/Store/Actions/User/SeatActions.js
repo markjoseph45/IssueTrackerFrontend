@@ -1,12 +1,15 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
-import auth from "./../../../Utilities/Shared/Auth";
-const guid = (auth) ? auth.GUID : 'rcontreras012';
+// import auth from "./../../../Utilities/Shared/Auth";
+// const guid = (auth) ? auth.GUID : 'rcontreras012';
 
+// user/getOffice
 export const _getOffices = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `Seats/Avail`
+            method: 'post',
+            // url: `Seats/Avail`
+            url: `/getOffice`,
+            data: { ...data }
         })
             .then(res => {
                 return dispatch({
@@ -20,11 +23,16 @@ export const _getOffices = (data) => {
     }
 }
 
+// getSeatLocation
 export const _getSeatlocations = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `SeatsLocationFilter?officeLocation=${data}`,
+            method: 'post',
+            // url: `SeatsLocationFilter?officeLocation=${data}`,
+            url: `/user/seats/getSeatLocation`,
+            data: {
+                officeLocation: data
+            }
         })
             .then(res => {
                 return dispatch({
@@ -39,6 +47,7 @@ export const _getSeatlocations = (data) => {
 }
 
 
+// Not in use
 export const _getSeatlocationsPagination = (data) => {
     return (dispatch, getState) => {
         return axios({
@@ -61,11 +70,14 @@ export const _getSeatlocationsPagination = (data) => {
 }
 
 
+// getSeats
 export const _getSeatCode = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `Seats/Avail/LocationList?seatlocation=${data}`,
+            method: 'post',
+            // url: `Seats/Avail/LocationList?seatlocation=${data}`,
+            url: `/user/seats/getSeats`,
+            data: { seatlocation: data }
         })
             .then(res => {
                 return dispatch({
@@ -80,11 +92,14 @@ export const _getSeatCode = (data) => {
 }
 
 
+// paginatedSeats
 export const _getSeatCodePagination = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `Seats/Avail/Location?page=${data.page}&seatlocation=${data.seatlocation}`,
+            method: 'post',
+            // url: `Seats/Avail/Location?page=${data.page}&seatlocation=${data.seatlocation}`,
+            url: `/user/seats/paginatedSeats`,
+            data: { ...data }
         })
             .then(res => {
                 return dispatch({
@@ -99,11 +114,13 @@ export const _getSeatCodePagination = (data) => {
 }
 
 
+// saveBooking
 export const _saveSeatBooking = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
-            url: `Seats/Save/SeatBooking`,
+            // url: `Seats/Save/SeatBooking`,
+            url: `/user/seats/saveBooking`,
             data: {
                 ...data
             }
@@ -118,11 +135,13 @@ export const _saveSeatBooking = (data) => {
 }
 
 
+// user/floatingNotif
 export const _getFloatingNotif = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `Booking/Overview/Alert?reqGUID=${guid}`
+            method: 'post',
+            // url: `Booking/Overview/Alert?reqGUID=${guid}`
+            url: `/user/floatingNotif`
         })
             .then(res => {
                 return res;
@@ -134,11 +153,16 @@ export const _getFloatingNotif = (data) => {
 }
 
 
+// user/bookingHistory
 export const _getBookingHistory = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `Booking/History/All?reqGUID=${guid}&searchDate=${data.searchDate}&searchType=${data.searchType}&page=${data.page}`
+            method: 'post',
+            // url: `Booking/History/All?reqGUID=${guid}&searchDate=${data.searchDate}&searchType=${data.searchType}&page=${data.page}`
+            url: `user/bookingHistory`,
+            data: {
+                ...data
+            }
         })
             .then(res => {
                 return dispatch({
@@ -152,12 +176,14 @@ export const _getBookingHistory = (data) => {
     }
 }
 
-
+// manuaLogin
 export const _login = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `/Booking/Users/Info?reqGUID=${data.guid}`
+            method: 'post',
+            // url: `/Booking/Users/Info?reqGUID=${data.guid}`
+            url: `/manuaLogin`,
+            data: { email: data.guid }
         })
             .then(res => {
                 return res;
@@ -169,11 +195,14 @@ export const _login = (data) => {
 }
 
 
+// duplicateBooking
 export const _checkBooking = (data) => {
     return (dispatch, getState) => {
         return axios({
-            method: 'get',
-            url: `/Seats/Avail/CheckBooking?reqGUID=${guid}&reqDate=${data.reqDate}&reqTimeIn=${data.reqTimeIn}&reqTimeOut=${data.reqTimeOut}`
+            method: 'post',
+            // url: `/Seats/Avail/CheckBooking?reqGUID=${guid}&reqDate=${data.reqDate}&reqTimeIn=${data.reqTimeIn}&reqTimeOut=${data.reqTimeOut}`
+            url: `/user/seats/duplicateBooking`,
+            data: { ...data }
         })
             .then(res => {
                 return res;
