@@ -15,7 +15,7 @@ const Navigation = (props) => {
 
     return (
             <NavWrapper className="navbar navbar-expand-lg navbar-light bg-light">
-                <div className="container">
+                <div className="container containerNav">
 
                     <div className="navbar-brand">
                         <img src={PwCLogo} alt="" className="d-inline-block align-text-top me-2"/>
@@ -60,11 +60,11 @@ const Navigation = (props) => {
                                                 Sign out
                                             </button>
                                         </div>
-                                        <div className='termsNConditions'>
+                                        {/* <div className='termsNConditions'>
                                             <span>Privacy policy</span>
                                             <span className='dot ms-2 me-2'></span>
                                             <span>Terms and conditions</span>
-                                        </div>
+                                        </div> */}
                                     </div>
                                 </ul>
                             </li>
@@ -112,6 +112,9 @@ const NavWrapper = Styled.nav`
             }
         }
     }
+    .containerNav {
+        max-width: 95%;
+    }
     .profileWrapper{
         #profileMenu{
             &:hover{
@@ -155,8 +158,6 @@ const NavWrapper = Styled.nav`
         }
         .signOutWrapper{
             text-align: center;
-            border-top: 1px solid ${Colors.gray};
-            border-bottom: 1px solid ${Colors.gray};
             padding: 10px;
             button{
                 background: ${Colors.white};

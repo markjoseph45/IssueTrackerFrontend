@@ -159,6 +159,7 @@ const MainWrapper = Styled.div`
         min-width: 16rem;
         border: 1px solid ${Colors.gray};
         background: ${Colors.white};
+        border-radius: 4px;
         &:hover{
             cursor: pointer;
         }

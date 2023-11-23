@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 const BreadcrumbLinks = () => {
   return (
     <MainWrapper className='container-fluid'>
-        <div className='container'>
+        <div className='container containerBreadcrumb'>
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb">
                     <li className="breadcrumb-item">
@@ -35,6 +35,11 @@ const MainWrapper = Styled.div`
             color: ${Colors.grenadier};
         }
     }
+    .containerBreadcrumb {
+        max-width: 95%;
+        padding-left: 0;
+    }
+
 `
 
 export default BreadcrumbLinks

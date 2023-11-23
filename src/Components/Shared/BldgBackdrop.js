@@ -34,11 +34,11 @@ const MainWrapper = Styled.div`
         padding-top: 10rem;
         padding-bottom: 5rem;
         .makeReservation{
-            font-family: Times;
+            font-family: Georgia, Regular, Times;
             font-size: 30px;
             border-radius: 5px;
             background: ${Colors.white};
-            padding: 1rem;
+            padding: 18px 30px;
         }
     }
     .menuBtnWrapper{

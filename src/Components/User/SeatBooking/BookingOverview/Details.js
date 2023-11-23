@@ -226,7 +226,7 @@ const Details = (props) => {
                     <div className='col-md-8 m-auto'>
                         <div className="box">
                             <div className="boxBorder">
-                                <div className='row RowDownload'>
+                                <div className='row RowDownload RowDownload--p0'>
                                     <div className='row m-0 mb-5'>
 
                                         {
@@ -251,7 +251,7 @@ const Details = (props) => {
                                         }
 
                                         <div className='col-sm-12 col-md-5'>
-                                            <h5>
+                                            <h5 className='seatReservation__header'>
                                                 {bookingTypeHandler(item.BookingType)}
                                                 {
                                                     item.ReqCancelDate ?
@@ -308,17 +308,17 @@ const Details = (props) => {
                                             </div>
                                             <div className='BookingNumberWrapper'>
                                                 <p className='text-secondary'>Reservation booking number</p>
-                                                <strong>{item.BookingRefNo}</strong>
+                                                <strong className='detailValue'>{item.BookingRefNo}</strong>
                                             </div>
                                         </div>
                                         <div className='col'>
                                             <div>
                                                 <span className='me-2 text-secondary'>Office location:</span>
-                                                <strong>{item.OfficeName}</strong>
+                                                <strong className='detailValue'>{item.OfficeName}</strong>
                                             </div>
                                             <div>
                                                 <span className='me-2 text-secondary'>Seat location:</span>
-                                                <strong>{item.Loc}</strong>
+                                                <strong className='detailValue'>{item.Loc}</strong>
                                             </div>
                                         </div>
                                     </div>
@@ -336,7 +336,7 @@ const Details = (props) => {
                                                 </div>
                                                 <div className='TimeWrapper'>
                                                     <div className='StartTime'>
-                                                        <small>Start time</small>
+                                                        <div>Start time</div>
                                                         <div className='FullTimeWrapper'>
                                                             <strong className='me-1 TimeText'>
                                                                 {moment(`${item.Reqdate} ${item.ReqTimeIn}`).format('hh:mm')}
@@ -350,7 +350,7 @@ const Details = (props) => {
                                                         <hr />
                                                     </div>
                                                     <div className='EndTime'>
-                                                        <small>End time</small>
+                                                        <div>End time</div>
                                                         <div className='FullTimeWrapper'>
                                                             <strong className='me-1 TimeText'>
                                                                 {moment(`${item.Reqdate} ${item.ReqTimeOUt}`).format('hh:mm')}
@@ -366,7 +366,7 @@ const Details = (props) => {
                                         <div className='col'>
                                             <div>
                                                 <span className='me-2 text-secondary d-block'>Seat number:</span>
-                                                <strong>{item.BookingID}</strong>
+                                                <strong className='detailValue'>{item.BookingID}</strong>
                                             </div>
                                         </div>
                                     </div>
@@ -433,12 +433,12 @@ const Details = (props) => {
                             <div className="boxBorder">
                                 <div className='row RowDownload'>
                                     <div className='col-sm-12 col-md-4'>
-                                        <h5>Reservation details</h5>
+                                        <h5 className='reservationDetails__header'>Reservation details</h5>
                                     </div>
                                     <div className='col-sm-12 col-md text-end DownloadBtnWrapper'>
 
                                         <button className='btn me-2'>
-                                            <img src={Download} alt="" />
+                                            <img src={Download} alt="" className='downloadIcon'/>
                                             <span className='ms-2'>Download</span>
                                         </button>
 
@@ -458,7 +458,7 @@ const Details = (props) => {
                                 <div className='row RowDownload'>
                                     <div className='row mb-4'>
                                         <div className='col-12'>
-                                            <h5>Employee details</h5>
+                                            <h5 className='employeeDetails__header'>Employee details</h5>
                                         </div>
                                     </div>
                                     <div className='row'>
@@ -566,7 +566,7 @@ const Details = (props) => {
                     showLocation={() => showLocationHandler()}/>
 
                 <div className='row mb-5 mt-5'>
-                    <h3>Booking details</h3>
+                    <h3 className='bookingDetails'>Booking details</h3>
                     <p>
                         Below are the details of your reservation, note that during the reserved date you are required to mark yourself present up until an allowable period of time after your reserved start time, <br /> 
                         if unable to comply the reservation will be cancelled.
@@ -636,6 +636,11 @@ const mapDispatchToProps = (dispatch) => {
 export default connect(mapStateToProps, mapDispatchToProps)(Details)
 
 const MainWrapper = Styled.div`
+    .bookingDetails {
+        font-family: Arial, Regular;
+        font-size: 26px;
+        font-weight: 700;
+    }
     .box {
         position: relative;
         overflow: hidden;
@@ -684,6 +689,13 @@ const MainWrapper = Styled.div`
                 color: ${Colors.white};
             }
         }
+
+        &--p0 {
+            padding: 0;
+        }
+    }
+    .downloadIcon {
+        padding-bottom: 4px;
     }
     .detailsMainWrapper{
         .cancelledBooking{
@@ -725,6 +737,13 @@ const MainWrapper = Styled.div`
             }
         }
     }
+    .seatReservation__header,
+    .reservationDetails__header,
+    .employeeDetails__header {
+        font-size: 24px;
+        font-family: Arial, Regular;
+        font-weight: 700;
+    }
     .ReservationDetails{
         @media only screen and (min-width: 600px) {
             .box {
@@ -761,10 +780,6 @@ const MainWrapper = Styled.div`
                 height: 350px;
             }
         }
-        .detailValue{
-            font-weight: 700;
-            color: ${Colors.dune};
-        }
         .boxBorder{
             border-top: none;
             border-bottom: none;
@@ -773,6 +788,10 @@ const MainWrapper = Styled.div`
             background-size: 7px 2px;
             background-repeat: repeat-x;
         }
+    }
+    .detailValue{
+        font-weight: 700;
+        color: ${Colors.dune};
     }
     .SeatReservation{
         @media only screen and (min-width: 600px) {
