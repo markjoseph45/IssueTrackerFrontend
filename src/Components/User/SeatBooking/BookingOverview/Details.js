@@ -508,7 +508,7 @@ const Details = (props) => {
         }else{ // individual overview
             // url = `Booking/History/Overview?reqGUID=${auth.GUID}&bookingType=${bookingType}&transID=${transID}`;
             params = {
-                url: `/user/bookingOverview`,
+                url: `/user/historyOverview`,
                 data: { bookingType, transID }
             }
         }
@@ -533,8 +533,9 @@ const Details = (props) => {
     // Start useEffect
 
     useEffect(() => {
+        props.HISTORY_MODAL(false);
         getOverViewList()
-    }, [])
+    }, [transID])
 
 
     useEffect(() => {
@@ -630,6 +631,10 @@ const mapDispatchToProps = (dispatch) => {
         _leavingOffice: (data) => dispatch(
             _leavingOffice(data)
         ),
+        HISTORY_MODAL: (data) => dispatch({
+            type: "HISTORY_MODAL",
+            payload: data
+        }),
     }
 }
 
