@@ -77,20 +77,23 @@ const Select = (props) => {
         }
     }, [activeOffice])
     // end useEffect
-    
-  return (
-    <React.Fragment>
-      <Sel options={seatLocationOptions}
-          placeholder='Select seat location'
-          styles={SelectStyles}
-          isSearchable={false}
-          onChange={seatLocationHandler}
-          value={reqSeatLocation}
-          isDisabled={!seats.reqDate || !seats.reqTimeIn || !seats.reqTimeOut} 
-          />
-        <small className='text-danger'>{('reqSeatLocation' in errors) ? errors.reqSeatLocation[0] : null}</small>
-    </React.Fragment>
-  )
+    console.log(seats)
+    console.log(seats.reqDate)
+    console.log(seats.reqTimeIn)
+    console.log(seats.reqTimeOut)
+return (
+<React.Fragment>
+    <Sel options={seatLocationOptions}
+        placeholder='Select seat location'
+        styles={SelectStyles}
+        isSearchable={false}
+        onChange={seatLocationHandler}
+        value={reqSeatLocation}
+        isDisabled={!seats.reqDate || !seats.reqTimeIn || !seats.reqTimeOut} 
+        />
+    <small className='text-danger'>{('reqSeatLocation' in errors) ? errors.reqSeatLocation[0] : null}</small>
+</React.Fragment>
+)
 }
 
 const mapStateToProps = (state, ownProps) => {

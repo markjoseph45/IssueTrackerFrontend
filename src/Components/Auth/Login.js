@@ -19,11 +19,13 @@ const Login = (props) => {
         localStorage.setItem('token', JSON.stringify(res.data.result.token));
         // return navigate(`/user/seat_booking`)
         window.location.href = '/user/seat_booking';
+
       }else{
         alert('Credentials not found')
       }
     })
   }
+
 
   return (
     <MainWrapper className='container'>

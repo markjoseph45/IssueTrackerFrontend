@@ -143,7 +143,6 @@ const Form = (props) => {
 
                 <div className='row formContent mt-4'>
                     <div className='col-sm-12 col-md-9'>
-                        
                         {
                             (duplicate) ?
                             <div className='alert alert-danger'>
@@ -167,7 +166,7 @@ const Form = (props) => {
                                     Seat location
                                     <span className='asterisk'>*</span>
                                 </label>
-                                  <Select seats={seatData} type={'user'} errors={errors} />
+                                <Select seats={seatData} type={'user'} errors={errors} />
                             </div>
 
                             <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
@@ -176,15 +175,15 @@ const Form = (props) => {
                                     <span className='asterisk'>*</span>
                                 </label>
 
-                                  <Sel options={seatCodeOptions}
-                                      placeholder='Select seat number'
-                                      styles={SelectStyles}
-                                      isSearchable={false}
-                                      onChange={handleSelectChange}
-                                      value={seatID}
-                                      isDisabled={!seatData.reqSeatLocation || !seatCodeOptions.length} />
+                                <Sel options={seatCodeOptions}
+                                    placeholder='Select seat number'
+                                    styles={SelectStyles}
+                                    isSearchable={false}
+                                    onChange={handleSelectChange}
+                                    value={seatID}
+                                    isDisabled={!seatData.reqSeatLocation || !seatCodeOptions.length} />
 
-                                  <small className='text-danger'>{('seatID' in errors) ? errors.seatID[0] : null}</small>
+                                <small className='text-danger'>{('seatID' in errors) ? errors.seatID[0] : null}</small>
 
                             </div>
 

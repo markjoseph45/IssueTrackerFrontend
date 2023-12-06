@@ -4,7 +4,7 @@ import Styled from "styled-components";
 import Colors from "./../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { connect } from 'react-redux';
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Navigation = (props) => {
 
@@ -12,6 +12,34 @@ const Navigation = (props) => {
         e.preventDefault();
         props.HISTORY_MODAL(true);
     }
+
+    const submitSignout = () => {
+        // for (let i = 0; i < localStorage.length; i++) {
+        //     console.log(localStorage.getItem(localStorage.key(i)))
+        //     console.log(localStorage.key(i) + "=[" + localStorage.getItem(localStorage.key(i)) + "]")
+        // }
+        // console.log(localStorage.ge)
+        
+
+        // Clean localstorage
+        window.localStorage.clear()
+        window.location.href = '/';
+    }
+
+    // need to clean this, start
+    let getUser = JSON.parse(localStorage.getItem('user'));
+    let getUserFullname = `${getUser.first_name} ${getUser.family_name}`;
+    let getUserIcon = `${getUser.first_name.charAt(0) + getUser.family_name.charAt(0)}`
+    // need to clean this, end
+
+    
+    // Get pathname
+    const location = useLocation()
+    // Bold HOME if active
+    const isActive = (pathname) => {
+        return location.pathname === pathname ? 'nav-link active' : 'nav-link'
+    }
+
 
     return (
             <NavWrapper className="navbar navbar-expand-lg navbar-light bg-light">
@@ -30,7 +58,7 @@ const Navigation = (props) => {
 
                         <ul className="navbar-nav ms-auto mb-2 mb-lg-0 d-sm-block d-md-flex align-items-md-center">
                             <li className="nav-item">
-                                <Link className="nav-link active" aria-current="page" to="/">Home</Link>
+                                <Link className={isActive('/user/seat_booking')} aria-current="page" to="/user/seat_booking">Home</Link>
                             </li>
                             <li className="nav-item">
                                 <a className="nav-link" aria-current="page" href="history"
@@ -40,7 +68,7 @@ const Navigation = (props) => {
                             <li className="nav-item dropdown profileWrapper">
                                 <div className="nav-link" id="profileMenu" data-bs-toggle="dropdown">
                                     <button className='btn profileMenu me-2'>
-                                        MD
+                                    {getUserIcon}
                                     </button>
                                     <FontAwesomeIcon icon="angle-down" />
                                 </div>
@@ -49,13 +77,13 @@ const Navigation = (props) => {
                                         <div className='profileDivWrapper'>
                                             <div className='nameWrapper'>
                                                 <div className='circleIntial mb-3'>
-                                                    <p className='textInitial'>MD</p>
+                                                    <p className='textInitial'>{getUserIcon}</p>
                                                 </div>
-                                                <p className='textName'>Mark Joseph Dagami</p>
+                                                <p className='textName'>{getUserFullname}</p>
                                             </div>
                                         </div>
                                         <div className='signOutWrapper'>
-                                            <button className='btn'>
+                                            <button className='btn' type='submit' onClick={submitSignout}>
                                                 <FontAwesomeIcon icon="right-from-bracket" className='me-2'/>
                                                 Sign out
                                             </button>

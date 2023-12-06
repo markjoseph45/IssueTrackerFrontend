@@ -218,12 +218,12 @@ const Details = (props) => {
 
 
     useEffect(() => {
-      props._bookingOverview({
+    props._bookingOverview({
         id: id
-      })
-      .then(res => {
-          setOverviewList(res.data)
-      })
+    })
+    .then(res => {
+        setOverviewList(res.data)
+    })
     }, [])
 
     useEffect(() => {

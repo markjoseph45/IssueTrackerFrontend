@@ -227,7 +227,7 @@ const Details = (props) => {
                         <div className="box">
                             <div className="boxBorder">
                                 <div className='row RowDownload RowDownload--p0'>
-                                    <div className='row m-0 mb-5'>
+                                    <div className='row m-0 mb-5 p-0'>
 
                                         {
                                             ((timeDisplayChecker(item, 1) && item.isPresent === '0') && !item.ReqCancelDate) ?
@@ -695,9 +695,9 @@ const MainWrapper = Styled.div`
             }
         }
 
-        &--p0 {
-            padding: 0;
-        }
+        // &--p0 {
+        //     padding: 0;
+        // }
     }
     .downloadIcon {
         padding-bottom: 4px;
@@ -741,6 +741,9 @@ const MainWrapper = Styled.div`
                 justify-content: center;
             }
         }
+    }
+    .p-0 {
+        padding: 0;
     }
     .seatReservation__header,
     .reservationDetails__header,

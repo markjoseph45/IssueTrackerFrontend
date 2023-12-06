@@ -18,6 +18,7 @@ const Time = (props) => {
 
     const [timeOptions, setTimeOptions] = useState([]);
 
+    
     // Start react-select styles
     const globalTimeStyles = {
         background: Colors.white,
@@ -137,15 +138,15 @@ const Time = (props) => {
         setTimeOptions(hourArray)
     }, [])
 
-  return (
-      <Select options={optionsHandler()}
-          placeholder='00'
-          styles={styleHandler()}
-          isSearchable={false}
-          onChange={changeHandler}
-          defaultValue={time.hh}
-          isDisabled={isDisabled} />
-  )
+return (
+    <Select options={optionsHandler()}
+        placeholder={options === "meridian" ? 'AM' : '00'}
+        styles={styleHandler()}
+        isSearchable={false}
+        onChange={changeHandler}
+        defaultValue={options !== "meridian" ? time.hh : ""}
+        isDisabled={isDisabled} />
+)
 }
 
 export default Time
