@@ -42,7 +42,7 @@ const seatDataInit = {
 const Form = (props) => {
 
     const { seatData, seatCodeList } = props;
-
+    
     const navigate = useNavigate();
 
     const [errors, setErrors] = useState({});
@@ -93,11 +93,34 @@ const Form = (props) => {
 
     // Start useEffect
     useEffect(() => {
+    /*  Original code Start
         let codeArray = []
         seatCodeList.forEach(item => {
             codeArray.push({ label: item.SeatID, value: item.SeatID })
         });
         setSeatCodeOptions(codeArray)
+        Original code end
+   */
+        // console.log(seatCodeList)
+        // console.log(seatData.reqSeatLocation)
+        const reqSeatLocation = seatData.reqSeatLocation
+        // console.log(reqSeatLocation)
+        let filteredSeats = seatCodeList
+        .filter(item => (item.SeatLocation === reqSeatLocation))
+        .map(item => ({ label: item.SeatID, value:item.SeatID}))
+        // .sort((a,b) => 
+        //     {
+        //         if (a.value > b.value) {
+        //             return 1 ;
+        //         } else {
+        //             return -1;
+        //         }
+        //     }
+        // )
+
+        console.log(filteredSeats)
+        setSeatCodeOptions(filteredSeats)
+        
     }, [seatCodeList])
 
 

@@ -5,37 +5,36 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import Colors from "./../../Utilities/Styles/Colors";
 
 const OfficeLayout = () => {
-  return (
-      <ContainerFluid className='container-fluid bg-white'>
-          <div className='container'>
-              <div className='row' style={RowWrapper}>
-                  <div className='col-sm-12 col-md-6 col-lg-6 text-start'>
-                      <ImageWrapper className='imageWrapper'>
-                          <ImageDiv>
-                          </ImageDiv>
-                      </ImageWrapper>
-                  </div>
-                  <div className='col-sm-12 col-md-6 col-lg-6'>
-                      <div className='text-start'>
-                          <h3 style={MidBannerLabel}>Access to PricewaterhouseCoopers authorized staff only.</h3>
-                          <p>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum molestias veniam debitis voluptatibus eos nihil esse ipsum reiciendis ullam quidem nam iure expedita eligendi blanditiis dolorum assumenda, ipsa veritatis minus.
-                          </p>
-                          <p>
-                              Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum molestias veniam debitis voluptatibus eos nihil esse ipsum reiciendis ullam quidem nam iure expedita eligendi blanditiis dolorum assumenda, ipsa veritatis minus.
-                          </p>
-                      </div>
-                      <div className='mt-5'>
-                          <button className='btn btnOfficeLayout'>
-                              View office layout
-                              <FontAwesomeIcon icon='arrow-right' className='ms-3' />
-                          </button>
-                      </div>
-                  </div>
-              </div>
-          </div>
-      </ContainerFluid>
-  )
+    return (
+        <ContainerFluid className='container-fluid bg-white'>
+            <div className='container'>
+                <div className='row' style={RowWrapper}>
+                    <div className='col-sm-12 col-md-6 col-lg-6 text-start'>
+                        <ImageWrapper className='imageWrapper'>
+                            <ImageDiv>
+                            </ImageDiv>
+                        </ImageWrapper>
+                    </div>
+                    <div className='col-sm-12 col-md-6 col-lg-6'>
+                        <div className='text-start'>
+                            <h3 style={MidBannerLabel}>PwC authorized staff only</h3>
+                            <p>
+                                Information stored or processed in this system is the property of Isla Lipana & Co./PricewaterhouseCoopers. <br/>
+                                By accessing and using this system, you are consenting to system monitoring for law enforcement and other purposes<br/>
+                                Unauthorized use of this application may subject you to criminal prosecution and penalties.
+                            </p>
+                        </div>
+                        <div className='mt-5'>
+                            <button className='btn btnOfficeLayout'>
+                                View office layout
+                                <FontAwesomeIcon icon='arrow-right' className='ms-3' />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ContainerFluid>
+    )
 }
 
 

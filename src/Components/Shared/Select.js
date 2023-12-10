@@ -77,10 +77,10 @@ const Select = (props) => {
         }
     }, [activeOffice])
     // end useEffect
-    console.log(seats)
-    console.log(seats.reqDate)
-    console.log(seats.reqTimeIn)
-    console.log(seats.reqTimeOut)
+    // console.log(seats)
+    // console.log(seats.reqDate)
+    // console.log(seats.reqTimeIn)
+    // console.log(seats.reqTimeOut)
 return (
 <React.Fragment>
     <Sel options={seatLocationOptions}

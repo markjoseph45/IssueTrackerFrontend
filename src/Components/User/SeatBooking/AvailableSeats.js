@@ -22,6 +22,7 @@ const AvailableSeats = (props) => {
 
     console.log(seatData)
     console.log(activeOffice)
+    console.log(paginationData)
 
     const availableSeatsList = () => {
         if (Object.keys(paginationData).length){
@@ -36,13 +37,13 @@ const AvailableSeats = (props) => {
                         <td>{item.SeatDesc}</td>
                     </tr>
                 ));
-            }
+            }            
         }
     }
     // End Handlers
 
 
-  return (
+    return (
     <MainWrapper className='row mt-4'>
 
         {

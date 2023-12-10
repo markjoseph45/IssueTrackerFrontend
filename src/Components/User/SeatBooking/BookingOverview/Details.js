@@ -59,7 +59,7 @@ const Details = (props) => {
     const [showLocationStatus, setShowLocationStatus] = useState(true)
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
-
+    console.log(userInfo)
     const milestoneHandler = () => {
         let newMilestone;
         if (overviewList.length === 1){
@@ -542,6 +542,7 @@ const Details = (props) => {
         props._userInformation()
         .then(res => {
             setUserInfo(res.data)
+            
         })
     }, [])
 

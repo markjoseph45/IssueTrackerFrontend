@@ -4,7 +4,7 @@ import BldgBackdrop from "./../../Shared/BldgBackdrop";
 import Form from "./Form";
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import Colors from "./../../../Utilities/Styles/Colors";
-import OfficeLayout from "./../../Shared/OfficeLayout";
+// import OfficeLayout from "./../../Shared/OfficeLayout";
 import Footer from "./../../Boilerplate/Footer";
 import FloatingNotification from "./../../Shared/FloatingNotification";
 import BookingHistory from "./../../Shared/BookingHistory";
@@ -15,7 +15,7 @@ const Parent = () => {
             <Navigation/>
             <BldgBackdrop/>
             <Form/>
-            <OfficeLayout/>
+            {/* <OfficeLayout/> */}
             <Footer/>
             <FloatingNotification/>
             <BookingHistory/>

@@ -6,7 +6,8 @@ import Colors from "./../../Utilities/Styles/Colors";
 const Pagination = (props) => {
 
     const { paginationData } = props;
-
+    
+    console.log(paginationData)
     const [pagination, setPagination] = useState({
         lastPage: '',
         activePage: '',
