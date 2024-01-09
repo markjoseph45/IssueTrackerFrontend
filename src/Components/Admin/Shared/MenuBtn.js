@@ -35,12 +35,16 @@ const MenuBtn = () => {
                         <span className='d-none d-md-inline'>Admin utilities</span>
                     </button>
                     <ul className="dropdown-menu">
-                        <li><a className="dropdown-item" href="test.html">Admin seat booking</a></li>
-                        <li><a className="dropdown-item" href="test.html">Seat blocking</a></li>
-                        <li><a className="dropdown-item" href="test.html">Activation/Deactivation</a></li>
-                        <li><a className="dropdown-item" href="test.html">Seat monitoring</a></li>
-                        <li><a className="dropdown-item" href="test.html">Meeting room monitoring</a></li>
-                        <li><a className="dropdown-item" href="test.html">Parking monitoring</a></li>
+                        <li><a className="dropdown-item" href="/admin/seat_booking">Admin seat booking</a></li>
+                        <li><a className="dropdown-item" href="/admin/seat_blocking">Seat blocking</a></li>
+                        <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat monitoring</a></li>     
+                        <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting room monitoring</a></li>
+                        <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking monitoring</a></li>
+                        <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
+                        <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
+                        <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
+                        <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
+
                     </ul>
                 </div>
             </div>

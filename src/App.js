@@ -11,6 +11,13 @@ import UserParkingSlotParent from "./Components/User/ParkingSlot/Parent";
 import AdminSeatBookingParent from "./../src/Components/Admin/SeatBooking/Parent";
 import AdminSeatBookingOverviewParent from "./../src/Components/Admin/SeatBooking/BookingOverview/Parent";
 import AdminSeatBlockingParent from "./../src/Components/Admin/SeatBlocking/Parent";
+import AdminSeatMonitoringParent from "./../src/Components/Admin/SeatMonitoring/Parent";
+import AdminMeetingRoomMonitoringParent from "./../src/Components/Admin/MeetingRoomMonitoring/Parent";
+import AdminParkingMonitoringParent from "./../src/Components/Admin/ParkingMonitoring/Parent";
+import AdminSeatActivationParent from "./../src/Components/Admin/SeatActivation/Parent";
+import AdminMeetingRoomActivationParent from "./../src/Components/Admin/MeetingRoomActivation/Parent";
+import AdminParkingActivationParent from "./../src/Components/Admin/ParkingActivation/Parent";
+import AdminParkingReservationParent from "./../src/Components/Admin/ParkingReservation/Parent";
 
 // Auth
 import Login from "./Components/Auth/Login";
@@ -33,7 +40,13 @@ function App() {
         <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
         <Route path="/admin/seat_booking/overview/:id" element={<AdminSeatBookingOverviewParent />} />
         <Route path="/admin/seat_blocking" element={<AdminSeatBlockingParent />} />
-
+        <Route path="/admin/seat_monitoring" element={<AdminSeatMonitoringParent />} />
+        <Route path="/admin/meetingroom_monitoring" element={<AdminMeetingRoomMonitoringParent />} />
+        <Route path="/admin/parking_monitoring" element={<AdminParkingMonitoringParent />} />
+        <Route path="/admin/seat_activation" element={<AdminSeatActivationParent />} />
+        <Route path="/admin/meetingroom_activation" element={<AdminMeetingRoomActivationParent />} />
+        <Route path="/admin/parking_activation" element={<AdminParkingActivationParent />} />
+        <Route path="/admin/parking_reservation" element={<AdminParkingReservationParent />} />
 
       </Routes>
     </BrowserRouter>

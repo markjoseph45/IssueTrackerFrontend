@@ -217,12 +217,25 @@ const Details = (props) => {
             return (hours <= 6 && hours > -1) ? true : false;
         }
     }
+    // function print() {
+    //     let sectionPrint = document.querySelector('.thisDivPrint').innerHTML;
+    //     let printWindow = window.open('', '_blank')
+    //     printWindow.document.open()
+    //     printWindow.document.write('<html><head><title>Print</title></head><body>' +sectionPrint+'</body></html>')
+    //     printWindow.document.open()
+
+    //     printWindow.print()
+    // }
+
+
+
+
 
 
     const overviewListHandler = () => {
         if (overviewList.length){
             return overviewList.map((item, i) => (
-                <div className="row SeatReservation" key={i}>
+                <div className="row SeatReservation " key={i}>
                     <div className='col-md-8 m-auto'>
                         <div className="box">
                             <div className="boxBorder">
@@ -432,14 +445,21 @@ const Details = (props) => {
                         <div className="box">
                             <div className="boxBorder">
                                 <div className='row RowDownload'>
-                                    <div className='col-sm-12 col-md-4'>
-                                        <h5 className='reservationDetails__header'>Reservation details</h5>
+                                    <div className='col-sm-12 col-md-4' id='block1'>
+                                        <h5 className='reservationDetails__header '>Reservation details</h5>
                                     </div>
                                     <div className='col-sm-12 col-md text-end DownloadBtnWrapper'>
 
-                                        <button className='btn me-2'>
+                                        <button className='btn me-2' 
+                                        onClick={
+                                            console.log("Download")
+                                            // print() 
+                                        }>
+                                            
                                             <img src={Download} alt="" className='downloadIcon'/>
-                                            <span className='ms-2'>Download</span>
+                                            <span className='ms-2'>Download</span> 
+                                       
+                                           
                                         </button>
 
                                     </div>
@@ -457,7 +477,7 @@ const Details = (props) => {
                             <div className="boxBorder">
                                 <div className='row RowDownload'>
                                     <div className='row mb-4'>
-                                        <div className='col-12'>
+                                        <div className='col-12' >
                                             <h5 className='employeeDetails__header'>Employee details</h5>
                                         </div>
                                     </div>
@@ -520,6 +540,9 @@ const Details = (props) => {
             setOverviewList(newArray)
         })
     }
+
+
+
 
     const reloadTimeout = () => {
         setTimeout(() => {
