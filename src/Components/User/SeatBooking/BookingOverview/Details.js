@@ -451,10 +451,7 @@ const Details = (props) => {
                                     <div className='col-sm-12 col-md text-end DownloadBtnWrapper'>
 
                                         <button className='btn me-2' 
-                                        onClick={
-                                            console.log("Download")
-                                            // print() 
-                                        }>
+                                       >
                                             
                                             <img src={Download} alt="" className='downloadIcon'/>
                                             <span className='ms-2'>Download</span> 
