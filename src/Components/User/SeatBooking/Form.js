@@ -42,7 +42,7 @@ const seatDataInit = {
 const Form = (props) => {
 
     const { seatData, seatCodeList } = props;
-    
+
     const navigate = useNavigate();
 
     const [errors, setErrors] = useState({});
@@ -144,6 +144,7 @@ const Form = (props) => {
         props.MILESTONE_LIST(mileStone)
         props.SEAT_DATA(seatDataInit);
         setSeatCodeOptions([])
+        props.ACTIVE_MENU('seat')
     }, [])
     // End useEffect
 
@@ -277,6 +278,10 @@ const mapDispatchToProps = (dispatch) => {
         }),
         MILESTONE_LIST: (data) => dispatch({
             type: "MILESTONE_LIST",
+            payload: data
+        }),
+        ACTIVE_MENU: (data) => dispatch({
+            type: "ACTIVE_MENU",
             payload: data
         }),
     }

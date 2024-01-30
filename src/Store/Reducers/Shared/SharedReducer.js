@@ -31,6 +31,8 @@ const initState = {
     markPresent: false,
     cancelBooking: false,
 
+    activeMenu: 'seat'
+
 };
 
 const SharedReducer = (state = initState, action) => {
@@ -64,6 +66,12 @@ const SharedReducer = (state = initState, action) => {
             return {
                 ...state,
                 activeOffice: action.payload
+            };
+
+        case "ACTIVE_MENU":
+            return {
+                ...state,
+                activeMenu: action.payload
             };
 
         // Seat Booking Overview

@@ -10,7 +10,7 @@ import { _getOffices } from "./../../Store/Actions/User/SeatActions";
 
 const OfficeLocation = (props) => {
 
-    const { officeList, activeOffice, seatData, seatBookingData, type } = props;
+    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type } = props;
 
     const scrollRef = useRef(null);
 
@@ -36,7 +36,7 @@ const OfficeLocation = (props) => {
 
     useEffect(() => {
       props._getOffices({
-        booking_type: 1
+        booking_type: booking_type
       });
     }, [])
 

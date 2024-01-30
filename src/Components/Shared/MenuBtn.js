@@ -7,24 +7,43 @@ import CarBlk from "./../../Utilities/Images/Homepage/CarBlk.png";
 import CarWht from "./../../Utilities/Images/Homepage/CarWht.png";
 import Styled from "styled-components";
 import Colors from "./../../Utilities/Styles/Colors";
+import { useNavigate } from "react-router-dom";
+import { connect } from 'react-redux';
 
 
-const MenuBtn = () => {
+const MenuBtn = (props) => {
 
-    const activeMenu = 'seat';
+    const navigate = useNavigate();
+
+    const { activeMenu } = props;
+
+    const linkHandler = (type) => {
+        switch (type) {
+            case 'seat':
+                return navigate('/user/seat_booking/');
+            case 'parking':
+                return navigate('/user/parking_slot/');
+            default:
+                // props.ACTIVE_MENU('meeting')
+                // return navigate('/user/user/meeting_room/');
+        }
+    }
 
     return (
             <MainWrapper className='row menuBtnWrapper'>
                 <div className='col-12'>
-                    <button className={`btn menuBtn seat ${activeMenu === 'seat' ? 'active' : null}`}>
+                    <button className={`btn menuBtn seat ${activeMenu === 'seat' ? 'active' : null}`}
+                    onClick={() => linkHandler('seat')}>
                         <img src={`${activeMenu === 'seat' ? SeatBlk : SeatWht}`} alt="" className='me-2' />
                         <span className='d-none d-md-inline'>Book a seat</span>
                     </button>
-                    <button className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}>
+                    <button className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}
+                    onClick={() => linkHandler('meeting')}>
                         <img src={`${activeMenu === 'meeting' ? MeetRoomBlk : MeetRoomWht}`} alt="" className='me-2' />
                         <span className='d-none d-md-inline'>Meeting room</span>
                     </button>
-                    <button className={`btn menuBtn parking ${activeMenu === 'parking' ? 'active' : null}`}>
+                    <button className={`btn menuBtn parking ${activeMenu === 'parking' ? 'active' : null}`}
+                    onClick={() => linkHandler('parking')}>
                         <img src={`${activeMenu === 'parking' ? CarBlk : CarWht}`} alt="" className='me-2' />
                         <span className='d-none d-md-inline'>Book a parking slot</span>
                     </button>
@@ -33,7 +52,23 @@ const MenuBtn = () => {
     )
 }
 
-export default MenuBtn
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        activeMenu: state.shared.activeMenu,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        // ACTIVE_MENU: (data) => dispatch({
+        //     type: "ACTIVE_MENU",
+        //     payload: data
+        // }),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(MenuBtn)
 
 const MainWrapper = Styled.div`
     .menuBtn{

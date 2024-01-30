@@ -1,85 +1,119 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
+import Pagination from "./../../Shared/Pagination";
+import { _getParkingSlotsPaginate } from "./../../../Store/Actions/User/ParkingAction";
+import { connect } from 'react-redux';
 
-const AvailableSeats = () => {
+const AvailableSeats = (props) => {
 
-    const trHandler = () => {
-        return (
-            Array.from(Array(10), (e, i) => {
-                return (
-                    <tr key={i}>
-                        <td>JDLKAJD8091</td>
-                        <td>Lorem ipsum dolor sit amet consectetur adipisicing elit.</td>
-                    </tr>
-                )
-            })
-        )
+
+    const { slots, seatData } = props;
+
+    const [slotsData, setSlotsData] = useState([])
+
+
+    const pageHandler = (page) => {
+        props._getParkingSlotsPaginate({
+            ...seatData,
+            parkingLocationID: seatData.reqSeatLocation,
+            page: page
+        })
+        .then(res => {
+            setSlotsData(res.data)
+        })
     }
+
+    const availableSeatsList = () => {
+        if (Object.keys(slotsData).length) {
+            if (slotsData.data.length) {
+                return slotsData.data.map((item, i) => (
+                    <tr key={i}>
+                        <td>{item.code}</td>
+                        <td>{item.desc}</td>
+                    </tr>
+                ));
+            }
+        }
+    }
+
+    useEffect(() => {
+      setSlotsData(slots)
+    }, [slots])
+    
 
     return (
         <MainWrapper className='row mt-4'>
-            <div className='col-12 tableTitle'>
-                <h3>Available parking location</h3>
-                <p>Refer below for the available seats based on the selected date and location.</p>
-            </div>
-            <div className='col tableWrapper'>
-                <div className='table-responsive'>
-                    <table className="table">
-                        <thead>
-                            <tr>
-                                <th>Parking slot</th>
-                                <th>Parking description</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {trHandler()}
-                        </tbody>
-                    </table>
-                </div>
-                <div className='row'>
-                    <div className='col showingPageDisplay'>
-                        <p>Showing 1 to 10</p>
-                    </div>
-                    <div className='col paginationWrapper'>
-                        <nav aria-label="Page navigation example">
-                            <ul className="pagination justify-content-end">
-                                <li className="page-item me-3">
-                                    <a className="page-link disabled arrowsLink" href="test.html" aria-label="Previous">
-                                        <FontAwesomeIcon icon="chevron-left" />
-                                    </a>
-                                </li>
-                                <li className="page-item active"><a className="page-link" href="test.html">1</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">2</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">3</a></li>
-                                <li className="page-item ms-3">
-                                    <a className="page-link arrowsLink" href="test.html" aria-label="Next">
-                                        <FontAwesomeIcon icon="chevron-right" />
-                                    </a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div>
-            </div>
-            <div className='col'>
-                <div className='floorWrapper'>
-                    <img src={FloorImg} alt="" />
-                </div>
-                <div className='floorName'>
-                    <p>29 Floor Segment 1</p>
-                </div>
-            </div>
 
-            <div className='col mt-5 noDisplay d-none'>
-                <p>To view available seats, please select a seat location</p>
-            </div>
+            {
+                (seatData.reqSeatLocation) ?
+
+                <React.Fragment>
+                    <div className='col-12 tableTitle'>
+                        <h3>Available parking location</h3>
+                        <p>Refer below for the available seats based on the selected date and location.</p>
+                    </div>
+                    <div className='col tableWrapper'>
+                        <div className='table-responsive'>
+                            <table className="table">
+                                <thead>
+                                    <tr>
+                                        <th>Parking slot</th>
+                                        <th>Parking description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {availableSeatsList()}
+                                </tbody>
+                            </table>
+                        </div>
+                        <Pagination paginationData={slotsData} changePage={(page) => pageHandler(page)} />
+                    </div>
+                    <div className='col'>
+                        <div className='floorWrapper'>
+                            <img src={FloorImg} alt="" />
+                        </div>
+                        <div className='floorName'>
+                            <p>29 Floor Segment 1</p>
+                        </div>
+                    </div>
+                </React.Fragment>
+
+                :
+
+                <React.Fragment>
+                    <div className='col-12 tableTitle'>
+                        <h3>Available parking slot</h3>
+                    </div>
+                    <div className='col-12 mt-5 noDisplay'>
+                        <p>To view available parking slot, please select a parking location</p>
+                    </div>
+                </React.Fragment>
+            }
 
         </MainWrapper>
     )
 }
+
+
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        activeOffice: state.shared.activeOffice,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        _getParkingSlotsPaginate: (data) => dispatch(
+            _getParkingSlotsPaginate(data)
+        ),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(AvailableSeats)
+
 
 
 const MainWrapper = Styled.div`
@@ -147,5 +181,3 @@ const MainWrapper = Styled.div`
         }
     }
 `
-
-export default AvailableSeats

@@ -13,7 +13,7 @@ const Parent = () => {
     return (
         <HelmetProvider>
             <Navigation/>
-            <BldgBackdrop/>
+            <BldgBackdrop booking_type={2}/>
             <Form/>
             <OfficeLayout/>
             <Footer/>
