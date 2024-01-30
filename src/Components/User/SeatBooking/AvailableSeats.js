@@ -15,19 +15,11 @@ const AvailableSeats = (props) => {
         props._getSeatCodePagination({
             seatlocation: seatData.reqSeatLocation,
             page: page
-            
-            
         })
     }
 
-    console.log(seatData)
-    console.log(activeOffice)
-    console.log(paginationData)
-
     const availableSeatsList = () => {
         if (Object.keys(paginationData).length){
-
-            console.log(paginationData.data)
 
             if (paginationData.data.length){
                 return paginationData.data.map((item, i) => (

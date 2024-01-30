@@ -6,7 +6,10 @@ import MenuBtn from "./MenuBtn";
 import OfficeLocation from "./OfficeLocation";
 
 
-const BldgBackdrop = () => {
+const BldgBackdrop = (props) => {
+
+    const { booking_type } = props;
+
     return (
         <MainWrapper className='container-fluid'>
             <div className='container'>
@@ -17,7 +20,7 @@ const BldgBackdrop = () => {
                 </div>
 
                 <MenuBtn/>
-                <OfficeLocation/>
+                <OfficeLocation booking_type={booking_type}/>
 
             </div>
         </MainWrapper>

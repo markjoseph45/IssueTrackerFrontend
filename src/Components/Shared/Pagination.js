@@ -7,7 +7,6 @@ const Pagination = (props) => {
 
     const { paginationData } = props;
     
-    console.log(paginationData)
     const [pagination, setPagination] = useState({
         lastPage: '',
         activePage: '',

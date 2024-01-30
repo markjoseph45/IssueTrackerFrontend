@@ -384,6 +384,19 @@ const Details = (props) => {
                                         </div>
                                     </div>
 
+                                    {/* for meeting room */}
+                                    {
+                                        (item.BookingType === 'MTR') ?
+                                            <div className='row m-0 mt-4'>
+                                                <div className='col'>
+                                                    <span className='me-2 text-secondary d-block'>Participants</span>
+                                                    <strong className='detailValue'>{item.participants}</strong>
+                                                </div>
+                                            </div>
+                                        : null
+                                    }
+                                    
+
                                 </div>
                             </div>
                             <div className="scoop scoop1"></div>

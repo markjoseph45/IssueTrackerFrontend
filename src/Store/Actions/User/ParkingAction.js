@@ -1,0 +1,68 @@
+import axios from "../../../Utilities/HTTPClient/Axios";
+
+export const _getParkingLocation = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/user/parking/getParkingLocation`,
+            data: { ...data }
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
+export const _getParkingSlots = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/user/parking/getParkingSlots`,
+            data: { ...data }
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
+export const _getParkingSlotsPaginate = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/user/parking/getParkingSlotsPaginate`,
+            data: { ...data }
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
+export const _saveParking = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/user/parking/saveParking`,
+            data: { ...data }
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
