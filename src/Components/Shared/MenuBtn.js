@@ -24,8 +24,7 @@ const MenuBtn = (props) => {
             case 'parking':
                 return navigate('/user/parking_slot/');
             default:
-                // props.ACTIVE_MENU('meeting')
-                // return navigate('/user/user/meeting_room/');
+                return navigate('/user/meeting_room/');
         }
     }
 

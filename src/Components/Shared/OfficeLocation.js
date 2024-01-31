@@ -42,6 +42,7 @@ const OfficeLocation = (props) => {
 
     useEffect(() => {
         props.ACTIVE_OFFICE({})
+        props.OFFICE_LIST([])
     }, [])
     
 
@@ -118,6 +119,10 @@ const mapDispatchToProps = (dispatch) => {
         }),
         SEAT_BOOKING_DATA: (data) => dispatch({
             type: "SEAT_BOOKING_DATA",
+            payload: data
+        }),
+        OFFICE_LIST: (data) => dispatch({
+            type: "OFFICE_LIST",
             payload: data
         }),
     }

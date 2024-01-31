@@ -10,37 +10,22 @@ import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
 import SelectStyles from "./../../../Utilities/Styles/SelectStyles";
 import { _getParkingLocation, _getParkingSlots, _getParkingSlotsPaginate, _saveParking } from '../../../Store/Actions/User/ParkingAction';
+import { MileStoneOne } from "./../../../Utilities/Shared/MilestoneType";
 
-const mileStone = [
-    {
-        circle_display: 1,
-        text: 'Request form',
-        status: 'active',
-    },
-    {
-        circle_display: 2,
-        text: 'Booking confirmed',
-        status: 'inactive',
-    },
-    {
-        circle_display: 3,
-        text: 'Completed',
-        status: 'inactive',
-    }
-];
+const mileStoneOne = MileStoneOne();
 
-const seatDataInit = {
+const dataInit = {
     reqOffice: '',
     reqDate: '',
     reqTimeIn: '',
     reqTimeOut: '',
-    reqSeatLocation: '',
-    seatID: ''
+    parkingLocationID: '',
+    parkingID: ''
 };
 
 const Form = (props) => {
 
-    const { activeOffice, seatData } = props;
+    const { activeOffice, parkingData } = props;
 
     const navigate = useNavigate();
 
@@ -56,24 +41,23 @@ const Form = (props) => {
     // Start Handlers
 
     const disabledPrkLocation = () => {
-        return (!seatData.reqDate || !seatData.reqTimeIn || !seatData.reqTimeOut) ? true : false;
+        return (!parkingData.reqDate || !parkingData.reqTimeIn || !parkingData.reqTimeOut) ? true : false;
     }
 
     const disabledSlot = () => {
-        return (!seatData.reqSeatLocation || !prkSlotOptions.length) ? true : false;
+        return (!parkingData.parkingLocationID || !prkSlotOptions.length) ? true : false;
     }    
 
     const submitHandler = () => {
         setSubmitStatus(true)
         props._saveParking({
-            ...seatData,
-            parkingID: seatData.seatID
+            ...parkingData,
+            parkingID: parkingData.parkingID
         })
         .then(res => {
-            console.log('xx', res)
             if (res.data.passed) {
                 setErrors([]);
-                return navigate(`/user/seat_booking/overview/${seatData.reqDate}`)
+                return navigate(`/user/seat_booking/overview/${parkingData.reqDate}`)
             } else {
                 setErrors(res.data.errors)
             }
@@ -82,7 +66,7 @@ const Form = (props) => {
     }
 
     const submitReadyHandler = () => {
-        return Object.values(seatData).every(v => v);
+        return Object.values(parkingData).every(v => v);
     }
 
     const locationHandler = (selected) => {
@@ -92,14 +76,14 @@ const Form = (props) => {
 
         setParkingLocation(selected)
 
-        props.SEAT_DATA({
-            ...seatData,
-            reqSeatLocation: selected.value,
-            seatID: ''
+        props.MEETING_DATA({
+            ...parkingData,
+            parkingLocationID: selected.value,
+            parkingID: ''
         });
 
         props._getParkingSlots({
-            ...seatData,
+            ...parkingData,
             parkingLocationID: selected.value
         })
         .then(res => {
@@ -116,7 +100,7 @@ const Form = (props) => {
 
     const getParkingSlotPaginate = (selected) => {
         props._getParkingSlotsPaginate({
-            ...seatData,
+            ...parkingData,
             parkingLocationID: selected.value,
             page: 1
         })
@@ -127,9 +111,9 @@ const Form = (props) => {
 
     const slotHandler = (selected) => {
         setSlotID(selected)
-        props.SEAT_DATA({
-            ...seatData,
-            seatID: selected.value
+        props.MEETING_DATA({
+            ...parkingData,
+            parkingID: selected.value
         });
     }
 
@@ -145,18 +129,18 @@ const Form = (props) => {
     // Start UseEffect
 
     useEffect(() => {
-        props.MILESTONE_LIST(mileStone)
-        props.SEAT_DATA(seatDataInit);
+        props.MILESTONE_LIST(mileStoneOne)
+        props.MEETING_DATA(dataInit);
         props.ACTIVE_MENU('parking')
     }, [])
 
     useEffect(() => {
         if (Object.keys(activeOffice).length) {
 
-            props.SEAT_DATA({
-                ...seatData,
-                reqSeatLocation: '',
-                seatID: ''
+            props.MEETING_DATA({
+                ...parkingData,
+                parkingLocationID: '',
+                parkingID: ''
             });
 
             props._getParkingLocation({
@@ -205,7 +189,7 @@ const Form = (props) => {
                         }
 
                         <div className='col-sm-12 col-md-9'>
-                            <FormDate seats={seatData} type={'user'} errors={errors} />
+                            <FormDate seats={parkingData} type={'user'} errors={errors} />
                         </div>
 
                         <div className='col-12 hrWrapper'>
@@ -246,8 +230,6 @@ const Form = (props) => {
                                         value={slotID}
                                         isDisabled={disabledSlot()} />
 
-                                    <small className='text-danger'>{('seatID' in errors) ? errors.seatID[0] : null}</small>
-
                                 </div>
 
                             </div>
@@ -259,7 +241,7 @@ const Form = (props) => {
 
                     </div>
 
-                    <AvailableSeats slots={slotsData} seatData={seatData} />
+                    <AvailableSeats slots={slotsData} parkingData={parkingData} />
 
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
@@ -283,7 +265,7 @@ const Form = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        seatData: state.seats.seatData,
+        parkingData: state.seats.seatData,
         activeOffice: state.shared.activeOffice,
         activeMenu: state.shared.activeMenu,
     }
@@ -297,7 +279,7 @@ const mapDispatchToProps = (dispatch) => {
         _getParkingSlotsPaginate: (data) => dispatch(
             _getParkingSlotsPaginate(data)
         ),
-        SEAT_DATA: (data) => dispatch({
+        MEETING_DATA: (data) => dispatch({
             type: "SEAT_DATA",
             payload: data
         }),

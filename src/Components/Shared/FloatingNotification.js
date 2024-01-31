@@ -256,7 +256,7 @@ const FloatingNotification = (props) => {
         <div className="dropdown">
 
             {
-                (noDisplayChecker) ?
+                (noDisplayChecker()) ?
                 <span className='dot'></span>
                 : null
             }
@@ -274,7 +274,7 @@ const FloatingNotification = (props) => {
 
 
                 {
-                    (noDisplayChecker) ?
+                    (noDisplayChecker()) ?
                     listContent()
                     :
                     <div className='row m-0 p-2'>

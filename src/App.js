@@ -6,6 +6,8 @@ import { HashRouter, BrowserRouter, Routes, Route } from "react-router-dom";
 import UserSeatBookingParent from "./Components/User/SeatBooking/Parent";
 import UserSeatBookingOverviewParent from "./../src/Components/User/SeatBooking/BookingOverview/Parent";
 import UserParkingSlotParent from "./Components/User/ParkingSlot/Parent";
+import UserMeetingRoomParent from "./Components/User/MeetingRoom/Parent";
+
 
 // Admin Components
 import AdminSeatBookingParent from "./../src/Components/Admin/SeatBooking/Parent";
@@ -34,6 +36,7 @@ function App() {
         <Route path="/user/seat_booking/overview/:reqDate" element={<UserSeatBookingOverviewParent />} />
         <Route path="/user/history_booking/overview/:bookingType/:transID" element={<UserSeatBookingOverviewParent />} />
         <Route path="/user/parking_slot" element={<UserParkingSlotParent />} />
+        <Route path="/user/meeting_room" element={<UserMeetingRoomParent />} />
 
 
         {/* Admin */}

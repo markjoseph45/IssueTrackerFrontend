@@ -1,0 +1,340 @@
+import React, { useState, useEffect, useRef } from 'react'
+import Styled from 'styled-components'
+import Colors from "./../../../Utilities/Styles/Colors";
+import Milestone from "./../../Shared/Milestone";
+import AvailableSeats from "./AvailableSeats";
+import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
+import { connect } from 'react-redux';
+import Sel from 'react-select'
+import { useNavigate } from "react-router-dom";
+import FormDate from "./../../Shared/FormDate";
+import SelectStyles from "./../../../Utilities/Styles/SelectStyles";
+import { MileStoneOne } from "./../../../Utilities/Shared/MilestoneType";
+import { _getMeetingRooms, _getMeetingRoomsPaginated, _saveMeetingRoom } from "../../../Store/Actions/User/MeetingActions";
+
+
+const mileStoneOne = MileStoneOne();
+
+const dataInit = {
+    reqDate: '',
+    reqTimeIn: '',
+    reqTimeOut: '',
+    meetingRoomID: '',
+    type: '',
+    participants: ''
+};
+
+
+const Form = (props) => {
+
+    const navigate = useNavigate();
+
+    const { meetingData, activeOffice } = props;
+
+    // Start useState
+
+    const [errors, setErrors] = useState([]);
+    const [submitStatus, setSubmitStatus] = useState(false);
+    const [meetingRoomOptions, setMeetingRoomOptions] = useState([]);
+    const [meetingRoomLocation, setMeetingRoomLocation] = useState('');
+    const [roomData, setRoomData] = useState([])
+
+    // End useState
+
+
+    // Start Handlers
+
+    const errorHandler = () => {
+        return errors.map((item, i) => (
+            <li key={i}>{item}</li>
+        ));
+    }
+
+    const submitReadyHandler = () => {
+        return Object.values(meetingData).every(v => v);
+    }
+
+
+    const disabledMeetingRoomLocation = () => {
+        return (!meetingData.reqDate || !meetingData.reqTimeIn || !meetingData.reqTimeOut) ? true : false;
+    }
+
+    const submitHandler = () => {
+        setSubmitStatus(true)
+        props._saveMeetingRoom(meetingData)
+            .then(res => {
+                if (res.data.passed) {
+                    setErrors([]);
+                    return navigate(`/user/seat_booking/overview/${meetingData.reqDate}`)
+                } else {
+                    setErrors(res.data.errors)
+                }
+                setSubmitStatus(false)
+            })
+    }
+
+    const locationHandler = (selected) => {
+        setMeetingRoomLocation(selected)
+        props.MEETING_DATA({
+            ...meetingData,
+            meetingRoomID: selected.value
+        });
+        props._getMeetingRoomsPaginated({
+            office_id: activeOffice.office_id,
+            page: 1
+        })
+        .then(res => {
+            setRoomData(res.data)
+        })
+    }
+
+    const changeHandler = (e, key) => {
+        props.MEETING_DATA({
+            ...meetingData,
+            [key]: e.target.value
+        });
+    }
+
+    // End Handlers
+
+
+    // Start useEffect
+
+    useEffect(() => {
+        props.ACTIVE_MENU('meeting');
+        props.MEETING_DATA(dataInit);
+        props.MILESTONE_LIST(mileStoneOne);
+    }, []);
+
+
+    useEffect(() => {
+        if (Object.keys(activeOffice).length) {
+
+            props.MEETING_DATA({
+                ...meetingData,
+                meetingRoomID: ''
+            });
+
+            props._getMeetingRooms({
+                office_id: activeOffice.office_id
+            })
+            .then(res => {
+                let optionsArray = []
+                res.data.forEach(item => {
+                    optionsArray.push({ label: item.description, value: item.meetingRoomID })
+                });
+                setMeetingRoomOptions(optionsArray)
+            })
+        }
+    }, [activeOffice])
+
+    // End useEffect
+
+
+    return (
+        <MainWrapper className='container-fluid'>
+            <img src={Squares} alt="" className='SquareImg' />
+            <div className='container'>
+                <div className='formWrapper'>
+
+                    <Milestone />
+
+                    <div className='row formHeader'>
+                        <div className='col mt-5'>
+                            <h4>Book a meeting room</h4>
+                            <p>Fill out the required data to be able to proceed with booking, 
+                                all available meeting rooms will be displayed after providing the desired date and time.</p>
+                        </div>
+                    </div>
+
+                    <div className='row formContent mt-4'>
+
+                        {
+                            (errors.length) ?
+                                <div className='col-sm-12 col-md-9'>
+                                    <div className='alert alert-danger'>
+                                        <ul>
+                                            {errorHandler()}
+                                        </ul>
+                                    </div>
+                                </div>
+                                : null
+                        }
+
+                        <div className='col-sm-12 col-md-9'>
+                            <FormDate seats={meetingData} type={'user'} errors={errors} />
+                        </div>
+
+                        <div className='col-12 hrWrapper'>
+                            <hr />
+                        </div>
+
+                        <div className='col-sm-12 col-md-9'>
+                            <div className='row seatWrapper'>
+
+                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
+                                    <label className="form-label">
+                                        <span>Meeting room </span>
+                                        <span className='asterisk'>*</span>
+                                    </label>
+
+                                    <Sel options={meetingRoomOptions}
+                                        placeholder='Select meeting room'
+                                        styles={SelectStyles}
+                                        isSearchable={false}
+                                        onChange={locationHandler}
+                                        value={meetingRoomLocation}
+                                        isDisabled={disabledMeetingRoomLocation()}
+                                    />
+
+                                </div>
+
+                                <div className='col-sm-12 col-md-8 col-lg-8 mb-3'>
+                                    <label className="form-label me-3">
+                                        <span>Meeting participants </span>
+                                        <span className='asterisk'>*</span>
+                                    </label>
+
+                                    <div className="form-check form-check-inline">
+                                        <input className="form-check-input" type="radio" name="type" id="internal" value="1"
+                                        onChange={(e) => changeHandler(e, 'type')}
+                                        checked={meetingData.type === "1"} />
+                                        <label className="form-check-label" htmlFor="internal">Internal</label>
+                                    </div>
+                                    <div className="form-check form-check-inline">
+                                        <input className="form-check-input" type="radio" name="type" id="client" value="2"
+                                        onChange={(e) => changeHandler(e, 'type')}
+                                        checked={meetingData.type === "2"} />
+                                        <label className="form-check-label" htmlFor="client">Client</label>
+                                    </div>
+
+                                    <textarea rows="5" className='form-control'
+                                    onChange={(e) => changeHandler(e, 'participants')}></textarea>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div className='col-12 hrWrapper'>
+                            <hr />
+                        </div>
+
+                    </div>
+
+                    <AvailableSeats room={roomData} meetingData={meetingData} />
+
+                    <div className='row submitBtn mt-5'>
+                        <div className='col text-end'>
+                            <button type='button' className='btn btn-inline'
+                                onClick={() => submitHandler()}
+                                disabled={!submitReadyHandler() || submitStatus}>
+                                {
+                                    (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
+                                }
+                                Submit request
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </MainWrapper>
+    )
+
+}
+
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        activeOffice: state.shared.activeOffice,
+        activeMenu: state.shared.activeMenu,
+        meetingData: state.seats.seatData,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        _getMeetingRooms: (data) => dispatch(
+            _getMeetingRooms(data)
+        ),
+        _getMeetingRoomsPaginated: (data) => dispatch(
+            _getMeetingRoomsPaginated(data)
+        ),
+        _saveMeetingRoom: (data) => dispatch(
+            _saveMeetingRoom(data)
+        ),
+        MEETING_DATA: (data) => dispatch({
+            type: "SEAT_DATA",
+            payload: data
+        }),
+        ACTIVE_MENU: (data) => dispatch({
+            type: "ACTIVE_MENU",
+            payload: data
+        }),
+        MILESTONE_LIST: (data) => dispatch({
+            type: "MILESTONE_LIST",
+            payload: data
+        }),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(Form)
+
+
+
+const MainWrapper = Styled.div`
+    margin-top: 10rem;
+    background-image: url(${Squares});
+    background-position: right bottom;
+    background-repeat: no-repeat;
+    .SquareImg{
+        position: absolute;
+        z-index: -1;
+    }
+    .formWrapper{
+        background: ${Colors.white};
+        border-radius: 24px;
+        border: 1px solid ${Colors.gainsboroSolid};
+        padding: 4rem;
+        .formHeader{
+            h4{
+                font-size: 26px;
+                font-weight: 600;
+            }
+        }
+        .formContent{
+            label{
+                font-weight: 600;
+            }
+            .asterisk{
+                color: ${Colors.grenadier};
+            }
+            .hrWrapper{
+                hr{
+                    color: ${Colors.cottonSeed};
+                }
+            }
+            .seatWrapper{
+                select{
+                    height: 45px;
+                    border-radius: 4px;
+                    border: 1px solid ${Colors.cottonSeed};
+                    &:focus{
+                        outline: none !important;
+                        box-shadow: none;
+                    }
+                }
+            }
+        }
+        .submitBtn{
+            button{
+                background: ${Colors.grenadier};
+                color: ${Colors.white};
+                height: 45px;
+                padding: 0 30px;
+                border-radius: 4px;
+            }
+        }
+    }
+`
