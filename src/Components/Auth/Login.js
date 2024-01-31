@@ -15,10 +15,13 @@ const Login = (props) => {
     props._login({ guid })
     .then( res => {
       if(res.data.passed){
-        localStorage.setItem('user', JSON.stringify(res.data.result.user));
-        localStorage.setItem('token', res.data.result.token);
+        let result = res.data.result;
+        localStorage.setItem('user', JSON.stringify(result.user));
+        localStorage.setItem('token', result.token);
 
-          if (res.data.result.user.role_id !== '2') {
+        let access = result.user.roles.find(obj => obj.id === 1);
+
+        if (access) {
             window.location.href = '/admin/seat_booking';
             // return navigate(`/admin/seat_booking`)
           } else {
