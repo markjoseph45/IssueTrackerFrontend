@@ -55,7 +55,6 @@ const Form = (props) => {
         setSeatID(selected);
     };
 
-
     const saveHandler = () => {
         props._saveSeatBooking(seatData)
         .then(res => {
@@ -93,34 +92,12 @@ const Form = (props) => {
 
     // Start useEffect
     useEffect(() => {
-    /*  Original code Start
-        let codeArray = []
-        seatCodeList.forEach(item => {
-            codeArray.push({ label: item.SeatID, value: item.SeatID })
-        });
-        setSeatCodeOptions(codeArray)
-        Original code end
-   */
-        // console.log(seatCodeList)
-        // console.log(seatData.reqSeatLocation)
         const reqSeatLocation = seatData.reqSeatLocation
-        // console.log(reqSeatLocation)
         let filteredSeats = seatCodeList
         .filter(item => (item.SeatLocation === reqSeatLocation))
         .map(item => ({ label: item.SeatID, value:item.SeatID}))
-        // .sort((a,b) => 
-        //     {
-        //         if (a.value > b.value) {
-        //             return 1 ;
-        //         } else {
-        //             return -1;
-        //         }
-        //     }
-        // )
-
-        console.log(filteredSeats)
-        setSeatCodeOptions(filteredSeats)
         
+        setSeatCodeOptions(filteredSeats)
     }, [seatCodeList])
 
 
@@ -226,7 +203,7 @@ const Form = (props) => {
                     <div className='col text-end'>
                         <button type='button' className='btn btn-inline'
                               onClick={() => submitHandler()}
-                              disabled={!submitReadyHandler()}>
+                              disabled={!submitReadyHandler() || submitStatus}>
                               {
                                 (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
                               }

@@ -9,15 +9,15 @@ import { connect } from 'react-redux';
 const AvailableSeats = (props) => {
 
 
-    const { slots, seatData } = props;
+    const { slots, parkingData } = props;
 
     const [slotsData, setSlotsData] = useState([])
 
 
     const pageHandler = (page) => {
         props._getParkingSlotsPaginate({
-            ...seatData,
-            parkingLocationID: seatData.reqSeatLocation,
+            ...parkingData,
+            parkingLocationID: parkingData.parkingLocationID,
             page: page
         })
         .then(res => {
@@ -47,7 +47,7 @@ const AvailableSeats = (props) => {
         <MainWrapper className='row mt-4'>
 
             {
-                (seatData.reqSeatLocation) ?
+                (parkingData.parkingLocationID) ?
 
                 <React.Fragment>
                     <div className='col-12 tableTitle'>
