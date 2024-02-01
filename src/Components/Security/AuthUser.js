@@ -1,0 +1,16 @@
+let user = JSON.parse(localStorage.getItem('user'));
+let roles = [];
+if (user) {
+    roles = user.roles;
+}
+
+export const checkUserRole = (data) => {
+    return data.some(role => {
+        return roles.find(obj => obj.id === role);
+    })
+}
+
+
+export const checkUser = (data) => {
+    return user;
+}

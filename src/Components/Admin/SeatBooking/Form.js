@@ -101,8 +101,9 @@ const Form = (props) => {
     // Start useEffect
 
     useEffect(() => {
-        props.MILESTONE_LIST(mileStone)
+        props.MILESTONE_LIST(mileStone);
         props.SEAT_BOOKING_DATA(seatDataInit);
+        props.ACTIVE_MENU('utilities');
     }, [])
 
     // End useEffect
@@ -199,6 +200,10 @@ const mapDispatchToProps = (dispatch) => {
         _saveMultipleBooking: (data) => dispatch(
             _saveMultipleBooking(data)
         ),
+        ACTIVE_MENU: (data) => dispatch({
+            type: "ACTIVE_MENU",
+            payload: data
+        }),
     }
 }
 

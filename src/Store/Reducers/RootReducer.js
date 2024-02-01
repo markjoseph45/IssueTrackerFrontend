@@ -11,7 +11,8 @@ const appReducer = combineReducers({
 
 const RootReducer = (state, action) => {
     if (action.type === 'CLEAR') {
-        state = undefined
+        state = undefined;
+        localStorage.clear();
     }
     return appReducer(state, action)
 }
