@@ -9,6 +9,8 @@ import Styled from "styled-components";
 import Colors from "./../../Utilities/Styles/Colors";
 import { useNavigate } from "react-router-dom";
 import { connect } from 'react-redux';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { checkUserRole } from "../Security/AuthUser";
 
 
 const MenuBtn = (props) => {
@@ -20,34 +22,72 @@ const MenuBtn = (props) => {
     const linkHandler = (type) => {
         switch (type) {
             case 'seat':
-                return navigate('/user/seat_booking/');
+                return navigate('/user/seat_booking');
             case 'parking':
-                return navigate('/user/parking_slot/');
+                return navigate('/user/parking_slot');
             default:
-                return navigate('/user/meeting_room/');
+                return navigate('/user/meeting_room');
         }
     }
 
+    const parkingHandler = () => {
+        return (
+            <button className={`btn menuBtn parking ${activeMenu === 'parking' ? 'active' : null}`}
+                onClick={() => linkHandler('parking')}>
+                <img src={`${activeMenu === 'parking' ? CarBlk : CarWht}`} alt="" className='me-2' />
+                <span className='d-none d-md-inline'>Book a parking slot</span>
+            </button>
+        )
+    }
+
     return (
-            <MainWrapper className='row menuBtnWrapper'>
-                <div className='col-12'>
-                    <button className={`btn menuBtn seat ${activeMenu === 'seat' ? 'active' : null}`}
+        <MainWrapper className='row menuBtnWrapper'>
+            <div className='col-12'>
+                <button className={`btn menuBtn seat ${activeMenu === 'seat' ? 'active' : null}`}
                     onClick={() => linkHandler('seat')}>
-                        <img src={`${activeMenu === 'seat' ? SeatBlk : SeatWht}`} alt="" className='me-2' />
-                        <span className='d-none d-md-inline'>Book a seat</span>
-                    </button>
-                    <button className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}
+                    <img src={`${activeMenu === 'seat' ? SeatBlk : SeatWht}`} alt="" className='me-2' />
+                    <span className='d-none d-md-inline'>Book a seat</span>
+                </button>
+                <button className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}
                     onClick={() => linkHandler('meeting')}>
-                        <img src={`${activeMenu === 'meeting' ? MeetRoomBlk : MeetRoomWht}`} alt="" className='me-2' />
-                        <span className='d-none d-md-inline'>Meeting room</span>
-                    </button>
-                    <button className={`btn menuBtn parking ${activeMenu === 'parking' ? 'active' : null}`}
-                    onClick={() => linkHandler('parking')}>
-                        <img src={`${activeMenu === 'parking' ? CarBlk : CarWht}`} alt="" className='me-2' />
-                        <span className='d-none d-md-inline'>Book a parking slot</span>
-                    </button>
-                </div>
-            </MainWrapper>
+                    <img src={`${activeMenu === 'meeting' ? MeetRoomBlk : MeetRoomWht}`} alt="" className='me-2' />
+                    <span className='d-none d-md-inline'>Meeting room</span>
+                </button>
+
+
+                {
+                    (checkUserRole([1, 4])) ? // Admin
+                        parkingHandler()
+                    :
+                        null
+                }
+
+
+                {
+                    (checkUserRole([1])) ? // Admin
+                        <div className="btn-group utilitiesWrapper">
+                            <button className={`btn dropdown-toggle menuBtn ${activeMenu === 'utilities' ? 'active' : null}`} type="button" data-bs-toggle="dropdown">
+                                <FontAwesomeIcon icon='gear' className='me-2 gearIcon' />
+                                <span className='d-none d-md-inline'>Admin utilities</span>
+                            </button>
+                            <ul className="dropdown-menu">
+                                <li><a className="dropdown-item" href="/admin/seat_booking">Admin seat booking</a></li>
+                                <li><a className="dropdown-item" href="/admin/seat_blocking">Seat blocking</a></li>
+                                <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat monitoring</a></li>
+                                <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting room monitoring</a></li>
+                                <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking monitoring</a></li>
+                                <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
+                            </ul>
+                        </div>
+                    :
+                    null
+                }
+                
+            </div>
+        </MainWrapper>
     )
 }
 
@@ -86,13 +126,34 @@ const MainWrapper = Styled.div`
         &.meeting{
             border-left: 1px solid ${Colors.muted};
             border-right: 1px solid ${Colors.muted};
+            border-top-right-radius: ${ (checkUserRole([2, 3])) ? '25px' : '0' };
         }
         &.parking{
-            border-top-right-radius: 25px;
+            border-top-right-radius: ${ (checkUserRole([1])) ? '0' : (checkUserRole([4])) ? '25px' : '0' };
         }
         &.active{
             background: ${Colors.white};
             color: ${Colors.black};
+        }
+    }
+    .utilitiesWrapper{
+        button{
+            border-top-right-radius: ${ (checkUserRole([1])) ? '25px' : '0' };
+            &:focus{
+                background: ${Colors.charlestonGreen};
+                color: ${Colors.white};
+            }
+            &.active{
+                background: ${Colors.white};
+                color: ${Colors.black};
+                &:focus{
+                    background: ${Colors.white};
+                    color: ${Colors.black};
+                }
+            }
+            .gearIcon{
+                font-size: 20px;
+            }
         }
     }
 `

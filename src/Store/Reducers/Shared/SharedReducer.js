@@ -31,7 +31,7 @@ const initState = {
     markPresent: false,
     cancelBooking: false,
 
-    activeMenu: 'seat'
+    activeMenu: ''
 
 };
 
