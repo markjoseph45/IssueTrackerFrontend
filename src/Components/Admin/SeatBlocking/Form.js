@@ -1,38 +1,275 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Styled from 'styled-components'
+import { connect } from 'react-redux';
+import moment from "moment";
 import Colors from "./../../../Utilities/Styles/Colors";
 import Milestone from "./../../Shared/Milestone";
 import AvailableSeats from "./AvailableSeats";
-import { CalendarPicker } from 'appkit-react-datepicker';
+import { CalendarPicker, Calendar } from 'appkit-react-datepicker';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
+import {_getSeatlocations, _getRepeatType, _getReserveTo, _getReserveOption, _saveBlocking} from "../../../Store/Actions/Admin/SeatBlockingActions"
+import Select from "../../Shared/Select"
+import ModalReason from './ModalReason';
 
-const Form = () => {
+const mileStone = [
+    {
+        circle_display: 1,
+        text: 'Request form',
+        status: 'active',
+    },
+    {
+        circle_display: 2,
+        text: 'Booking confirmed',
+        status: 'inactive',
+    },
+    {
+        circle_display: 3,
+        text: 'Completed',
+        status: 'inactive',
+    }
+];
 
-    const hourListHandler = () => {
-        return (
-            Array.from(Array(12), (e, i) => {
-                i = i + 1;
-                return (
-                    <li key={i}>
-                        <a className="dropdown-item" href="test.html">
-                            {(i < 10) ? `0${i}` : i}
-                        </a>
-                    </li>
-                )
+const seatBlockDataInit = {
+    startDate: '',
+    endDate: '',
+    repeatTypeId: 1,
+    dates: [],
+    seatLocationId: null,
+    reserveToId: '',
+    reserveToValue: '',
+    blockingReason: 'default',
+    seatsData: [],
+}
+
+// for(const key in seatBlockDataInit) {
+//     if(seatBlockDataInit.hasOwnProperty(key)) {
+//         if(seatBlockDataInit[key] !== '') {
+//             console.log(`${key}: ${seatBlockDataInit[key]}`)
+//         }
+//     }
+// }
+
+
+
+
+
+const Form = (props) => {
+    
+    const { 
+        activeOffice, seatBlockingData, 
+        repeatType, selectedRepeat, 
+        seatLocationList, reserveOption,
+        reserveTo, repeatValue,
+    } = props;
+    
+
+    // console.log(`Active office`, activeOffice)
+    // console.log(`selectedRepeat`, selectedRepeat)
+    
+    // Initialized fetch data needed
+    useEffect(() => {
+        props.MILESTONE_LIST(mileStone)
+        props.SEAT_BLOCKING_DATA(seatBlockDataInit)
+        props._getRepeatType()
+        props._getReserveOption()
+    }, [])
+
+    // check for activeOffice to get the seatlocation
+    useEffect(() => {
+        if(Object.keys(activeOffice).length) {
+            props._getSeatlocations(activeOffice.office_id)
+        }
+    }, [activeOffice])
+
+    // const [dates, setDates] = useState([])
+
+    // DATE PICKER
+    const dateHandler = (e, datePick) => {
+        var date = new Date(e);
+        var reqDate = moment(date).format('YYYY-MM-DD');
+        if(datePick === 'endDate') {
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                endDate: reqDate
             })
-        )
+        } else if (datePick === 'startDate' && selectedRepeat === 1){
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                startDate: reqDate,
+                dates: [reqDate]
+            })
+        }  
+        // else if (selectedRepeat === 2) {
+        // } 
+        else {
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                startDate: reqDate,
+                
+            })
+        }
+    }
+    
+            // Handles the repeat type
+    const handleChange = (e) => {
+        const selected = repeatType.find(option => option.type === e.target.value)
+        const selectedId = selected.id
+        console.log("handleChange", selectedId)
+        // if(selectedId) {
+        //     props.SEAT_BLOCKING_DATA({
+        //         ...seatBlockingData,
+        //         repeatTypeId: selectedId,
+                
+        //     })
+        // }
+
+        if(selectedId === 1 ) {
+            console.log(selected)
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                dates: [seatBlockingData.startDate],
+                repeatTypeId: selectedId,
+            })
+        } else if (selectedId === 2) {
+            console.log(selected)
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                dates: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                repeatTypeId: selectedId,
+            })
+        }
+        else if (selectedId === 3) {
+            console.log(selected)
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                dates: [],
+                repeatTypeId: selectedId,
+            })
+        }
+        else if (selectedId === 4) {
+            console.log(selected)
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                dates: [],
+                repeatTypeId: selectedId,
+            })
+        } else {
+            console.log(selected)
+        }
     }
 
-    const dotSeparator = () => {
-        return (
-            <div className="btn-group colonBtnWrapper" role="group">
-                <button className='btn'>
-                    :
-                </button>
-            </div>
-        )
+
+
+    // Repeat type listener
+    // const [isSubscribed, setIsSubscribed] = useState(false);
+    const [customDates, setCustomDates] = useState([])
+    const [readySubmit, setReadySubmit] = useState(true)
+
+    const handleChangeCheck = (event) => {
+        const repeatDay = event.target.name;
+        const parentElement = event.target.parentElement;
+        if (event.target.checked) {
+            parentElement.classList.add("checkbox__active")
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                dates: [...seatBlockingData.dates, repeatDay],
+            })
+        } else {
+            parentElement.classList.remove("checkbox__active")
+            const updateDate = seatBlockingData.dates.filter(e => e !== repeatDay)
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                dates: updateDate,
+            })
+        }
+    };
+
+    const handleCustomCalendar = (event) => {
+        let date = new Date(event);
+        let reqDates = moment(date).format('YYYY-MM-DD');
+
+        // NEW FORMAT FOR UI
+        const newDate = new Date(reqDates)
+        const formattedDate = newDate.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'})
+        
+        if(seatBlockingData.dates.includes(reqDates)) {
+            setCustomDates(customDates.filter(e => e !== formattedDate))
+            const updateDate = seatBlockingData.dates.filter(e => e !== reqDates)
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                dates: updateDate,
+            })
+        } else {
+            setCustomDates(customDates => [...customDates, formattedDate])
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                dates: [...seatBlockingData.dates, reqDates],
+            })
+        }        
     }
+
+    
+    const handleChangeSeatLoc = (e) => {
+        let seatLocId = Number(e.target.value)
+        props.SEAT_BLOCKING_DATA({
+            ...seatBlockingData,
+            seatLocationId: seatLocId
+        })
+    }
+
+    // this handle the reserve to options //
+    const handleOptionChange = (e) => {
+        const reserveToOptionsId = Number(e.target.value)
+        const reserveTo = {reserveTo: reserveToOptionsId}
+        if (reserveToOptionsId === '2') {
+            props.SEAT_BLOCKING_RESERVETO(
+                [{option: "Visitor"}]
+            )
+        }
+         else {
+            props._getReserveTo(reserveTo)
+        }
+        props.SEAT_BLOCKING_DATA({
+            ...seatBlockingData,
+            reserveToId: reserveToOptionsId
+        })
+    }
+
+    // this handle the reserve to value //
+    const handleReserveToValue = (e) => {
+        let reserveToValue = e.target.value
+        props.SEAT_BLOCKING_DATA({
+            ...seatBlockingData,
+            reserveToValue: reserveToValue
+        })
+    }
+
+    function allPropertiesHaveValue(obj) {
+        for (const key in obj) {
+            if (obj.hasOwnProperty(key)) {
+                if (Array.isArray(obj[key]) && obj[key].length === 0 ) {
+                    return false
+                }
+                if (obj[key] === '') {
+                    return false; // If any property has default value, return false
+                }
+            }
+        }
+        return true; // If all properties have values, return true
+    }
+    const allHaveValue = allPropertiesHaveValue(seatBlockingData);
+    
+    const [modal, setModal] = useState(false);
+
+    const submitRequest = () => {
+        setModal(true);
+        console.log(modal)
+    };
+
+    // Get today to set mindate as today //
+    let today = new Date();
+    today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
     return (
         <MainWrapper className='container-fluid'>
@@ -56,54 +293,220 @@ const Form = () => {
                     <div className='row formContent mt-4'>
                         <div className='col-9 mb-3'>
                             <div className='row'>
-                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper'>
+                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper' id='startDate'>
                                     <label className="form-label">
                                         Start Date
                                         <span className='asterisk'>*</span>
                                     </label>
-                                    <CalendarPicker format="mm/dd/yyyy" placeholder="MM/DD/YYYY" editable />
+                                    <CalendarPicker 
+                                    format="mm/dd/yyyy" 
+                                    placeholder="MM/DD/YYYY" 
+                                    editable 
+                                    minDate={today}
+                                    onChange={(e) => dateHandler(e, 'startDate')} 
+                                    disabled={!Object.keys(activeOffice).length}
+                                    />
                                     {/* <small className='text-danger'>Date error</small> */}
                                 </div>
-                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper'>
+                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper' id='endDate'>
                                     <label className="form-label">
                                         End Date
                                         <span className='asterisk'>*</span>
                                     </label>
-                                    <CalendarPicker format="mm/dd/yyyy" placeholder="MM/DD/YYYY" editable />
+                                    <CalendarPicker 
+                                    format="mm/dd/yyyy" 
+                                    placeholder="MM/DD/YYYY" 
+                                    editable 
+                                    minDate={today}
+                                    onChange={(e) => dateHandler(e, 'endDate')} 
+                                    disabled={!Object.keys(activeOffice).length}
+                                    />
+                                    
                                 </div>
                                 <div className='col-sm-12 col-md-4 col-lg-4 mb-3 repeatWrapper'>
                                     <label className="form-label">
                                         Repeat
                                         <span className='asterisk'>*</span>
                                     </label>
-                                    <select className="form-select repeatInput">
-                                        <option value>Daily</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
+                                    <select 
+                                        className="form-select repeatInput" 
+                                        name='item-selected' 
+                                        disabled={!Object.keys(activeOffice).length}
+                                        onChange={handleChange} >
+                                        {repeatType.map(option => (
+                                            <option key={option.id} value={option.type}>
+                                                {option.type}
+                                            </option>
+                                        )
+
+                                        )}
                                     </select>
                                 </div>
                             </div>
-
                         </div>
-
                         <div className='col-12 mb-3'>
-                            <label className="form-label">
-                                Daily
-                            </label>
-                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Adipisci maiores facilis est, maxime officia consectetur itaque nihil earum minima.</p>
-                            <div className='badgeWrapper'>
-                                <span className="badge disabled">Monday</span>
-                                <span className="badge disabled">Tuesday</span>
-                                <span className="badge disabled">Wendsday</span>
-                                <span className="badge disabled">Thursday</span>
-                                <span className="badge disabled">Friday</span>
-                                <span className="badge selected">
-                                    <FontAwesomeIcon icon='check' className='checkIcon' />
-                                    Saturday
-                                </span>
-                                <span className="badge active">Sunday</span>
-                            </div>
+                            { selectedRepeat === 1 ? ("") 
+                            : selectedRepeat === 2 ?
+                                (<div>
+                                    <label className="form-label">Daily</label>
+                                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Adipisci maiores facilis est, maxime officia consectetur itaque nihil earum minima.</p>
+                                    <div className='badgeWrapper'>
+                                        <div className='checkbox__container'>
+                                            <span className="badge">Monday</span>
+                                            <span className="badge ">Tuesday</span>
+                                            <span className="badge ">Wednesday</span>
+                                            <span className="badge ">Thursday</span>
+                                            <span className="badge ">Friday</span>
+                                            <label htmlFor="Saturday--daily" className='checkbox__label checkbox__label--Saturday--daily '>
+                                                    <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                    Saturday
+                                                    <input
+                                                        type="checkbox"
+                                                        // value={isSubscribed}
+                                                        onChange={handleChangeCheck}
+                                                        id="Saturday--daily"
+                                                        name="Saturday"
+                                                        className='checkbox_input d-none'
+                                                        />
+                                                </label>
+
+                                                <label htmlFor="Sunday--daily" className='checkbox__label checkbox__label--Sunday '>
+                                                    <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                    Sunday
+                                                    <input
+                                                        type="checkbox"
+                                                        // value={isSubscribed}
+                                                        onChange={handleChangeCheck}
+                                                        id="Sunday--daily"
+                                                        name="Sunday"
+                                                        className='checkbox_input d-none'
+                                                        />
+                                                </label>
+                                        </div>
+                                        
+                                    </div>
+                                </div>)
+                            : selectedRepeat === 3 ?
+                                (<div>
+                                    <label className="form-label">Weekly</label>
+                                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Adipisci maiores facilis est, maxime officia consectetur itaque nihil earum minima.</p>
+                                    <div className='badgeWrapper'>
+                                        <div className='checkbox__container'>
+                                            <label htmlFor="Monday" className='checkbox__label checkbox__label--monday '>
+                                                <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                Monday
+                                                <input
+                                                    type="checkbox"
+                                                    // value={isSubscribed}
+                                                    onChange={handleChangeCheck}
+                                                    id="Monday"
+                                                    name="Monday"
+                                                    className='checkbox_input d-none'
+                                                    />
+                                            </label>
+                                            <label htmlFor="Tuesday" className='checkbox__label checkbox__label--Tuesday '>
+                                                <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                Tuesday
+                                                <input
+                                                    type="checkbox"
+                                                    // value={isSubscribed}
+                                                    onChange={handleChangeCheck}
+                                                    id="Tuesday"
+                                                    name="Tuesday"
+                                                    className='checkbox_input d-none'
+                                                    />
+                                            </label>
+                                            <label htmlFor="Wednesday" className='checkbox__label checkbox__label--Wednesday '>
+                                                <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                Wednesday
+                                                <input
+                                                    type="checkbox"
+                                                    // value={isSubscribed}
+                                                    onChange={handleChangeCheck}
+                                                    id="Wednesday"
+                                                    name="Wednesday"
+                                                    className='checkbox_input d-none'
+                                                    />
+                                            </label>
+                                            <label htmlFor="Thursday" className='checkbox__label checkbox__label--Thursday '>
+                                                <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                Thursday
+                                                <input
+                                                    type="checkbox"
+                                                    // value={isSubscribed}
+                                                    onChange={handleChangeCheck}
+                                                    id="Thursday"
+                                                    name="Thursday"
+                                                    className='checkbox_input d-none'
+                                                    />
+                                            </label>
+
+                                            <label htmlFor="Friday" className='checkbox__label checkbox__label--Friday '>
+                                                <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                Friday
+                                                <input
+                                                    type="checkbox"
+                                                    // value={isSubscribed}
+                                                    onChange={handleChangeCheck}
+                                                    id="Friday"
+                                                    name="Friday"
+                                                    className='checkbox_input d-none'
+                                                    />
+                                            </label>
+
+                                            <label htmlFor="Saturday--weekly" className='checkbox__label checkbox__label--Saturday--weekly '>
+                                                <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                Saturday
+                                                <input
+                                                    type="checkbox"
+                                                    // value={isSubscribed}
+                                                    onChange={handleChangeCheck}
+                                                    id="Saturday--weekly"
+                                                    name="Saturday"
+                                                    className='checkbox_input d-none'
+                                                    />
+                                            </label>
+
+                                            <label htmlFor="Sunday--weekly" className='checkbox__label checkbox__label--Sunday '>
+                                                <FontAwesomeIcon icon='check' className='checkbox__icon' />
+                                                Sunday
+                                                <input
+                                                    type="checkbox"
+                                                    // value={isSubscribed}
+                                                    onChange={handleChangeCheck}
+                                                    id="Sunday--weekly"
+                                                    name="Sunday"
+                                                    className='checkbox_input d-none'
+                                                    />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                )
+                            : selectedRepeat === 4 ?
+                                (<div className='custom'>      
+                                    <div className='custom__calendar-wrap'>
+                                        <Calendar 
+                                        selectRange={false} 
+                                        format="mm/dd/yyyy"
+                                        onChange={(e) => handleCustomCalendar(e)}
+                                        minDate={today}
+                                        />                                   
+                                    </div>                      
+                                    <div className='custom__selected'>
+                                        <div className='custom__selected-text'>Selected</div> 
+                                        
+                                        <div className='custom__selected-item-wrap'>
+                                            {customDates.length > 0 && customDates.map((date, index) => (
+                                            <div className='custom__selected-item' key={index}>{date}</div>
+                                            ))}
+                                        </div>
+
+                                    </div>
+
+                                </div>)
+                            : ("")
+                            }
                         </div>
 
                         <div className='col-12 hrWrapper'>
@@ -117,35 +520,59 @@ const Form = () => {
                                         Seat location
                                         <span className='asterisk'>*</span>
                                     </label>
-                                    <select className="form-select" >
-                                        <option value>29th Floor Segment 1</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
+                                    <select 
+                                        className="form-select form-select__seat-location" 
+                                        onChange={handleChangeSeatLoc}
+                                        defaultValue={'default'}
+                                        disabled={!Object.keys(activeOffice).length}
+                                    >
+                                        <option value='default' className='d-none'>Select seat location</option>
+                                        {seatLocationList.map(option => (
+                                            <option key={option.id} value={option.id}>
+                                                {option.SeatLocation}
+                                            </option>
+                                        )
+
+                                        )}
                                     </select>
+                                    
                                 </div>
                                 <div className='col-sm-12 col-md-8 col-lg-8 mb-3 reserveToWrapper'>
                                     <label className="form-label me-4">
                                         Reserve to
                                         <span className='asterisk'>*</span>
                                     </label>
-                                    <div className="form-check form-check-inline">
-                                        <input className="form-check-input" type="radio" id="inlineRadio1" value="option1" />
-                                        <label className="form-check-label" htmlFor="inlineRadio1">Group</label>
+                                    <div className="form-check form-check-inline"
+                                    disabled={!Object.keys(activeOffice).length}>
+                                        {Array.isArray(reserveOption) ? (
+                                            reserveOption.map(option => (
+                                                <div className="form-check form-check-inline" key={option.id}>
+                                                    <input 
+                                                    className="form-check-input" 
+                                                    type="radio" 
+                                                    name="reserve_option"
+                                                    onChange={handleOptionChange}
+                                                    id={option.id} 
+                                                    value={option.id} />
+
+                                                    <label 
+                                                        className="form-check-label" 
+                                                        htmlFor={option.id}>{option.type}</label>
+                                                </div>
+                                            ))
+                                        ) : ("")
+                                        
+                                        }
                                     </div>
-                                    <div className="form-check form-check-inline">
-                                        <input className="form-check-input" type="radio" id="inlineRadio1" value="option1" />
-                                        <label className="form-check-label" htmlFor="inlineRadio1">Line of service</label>
-                                    </div>
-                                    <div className="form-check form-check-inline">
-                                        <input className="form-check-input" type="radio" id="inlineRadio1" value="option1" />
-                                        <label className="form-check-label" htmlFor="inlineRadio1">Visitor</label>
-                                    </div>
-                                    <select className="form-select" >
-                                        <option value>Digital Solutions Development</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
+                                    <select 
+                                    className="form-select"
+                                    onChange={handleReserveToValue}
+                                    // defaultValue={'default'}
+                                    disabled={!reserveTo.length}
+                                    > <option value='default' className='d-none'>Select designation</option>
+                                        {reserveTo.map((optionItem,index )=> (
+                                            <option key={index} value={optionItem.option}>{optionItem.option}</option>
+                                        ))}
                                     </select>
                                 </div>
                             </div>
@@ -154,20 +581,25 @@ const Form = () => {
                         <div className='col-12 hrWrapper'>
                             <hr />
                         </div>
-
                     </div>
-
-                    <AvailableSeats />
-
-                    {/* <div className='row mt-5 mb-5 text-center noSeatsWrapper'>
-                <div className='col'>
-                    <p>To view available seats , please selact a location.</p>
-                </div>
-            </div> */}
-
+                    <div>
+                        { (!seatBlockingData.seatLocationId) ?
+                        (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
+                            <div className='col'>
+                                <p>To view available seats , please select a seat location.</p>
+                            </div>
+                        </div>) 
+                        : (<AvailableSeats />)
+                        }
+                    </div>
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
-                            <button type='button' className='btn btn-inline'>
+                            <button 
+                            type='button' 
+                            className='btn btn-inline'
+                            onClick={submitRequest}
+                            disabled={!allHaveValue}
+                            >
                                 Submit request
                             </button>
                         </div>
@@ -175,17 +607,83 @@ const Form = () => {
 
                 </div>
             </div>
+            <ModalReason props={props} modal={modal} setModal={setModal} />
         </MainWrapper>
     )
 }
 
+const mapStateToProps = (state, ownProps) => {
+    return {
+        seatBlockingData: state.admin_seatblocking.seatBlockingData,
+        seatLocationList: state.seats.seatLocationList,
+        activeOffice: state.shared.activeOffice,
+        repeatType: state.admin_seatblocking.repeatType,
+        repeatValue: state.admin_seatblocking.seatBlockingData.dates,
+        selectedRepeat: state.admin_seatblocking.seatBlockingData.repeatTypeId,
+        reserveOption: state.admin_seatblocking.reserveOption,
+        reserveTo: state.admin_seatblocking.reserveTo,
+        
+        
+        // seatType: state
+    }
+}
 
+const mapDispatchToProps = (dispatch) => {
+    return {
+        MILESTONE_LIST: (data) => dispatch({
+            type: "MILESTONE_LIST",
+            payload: data
+        }),
+        SEAT_BLOCKING_DATA: (data) => dispatch({
+            type: "SEAT_BLOCKING_DATA",
+            payload: data
+        }),
+        SEAT_BLOCKING_REPEATTYPE: (data) => dispatch({
+            type: "SEAT_BLOCKING_REPEATTYPE",
+            payload: data
+        }),
+        SEAT_BLOCKING_RESERVETO: (data) => dispatch({
+            type: "SEAT_BLOCKING_RESERVETO",
+            payload: data
+        }),
+        SEAT_BLOCKING_REPEATVALUE: (data) => dispatch({
+            type: "SEAT_BLOCKING_REPEATVALUE",
+            payload: data
+        }),
+        _getSeatlocations: (data) => dispatch(
+            _getSeatlocations(data)
+        ),
+        _getRepeatType: (data) => dispatch(
+            _getRepeatType(data)
+        ),     
+        _getReserveOption: (data) => dispatch(
+            _getReserveOption(data)
+        ),   
+        _getReserveTo: (data) => dispatch(
+            _getReserveTo(data)
+        ),
+        _saveBlocking: (data) => dispatch(
+            _saveBlocking(data)
+        ),
+    }
+}
 
 const MainWrapper = Styled.div`
     margin-top: 10rem;
     background-image: url(${Squares});
     background-position: right bottom;
     background-repeat: no-repeat;
+
+    .label_monday {
+        background: #F2F2F2;
+        font-size: 14px;
+        margin-right: 5px;
+        color: #000;
+        position: relative;
+        padding: 9px;
+        
+    }
+
     .SquareImg{
         position: absolute;
         z-index: -1;
@@ -205,8 +703,23 @@ const MainWrapper = Styled.div`
             label{
                 font-weight: 600;
             }
+            .label__checkbox {
+
+            }
+
             .badgeWrapper{
+                .checkIcon{
+                    background: ${Colors.grenadier};
+                    color: ${Colors.white};
+                    position: absolute;
+                    left: 0;
+                    padding: 2px;
+                    top: 0;
+                }
+
+
                 .badge{
+                    background: #F2F2F2;
                     font-size: 14px;
                     margin-right: 5px;
                     color: ${Colors.black};
@@ -217,18 +730,12 @@ const MainWrapper = Styled.div`
                         background-color: ${Colors.porcelain};
                         color: ${Colors.black};
                     }
+
                     &.selected{
                         border: 1px solid ${Colors.grenadier};
                         color: ${Colors.black};
                         padding-left: 20px;
-                        .checkIcon{
-                            background: ${Colors.grenadier};
-                            color: ${Colors.white};
-                            position: absolute;
-                            left: 0;
-                            padding: 2px;
-                            top: 0;
-                        }
+
                             &:hover{
                             cursor: pointer;
                         }
@@ -241,6 +748,55 @@ const MainWrapper = Styled.div`
                         }
                     }
                 }
+            }
+
+
+
+
+            .checkbox {
+                &__container {
+                    position: relative;
+                    display: flex;
+                    gap: 5px;
+                }
+
+                &__icon {
+                    background: ${Colors.grenadier};
+                    color: ${Colors.white};
+                    position: absolute;
+                    left: 0;
+                    padding: 2px;
+                    top: 0;
+                    height: 13px;
+                    width: 13px;
+                    display:none;
+                }
+
+
+                &__label {
+                    font-size: 16px;
+                    text-align: left;
+                    font-family: Arial;
+                    letter-spacing: 0px;
+                    border: 1px solid #BDBDBD;
+                    border-radius: 7px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    padding: 3.5px 12px;
+                    position: relative;
+                }
+
+                &__active {
+                    padding: 3.5px 12px 3.5px 20px;
+                    border: 1px solid #D04A02;
+                    
+                    .checkbox__icon {
+                        display: block;
+                    }
+                }
+
+
             }
             .datePickerWrapper{
                 .a-calendar{
@@ -278,6 +834,65 @@ const MainWrapper = Styled.div`
                     }
                 }
             }
+
+            .custom {
+                display: flex;
+                gap: 30px;
+
+                &__selected-text {
+                    font-weight: 700;
+                    margin-bottom: 10px;
+                    
+                }
+
+                &__selected-item-wrap {
+                    display: flex;
+                    flex-wrap:  wrap ;
+                }
+
+                &__selected-item {
+                    border: 1px solid #EEEEEE;
+                    border-radius: 17px;
+                    padding: 8px 10px;
+                    background: #EEEEEE;
+                    margin: 0 12px 12px 0;
+
+                }
+
+                .a-calendar {
+                    height: 330px;
+                    width: 390px;
+                }
+
+                .react-calendar {
+                    height: 330px;
+                    width: 390px;
+                    padding: 24px 46px;
+                }
+
+                .r-c-tile {
+                    font-size: 16px;
+                    font-weight: normal;
+                }
+
+                .r-c-single-weekday {
+                    font-size: 16px;
+                    font-weight: bold;
+                }
+
+                .a-center-button {
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+
+                .r-c-nav-prev-button,
+                .r-c-nav-next-button {
+                    color: #D04A02;
+                }
+
+
+            }
+
             .asterisk{
                 color: ${Colors.grenadier};
             }
@@ -334,4 +949,4 @@ const MainWrapper = Styled.div`
 `
 
 
-export default Form
+export default connect(mapStateToProps, mapDispatchToProps)(Form)

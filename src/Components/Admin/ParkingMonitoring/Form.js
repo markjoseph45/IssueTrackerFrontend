@@ -14,7 +14,7 @@ const Form = () => {
     const handleRadioClick = (e) => {
         const selectedValue = e.target.value;
         setMonitoringType(selectedValue)
-        console.log(monitoringType)
+        // console.log(monitoringType)
         
     }
 

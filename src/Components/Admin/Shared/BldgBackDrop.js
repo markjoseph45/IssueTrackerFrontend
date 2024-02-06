@@ -1,6 +1,6 @@
 import React from 'react';
 import Styled from "styled-components";
-import Bldg from "./../../../Utilities/Images/Homepage/Bldg.png";
+import Bldg from "./../../../Utilities/Images/Homepage/Bldg1.png";
 import Colors from "./../../../Utilities/Styles/Colors";
 import MenuBtn from "./MenuBtn";
 import OfficeLocation from "./../../Shared/OfficeLocation";

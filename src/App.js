@@ -14,6 +14,8 @@ import UserMeetingRoomParent from "./Components/User/MeetingRoom/Parent";
 import AdminSeatBookingParent from "./../src/Components/Admin/SeatBooking/Parent";
 import AdminSeatBookingOverviewParent from "./../src/Components/Admin/SeatBooking/BookingOverview/Parent";
 import AdminSeatBlockingParent from "./../src/Components/Admin/SeatBlocking/Parent";
+import AdminSeatBlockingOverviewParent from "./../src/Components/Admin/SeatBlocking/Overview/Parent";
+
 import AdminSeatMonitoringParent from "./../src/Components/Admin/SeatMonitoring/Parent";
 import AdminMeetingRoomMonitoringParent from "./../src/Components/Admin/MeetingRoomMonitoring/Parent";
 import AdminParkingMonitoringParent from "./../src/Components/Admin/ParkingMonitoring/Parent";
@@ -64,6 +66,8 @@ function App() {
             <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
             <Route path="/admin/seat_booking/overview/:id" element={<AdminSeatBookingOverviewParent />} />
             <Route path="/admin/seat_blocking" element={<AdminSeatBlockingParent />} />
+            <Route path="/admin/seat_blocking/overview/:id" element={<AdminSeatBlockingOverviewParent />} />
+            <Route path="/admin/seat_monitoring/" element={<AdminSeatMonitoringParent />} />
             <Route path="/admin/seat_monitoring" element={<AdminSeatMonitoringParent />} />
             <Route path="/admin/meetingroom_monitoring" element={<AdminMeetingRoomMonitoringParent />} />
             <Route path="/admin/parking_monitoring" element={<AdminParkingMonitoringParent />} />

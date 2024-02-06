@@ -1,0 +1,424 @@
+import React, { useEffect, useState }  from 'react'
+import { connect } from 'react-redux';
+import Styled from 'styled-components'
+import Colors from "./../../../../Utilities/Styles/Colors";
+import Download from "./../../../../Utilities/Images/Overview/Download.svg"
+import TicketOutline from "./../../../../Utilities/Images/Overview/ticket-outline.svg"
+import IconsSolidClose from "./../../../../Utilities/Images/Overview/IconsSolidClose.svg"
+
+import { _blockingOverview, _cancelBlocking } from '../../../../Store/Actions/Admin/SeatBlockingActions';
+import moment from "moment";
+import { useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
+const mileStone = [
+    {
+        circle_display: 1,
+        text: 'Request form',
+        status: 'active',
+    },
+    {
+        circle_display: 2,
+        text: 'Booking confirmed',
+        status: 'active',
+    },
+    {
+        circle_display: 3,
+        text: 'Completed',
+        status: 'inactive',
+    }
+];
+
+function Details(props) {
+
+    const {milestone} = props
+    const navigate = useNavigate();
+
+    const { id } = useParams()
+    const [errors, setErrors] = useState({})
+
+    useEffect(() => {
+        props._blockingOverview({
+            seat_blocking_id: id
+        })
+        .then(res => {
+            setOverviewList(res.data)
+        })
+    }, [])
+
+    const [overviewList, setOverviewList] = useState([])
+
+    useEffect(() => {
+        props.MILESTONE_LIST(mileStone)
+    }, [])
+
+    useEffect(() => {
+        console.log(overviewList)
+    }, [overviewList] )
+
+    const handleCustomCalendar = (event) => {
+        let date = new Date(event);
+        let reqDates = moment(date).format('YYYY-MM-DD');
+
+        // NEW FORMAT FOR UI
+        const newDate = new Date(reqDates)
+        return newDate.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'})
+    }
+
+    const startDate = handleCustomCalendar(overviewList.startDate)
+    const endDate = handleCustomCalendar(overviewList.endDate)
+
+    const handleCancleBlocking = () => {
+        props._cancelBlocking({
+            seat_blocking_id: id
+        })
+        .then(res => {
+            if(res.data.passed === false) {
+                setErrors(res.data.errors);
+            } else {
+                setErrors({});
+                props.MILESTONE_LIST([
+                        {
+                            circle_display: 1,
+                            text: 'Request form',
+                            status: 'active',
+                        },
+                        {
+                            circle_display: 2,
+                            text: 'Booking confirmed',
+                            status: 'active',
+                        },
+                        {
+                            circle_display: 3,
+                            text: 'Cancelled',
+                            status: 'active',
+                        }
+                    ])
+                // return navigate(`/admin/seat_blocking/`)
+            }
+            
+        })
+    }
+
+
+
+  return (
+    <MainWrapper className='container-fluid mb-5'>
+        <div className='container'>
+            <h3 className='details__header  mb-4'>Booking Details</h3>
+            <p className='details__text  mb-5'>Below are the details of the seat blocking, note that the selected seats will not be available for reservation until the completion of the blocking schedule.</p>
+
+            <div className='detailsMainWrapper d-block'>
+                <div className="row ReservationDetails">
+                    <div className='col-md-10 m-auto'>
+                        <div className="box">
+                            <div className="boxBorder">
+                                <div className='row RowDownload'>
+                                    <div className='col'>
+                                        <h5 className='reservationDetails__header'>Reservation details</h5>
+                                    </div>
+                                    <div className='col text-end DownloadBtnWrapper'>
+                                        <button className='btn me-2'>
+                                            <img src={Download} alt="Download" />
+                                            <span className='ms-2'>Download</span>
+                                        </button>
+                                        <button className='btn me-2' onClick={handleCancleBlocking} >
+                                            <img src={IconsSolidClose} alt="" />
+                                            <span className='ms-2'>Cancel booking</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="scoop scoop3"></div>
+                            <div className="scoop scoop4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div className="row EmployeeDetails">
+                                <div className='col-md-10 m-auto'>
+                                    <div className="box">
+                                        <div className="boxBorder">
+                                            <div className='row RowDownload'>
+                                                <div className='row mb-4'>
+                                                    <div className='col-12'>
+                                                        <h5 className='employeeDetails__header'>Seat Blocking details</h5>
+                                                    </div>
+                                                </div>
+                                                <div className='row mb-3'>
+
+                                                    <div className='col details__booking-number'>
+                                                        <div className='details__img-ticket__container'>
+                                                        <img src={TicketOutline} alt='' className='details__img-ticket'/>
+                                                        </div>
+                                                        <div>
+                                                            <span className='text-gray'>Reservation booking number</span>
+                                                            <p className='detailValue detailValue--bigtext'>{overviewList.BookingRefNo}</p>
+                                                        </div>
+ 
+                                                    </div>
+                                                    <div className='col'>
+                                                        <div>
+                                                            <span className='text-gray'>Office Location: </span>
+                                                            <span className='detailValue'>{overviewList.OfficeName}</span>
+                                                        </div>
+
+                                                        <div>
+                                                            <span className='text-gray'>Seat Location: </span>
+                                                            <span className='detailValue'>{overviewList.SeatLocation}</span>  
+                                                        </div>                                       
+                                                    </div>
+                                                </div>
+                                                <div className='details__row'>
+                                                    <div className='details__col'>
+                                                        <span className='text-gray '>Reserve to</span>
+                                                        <p className='detailValue mt-2'>{overviewList.ReserveTo}</p>
+                                                        <span className='text-gray'>Start date</span>
+                                                        <p className='detailValue mt-2'>{startDate}</p>
+
+                                                    </div>
+                                                    <div className='details__col'>
+                                                        <span className='text-gray'>Seat count's</span>
+                                                        <p className='detailValue mt-2'>{overviewList.SeatCount}</p>
+                                                        <span className='text-gray'>End date</span>
+                                                        <p className='detailValue mt-2'>{endDate}</p>
+                                                    </div>
+                                                    <div className='details__col'>
+                                                        <span className='text-gray'>Assigned admin</span>
+                                                        <p className='detailValue mt-2'>{overviewList.AssignedAdmin}</p>
+                                                        <span className='text-gray '>Repeat</span>
+                                                        <p className='detailValue detailValue--wrap mt-2'><span className='details__repeat '>{overviewList.RepeatType}: </span>
+                                                        {
+                                                            Array.isArray(overviewList.RepeatValue) ? (
+                                                                overviewList.RepeatValue.map((repeat, index) => (
+                                                                    `${repeat}, `
+                                                                ))
+                                                            ) : ("")
+                                                            
+                                                            
+                                                        }
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <span className='text-gray'>Seat number</span>
+                                                <div className='details__row details__row--seat'>
+                                                {Array.isArray(overviewList.SeatNumber) ? (
+                                                    overviewList.SeatNumber.map((seat, index) => (
+                                                        <span className='detailValue mt-2' key={index}>{seat}</span>
+                                                    ))
+                                                ) : ("")
+                                                }
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="scoop scoop1"></div>
+                                        <div className="scoop scoop2"></div>
+                                        <div className="scoop scoop3"></div>
+                                        <div className="scoop scoop4"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+            {/* {accordionHandler()} */}
+        </div>
+      
+    </MainWrapper>
+  )
+}
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        // markPresent: state.shared.markPresent,
+        milestone: state.shared.milestone_list
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        _blockingOverview: (data) => dispatch(
+            _blockingOverview(data)
+        ),
+        _cancelBlocking: (data) => dispatch(
+            _cancelBlocking(data)
+        ),
+        MILESTONE_LIST: (data) => dispatch({
+            type: "MILESTONE_LIST",
+            payload: data
+        }),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(Details)
+
+const MainWrapper = Styled.div`
+
+.container {
+    margin-top: 70px;
+}
+
+.text-gray {
+    color: #464646;
+    opacity: 1;
+}
+.f16 {
+    font-size:16px;
+}
+.bookingDetails {
+    font-family: Arial, Regular;
+    font-size: 26px;
+    font-weight: 700;
+}
+.box {
+    position: relative;
+    overflow: hidden;
+}
+.boxBorder {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    border: 1px solid ${Colors.gray};
+    transition: border 300ms ease;
+}
+.scoop {
+    background: ${Colors.white};
+    border: 1px solid ${Colors.gray};
+    position: absolute;
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    transition: border 300ms ease;
+}
+.scoop1 {
+    left: -20px;
+    top: -20px;
+}
+.scoop2 {
+    right: -20px;
+    top: -20px;
+}
+.scoop3 {
+    left: -20px;
+    bottom: -20px;
+}
+.scoop4 {
+    right: -20px;
+    bottom: -20px;
+}
+.RowDownload{
+    padding: 2rem;
+    .DownloadBtnWrapper{
+        button{
+            background: ${Colors.porcelain};
+        }
+    }
+}
+
+.details__booking-number {
+    display: flex;
+    align-items: center;
+}
+
+.detailValue {
+    font-size: 18px;
+    font-family: Arial;
+    font-weight:700 ;
+    text-wrap: nowrap;
+
+    &--wrap {
+        text-wrap: wrap;
+    }
+
+    &--bigtext {
+        font-size: 24px;
+        margin: 0;
+    }
+
+}
+
+.details__img-ticket {
+    width: 28px;
+    height: 28px;
+}
+
+.details__img-ticket__container {
+    padding-right: 18px;
+}
+
+
+
+.reservationDetails__header,
+.employeeDetails__header, 
+.details__header {
+        font-size: 24px;
+        font-family: Arial, Regular;
+        font-weight: 700;
+    }
+.ReservationDetails{
+    @media only screen and (min-width: 600px) {
+        .box {
+            height: 105px;
+        }
+    }
+    @media only screen and (max-width: 600px) {
+        .box {
+            height: 150px;
+        }
+    }
+    .RowDownload{
+        display: flex;
+        align-items: center;
+    }
+    .boxBorder{
+        border-bottom: none;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        background-image: linear-gradient(to right, #ccc 50%, rgba(255, 255, 255, 0) 0%);
+        background-position: bottom;
+        background-size: 7px 2px;
+        background-repeat: repeat-x;
+    }
+}
+
+.EmployeeDetails{
+    @media only screen and (min-width: 600px) {
+        .box {
+            height: 620px;
+        }
+    }
+    @media only screen and (max-width: 600px) {
+        .box {
+            height: 350px;
+        }
+    }
+    .boxBorder{
+        border-top: none;
+        border-bottom: none;
+        background-image: linear-gradient(to right, #ccc 50%, rgba(255, 255, 255, 0) 0%);
+        background-position: bottom;
+        background-size: 7px 2px;
+        background-repeat: repeat-x;
+    }
+}
+
+.details__row {
+    display: flex;
+
+    &--seat {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 10px 24px;
+        align-content:flex-start;
+    }
+}
+
+.details__col {
+    margin-right: 42px;
+}
+
+.details__repeat {
+    color: #D04A02;
+}
+
+
+`
+

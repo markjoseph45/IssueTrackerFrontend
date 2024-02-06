@@ -1,6 +1,6 @@
 import React from 'react'
 import Styled from 'styled-components';
-import Bldg from "./../../Utilities/Images/Homepage/Bldg.png";
+import Bldg from "./../../Utilities/Images/Homepage/Bldg1.png";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import Colors from "./../../Utilities/Styles/Colors";
 

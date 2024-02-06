@@ -1,0 +1,205 @@
+import React, { useEffect, useState } from 'react'
+import Styled from 'styled-components'
+import Colors from "./../../../Utilities/Styles/Colors";
+import { connect } from 'react-redux';
+import { _saveBlocking} from "../../../Store/Actions/Admin/SeatBlockingActions"
+import { useNavigate } from "react-router-dom";
+
+const ModalReason =  ( { props, modal, setModal}) => {
+    const [textareaValue, setTextareaValue] = useState('')
+    const [errors, setErrors] = useState({});
+    // const [addedEmp, setAddedEmp] = useState([])
+    const [submitStatus, setSubmitStatus] = useState(false)
+
+    const {seatBlockingData} = props
+
+    const navigate = useNavigate();
+
+    const handleTextareaChange = (e) => {
+        setTextareaValue(e.target.value)
+        
+    }
+
+    const isTextareaEmpty = textareaValue.trim() === '';
+
+    const toggleModal = () => {
+        setModal(!modal);
+    };
+
+    const submitHandler = () => {
+        props.SEAT_BLOCKING_DATA({
+            ...seatBlockingData,
+            blockingReason: textareaValue
+        })
+        props._saveBlocking(seatBlockingData)
+        .then(res => {
+            if(res.data.passed === false) {
+                setErrors(res.data.errors);
+            } else {
+                setErrors({});
+                return navigate(`/admin/seat_blocking/overview/${res.data.seat_blocking_id}`)
+            }
+        })
+    }
+
+    if(modal) {
+    document.body.classList.add('active-modal')
+    } else {
+    document.body.classList.remove('active-modal')
+    }
+
+  return (
+    <MainWrapper>
+
+    {modal && (
+        <div className='modal'>
+            <div onClick={toggleModal} className="modal__overlay"></div>
+            <div className='modal__content'>
+                <h3 className='modal__header'>Previous reservation will be cancelled</h3>
+                <p className='modal__text'>Are you sure you want to proceed? kindly enter you reason for blocking the seat <span className='asterisk'>*</span></p>
+                <div>
+                <form>
+                    
+                    <textarea 
+                    className='modal__textarea'
+                    placeholder='Type here...'
+                    onChange={handleTextareaChange}
+                    value={textareaValue}
+                    />   
+                    
+                </form>
+                </div>
+                <div className='modal__btn'>
+                    <button 
+                        className='modal__close'
+                        onClick={toggleModal}>
+                            Go back
+                    </button>
+                    <button 
+                        className='modal__confirm btn'
+                        onClick={submitHandler}
+                        disabled={isTextareaEmpty}
+                    >
+                            Confirm
+                    </button>
+                </div>
+
+            
+        </div>
+    </div>
+    )}
+
+    </MainWrapper>
+  )
+}
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        seatBlockingData: state.admin_seatblocking.seatBlockingData,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        _saveBlocking: (data) => dispatch(
+            _saveBlocking(data)
+        ),
+        SEAT_BLOCKING_DATA: (data) => dispatch({
+            type: "SEAT_BLOCKING_DATA",
+            payload: data
+        }),
+
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(ModalReason)
+
+const MainWrapper = Styled.div`
+boday.active-modal {
+    overflow-y: hidden;
+}
+
+
+.modal {
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: fixed;
+    display: block;
+
+    &__btn {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 50px;
+    }
+
+    &__textarea {
+        width: 484px;
+        height: 126px;
+        border: 1px solid #bdbdbd7d;
+        border-radius: 4px;
+        padding: 12px 14px;
+        resize: none;
+        // opacity: 0.5;
+
+    }
+
+    &__header {
+        font-size: 20px;
+        font-weight: bold;
+        font-family: Arial;
+    }
+
+    &__overlay {
+        background: rgba(49,49,49,0.8);
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        position: fixed;
+    }
+    
+    &__content {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #FFFFFF;
+        padding: 46px;
+        border-radius: 8px;
+        width: 580px;
+        height: 418px;
+        border: 1px solid #707070;
+    }
+
+    &__close {
+        background: #FFFFFF;
+        width: 128px;
+        height: 45px;
+        color: #464646;
+        opacity: 1;
+        border: 1px solid #7D7D7D;
+        border-radius: 4px;
+    }
+
+    &__confirm {
+        width: 124px;
+        height: 45px;
+        background: #D04A02;
+        border-radius: 4px;
+        // opacity: 1;
+        border: 1px solid #C84702;
+        color: #FFFFFF;
+    }
+}
+
+.asterisk{
+    color: ${Colors.grenadier};
+}
+`
+ 
