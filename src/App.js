@@ -24,12 +24,14 @@ import AdminParkingReservationParent from "./../src/Components/Admin/ParkingRese
 
 // Auth
 import Login from "./Components/Auth/Login";
+import SelectLogin from "./Components/Auth/SelectLogin";
 
 // Security
 import Unathorized from "./Components/Auth/Unathorized";
 import AdminRoute from "./Components/Security/AdminRoute";
 import ManagerRoute from "./Components/Security/ManagerRoute";
 import PrivateRoutes from "./Components/Security/PrivateRoutes";
+import PublicRoutes from "./Components/Security/PublicRoutes";
 
 
 function App() {
@@ -37,7 +39,10 @@ function App() {
     <BrowserRouter>
       <Routes>
 
-        <Route path="/" element={<Login />} />
+        <Route element={<PublicRoutes />}>
+          <Route path="/" element={<SelectLogin />} />
+          <Route path="/manual_login" element={<Login />} />
+        </Route>
 
         <Route path="/unathorized" element={<Unathorized />} />
 

@@ -3,7 +3,7 @@ import { checkUser } from "./AuthUser";
 
 const PrivateRoutes = () => {
     return (
-        (checkUser()) ? <Outlet /> : <Navigate to="/unathorized" />
+        (checkUser()) ? <Outlet /> : <Navigate to="/" />
     )
 }
 
