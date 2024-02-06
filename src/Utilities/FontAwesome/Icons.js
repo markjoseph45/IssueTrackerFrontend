@@ -21,6 +21,7 @@ import {
     faTriangleExclamation,
     faChevronUp,
     faChevronDown,
+    faSpinner
 } from '@fortawesome/free-solid-svg-icons'
 
 library.add(
@@ -45,4 +46,5 @@ library.add(
     faTriangleExclamation,
     faChevronUp,
     faChevronDown,
+    faSpinner
     );

@@ -4,11 +4,10 @@ import Colors from "./../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
 import { connect } from 'react-redux';
-import { _getAllEmployees, _getSeatCodes } from '../../../Store/Actions/Admin/SeatBookingActions';
+import { _getSeatCodes } from '../../../Store/Actions/Admin/SeatBookingActions';
 import Pagination from "./../../Shared/Pagination";
 import ReserveTo from "./ReserveTo";
 
-let emp = localStorage.getItem('emp');
 
 const AvailableSeats = (props) => {
 
@@ -161,13 +160,6 @@ const AvailableSeats = (props) => {
       props.newAddedEmp(addedEmp)
     }, [addedEmp])
     
-
-    // uncomment true
-    useEffect(() => {
-        if(!emp){
-            props._getAllEmployees()
-        }
-    }, [])
     // end useEffect
 
     return (
@@ -255,8 +247,6 @@ const mapStateToProps = (state, ownProps) => {
     return {
         seatBookingData: state.admin_seats.seatBookingData,
         activeOffice: state.shared.activeOffice,
-        // seatsList: state.admin_seats.seatsList,
-        // addedEmp: state.admin_seats.addedEmp,
     }
 }
 
@@ -264,9 +254,6 @@ const mapDispatchToProps = (dispatch) => {
     return {
         _getSeatCodes: (data) => dispatch(
             _getSeatCodes(data)
-        ),
-        _getAllEmployees: (data) => dispatch(
-            _getAllEmployees(data)
         ),
         ADMIN_SEAT_CODES: (data) => dispatch({
             type: "ADMIN_SEAT_CODES",

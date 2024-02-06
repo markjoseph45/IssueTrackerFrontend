@@ -43,6 +43,23 @@ export const _getAllEmployees = (data) => {
     }
 }
 
+
+export const _searchEmployees = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/admin/booking/searchEmployees`,
+            data: {...data}
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
 // admin/saveBooking
 export const _saveMultipleBooking = (data) => {
     return (dispatch, getState) => {
