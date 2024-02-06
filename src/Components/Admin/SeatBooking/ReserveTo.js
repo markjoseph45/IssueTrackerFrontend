@@ -3,14 +3,14 @@ import { connect } from 'react-redux';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-// import auth from "./../../../Utilities/Shared/Auth";
-let emp = localStorage.getItem('emp');
-let user = JSON.parse(localStorage.getItem('user'));
+import { _searchEmployees } from "./../../../Store/Actions/Admin/SeatBookingActions";
+import { checkUser } from "./../../Security/AuthUser";
 
 const ReserveTo = (props) => {
 
-    // const { editItem, tempEmp } = props; // uncomment true
     const { editItem } = props;
+
+    let user = checkUser()
 
     const [show, setShow] = useState(false);
     const [resData, setResData] = useState({})
@@ -18,37 +18,12 @@ const ReserveTo = (props) => {
     const [submitStatus, setSubmitStatus] = useState(false)
     const [dropdownStatus, setDropdownStatus] = useState(false)
     const [searchKey, setSearchKey] = useState('')
+    const [clickStatus, setClickStatus] = useState(false)
 
-    const [tempEmp, setTempEmp] = useState(emp ? JSON.parse(emp) : []) // COMMENT TRUE
-    
-    
     const hideModal = () => {
         setShow(false)
         props.removeEditItem();
     }
-
-    const focusHandler = () => {
-        searchHandler()
-        setDropdownStatus(true)
-    }
-
-    const blurHandler = () => {
-        if (resData.EmpName) {
-            setSearchKey(resData.EmpName)
-        }
-        setTimeout(() => {
-            setDropdownStatus(false)
-        }, 500);
-    }
-
-    const searchHandler = () => {
-        let updatedList = [...tempEmp]
-        updatedList = updatedList.filter(item => {
-            return (item.EmployeeName).toLowerCase().indexOf((searchKey).toLowerCase()) !== -1;
-        })
-        setEmployees(updatedList)
-    }
-
 
     const clickHandlerOpt = (item) => {
         setResData({
@@ -60,6 +35,11 @@ const ReserveTo = (props) => {
             vcGroupDesc: item.vcGroupDesc
         })
         setSearchKey(item.EmployeeName)
+        setDropdownStatus(false)
+        setClickStatus(true)
+        setTimeout(() => {
+            setClickStatus(false)
+        }, 1000);
     }
 
     const listHandler = () => {
@@ -88,6 +68,22 @@ const ReserveTo = (props) => {
             EmpType: e.target.value
         })
     }
+
+    useEffect(() => {
+        const delayDebounceFn = setTimeout(() => {
+            if(searchKey.length >= 3 && !clickStatus){
+                setSubmitStatus(true);
+                props._searchEmployees({ searchKey })
+                .then(res => {
+                    setEmployees(res.data)
+                    setDropdownStatus(true)
+                    setSubmitStatus(false);
+                })
+            }
+        }, 2000)
+        return () => clearTimeout(delayDebounceFn)
+    }, [searchKey])
+
 
     useEffect(() => {
         if(Object.keys(editItem).length){
@@ -132,17 +128,19 @@ const ReserveTo = (props) => {
                                 <label htmlFor="name" className="form-label">Employee name</label>
                                 <div className="input-group">
                                     <span className="input-group-text" >
-                                        <FontAwesomeIcon icon="search" />
+                                        {
+                                            (submitStatus) ?
+                                                <FontAwesomeIcon icon='spinner' className='spinner' />
+                                            :
+                                                <FontAwesomeIcon icon='search' />
+
+                                        }
                                     </span>
                                     <input type="text" className="form-control" id="name" 
-                                    placeholder={`${(tempEmp.length) ? 'Search employee name' : 'Please wait...'}`}
-                                    disabled={!tempEmp.length}
+                                    placeholder='Search employee name'
                                     autoComplete='off'
                                     onChange={(e) => setSearchKey(e.target.value)}
-                                    value={searchKey}
-                                    onFocus={focusHandler} 
-                                    onBlur={blurHandler}
-                                    onKeyUp={searchHandler} />
+                                    value={searchKey} />
                                 </div>
                                 <div className="dropdown">
                                     <div className={`dropdown-menu ${(dropdownStatus) ? 'show' : null}`} aria-labelledby="dropdownMenuButton">
@@ -182,23 +180,31 @@ const ReserveTo = (props) => {
     )
 }
 
-const mapStateToProps = (state, ownProps) => {
-    return {
-        // tempEmp: state.admin_seats.tempEmp, // uncomment true
-    }
-}
-
 const mapDispatchToProps = (dispatch) => {
     return {
+        _searchEmployees: (data) => dispatch(
+            _searchEmployees(data)
+        ),
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(ReserveTo)
+export default connect(null, mapDispatchToProps)(ReserveTo)
 
 
 const MainWrapper = Styled.div`
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
+    .spinner {
+        animation: spin infinite 5s linear;
+    }
+    @keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+    }
     .bodyWrapper{
         label{
             font-weight: 600;
