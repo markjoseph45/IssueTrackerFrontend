@@ -39,7 +39,7 @@ const seatDataInit = {
     reqTimeIn: '',
     reqTimeOut: '',
     reqSeatLocation: '',
-    seatID: ''
+    seatID: '',
 };
 
 const Form = (props) => {

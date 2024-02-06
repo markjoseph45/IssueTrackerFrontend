@@ -21,6 +21,7 @@ const initEndTime = {
 const FormDate = (props) => {
 
     const { activeOffice, seats, type, errors } = props;
+    console.log(`Active office ${activeOffice.office_id}`)
 
     const [startTime, setStartTime] = useState(initStartTime)
 
@@ -32,6 +33,7 @@ const FormDate = (props) => {
         var reqDate = moment(date).format('YYYY-MM-DD');
 
         if(type === 'admin'){
+            console.log('admin')
             props.SEAT_BOOKING_DATA({
                 ...seats,
                 reqDate: reqDate
@@ -89,8 +91,13 @@ const FormDate = (props) => {
                     Date
                     <span className='asterisk'>*</span>
                 </label>
-                <CalendarPicker format="mm/dd/yyyy" placeholder="MM/DD/YYYY" editable
-                    onChange={(e) => dateHandler(e)} disabled={!Object.keys(activeOffice).length} />
+                <CalendarPicker 
+                    format="mm/dd/yyyy" 
+                    placeholder="MM/DD/YYYY" 
+                    editable
+                    onChange={(e) => dateHandler(e)} 
+                    disabled={!Object.keys(activeOffice).length} 
+                />
                 <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>
             </div>
             <div className='col-sm-12 col-md-4 col-lg-4 mb-3 timepickerWrapper'>
