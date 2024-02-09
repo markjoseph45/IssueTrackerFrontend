@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
+import Magnify from "./../../../Utilities/Images/Homepage/search-fill.svg";
+import Minus from "./../../../Utilities/Images/Homepage/minus-fill.svg";
+import Plus from "./../../../Utilities/Images/Homepage/plus-fill.svg";
 import { connect } from 'react-redux';
 import { _getSeatCodePagination } from '../../../Store/Actions/User/SeatActions';
 import Pagination from "./../../Shared/Pagination";
@@ -65,7 +68,27 @@ const AvailableSeats = (props) => {
                 </div>
                 <div className='col'>
                     <div className='floorWrapper'>
-                        <img src={FloorImg} alt="" />
+                        <div className='floor__zoom-wrapper'>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
+                            >
+                                <img src={Magnify} alt=''/>
+                            </button>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
+                            
+                            >
+                                <img src={Minus} alt=''/>
+                            </button>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
+                            
+                            >
+                                <img src={Plus} alt=''/>
+                            </button>
+                        </div>
+                        <div className='floor__img'>
+                            <img src={FloorImg} alt="" />
+                        </div>
+                        
+
                     </div>
                     <div className='floorName'>
                         <p>29 Floor Segment 1</p>
@@ -123,11 +146,17 @@ const MainWrapper = Styled.div`
         }
     }
     .floorWrapper{
+        position: relative;
+        width: 615px;
+        height: 561px;
+        overflow: hidden;
+
         img{
             width: 100%;
             height: 460px;
         }
     }
+
     .floorName{
         p{
             font-size: 18px;
@@ -135,6 +164,7 @@ const MainWrapper = Styled.div`
             text-align: center;
         }
     }
+
     .noDisplay{
         p{
             text-align: center;
@@ -142,5 +172,42 @@ const MainWrapper = Styled.div`
             font-size: 18px;
             color: ${Colors.blackCow};
         }
+    }
+
+    .floor__zoom-wrapper {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+
+    }
+
+    .floor__zoom-icon-wrap {
+        width: 39px;
+        height: 35px;
+        box-shadow: 0px 3px 6px #00000029;
+        border-radius: 10px;
+        opacity: 1;
+        background: #DEDEDE;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+
+        img {
+            object-fit: cover;
+            width: 15px;
+            height: 15px;
+        }
+
+        &--magnify {
+            margin-bottom: 18px;
+
+        }
+
+        &--minus {
+            margin-bottom: 6px;
+
+        }
+        
     }
 `
