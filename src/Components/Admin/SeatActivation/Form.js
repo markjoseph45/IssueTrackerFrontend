@@ -1,4 +1,4 @@
-import React, { useState} from 'react'
+import React, { useState, useEffect} from 'react'
 import Styled from 'styled-components'
 import Colors from "./../../../Utilities/Styles/Colors";
 // import AvailableSeats from "./AvailableSeats";
@@ -6,17 +6,55 @@ import { CalendarPicker } from 'appkit-react-datepicker';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import ActivationSeats from "./ActivationSeats";
+import Select from "../../Shared/Select"
+import { connect } from 'react-redux';
+import {_getSeatlocations, _getSeats, _save} from "../../../Store/Actions/Admin/SeatActivationAction"
+import ModalActivation from "../Shared/ModalActivation"
 
+const toActivateInit= {
+    status: "",
+    seatCodes: [],
+    remarks: "default"
+}
+const Form = (props) => {
 
-const Form = () => {
+    const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
+    
 
-   
+    // Initialized fetch data needed
+    useEffect(() => {
+        props.ACTIVATION_TOACTIVATE(toActivateInit)
+    }, [])
 
     const handleSave = (e) => {
         e.preventDefault();
+        setModal(true);
         return console.log('Save')
         
     }
+
+    useEffect(() => {
+        if(Object.keys(activeOffice).length) {
+            props._getSeatlocations(activeOffice.office_id)
+        }
+    }, [activeOffice])
+
+    const [errors, setErrors] = useState({});
+
+    const handleChangeSeatLoc = (e) => {
+        let seatLocId = Number(e.target.value)
+        props._getSeats(seatLocId)
+        console.log(seatLocId)
+
+    }
+
+    const [modal, setModal] = useState(false);
+
+    // const submitRequest = () => {
+    //     setModal(true);
+    //     console.log(modal)
+    // };
+
 
 
     return (
@@ -42,25 +80,40 @@ const Form = () => {
                                         Seat location
                                         <span className='asterisk'>*</span>
                                     </label>
-                                    <select className="form-select" >
-                                        <option value>29th Floor Segment 1</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
+                                <select 
+                                        className="form-select form-select__seat-location" 
+                                        onChange={handleChangeSeatLoc}
+                                        defaultValue={'default'}
+                                        disabled={!Object.keys(activeOffice).length}
+                                    >
+                                    <option value='default' className='d-none'>Select seat location</option>
+                                    {seatLocationList.map(option => (
+                                        <option key={option.id} value={option.id}>
+                                            {option.SeatLocation}
+                                        </option>
+                                    ))}
+                                </select>
                                 </div>
                             </div>
                         </div>
-                        <div className='col-12 hrWrapper'>
-                            <hr />
+                        <div>
+                        <div>
+                            { (!Object.keys(activationData).length) ?
+                            (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
+                                <div className='col'>
+                                    <p>To view available seats , please select a seat location.</p>
+                                </div>
+                            </div>) 
+                            : (<>                      
+                                <div className='col-12 hrWrapper'>
+                                    <hr />
+                                </div>
+                                <ActivationSeats />
+                            </>)
+                            }
                         </div>
-                        <ActivationSeats />
-
-                        {/* <div className='no_required_data'>
-                            <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
-                        </div> */}
-
-
+                        </div>
+  
                     </div>
 
                     <div className='row submitBtn mt-5'>
@@ -68,17 +121,64 @@ const Form = () => {
                             <button type='button' className='btn btn-inline cancelBtn'>
                                 Cancel
                             </button>
-                            <button type='button' className='btn btn-inline saveBtn' onClick={(e) => handleSave(e)}>
+                            <button 
+                                type='button' 
+                                className='btn btn-inline saveBtn' 
+                                onClick={handleSave}
+                                disabled={!toActivate.seatCodes || !toActivate.seatCodes.length}
+                            >
                                 Save
                             </button>
                         </div>
                     </div>
                 </div>
+                <ModalActivation props={props} modal={modal} setModal={setModal} activationType={'Seat'}/>
             </div>
 
         </MainWrapper>
     )
 }
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        seatBookingData: state.admin_seats.seatBookingData,
+        seatLocationList: state.seats.seatLocationList,
+        activeOffice: state.shared.activeOffice,
+        activationData: state.activation.activationData,
+        toActivate: state.activation.toActivate
+    }
+}
+
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        _getSeatlocations: (data) => dispatch(
+            _getSeatlocations(data)
+        ),
+        _save: (data) => dispatch(
+            _save(data)
+        ),
+        SEAT_BOOKING_DATA: (data) => dispatch({
+            type: "SEAT_BOOKING_DATA",
+            payload: data
+        }),
+        _getSeats: (data) => dispatch(
+            _getSeats(data)
+        ),
+        ACTIVATION_SEATS: (data) => dispatch({
+            type: "ACTIVATION_SEATS",
+            payload: data
+        }),
+        ACTIVATION_TOACTIVATE: (data) => dispatch({
+            type: "ACTIVATION_TOACTIVATE",
+            payload: data
+        })
+    }
+}
+
+
+export default connect(mapStateToProps, mapDispatchToProps)(Form)
+
 const MainWrapper = Styled.div`
     margin: 10rem 0;
     background-image: url(${Squares});
@@ -87,6 +187,12 @@ const MainWrapper = Styled.div`
     .SquareImg{
         position: absolute;
         z-index: -1;
+    }
+
+    .noSeatsWrapper{
+        p{
+            font-weight: bold;
+        }
     }
     .formWrapper{
         background: ${Colors.white};
@@ -145,4 +251,3 @@ const MainWrapper = Styled.div`
 
 `
 
-export default Form
