@@ -1,36 +1,147 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Styled from "styled-components";
 import Colors from "../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
 import { Switch } from 'appkit-react';
+import { connect } from 'react-redux';
+import {_getSeatlocations, _save} from "../../../Store/Actions/Admin/SeatActivationAction"
 
-const ActivationSeats = () => {
+
+
+const ActivationSeats = (props) => {
+
+    const { activationData, toActivate } = props
+
+    const [data, setData] = useState(activationData.data)
+    const [selectedSeat, setSelectedSeat] = useState([])
+    const [status, setStatus] = useState('')
+    const [toActivateSeat, setToActivateSeat] = useState([])
+
+
+    
+    // only for checkinf of data
+    useEffect(() => {
+        return console.log("selectedSeat", selectedSeat)
+        
+    }, [selectedSeat])
+    
+
+    useEffect(() => {
+        props.ACTIVATION_TOACTIVATE({
+            ...toActivate, 
+            seatCodes: selectedSeat,
+            status: status
+        })  
+    }, [selectedSeat])
+     
+    const handleSwitchChange = (index, seatCode) => (checked ) =>{
+        console.log(checked)
+        const newData = [ ...data]
+        newData[index].status = checked ? '1' : '0';
+
+        if(checked && !selectedSeat.includes(seatCode)) {
+            setSelectedSeat(prevSeatCode => [...prevSeatCode, seatCode])
+            setStatus('1')
+        } else if (!checked && selectedSeat.includes(seatCode)) {
+            setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== seatCode))
+            setStatus('')
+        } else if (!checked && !selectedSeat.includes(seatCode)){
+            setSelectedSeat(prevSeatCode => [...prevSeatCode, seatCode])
+            setStatus('0')
+        } else {
+            setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== seatCode))
+            setStatus('')
+        }
+
+        setData(newData)
+    }
+
+
+    const handleCheckbox = (e) => {
+        console.log(e.target.value)
+        const value = e.target.value
+        const isChecked = e.target.checked;
+        if (isChecked) {
+            setSelectedSeat(prevSelected => [...prevSelected, value])            
+        } else {
+            setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== value))
+        }
+    }
+
+    const handleActivateBtn = (e) => {
+        const btnAction = e.target.value
+        let updatedData = data
+
+        if(btnAction === 'setToActivate') {
+            console.log(btnAction)
+            updatedData = data.map(seat => ({
+                ...seat, 
+                status: selectedSeat.includes(seat.code) ? "1" : seat.status
+            }))
+            props.ACTIVATION_TOACTIVATE({
+                ...toActivate, 
+                seatCodes: selectedSeat,
+                status: "1"
+            })
+
+        } else  {
+            console.log(btnAction)
+            updatedData = data.map(seat => ({
+                ...seat, 
+                status: selectedSeat.includes(seat.code) ? "0" : seat.status
+            }))
+            props.ACTIVATION_TOACTIVATE({
+                ...toActivate, 
+                seatCodes: selectedSeat,
+                status: "0"
+            })
+        }
+        setData(updatedData)
+    }
+
+
+
+    useEffect(() => {
+        setData(activationData.data)
+    }, [activationData])
+    
+    
 
     const trHandler = () => {
         return (
-            Array.from(Array(10), (e, i) => {
-                return (
-                    <tr key={i}>
-                        <td>
-                            <div className="form-check form-check-inline checkboxIcon">
-                                <input className="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1" />
-                            </div>
-                        </td>
-                        <td>MK2FCON123PRD8</td>
-                        <td>
-                            Lorem ipsum dolor sit amet, con ...
-                        </td>
-                        <td>
-                            <Switch
-                                defaultChecked
-                                onText="Activated  "
-                                offText="Deactivate"
+            Array.isArray(data) ? (
+                data.map((option, index) => (
+                    <tr key={index}>
+                    <td>
+                        <div className="form-check form-check-inline checkboxIcon">
+                            <input 
+                                className="form-check-input" 
+                                type="checkbox" 
+                                id={`inlineCheckbox${index}` }
+                                value={option.code}
+                                onChange={handleCheckbox} 
                             />
-                        </td>
-                    </tr>
-                )
-            })
+                                
+                        </div>
+                    </td>
+                    <td>{option.code}</td>
+                    <td>
+                        Lorem ipsum dolor sit amet, con ...
+                    </td>
+                    <td>
+                        <Switch
+                            checked={option.status === '1'}
+                            onChange={handleSwitchChange(index, option.code)}
+                            onText="Activated  "
+                            offText="Deactivate"
+                            value={option.code}
+                            
+                        />
+                    </td>
+                </tr>
+                )) 
+            ) : ("")
         )
     }
 
@@ -53,10 +164,19 @@ const ActivationSeats = () => {
                                 </div>
                             </div>
                             <div className='col-sm-12 col-md-6 text-end activateSeatWrapper'>
-                                <button className='btn me-2'>
+                                <button 
+                                    className='btn me-2'
+                                    onClick={handleActivateBtn}
+                                    value={'setToActivate'}
+                                    
+                                >
                                     Set to activate
                                 </button>
-                                <button className='btn'>
+                                <button 
+                                    className='btn'
+                                    onClick={handleActivateBtn}
+                                    value={'setToDeactivate'}
+                                >
                                     Set to deactivate
                                 </button>
                             </div>   
@@ -122,6 +242,41 @@ const ActivationSeats = () => {
         )
 
 }
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        // seatBookingData: state.admin_seats.seatBookingData,
+        // seatLocationList: state.seats.seatLocationList,
+        // activeOffice: state.shared.activeOffice,
+        activationData: state.activation.activationData,
+        toActivate: state.activation.toActivate
+    }
+}
+
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        _getSeatlocations: (data) => dispatch(
+            _getSeatlocations(data)
+        ),
+        _save: (data) => dispatch(
+            _save(data)
+        ),
+        ACTIVATION_SEATS: (data) => dispatch({
+            type: "ACTIVATION_SEATS",
+            payload: data
+        }),
+        ACTIVATION_TOACTIVATE: (data) => dispatch({
+            type: "ACTIVATION_TOACTIVATE",
+            payload: data
+        }),
+
+        
+    }
+}
+
+
+export default connect(mapStateToProps, mapDispatchToProps)(ActivationSeats)
 
 const MainWrapper = Styled.div`
     .tableTitle{
@@ -270,4 +425,3 @@ const MainWrapper = Styled.div`
 
 `
 
-export default ActivationSeats
