@@ -67,6 +67,7 @@ const Form = (props) => {
             reqDate: seatBookingData.reqDate,
             reqTimeIn: seatBookingData.reqTimeIn,
             reqTimeOut: seatBookingData.reqTimeOut,
+            reqOffice: seatBookingData.reqOffice,
             // adminGUID: guid,
             ReqSeatIDArray: ReqSeatIDArray
         }
