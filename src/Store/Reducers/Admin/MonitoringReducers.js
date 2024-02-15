@@ -1,6 +1,6 @@
 const initState = {
     monitoringData: {},
-    monitoringTable: {}
+    monitoringTableData: {}
 
 }
 
@@ -10,6 +10,11 @@ const MonitoringReducers = (state = initState, action) => {
             return {
                 ...state,
                 monitoringData: action.payload
+            }
+        case "MONITORING_TABLE_DATA":
+            return {
+                ...state,
+                monitoringTableData: action.payload
             }
         
             

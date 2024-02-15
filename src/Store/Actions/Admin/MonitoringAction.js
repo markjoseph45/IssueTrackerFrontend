@@ -27,12 +27,10 @@ export const _getMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                // return dispatch({
-                //     type: 'OFFICE_LOCATION',
-                //     payload: res.data
-                // })
-
-                console.log(res.data)
+                return dispatch({
+                    type: 'MONITORING_TABLE_DATA',
+                    payload: res.data.seats
+                })
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
@@ -69,12 +67,10 @@ export const _getMeetingRoomMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                // return dispatch({
-                //     type: 'OFFICE_LOCATION',
-                //     payload: res.data
-                // })
-
-                console.log(res.data)
+                return dispatch({
+                    type: 'MONITORING_TABLE_DATA',
+                    payload: res.data.meetings
+                })
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
@@ -89,9 +85,10 @@ export const _getParkingSlot = (data) => {
         return axios({
             method: 'post',
             url: `/admin/parkingMonitoring/getParkingSlot`,
-            data: { office_id: 6}
+            data: { office_id: '6'}
         })
             .then(res => {
+                console.log(res)
                 return dispatch({
                     type: 'OFFICE_LOCATION',
                     payload: res.data
@@ -111,12 +108,11 @@ export const _getParkingMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                // return dispatch({
-                //     type: 'OFFICE_LOCATION',
-                //     payload: res.data
-                // })
-
-                console.log(res.data)
+                console.log(res)
+                return dispatch({
+                    type: 'MONITORING_TABLE_DATA',
+                    payload: res.data.parking
+                })
             })
             .catch(error => {
                 console.log(`Error => ${error}`);

@@ -7,6 +7,7 @@ import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import MonitoringForm from "../Shared/MonitoringForm"
 import { connect } from 'react-redux';
 import {_getParkingSlot, _getParkingMonitoring} from "../../../Store/Actions/Admin/MonitoringAction"
+import moment from "moment";
 
 
 
@@ -20,7 +21,7 @@ const monitoringDataInit = {
 
 const Form = (props) => {
 
-    const {activeOffice, seatLocationList, monitoringData } = props;
+    const {activeOffice, seatLocationList, monitoringData,monitoringTableData } = props;
 
     useEffect(() => {
         props.MONITORING_DATA(monitoringDataInit)
@@ -51,6 +52,12 @@ const Form = (props) => {
 
     const submitRequest = () => {
         props._getParkingMonitoring(monitoringData)
+    }
+
+    const handleTime = (e) => {
+        const time = e
+        const time12 = moment(time, 'HH:mm:ss.SSSSSS').format('hh:mm A')
+        return time12
     }
 
     return (
@@ -94,6 +101,22 @@ const Form = (props) => {
                                     </tr>                                        
                                 </thead>
                                 <tbody>
+                                    {(monitoringTableData.length) ? (
+                                        monitoringTableData.map(data => (
+                                            <tr>
+                                                <td>{data.booking_date}</td>
+                                                <td>{data.employee_name}</td>
+                                                <td>{data.office_location}</td>
+                                                <td>{data.parking_slot}</td>
+                                                {/* <td>{data.reason}</td> */}
+                                                <td>{handleTime(data.start_time)}</td>
+                                                <td>{handleTime(data.end_time)}</td>
+                                            </tr>
+                                        ))
+                                    ) : (
+                                        <tr></tr>
+                                    )
+                                    }
                                 </tbody>
                             </table>
                         </div>
@@ -114,6 +137,7 @@ const mapStateToProps = (state, ownProps) => {
         seatLocationList: state.seats.seatLocationList,
         activeOffice: state.shared.activeOffice,
         monitoringData: state.admin_monitoring.monitoringData,
+        monitoringTableData: state.admin_monitoring.monitoringTableData,
 
     }
 }

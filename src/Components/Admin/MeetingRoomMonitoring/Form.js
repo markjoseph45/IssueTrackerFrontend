@@ -5,8 +5,9 @@ import { CalendarPicker } from 'appkit-react-datepicker';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import MonitoringForm from "../Shared/MonitoringForm"
-import { connect } from 'react-redux';
 import {_getMeetingRoomLocation, _getMeetingRoomMonitoring} from "../../../Store/Actions/Admin/MonitoringAction"
+import moment from "moment";
+import { connect } from 'react-redux';
 
 const monitoringDataInit = {
     monitoring_type: '1',
@@ -17,7 +18,7 @@ const monitoringDataInit = {
 }
 
 const Form = (props) => {
-    const {activeOffice, seatLocationList, monitoringData } = props;
+    const {activeOffice, seatLocationList, monitoringData, monitoringTableData } = props;
 
     useEffect(() => {
         props.MONITORING_DATA(monitoringDataInit)
@@ -49,7 +50,11 @@ const Form = (props) => {
         props._getMeetingRoomMonitoring(monitoringData)
     }
 
-
+    const handleTime = (e) => {
+        const time = e
+        const time12 = moment(time, 'HH:mm:ss.SSSSSS').format('hh:mm A')
+        return time12
+    }
 
     return (
         <MainWrapper className='container-fluid'>
@@ -94,6 +99,23 @@ const Form = (props) => {
                                     </tr>                                        
                                 </thead>
                                 <tbody>
+                                {(monitoringTableData.length) ? (
+                                    monitoringTableData.map(data => (
+                                        <tr>
+                                            <td>{data.booking_date}</td>
+                                            <td>{data.employee_name}</td>
+                                            <td>{data.office_location}</td>
+                                            <td>{data.meeting_room}</td>
+                                            <td>{data.meeting_type}</td>
+                                            <td>{data.participants}</td>
+                                            <td>{handleTime(data.start_time)}</td>
+                                            <td>{handleTime(data.end_time)}</td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr></tr>
+                                )
+                                }
                                 </tbody>
                             </table>
                         </div>
@@ -113,6 +135,8 @@ const mapStateToProps = (state, ownProps) => {
         seatLocationList: state.seats.seatLocationList,
         activeOffice: state.shared.activeOffice,
         monitoringData: state.admin_monitoring.monitoringData,
+        monitoringTableData: state.admin_monitoring.monitoringTableData,
+
     }
 }
 
@@ -124,6 +148,10 @@ const mapDispatchToProps = (dispatch) => {
         }),
         MONITORING_DATA: (data) => dispatch({
             type: "MONITORING_DATA",
+            payload: data
+        }),
+        MONITORING_TABLE_DATA: (data) => dispatch({
+            type: "MONITORING_TABLE_DATA",
             payload: data
         }),
         _getMeetingRoomLocation: (data) => dispatch(
@@ -273,31 +301,39 @@ const MainWrapper = Styled.div`
         }
 
         .table_container {
-            margin-top: 54px;
-
-            thead {
-                background: #F3F3F3;
-                border: none;
-                font-weight: bold;
-                color: #464646;
-                letter-spacing: 0;
-                text-align: left;
-                
-                align-items:center;
+            //     margin-top: 54px;
+            //     width: 100%;
+    
+                thead {
+                    background: #F3F3F3;
+                    border: none;
+                    font-weight: bold;
+                    color: #464646;
+            //         letter-spacing: 0;
+            //         text-align: left;
+            //         align-items:center;
+            //         border:1px solid black;
+                }
+    
+            //     tr {
+            //         display: flex;
+            //         justify-content: space-around;
+            //         height: 60px;
+            //         align-items: center;
+            //         border:1px solid black;
+            //     }
+    
+                th {
+                    background: #F3F3F3;
+                    border: none;
+            //         border:1px solid black;
+                }
+    
+            //     td {
+            //         border:1px solid black;
+            //     }
             }
-
-            tr {
-                display: flex;
-                justify-content: space-around;
-                height: 60px;
-                align-items: center;
-            }
-
-            th {
-                background: #F3F3F3;
-                border: none;
-            }
-        }
+    
 
         .no_required_data {
             margin-top:60px;
