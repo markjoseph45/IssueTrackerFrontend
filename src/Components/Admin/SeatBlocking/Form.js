@@ -42,17 +42,6 @@ const seatBlockDataInit = {
     seatsData: [],
 }
 
-// for(const key in seatBlockDataInit) {
-//     if(seatBlockDataInit.hasOwnProperty(key)) {
-//         if(seatBlockDataInit[key] !== '') {
-//             console.log(`${key}: ${seatBlockDataInit[key]}`)
-//         }
-//     }
-// }
-
-
-
-
 
 const Form = (props) => {
     
@@ -62,10 +51,6 @@ const Form = (props) => {
         seatLocationList, reserveOption,
         reserveTo, repeatValue,
     } = props;
-    
-
-    // console.log(`Active office`, activeOffice)
-    // console.log(`selectedRepeat`, selectedRepeat)
     
     // Initialized fetch data needed
     useEffect(() => {

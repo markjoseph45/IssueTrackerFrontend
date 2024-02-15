@@ -131,7 +131,6 @@ const mapDispatchToProps = (dispatch) => {
             type: "ACTIVATION_TOACTIVATE",
             payload: data
         }),
-        
     }
 }
 

@@ -4,13 +4,15 @@ import SeatBookingReducer from "./Admin/SeatBookingReducer";
 import SeatBlockingReducer from './Admin/SeatBlockingReducer';
 import ActivationReducers from './Admin/ActivationReducers';
 import SharedReducer from "./Shared/SharedReducer";
+import MonitoringReducers from "./Admin/MonitoringReducers";
 
 const appReducer = combineReducers({
     seats: SeatReducer,
     admin_seats: SeatBookingReducer,
     shared: SharedReducer,
     admin_seatblocking: SeatBlockingReducer,
-    activation: ActivationReducers
+    activation: ActivationReducers,
+    admin_monitoring: MonitoringReducers,
 });
 
 const RootReducer = (state, action) => {
