@@ -16,7 +16,7 @@ const monitoringDataInit = {
     search_date_by: '1',
     start_date: '',
     end_date: '',
-    parking_id: ''
+    parking_id: 'all'
 }
 
 const Form = (props) => {
@@ -102,13 +102,13 @@ const Form = (props) => {
                                 </thead>
                                 <tbody>
                                     {(monitoringTableData.length) ? (
-                                        monitoringTableData.map(data => (
-                                            <tr>
+                                        monitoringTableData.map((data, index) => (
+                                            <tr key={index}>
                                                 <td>{data.booking_date}</td>
                                                 <td>{data.employee_name}</td>
                                                 <td>{data.office_location}</td>
                                                 <td>{data.parking_slot}</td>
-                                                {/* <td>{data.reason}</td> */}
+                                                <td>{data.no_seat_booking_reason}</td>
                                                 <td>{handleTime(data.start_time)}</td>
                                                 <td>{handleTime(data.end_time)}</td>
                                             </tr>
@@ -121,9 +121,15 @@ const Form = (props) => {
                             </table>
                         </div>
                     </div>
-                    <div className='no_required_data'>
+                    {(monitoringTableData.length) ? (
+                        null
+ 
+                    ) : (
+                        <div className='no_required_data'>
                         <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
                     </div>
+                    )
+                    }
 
                 </div>
             </div>
@@ -301,31 +307,39 @@ const MainWrapper = Styled.div`
         }
 
         .table_container {
-            margin-top: 54px;
-
-            thead {
-                background: #F3F3F3;
-                border: none;
-                font-weight: bold;
-                color: #464646;
-                letter-spacing: 0;
-                text-align: left;
-                
-                align-items:center;
+            //     margin-top: 54px;
+            //     width: 100%;
+    
+                thead {
+                    background: #F3F3F3;
+                    border: none;
+                    font-weight: bold;
+                    color: #464646;
+            //         letter-spacing: 0;
+            //         text-align: left;
+            //         align-items:center;
+            //         border:1px solid black;
+                }
+    
+            //     tr {
+            //         display: flex;
+            //         justify-content: space-around;
+            //         height: 60px;
+            //         align-items: center;
+            //         border:1px solid black;
+            //     }
+    
+                th {
+                    background: #F3F3F3;
+                    border: none;
+            //         border:1px solid black;
+                }
+    
+            //     td {
+            //         border:1px solid black;
+            //     }
             }
-
-            tr {
-                display: flex;
-                justify-content: space-around;
-                height: 60px;
-                align-items: center;
-            }
-
-            th {
-                background: #F3F3F3;
-                border: none;
-            }
-        }
+    
 
         .no_required_data {
             margin-top:60px;

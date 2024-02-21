@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
 import { Switch } from 'appkit-react';
 import { connect } from 'react-redux';
-import {_getSeatlocations, _save} from "../../../Store/Actions/Admin/SeatActivationAction"
+import {_getSeatlocations, _save} from "../../../Store/Actions/Admin/ActivationAction"
 
 
 
@@ -127,7 +127,7 @@ const ActivationSeats = (props) => {
                     </td>
                     <td>{option.code}</td>
                     <td>
-                        Lorem ipsum dolor sit amet, con ...
+                        {option.remarks}
                     </td>
                     <td>
                         <Switch

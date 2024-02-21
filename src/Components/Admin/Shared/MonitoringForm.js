@@ -92,10 +92,15 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                     <select 
                     className="form-select seatLocationSelect"
                     onChange={handleChangeSeatLoc}
-                    defaultValue={'default'}
+                    defaultValue={'all'}
                     disabled={!Object.keys(activeOffice).length}
                     >
-                        <option key={'default'} value='default' className='d-none'>Select seat location</option>
+                        <option 
+                            key={'all'} 
+                            value='all' 
+                            // className='d-none'
+                            >All seats
+                        </option>
                                 {seatLocationList.map(option => (
                                     <option key={option.seatLocationID} value={option.seatLocationID}>
                                         {option.SeatLocation}
@@ -115,12 +120,16 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                         <span className='asterisk'>*</span>
                     </label>
                     <select 
-                    className="form-select seatLocationSelect"
-                    onChange={handleChangeSeatLoc}
-                    defaultValue={'default'}
-                    disabled={!Object.keys(activeOffice).length}
+                        className="form-select seatLocationSelect"
+                        onChange={handleChangeSeatLoc}
+                        defaultValue={'all'}
+                        disabled={!Object.keys(activeOffice).length}
                     >
-                        <option key={'default'} value='default' className='d-none'>Select meeting room </option>
+                        <option 
+                        key={'all'} 
+                        value='all' 
+                        // className='d-none'
+                        >All meeting rooms</option>
                                 {seatLocationList.map(option => (
                                     <option key={option.meetingRoomID} value={option.meetingRoomID}>
                                         {option.description}
@@ -142,10 +151,14 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                     <select 
                     className="form-select seatLocationSelect"
                     onChange={handleChangeSeatLoc}
-                    defaultValue={'default'}
+                    defaultValue={'all'}
                     disabled={!Object.keys(activeOffice).length}
                     >
-                        <option key={'default'} value='default' className='d-none'>Select parking slot</option>
+                        <option 
+                        key={'all'} 
+                        value='all' 
+                        // className='d-none'
+                        >All parking slots</option>
                                 {seatLocationList.map(option => (
                                     <option key={option.parking_id} value={option.parking_id}>
                                         {option.code}

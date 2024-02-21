@@ -2,13 +2,11 @@ import React, { useState, useEffect} from 'react'
 import Styled from 'styled-components'
 import Colors from "./../../../Utilities/Styles/Colors";
 // import AvailableSeats from "./AvailableSeats";
-import { CalendarPicker } from 'appkit-react-datepicker';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import ActivationSeats from "./ActivationSeats";
 import Select from "../../Shared/Select"
 import { connect } from 'react-redux';
-import {_getSeatlocations, _getSeats, _save} from "../../../Store/Actions/Admin/SeatActivationAction"
+import {_getSeatlocations, _getSeats, _save} from "../../../Store/Actions/Admin/ActivationAction"
 import ModalActivation from "../Shared/ModalActivation"
 
 const toActivateInit= {
@@ -16,6 +14,7 @@ const toActivateInit= {
     seatCodes: [],
     remarks: "default"
 }
+
 const Form = (props) => {
 
     const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
@@ -45,7 +44,6 @@ const Form = (props) => {
         let seatLocId = Number(e.target.value)
         props._getSeats(seatLocId)
         console.log(seatLocId)
-
     }
 
     const [modal, setModal] = useState(false);
@@ -96,7 +94,7 @@ const Form = (props) => {
                                 </div>
                             </div>
                         </div>
-                        <div>
+
                         <div>
                             { (!Object.keys(activationData).length) ?
                             (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
@@ -112,8 +110,6 @@ const Form = (props) => {
                             </>)
                             }
                         </div>
-                        </div>
-  
                     </div>
 
                     <div className='row submitBtn mt-5'>

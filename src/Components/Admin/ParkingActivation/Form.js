@@ -1,23 +1,50 @@
-import React, { useState} from 'react'
+import React, { useState,useEffect} from 'react'
 import Styled from 'styled-components'
 import Colors from "./../../../Utilities/Styles/Colors";
 // import AvailableSeats from "./AvailableSeats";
-import { CalendarPicker } from 'appkit-react-datepicker';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import ActivationParking from "./ActivationParking";
+import { connect } from 'react-redux';
+import {_getParkingLocations, _getParkings, _saveParking} from "../../../Store/Actions/Admin/ActivationAction"
+import ModalActivation from "../Shared/ModalActivation"
 
+const toActivateInit= {
+    status: "",
+    parking_id: [],
+    remarks: "default"
+}
 
-const Form = () => {
+const Form = (props) => {
 
-   
+    const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
+
+        // Initialized fetch data needed
+        useEffect(() => {
+            props.ACTIVATION_TOACTIVATE(toActivateInit)
+            // props._saveParking()
+        }, [])
 
     const handleSave = (e) => {
         e.preventDefault();
+        setModal(true);
         return console.log('Save')
         
     }
 
+    useEffect(() => {
+        if(Object.keys(activeOffice).length) {
+            props._getParkingLocations(activeOffice.office_id)
+        }
+    }, [activeOffice])
+
+    const handleChangeParkingLoc = (e) => {
+        let parkingLocId = e.target.value
+        props._getParkings(parkingLocId)
+        console.log(parkingLocId)
+    }
+
+
+    const [modal, setModal] = useState(false);
 
     return (
         <MainWrapper className='container-fluid'>
@@ -40,43 +67,103 @@ const Form = () => {
                                         Parking location
                                         <span className='asterisk'>*</span>
                                     </label>
-                                    <select className="form-select" >
-                                        <option value>B2 Parking Area</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
+                                    <select 
+                                            className="form-select form-select__seat-location" 
+                                            onChange={handleChangeParkingLoc}
+                                            defaultValue={'default'}
+                                            disabled={!Object.keys(activeOffice).length}
+                                        >
+                                        <option value='default' className='d-none'>Select parking area</option>
+                                        {seatLocationList.map(option => (
+                                            <option key={option.parkingLocationID} value={option.parkingLocationID}>
+                                                {option.desc}
+                                            </option>
+                                        ))}
                                     </select>
                                 </div>
                             </div>
                         </div>
-                        <div className='col-12 hrWrapper'>
-                            <hr />
+                        <div>
+                            { (!Object.keys(activationData).length) ?
+                                (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
+                                    <div className='col'>
+                                        <p>To view available parking slot , please select a parking location.</p>
+                                    </div>
+                                </div>) 
+                                : (<>                      
+                                    <div className='col-12 hrWrapper'>
+                                        <hr />
+                                    </div>
+                                    <ActivationParking />
+                                </>)
+                                }
                         </div>
-                        <ActivationParking />
-
-                        {/* <div className='no_required_data'>
-                            <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
-                        </div> */}
-
-
                     </div>
+
 
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
                             <button type='button' className='btn btn-inline cancelBtn'>
                                 Cancel
                             </button>
-                            <button type='button' className='btn btn-inline saveBtn' onClick={(e) => handleSave(e)}>
+                            <button 
+                                type='button' 
+                                className='btn btn-inline saveBtn' 
+                                onClick={handleSave}
+                                disabled={!toActivate.parking_id || !toActivate.parking_id.length}
+                            >
                                 Save
                             </button>
                         </div>
                     </div>
                 </div>
+                <ModalActivation props={props} modal={modal} setModal={setModal} activationType={'Parking'}/>
             </div>
 
         </MainWrapper>
     )
 }
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        seatBookingData: state.admin_seats.seatBookingData,
+        seatLocationList: state.seats.seatLocationList,
+        activeOffice: state.shared.activeOffice,
+        activationData: state.activation.activationData,
+        toActivate: state.activation.toActivate
+    }
+}
+
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        _getParkingLocations: (data) => dispatch(
+            _getParkingLocations(data)
+        ),
+        _saveParking: (data) => dispatch(
+            _saveParking(data)
+        ),
+        SEAT_BOOKING_DATA: (data) => dispatch({
+            type: "SEAT_BOOKING_DATA",
+            payload: data
+        }),
+        _getParkings: (data) => dispatch(
+            _getParkings(data)
+        ),
+        ACTIVATION_SEATS: (data) => dispatch({
+            type: "ACTIVATION_SEATS",
+            payload: data
+        }),
+        ACTIVATION_TOACTIVATE: (data) => dispatch({
+            type: "ACTIVATION_TOACTIVATE",
+            payload: data
+        })
+    }
+}
+
+
+export default connect(mapStateToProps, mapDispatchToProps)(Form)
+
 const MainWrapper = Styled.div`
     margin: 10rem 0;
     background-image: url(${Squares});
@@ -143,4 +230,3 @@ const MainWrapper = Styled.div`
 
 `
 
-export default Form

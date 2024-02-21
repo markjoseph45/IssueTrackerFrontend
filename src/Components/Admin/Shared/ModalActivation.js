@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Styled from 'styled-components'
 import Colors from "./../../../Utilities/Styles/Colors";
 import { connect } from 'react-redux';
-import { _save } from "../../../Store/Actions/Admin/SeatActivationAction"
+import { _save,_saveParking } from "../../../Store/Actions/Admin/ActivationAction"
 import { Alert, PopAlert, Button, AnimationTypes  } from 'appkit-react';
 
 
@@ -24,24 +24,51 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
         setModal(!modal);
     };
 
-    const submitHandler = () => {
+    const submitHandler =   () => {
         props.ACTIVATION_TOACTIVATE({
             ...toActivate, 
             remarks: textareaValue
         })
-        props._save(
-            toActivate
-        )
-        .then(res => {
-            if(res.data.passed === false) {
-                setErrors(res.data.errors);
-            } else {
-                setErrors({});
-                setModal(!modal);
-                handleAlert()
-            }
-        })
     }
+
+    useEffect(() => {
+        // console.log(toActivate.remarks)
+        if (activationType === "Seat" && toActivate.remarks !== 'default') {
+            props._save(toActivate)
+            .then(res => {
+                if(res.data.passed === false) {
+                    setErrors(res.data.errors);
+                } else {
+                    setErrors({});
+                    setModal(!modal);
+                    handleAlert()
+                }
+            })
+        } else if (activationType === "Parking" && toActivate.remarks !== 'default') {
+            props._saveParking(toActivate)
+            .then(res => {
+                if(res.data.passed === false) {
+                    setErrors(res.data.errors);
+                } else {
+                    setErrors({});
+                    setModal(!modal);
+                    handleAlert()
+                }
+            })
+        } else if (activationType === "MeetingRoom" && toActivate.remarks !== 'default'){
+            props._saveMeetingRoom(toActivate)
+            .then(res => {
+                if(res.data.passed === false) {
+                    setErrors(res.data.errors);
+                } else {
+                    setErrors({});
+                    setModal(!modal);
+                    handleAlert()
+                }
+            })
+        }
+    }, [toActivate.remarks])
+
 
     if(modal) {
     document.body.classList.add('active-modal')

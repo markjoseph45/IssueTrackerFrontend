@@ -14,7 +14,7 @@ const monitoringDataInit = {
     search_date_by: '1',
     start_date: '',
     end_date: '',
-    meetingRoomID: ''
+    meetingRoomID: 'all'
 }
 
 const Form = (props) => {
@@ -100,8 +100,8 @@ const Form = (props) => {
                                 </thead>
                                 <tbody>
                                 {(monitoringTableData.length) ? (
-                                    monitoringTableData.map(data => (
-                                        <tr>
+                                    monitoringTableData.map((data, index) => (
+                                        <tr key={index}>
                                             <td>{data.booking_date}</td>
                                             <td>{data.employee_name}</td>
                                             <td>{data.office_location}</td>
@@ -120,9 +120,15 @@ const Form = (props) => {
                             </table>
                         </div>
                     </div>
-                    <div className='no_required_data'>
+                    {(monitoringTableData.length) ? (
+                        null
+ 
+                    ) : (
+                        <div className='no_required_data'>
                         <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
                     </div>
+                    )
+                    }
 
                 </div>
             </div>
