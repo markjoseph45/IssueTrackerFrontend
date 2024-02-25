@@ -8,6 +8,7 @@ import MonitoringForm from "../Shared/MonitoringForm"
 import { connect } from 'react-redux';
 import {_getSeatLocation, _getMonitoring} from "../../../Store/Actions/Admin/MonitoringAction"
 import moment from "moment";
+import DownloadExcel from "../Shared/DownloadExcel"
 
 
 const monitoringDataInit = {
@@ -75,19 +76,11 @@ const Form = (props) => {
                         >
                             Search
                         </button>
-                        <button 
-                            type='button'
-                            className='btn download__btn'
-                            
-                            // onClick={submitRequest}
-                            disabled={!allHaveValue}
-                        >
-                            Download
-                        </button>
+                        <DownloadExcel allHaveVal={allHaveValue} title={'Seat monitoring'}/>
                     </div>
                     <div className='table_container'>
                         <div className='table-responsive'>
-                            <table className='table'>
+                            <table className='table' id='table__data'>
                                 <thead>
                                     <tr>
                                         <th>Date</th>
@@ -148,7 +141,6 @@ const mapStateToProps = (state, ownProps) => {
         activeOffice: state.shared.activeOffice,
         monitoringData: state.admin_monitoring.monitoringData,
         monitoringTableData: state.admin_monitoring.monitoringTableData,
-
     }
 }
 
@@ -314,6 +306,8 @@ const MainWrapper = Styled.div`
             }
         }
 
+
+
         .table_container {
             thead {
                 background: #F3F3F3;
@@ -325,7 +319,12 @@ const MainWrapper = Styled.div`
             th {
                 background: #F3F3F3;
                 border: none;
+        //         border:1px solid black;
             }
+
+        //     td {
+        //         border:1px solid black;
+        //     }
         }
 
         .no_required_data {

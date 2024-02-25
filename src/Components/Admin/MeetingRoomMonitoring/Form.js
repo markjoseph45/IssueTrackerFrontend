@@ -8,6 +8,7 @@ import MonitoringForm from "../Shared/MonitoringForm"
 import {_getMeetingRoomLocation, _getMeetingRoomMonitoring} from "../../../Store/Actions/Admin/MonitoringAction"
 import moment from "moment";
 import { connect } from 'react-redux';
+import DownloadExcel from "../Shared/DownloadExcel"
 
 const monitoringDataInit = {
     monitoring_type: '1',
@@ -73,19 +74,11 @@ const Form = (props) => {
                         >
                             Search
                         </button>
-                        <button 
-                            type='button'
-                            className='btn download__btn'
-                            
-                            // onClick={submitRequest}
-                            disabled={!allHaveValue}
-                        >
-                            Download
-                        </button>
+                        <DownloadExcel allHaveVal={allHaveValue} title={'Meeting room monitoring'}/>
                     </div>
                     <div className='table_container'>
                         <div className='table-responsive'>
-                            <table className='table'>
+                            <table className='table'  id='table__data'>
                                 <thead>
                                     <tr>
                                         <th>Date</th>
