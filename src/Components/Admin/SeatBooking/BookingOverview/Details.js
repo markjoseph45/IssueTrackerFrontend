@@ -8,6 +8,7 @@ import Bldg from "./../../../../Utilities/Images/Overview/Bldg.svg";
 import { _bookingOverview } from '../../../../Store/Actions/Admin/SeatBookingActions';
 import moment from "moment";
 import { useParams } from "react-router-dom";
+import DownloadPDF from '../../../Shared/DownloadPDF';
 
 const mileStone = [
     {
@@ -70,10 +71,7 @@ const Details = (props) => {
                                                     <h5 className='reservationDetails__header'>Reservation details</h5>
                                                 </div>
                                                 <div className='col text-end DownloadBtnWrapper'>
-                                                    <button className='btn me-2'>
-                                                        <img src={Download} alt="" />
-                                                        <span className='ms-2'>Download</span>
-                                                    </button>
+                                                    <DownloadPDF targetElementId={'reservationDetails'}/>
                                                 </div>
                                             </div>
                                         </div>
@@ -241,8 +239,10 @@ const Details = (props) => {
                         Below are the details of the reservatio's. Notification email are sent to the employee's reserved by the admin.
                     </p>
                 </div>
-
-                {accordionHandler()}
+                <div id='reservationDetails'>
+                    {accordionHandler()}
+                </div>
+                
                 
             </div>
         </MainWrapper>

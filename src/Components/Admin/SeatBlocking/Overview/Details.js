@@ -5,7 +5,7 @@ import Colors from "./../../../../Utilities/Styles/Colors";
 import Download from "./../../../../Utilities/Images/Overview/Download.svg"
 import TicketOutline from "./../../../../Utilities/Images/Overview/ticket-outline.svg"
 import IconsSolidClose from "./../../../../Utilities/Images/Overview/IconsSolidClose.svg"
-
+import DownloadPDF from '../../../Shared/DownloadPDF';
 import { _blockingOverview, _cancelBlocking } from '../../../../Store/Actions/Admin/SeatBlockingActions';
 import moment from "moment";
 import { useParams } from "react-router-dom";
@@ -107,118 +107,115 @@ function Details(props) {
         <div className='container'>
             <h3 className='details__header  mb-4'>Booking Details</h3>
             <p className='details__text  mb-5'>Below are the details of the seat blocking, note that the selected seats will not be available for reservation until the completion of the blocking schedule.</p>
-
-            <div className='detailsMainWrapper d-block'>
-                <div className="row ReservationDetails">
+            <div id='reservationDetails'>
+                <div className='detailsMainWrapper d-block' id='detailsMainWrapper'>
+                    <div className="row ReservationDetails">
+                        <div className='col-md-10 m-auto'>
+                            <div className="box">
+                                <div className="boxBorder">
+                                    <div className='row RowDownload'>
+                                        <div className='col'>
+                                            <h5 className='reservationDetails__header'>Reservation details</h5>
+                                        </div>
+                                        <div className='col text-end DownloadBtnWrapper'>
+                                            <DownloadPDF targetElementId={'reservationDetails'}/>
+                                            <button className='btn me-2' onClick={handleCancleBlocking} >
+                                                <img src={IconsSolidClose} alt="" />
+                                                <span className='ms-2'>Cancel booking</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="scoop scoop3"></div>
+                                <div className="scoop scoop4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="row EmployeeDetails">
                     <div className='col-md-10 m-auto'>
                         <div className="box">
                             <div className="boxBorder">
                                 <div className='row RowDownload'>
-                                    <div className='col'>
-                                        <h5 className='reservationDetails__header'>Reservation details</h5>
+                                    <div className='row mb-4'>
+                                        <div className='col-12'>
+                                            <h5 className='employeeDetails__header'>Seat Blocking details</h5>
+                                        </div>
                                     </div>
-                                    <div className='col text-end DownloadBtnWrapper'>
-                                        <button className='btn me-2'>
-                                            <img src={Download} alt="Download" />
-                                            <span className='ms-2'>Download</span>
-                                        </button>
-                                        <button className='btn me-2' onClick={handleCancleBlocking} >
-                                            <img src={IconsSolidClose} alt="" />
-                                            <span className='ms-2'>Cancel booking</span>
-                                        </button>
+                                    <div className='row mb-3'>
+
+                                        <div className='col details__booking-number'>
+                                            <div className='details__img-ticket__container'>
+                                            <img src={TicketOutline} alt='' className='details__img-ticket'/>
+                                            </div>
+                                            <div>
+                                                <span className='text-gray'>Reservation booking number</span>
+                                                <p className='detailValue detailValue--bigtext'>{overviewList.BookingRefNo}</p>
+                                            </div>
+
+                                        </div>
+                                        <div className='col'>
+                                            <div>
+                                                <span className='text-gray'>Office Location: </span>
+                                                <span className='detailValue'>{overviewList.OfficeName}</span>
+                                            </div>
+
+                                            <div>
+                                                <span className='text-gray'>Seat Location: </span>
+                                                <span className='detailValue'>{overviewList.SeatLocation}</span>  
+                                            </div>                                       
+                                        </div>
+                                    </div>
+                                    <div className='details__row'>
+                                        <div className='details__col'>
+                                            <span className='text-gray '>Reserve to</span>
+                                            <p className='detailValue mt-2'>{overviewList.ReserveTo}</p>
+                                            <span className='text-gray'>Start date</span>
+                                            <p className='detailValue mt-2'>{startDate}</p>
+
+                                        </div>
+                                        <div className='details__col'>
+                                            <span className='text-gray'>Seat count's</span>
+                                            <p className='detailValue mt-2'>{overviewList.SeatCount}</p>
+                                            <span className='text-gray'>End date</span>
+                                            <p className='detailValue mt-2'>{endDate}</p>
+                                        </div>
+                                        <div className='details__col'>
+                                            <span className='text-gray'>Assigned admin</span>
+                                            <p className='detailValue mt-2'>{overviewList.AssignedAdmin}</p>
+                                            <span className='text-gray '>Repeat</span>
+                                            <p className='detailValue detailValue--wrap mt-2'><span className='details__repeat '>{overviewList.RepeatType}: </span>
+                                            {
+                                                Array.isArray(overviewList.RepeatValue) ? (
+                                                    overviewList.RepeatValue.map((repeat, index) => (
+                                                        `${repeat}, `
+                                                    ))
+                                                ) : ("")
+                                                
+                                                
+                                            }
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span className='text-gray'>Seat number</span>
+                                    <div className='details__row details__row--seat'>
+                                    {Array.isArray(overviewList.SeatNumber) ? (
+                                        overviewList.SeatNumber.map((seat, index) => (
+                                            <span className='detailValue mt-2' key={index}>{seat}</span>
+                                        ))
+                                    ) : ("")
+                                    }
                                     </div>
                                 </div>
                             </div>
+                            <div className="scoop scoop1"></div>
+                            <div className="scoop scoop2"></div>
                             <div className="scoop scoop3"></div>
                             <div className="scoop scoop4"></div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div className="row EmployeeDetails">
-                                <div className='col-md-10 m-auto'>
-                                    <div className="box">
-                                        <div className="boxBorder">
-                                            <div className='row RowDownload'>
-                                                <div className='row mb-4'>
-                                                    <div className='col-12'>
-                                                        <h5 className='employeeDetails__header'>Seat Blocking details</h5>
-                                                    </div>
-                                                </div>
-                                                <div className='row mb-3'>
-
-                                                    <div className='col details__booking-number'>
-                                                        <div className='details__img-ticket__container'>
-                                                        <img src={TicketOutline} alt='' className='details__img-ticket'/>
-                                                        </div>
-                                                        <div>
-                                                            <span className='text-gray'>Reservation booking number</span>
-                                                            <p className='detailValue detailValue--bigtext'>{overviewList.BookingRefNo}</p>
-                                                        </div>
- 
-                                                    </div>
-                                                    <div className='col'>
-                                                        <div>
-                                                            <span className='text-gray'>Office Location: </span>
-                                                            <span className='detailValue'>{overviewList.OfficeName}</span>
-                                                        </div>
-
-                                                        <div>
-                                                            <span className='text-gray'>Seat Location: </span>
-                                                            <span className='detailValue'>{overviewList.SeatLocation}</span>  
-                                                        </div>                                       
-                                                    </div>
-                                                </div>
-                                                <div className='details__row'>
-                                                    <div className='details__col'>
-                                                        <span className='text-gray '>Reserve to</span>
-                                                        <p className='detailValue mt-2'>{overviewList.ReserveTo}</p>
-                                                        <span className='text-gray'>Start date</span>
-                                                        <p className='detailValue mt-2'>{startDate}</p>
-
-                                                    </div>
-                                                    <div className='details__col'>
-                                                        <span className='text-gray'>Seat count's</span>
-                                                        <p className='detailValue mt-2'>{overviewList.SeatCount}</p>
-                                                        <span className='text-gray'>End date</span>
-                                                        <p className='detailValue mt-2'>{endDate}</p>
-                                                    </div>
-                                                    <div className='details__col'>
-                                                        <span className='text-gray'>Assigned admin</span>
-                                                        <p className='detailValue mt-2'>{overviewList.AssignedAdmin}</p>
-                                                        <span className='text-gray '>Repeat</span>
-                                                        <p className='detailValue detailValue--wrap mt-2'><span className='details__repeat '>{overviewList.RepeatType}: </span>
-                                                        {
-                                                            Array.isArray(overviewList.RepeatValue) ? (
-                                                                overviewList.RepeatValue.map((repeat, index) => (
-                                                                    `${repeat}, `
-                                                                ))
-                                                            ) : ("")
-                                                            
-                                                            
-                                                        }
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <span className='text-gray'>Seat number</span>
-                                                <div className='details__row details__row--seat'>
-                                                {Array.isArray(overviewList.SeatNumber) ? (
-                                                    overviewList.SeatNumber.map((seat, index) => (
-                                                        <span className='detailValue mt-2' key={index}>{seat}</span>
-                                                    ))
-                                                ) : ("")
-                                                }
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="scoop scoop1"></div>
-                                        <div className="scoop scoop2"></div>
-                                        <div className="scoop scoop3"></div>
-                                        <div className="scoop scoop4"></div>
-                                    </div>
-                                </div>
-                            </div>
-
             {/* {accordionHandler()} */}
         </div>
       

@@ -14,6 +14,7 @@ import moment from "moment";
 import Countdown, { zeroPad } from "react-countdown";
 import { useParams } from "react-router-dom";
 import LocationTracker from '../../../Elements/LocationTracker';
+import DownloadPDF from '../../../Shared/DownloadPDF';
 // import auth from "./../../../../Utilities/Shared/Auth";
 
 const mileStone = [
@@ -217,15 +218,6 @@ const Details = (props) => {
             return (hours <= 6 && hours > -1) ? true : false;
         }
     }
-    // function print() {
-    //     let sectionPrint = document.querySelector('.thisDivPrint').innerHTML;
-    //     let printWindow = window.open('', '_blank')
-    //     printWindow.document.open()
-    //     printWindow.document.write('<html><head><title>Print</title></head><body>' +sectionPrint+'</body></html>')
-    //     printWindow.document.open()
-
-    //     printWindow.print()
-    // }
 
 
 
@@ -418,7 +410,7 @@ const Details = (props) => {
 
     const detailsHandler = () => {
         return (
-            <div className='detailsMainWrapper mb-4'>
+            <div className='detailsMainWrapper mb-4' id='detailsMainWrapper'>
 
 
                 {
@@ -462,16 +454,7 @@ const Details = (props) => {
                                         <h5 className='reservationDetails__header '>Reservation details</h5>
                                     </div>
                                     <div className='col-sm-12 col-md text-end DownloadBtnWrapper'>
-
-                                        <button className='btn me-2' 
-                                       >
-                                            
-                                            <img src={Download} alt="" className='downloadIcon'/>
-                                            <span className='ms-2'>Download</span> 
-                                       
-                                           
-                                        </button>
-
+                                        <DownloadPDF targetElementId={'detailsMainWrapper'}/>
                                     </div>
                                 </div>
                             </div>
@@ -584,270 +567,6 @@ const Details = (props) => {
     }, [overviewList])
     
 
-    // End useEffect
-    // let styles = `
-    // <style>
-    // .bookingDetails {
-    //     font-family: Arial, Regular;
-    //     font-size: 26px;
-    //     font-weight: 700;
-    // }
-    // .box {
-    //     position: relative;
-    //     overflow: hidden;
-    // }
-    // .boxBorder {
-    //     height: 100%;
-    //     width: 100%;
-    //     position: absolute;
-    //     border: 1px solid ${Colors.gray};
-    //     transition: border 300ms ease;
-    // }
-    // .scoop {
-    //     background: ${Colors.white};
-    //     border: 1px solid ${Colors.gray};
-    //     position: absolute;
-    //     border-radius: 50%;
-    //     height: 40px;
-    //     width: 40px;
-    //     transition: border 300ms ease;
-    // }
-    // .scoop1 {
-    //     left: -20px;
-    //     top: -20px;
-    // }
-    // .scoop2 {
-    //     right: -20px;
-    //     top: -20px;
-    // }
-    // .scoop3 {
-    //     left: -20px;
-    //     bottom: -20px;
-    // }
-    // .scoop4 {
-    //     right: -20px;
-    //     bottom: -20px;
-    // }
-    // .RowDownload{
-    //     padding: 2rem;
-    //     .DownloadBtnWrapper{
-    //         button{
-    //             background: ${Colors.porcelain};
-    //             border-radius: 4px;
-    //         }
-    //         .markPresent, .leavingOffice{
-    //             background: ${Colors.grenadier};
-    //             color: ${Colors.white};
-    //         }
-    //     }
-
-    //     // &--p0 {
-    //     //     padding: 0;
-    //     // }
-    // }
-    // .downloadIcon {
-    //     padding-bottom: 4px;
-    // }
-    // .detailsMainWrapper{
-    //     .cancelledBooking{
-    //         background-color: ${Colors.vistaWhite};
-    //         border: 1px solid ${Colors.redSolid};
-    //         color: ${Colors.redSolid};
-    //     }
-    //     .successBooking{
-    //         border: 1px solid ${Colors.irishGreen};
-    //         background: ${Colors.honeyDew};
-    //         .fa-circle-check{
-    //             color: ${Colors.irishGreen};
-    //         }
-    //     }
-    // }
-    // .accordionContainer{
-    //     .accordionWrapper{
-    //         display: flex;
-    //         justify-content: space-between;
-    //         align-items: center;
-    //         strong{
-    //             font-size: 20px;
-    //         }
-    //         div{
-    //             width: 100%;
-    //             hr{
-    //                 border-top: 2px solid ${Colors.muted};
-    //             }
-    //         }
-    //         button{
-    //             background: ${Colors.charlestonGreen};
-    //             color: ${Colors.white};
-    //             border-radius: 50%;
-    //             height: 27px;
-    //             width: 27px;
-    //             display: flex;
-    //             align-items: center;
-    //             justify-content: center;
-    //         }
-    //     }
-    // }
-    // .p-0 {
-    //     padding: 0;
-    // }
-    // .seatReservation__header,
-    // .reservationDetails__header,
-    // .employeeDetails__header {
-    //     font-size: 24px;
-    //     font-family: Arial, Regular;
-    //     font-weight: 700;
-    // }
-    // .ReservationDetails{
-    //     @media only screen and (min-width: 600px) {
-    //         .box {
-    //             height: 105px;
-    //         }
-    //     }
-    //     @media only screen and (max-width: 600px) {
-    //         .box {
-    //             height: 150px;
-    //         }
-    //     }
-    //     .RowDownload{
-    //         display: flex;
-    //         align-items: center;
-    //     }
-    //     .boxBorder{
-    //         border-bottom: none;
-    //         border-top-left-radius: 15px;
-    //         border-top-right-radius: 15px;
-    //         background-image: linear-gradient(to right, #ccc 50%, rgba(255, 255, 255, 0) 0%);
-    //         background-position: bottom;
-    //         background-size: 7px 2px;
-    //         background-repeat: repeat-x;
-    //     }
-    // }
-    // .EmployeeDetails{
-    //     @media only screen and (min-width: 600px) {
-    //         .box {
-    //             height: 250px;
-    //         }
-    //     }
-    //     @media only screen and (max-width: 600px) {
-    //         .box {
-    //             height: 350px;
-    //         }
-    //     }
-    //     .boxBorder{
-    //         border-top: none;
-    //         border-bottom: none;
-    //         background-image: linear-gradient(to right, #ccc 50%, rgba(255, 255, 255, 0) 0%);
-    //         background-position: bottom;
-    //         background-size: 7px 2px;
-    //         background-repeat: repeat-x;
-    //     }
-    // }
-    // .detailValue{
-    //     font-weight: 700;
-    //     color: ${Colors.dune};
-    // }
-    // .SeatReservation{
-    //     @media only screen and (min-width: 600px) {
-    //         .box {
-    //             height: 315px;
-    //         }
-    //     }
-    //     @media only screen and (max-width: 600px) {
-    //         .box {
-    //             height: 430px;
-    //         }
-    //     }
-        
-    //     .boxBorder{
-    //         border-top: none;
-    //         border-bottom-left-radius: 15px;
-    //         border-bottom-right-radius: 15px;
-    //         overflow-y: auto;
-    //         overflow-x: hidden;
-    //     }
-    //     .SeatInfo{
-    //         display: flex;
-    //         align-items: center;
-    //         .BookingIcon{
-    //             margin-right: 20px;
-    //         }
-    //         .BookingNumberWrapper{
-    //             p{
-    //                 margin: 0;
-    //             }
-    //             strong{
-    //                 font-size: 20px;
-    //             }
-    //         }
-    //     }
-    //     .CalendarWrapper{
-    //         display: flex;
-    //         border-right: 1px solid ${Colors.gray};
-    //         .DateWrapper{
-    //             display: flex;
-    //             flex-direction: column;
-    //             align-items: center;
-    //             .month{
-    //                 background: ${Colors.grenadier};
-    //                 border-top-left-radius: 10px;
-    //                 border-top-right-radius: 10px;
-    //                 font-weight: 600;
-    //                 color: ${Colors.white};
-    //                 width: 75px;
-    //                 height: 40px;
-    //                 display: flex;
-    //                 justify-content: center;
-    //                 align-items: center;
-    //             }
-    //             .day{
-    //                 border: 1px solid ${Colors.gray};;
-    //                 border-bottom-left-radius: 10px;
-    //                 border-bottom-right-radius: 10px;
-    //                 font-weight: 700;
-    //                 font-size: 20px;
-    //                 width: 75px;
-    //                 height: 40px;
-    //                 display: flex;
-    //                 justify-content: center;
-    //                 align-items: center;
-    //             }
-    //         }
-    //         .TimeWrapper{
-    //             display: flex;
-    //             align-items: center;
-    //             .FullTimeWrapper{
-    //                 display: flex;
-    //                 align-items: center;
-    //                 .TimeText{
-    //                     font-size: 18px;
-    //                 }
-    //             }
-    //             .DividerLine{
-    //                 margin-left: 10px;
-    //                 margin-right: 10px;
-    //                 hr{
-    //                     width: 50px;
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
-    // </style>
-    // `
-
-    // const printDetails = () => {
-    //     let sectionPrint = document.querySelector(".detailsMainWrapper").innerHTML
-    //     let printWindow = window.open('', '_blank')
-    //     printWindow.document.open()
-    //     printWindow.document.write(
-    //         '<html><head><title>Print</title>'+ styles +'</head><body>' + sectionPrint +'</body></html>'
-    //         )
-    //     // "../../../../../node_modules/bootstrap/dist/css/bootstrap.min.css"
-    
-    //     printWindow.document.close()
-    //     printWindow.print()
-    // }
 
     return (
         <MainWrapper className='container-fluid mb-5'>
