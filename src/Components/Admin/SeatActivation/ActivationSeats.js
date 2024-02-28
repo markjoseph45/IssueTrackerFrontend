@@ -16,7 +16,6 @@ const ActivationSeats = (props) => {
     const [data, setData] = useState(activationData.data)
     const [selectedSeat, setSelectedSeat] = useState([])
     const [status, setStatus] = useState('')
-    const [toActivateSeat, setToActivateSeat] = useState([])
 
 
     

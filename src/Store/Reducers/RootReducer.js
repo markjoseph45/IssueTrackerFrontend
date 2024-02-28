@@ -5,6 +5,7 @@ import SeatBlockingReducer from './Admin/SeatBlockingReducer';
 import ActivationReducers from './Admin/ActivationReducers';
 import SharedReducer from "./Shared/SharedReducer";
 import MonitoringReducers from "./Admin/MonitoringReducers";
+import ParkingAccessReducers from "./Admin/ParkingAccessReducers";
 
 const appReducer = combineReducers({
     seats: SeatReducer,
@@ -13,6 +14,7 @@ const appReducer = combineReducers({
     admin_seatblocking: SeatBlockingReducer,
     activation: ActivationReducers,
     admin_monitoring: MonitoringReducers,
+    admin_parkingAccess: ParkingAccessReducers,
 });
 
 const RootReducer = (state, action) => {

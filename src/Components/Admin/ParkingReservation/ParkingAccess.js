@@ -1,37 +1,123 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import Styled from "styled-components";
 import Colors from "../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { Switch } from 'appkit-react';
+import { _getSearchUser, _save } from "./../../../Store/Actions/Admin/ParkingReservationAction";
+import { connect } from 'react-redux';
 
-const ActivationSeats = () => {
+const ParkingAccess = (props) => {
+
+    const {parkingData, toAccess, activeOffice} = props
+
+    const [searchUser, setSearchUser] = useState("")
+    const [submitStatus, setSubmitStatus] = useState(false)
+
+    const [data, setData] = useState([])
+    const [selectedUser, setSelectedUser] = useState([])
+
+
+        // only for checkinf of data
+    // useEffect(() => {
+    //     return console.log("selected User", selectedUser)
+    // }, [selectedUser])
+
+    useEffect(() => {
+        setData(parkingData.data)
+    }, [parkingData])
+
+    const handleSearch = (e) => {
+        const value = e.target.value
+        setSearchUser(value)
+        console.log(value)
+    }
+
+    useEffect(() => {
+        const delayDebounceFn = setTimeout(() => {
+            
+            if(searchUser !== "") {
+                setSubmitStatus(true);
+                props._getSearchUser(searchUser)
+                .then(res => {
+                    setSubmitStatus(false);
+                })
+            }
+           
+        }, 2000)
+        return () => clearTimeout(delayDebounceFn)
+    }, [searchUser])
+
+    useEffect(() => {
+        props.ACCESS_DATA(selectedUser)  
+    }, [selectedUser])
+
+
+    const handleSwitchChange = (index, EmployeeCode,  switchType) => (checked ) => {
+        const newData = [ ...data]
+        newData[index][switchType] = checked ? '1' : '0';
+        const checkEmployeeCode = selectedUser.findIndex(item => item.EmployeeCode === EmployeeCode)
+        if (checkEmployeeCode === -1) {
+            console.log(checkEmployeeCode)
+            setSelectedUser(prevSelected => [
+                ...prevSelected, 
+                {
+                        'EmployeeCode': newData[index]['EmployeeCode'],
+                        'Transponder': newData[index]['Transponder'],
+                        'Access': newData[index]['ParkingAccess'],
+                }
+            ])
+        } else {
+            setSelectedUser(prevSelected => {
+                const updateSelected = [...prevSelected];
+                updateSelected[checkEmployeeCode] = {
+                        'EmployeeCode': newData[index]['EmployeeCode'],
+                        'Transponder': newData[index]['Transponder'],
+                        'Access': newData[index]['ParkingAccess'],
+                }
+                    return updateSelected 
+            })
+            console.log(checkEmployeeCode)
+        }
+        setData(newData)
+    }
+
 
     const trHandler = () => {
         return (
-            Array.from(Array(10), (e, i) => {
-                return (
-                    <tr key={i}>
-                        <td>Juan Dela Cruz</td>
-                        <td>jdelacruz001</td>
-                        <td>juan.delacruz1@pwc.com</td>
-                        <td className='txt-center'>
+            Array.isArray(data) ? (
+                data.map((item, index) => (
+                    <tr key={index}>
+                        <td>{item.Name}</td>
+                        <td>{item.GUID}</td>
+                        <td>{item.Email}</td>
+                        <td>
                             <Switch
-                                defaultChecked
+                                checked={item.Transponder === '1'}
+                                onChange={handleSwitchChange(index,item.EmployeeCode, 'Transponder')}
                                 onText="Yes  "
                                 offText="No"
+                                value={item.EmployeeCode}
+                                
                             />
                         </td>
-                        <td className='txt-center'>
+                        <td>
                             <Switch
-                                defaultChecked
+                                checked={item.ParkingAccess === '1'}
+                                onChange={handleSwitchChange(index, item.EmployeeCode , 'ParkingAccess')}
                                 onText="Allowed  "
                                 offText="Denied"
+                                value={item.EmployeeCode}
+                                
                             />
-                        </td>                        
+                        </td>
                     </tr>
-                )
-            })
+                    )) 
+            ) : ("")
+
+            
         )
+        
+
     }
 
 
@@ -41,18 +127,41 @@ const ActivationSeats = () => {
                 <div className='row'>
                     <div className='col-sm-12 col-md-7'>
                         <div className='row'>
-                            <div className='col-sm-12 col-md-6 searchWrapper'>
-                                <div className="input-group">
-                                    <span className="input-group-text" >
-                                        <FontAwesomeIcon icon='search' />
+                            <div className='col-sm-12 col-md-8 searchWrapper' >
+                                <div className="input-group"  >
+                                    <span className={`input-group-text ${(!Object.keys(activeOffice).length) ? 'disabled' : ''}` }>
+                                        {/* <FontAwesomeIcon icon='search' /> */}
+
+                                        {
+                                            (submitStatus) ?
+                                                <FontAwesomeIcon icon='spinner' className='spinner' />
+                                            :
+                                                <FontAwesomeIcon icon='search' />
+                                        }
                                     </span>
-                                    <input type="text" className="form-control" placeholder="Search for employee name of GUID" />
+                                    <input 
+                                    disabled={!Object.keys(activeOffice).length}
+                                        type="text" 
+                                        className="form-control" 
+                                        placeholder="Search for employee name of GUID" 
+                                        onChange={handleSearch}
+                                    />
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>  
+
+            
+
+            { (!Object.keys(parkingData).length) ?
+            (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
+                <div className='col'>
+                    <p>To view the employee parking access status kindly input the employee or GUID on the search bar.</p>
+                </div>
+            </div>) 
+            : (<>                      
             <div className='col-12 hrWrapper'>
                             <hr />
                         </div>          
@@ -67,7 +176,7 @@ const ActivationSeats = () => {
                                 <th>Name</th>
                                 <th>GUID</th>
                                 <th>Email</th>
-                                <th className='txt-center'>Shared Transpronder</th>
+                                <th className='txt-center'>Shared Transponder</th>
                                 <th className='txt-center'>Parking Access</th>
                             </tr>
                         </thead>
@@ -101,12 +210,52 @@ const ActivationSeats = () => {
                     </div>
                 </div>
             </div>
+            </>)
+            }
         </MainWrapper>        
         )
 
 }
 
+const mapStateToProps = (state, ownProps) => {
+    return {
+        parkingData: state.admin_parkingAccess.searchEmployeeData,
+        toAccess: state.admin_parkingAccess.accessData,
+        activeOffice: state.shared.activeOffice,
+    }
+}
+
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        _getSearchUser: (data) => dispatch(
+            _getSearchUser(data)
+        ),
+        _save: (data) => dispatch(
+            _save(data)
+        ),
+        ACCESS_DATA: (data) => dispatch({
+            type: "ACCESS_DATA",
+            payload: data
+        }),
+    }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(ParkingAccess)
+
 const MainWrapper = Styled.div`
+
+    .spinner {
+        animation: spin infinite 5s linear;
+    }
+        @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
     .tableTitle{
         h3{
             font-size: 26px;
@@ -120,6 +269,11 @@ const MainWrapper = Styled.div`
             .input-group-text{
                 background: transparent;
                 border: 1px solid ${Colors.cottonSeed};
+            }
+
+            .disabled {
+                background-color: #e9ecef;
+                opacity: 1;
             }
         }
         .form-control{
@@ -252,6 +406,7 @@ const MainWrapper = Styled.div`
     }
 
 
+
+
 `
 
-export default ActivationSeats
