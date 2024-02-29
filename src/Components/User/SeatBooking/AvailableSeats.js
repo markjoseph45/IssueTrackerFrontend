@@ -12,6 +12,8 @@ import Pagination from "./../../Shared/Pagination";
 const AvailableSeats = (props) => {
 
     const { seatData, paginationData, activeOffice } = props;
+    const [zoom, setZoom] = useState(false)
+    // const [zoomSize, setZoomSize] = useState(1)
 
     // Start Handlers
     const pageHandler = (page) => {
@@ -37,6 +39,42 @@ const AvailableSeats = (props) => {
     }
     // End Handlers
 
+    const showZoom = () => {
+        const magnify =  document.querySelector(".floor__zoom-icon-wrap--magnify")
+        const minus =  document.querySelector(".floor__zoom-icon-wrap--minus")
+        const plus =  document.querySelector(".floor__zoom-icon-wrap--plus")
+        magnify.classList.toggle("activeBtn--magnify")
+        minus.classList.toggle("activeBtn--minus")
+        plus.classList.toggle("activeBtn--plus")
+    }
+
+    let zoomEvent = 1
+    const zoomImg = (zoomType) => {
+        const img = document.querySelector('.floor__img')
+
+        
+
+        console.log(zoomType)
+        if (zoomType === 'zoomOut' && zoomEvent > 1) {
+            zoomEvent = (zoomEvent - 0.1)
+            img.style.scale = zoomEvent
+            console.log(zoomEvent)
+            return zoomEvent
+        } else if (zoomType === 'zoomIn') {
+            zoomEvent = (zoomEvent + 0.1)
+            img.style.scale = zoomEvent
+            console.log(zoomEvent)
+            return zoomEvent
+        } else { return zoomEvent}
+    }
+
+    // let floorimgwrapper = document.querySelector('.floor__img-wrapper')
+    // floorimgwrapper.addEventListener('mouseup', () => floorimgwrapper.style.cursor = 'auto')
+    // floorimgwrapper.addEventListener('mousedown', e => {
+    //     floorimgwrapper.style.cursor = 'grabbing'
+    // })
+
+    
 
     return (
     <MainWrapper className='row mt-4'>
@@ -68,24 +106,26 @@ const AvailableSeats = (props) => {
                 </div>
                 <div className='col'>
                     <div className='floorWrapper'>
-                        <div className='floor__zoom-wrapper'>
+                        <div className='floor__zoom-container'>
+                            <div className='floor__zoom-wrapper'></div>
                             <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
+                                onClick={showZoom}
                             >
                                 <img src={Magnify} alt=''/>
                             </button>
                             <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
-                            
+                            onClick={() => (zoomImg('zoomOut'))}
                             >
                                 <img src={Minus} alt=''/>
                             </button>
                             <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
-                            
+                            onClick={() => (zoomImg('zoomIn'))}
                             >
                                 <img src={Plus} alt=''/>
                             </button>
                         </div>
-                        <div className='floor__img'>
-                            <img src={FloorImg} alt="" />
+                        <div className='floor__img-wrapper'>
+                            <img src={FloorImg} alt="" className='floor__img'/>
                         </div>
                         
 
@@ -151,9 +191,16 @@ const MainWrapper = Styled.div`
         height: 561px;
         overflow: hidden;
 
-        img{
+        .floor__img-wrapper{
             width: 100%;
-            height: 460px;
+            height: 561px;
+            overflow: hidden;
+        }
+
+        .floor__img{
+            width: 100%;
+            height: 100%;
+            object-fit: fill ;
         }
     }
 
@@ -174,10 +221,16 @@ const MainWrapper = Styled.div`
         }
     }
 
-    .floor__zoom-wrapper {
+    .floor__zoom-container {
         position: absolute;
         right: 10px;
         top: 10px;
+        z-index: 1;
+    }
+
+    .floor__zoom-wrapper {
+        position: relative;
+        overflow: auto;
 
     }
 
@@ -201,13 +254,60 @@ const MainWrapper = Styled.div`
 
         &--magnify {
             margin-bottom: 18px;
-
+            box-shadow: 0px 3px 6px #00000029;
         }
 
         &--minus {
             margin-bottom: 6px;
-
+            position: absolute;
+            top: 0px;
+            z-index: -1;
+            transition: top .5s ease;
+            box-shadow: 0px 3px 6px #00000029;
         }
-        
+
+        &--plus {
+            margin-bottom: 6px;
+            position: absolute;
+            top: 0px;
+            z-index: -1;
+            transition: top .5s ease;
+            box-shadow: 0px 3px 6px #00000029;
+        }
+    }
+
+    .activeBtn--magnify img{
+        opacity: .5;
+    }
+
+    .activeBtn--minus {
+        top: 50px;
+        z-index: 2;
+    }
+
+    .activeBtn--plus {
+        top: 90px;
+        z-index: 2;
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;  
+    }
+
+    // /* Track */
+    // ::-webkit-scrollbar-track {
+    // background: #f1f1f1;
+    // }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+    background: #888;
+    }
+
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+    background: #555;
     }
 `
