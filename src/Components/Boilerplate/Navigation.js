@@ -47,7 +47,7 @@ const Navigation = (props) => {
 
                     <div className="navbar-brand">
                         <img src={PwCLogo} alt="" className="d-inline-block align-text-top me-2"/>
-                        <span>Hoteling</span>
+                        <span>Reservation Management System</span>
                     </div>
 
                     <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,7 +76,7 @@ const Navigation = (props) => {
                                     <div>
                                         <div className='profileDivWrapper'>
                                             <div className='nameWrapper'>
-                                                <div className='circleIntial mb-3'>
+                                                <div className='circleIntial mb-4'>
                                                     <p className='textInitial'>{getUserIcon}</p>
                                                 </div>
                                                 <p className='textName'>{getUserFullname}</p>
@@ -160,18 +160,25 @@ const NavWrapper = Styled.nav`
         }
         .dropdown-menu{
             min-width: 15rem;
+            width: 358px;
+            height: 294px;
+            right: 0px;
+            top: 64px;
         }
         .profileDivWrapper{
+            border-bottom:2px solid #efefef;
+
             .nameWrapper{
                 text-align: center;
-                padding-top: 25px;
+                padding-top: 42px;
                 padding-bottom: 15px;
                 .circleIntial{
                     .textInitial{
                         background: ${Colors.darkPastelRed};
                         color: ${Colors.white};
-                        width: 55px;
-                        height: 55px;
+                        font-size: 26px;
+                        width: 70px;
+                        height: 70px;
                         border-radius: 50%;
                         display: flex;
                         align-items: center;
@@ -186,10 +193,12 @@ const NavWrapper = Styled.nav`
         }
         .signOutWrapper{
             text-align: center;
-            padding: 10px;
+            padding: 25px;
             button{
+                width: 167px;
+                height: 43px;
                 background: ${Colors.white};
-                color: ${Colors.black};
+                color: ${Colors.blackCow};
                 border: 1px solid ${Colors.gray};
             }
         }

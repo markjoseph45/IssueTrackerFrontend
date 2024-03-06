@@ -21,7 +21,10 @@ const Time = (props) => {
     
     // Start react-select styles
     const globalTimeStyles = {
-        background: Colors.white,
+        // background: Colors.white,
+        // backGround: '#F2F2F2',
+        background: 'transparent',
+        'z-index': '3',
         borderColor: Colors.cottonSeed,
         minHeight: '45px',
         height: '45px',
@@ -144,6 +147,7 @@ return (
         styles={styleHandler()}
         isSearchable={false}
         onChange={changeHandler}
+        
         defaultValue={options !== "meridian" ? time.hh : ""}
         isDisabled={isDisabled} />
 )

@@ -52,7 +52,7 @@ const AvailableSeats = (props) => {
                 <React.Fragment>
                     <div className='col-12 tableTitle'>
                         <h3>Available parking location</h3>
-                        <p>Refer below for the available seats based on the selected date and location.</p>
+                        <p>Refer below for the available parking slots based on the selected date and location.</p>
                     </div>
                     <div className='col tableWrapper'>
                         <div className='table-responsive'>
@@ -74,9 +74,9 @@ const AvailableSeats = (props) => {
                         <div className='floorWrapper'>
                             <img src={FloorImg} alt="" />
                         </div>
-                        <div className='floorName'>
+                        {/* <div className='floorName'>
                             <p>29 Floor Segment 1</p>
-                        </div>
+                        </div> */}
                     </div>
                 </React.Fragment>
 
@@ -87,7 +87,7 @@ const AvailableSeats = (props) => {
                         <h3>Available parking slot</h3>
                     </div>
                     <div className='col-12 mt-5 noDisplay'>
-                        <p>To view available parking slot, please select a parking location</p>
+                        <p>To view the available parking slot, please select a parking location</p>
                     </div>
                 </React.Fragment>
             }

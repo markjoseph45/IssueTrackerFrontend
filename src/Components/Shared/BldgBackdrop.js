@@ -46,7 +46,7 @@ const MainWrapper = Styled.div`
     }
     .menuBtnWrapper{
         .menuBtn{
-            font-size: 15px;
+            font-size: 18px;
             font-weight: 600;
             padding: 15px 30px;
         }

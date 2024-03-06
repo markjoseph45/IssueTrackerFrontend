@@ -51,7 +51,7 @@ const MenuBtn = (props) => {
                 <button className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}
                     onClick={() => linkHandler('meeting')}>
                     <img src={`${activeMenu === 'meeting' ? MeetRoomBlk : MeetRoomWht}`} alt="" className='me-2' />
-                    <span className='d-none d-md-inline'>Meeting room</span>
+                    <span className='d-none d-md-inline'>Meeting a room</span>
                 </button>
 
 
@@ -76,10 +76,10 @@ const MenuBtn = (props) => {
                                 <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat monitoring</a></li>
                                 <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting room monitoring</a></li>
                                 <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking monitoring</a></li>
-                                <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
+                                <li><a className="dropdown-item" href="/admin/seat_activation">Seat activation/deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting room activation/deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/parking_activation">Parking slot activation/deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/parking_reservation">Parking reservation access</a></li>
                             </ul>
                         </div>
                     :
@@ -111,9 +111,9 @@ export default connect(mapStateToProps, mapDispatchToProps)(MenuBtn)
 
 const MainWrapper = Styled.div`
     .menuBtn{
-        font-size: 15px;
+        font-size: 18px;
         font-weight: 600;
-        height: 50px;
+        height: 68px;
         padding-left: 30px;
         padding-right: 30px;
         background: ${Colors.charlestonGreen};
@@ -121,24 +121,29 @@ const MainWrapper = Styled.div`
         color: ${Colors.white};
         border-radius: 0;
         &.seat{
-            border-top-left-radius: 25px;
+            border-top-left-radius: 5px;
         }
         &.meeting{
             border-left: 1px solid ${Colors.muted};
             border-right: 1px solid ${Colors.muted};
-            border-top-right-radius: ${ (checkUserRole([2, 3])) ? '25px' : '0' };
+            border-top-right-radius: ${ (checkUserRole([2, 3])) ? '5px' : '0' };
         }
         &.parking{
-            border-top-right-radius: ${ (checkUserRole([1])) ? '0' : (checkUserRole([4])) ? '25px' : '0' };
+            border-top-right-radius: ${ (checkUserRole([1])) ? '0' : (checkUserRole([4])) ? '5px' : '0' };
         }
         &.active{
             background: ${Colors.white};
             color: ${Colors.black};
         }
+
+        &:active {
+            background: ${Colors.charlestonGreen};
+            color: ${Colors.white};
+        }
     }
     .utilitiesWrapper{
         button{
-            border-top-right-radius: ${ (checkUserRole([1])) ? '25px' : '0' };
+            border-top-right-radius: ${ (checkUserRole([1])) ? '5px' : '0' };
             &:focus{
                 background: ${Colors.charlestonGreen};
                 color: ${Colors.white};

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
-import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
+import FloorImg from "./../../../Utilities/Images/Floor Plan/25th Floor Open Area 1.jpg";
 import Magnify from "./../../../Utilities/Images/Homepage/search-fill.svg";
 import Minus from "./../../../Utilities/Images/Homepage/minus-fill.svg";
 import Plus from "./../../../Utilities/Images/Homepage/plus-fill.svg";
@@ -125,14 +125,18 @@ const AvailableSeats = (props) => {
                             </button>
                         </div>
                         <div className='floor__img-wrapper'>
-                            <img src={FloorImg} alt="" className='floor__img'/>
+                            <img 
+                            // src={'src/Utilities/Images/Floor Plan/25th Floor Open Area 1.jpg'} 
+                            src={require(`../../../Utilities/Images/Floor Plan/${seatData.reqSeatLocation}.jpg`)}
+                            alt="floor plan" 
+                            className='floor__img'/>
                         </div>
                         
 
                     </div>
-                    <div className='floorName'>
+                    {/* <div className='floorName'>
                         <p>29 Floor Segment 1</p>
-                    </div>
+                    </div> */}
                 </div>
             </React.Fragment>
         :
@@ -141,7 +145,7 @@ const AvailableSeats = (props) => {
                     <h3>Available seats</h3>
                 </div>
                 <div className='col-12 mt-5 noDisplay'>
-                    <p>To view available seats, please select a seat location</p>
+                    <p>To view the available seats, please select a seat location</p>
                 </div>
             </React.Fragment>
         }

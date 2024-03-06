@@ -20,7 +20,7 @@ const dataInit = {
     reqTimeIn: '',
     reqTimeOut: '',
     meetingRoomID: '',
-    type: '',
+    type: '1',
     participants: ''
 };
 
@@ -196,7 +196,13 @@ const Form = (props) => {
                                     </label>
 
                                     <div className="form-check form-check-inline">
-                                        <input className="form-check-input" type="radio" name="type" id="internal" value="1"
+                                        <input 
+                                        className="form-check-input" 
+                                        type="radio" 
+                                        name="type" 
+                                        id="internal" 
+                                        value="1"
+                                        
                                         onChange={(e) => changeHandler(e, 'type')}
                                         checked={meetingData.type === "1"} />
                                         <label className="form-check-label" htmlFor="internal">Internal</label>
@@ -285,6 +291,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(Form)
 
 const MainWrapper = Styled.div`
     margin-top: 10rem;
+    margin-bottom: 5rem;
     background-image: url(${Squares});
     background-position: right bottom;
     background-repeat: no-repeat;
@@ -294,7 +301,7 @@ const MainWrapper = Styled.div`
     }
     .formWrapper{
         background: ${Colors.white};
-        border-radius: 24px;
+        border-radius: 5px;
         border: 1px solid ${Colors.gainsboroSolid};
         padding: 4rem;
         .formHeader{

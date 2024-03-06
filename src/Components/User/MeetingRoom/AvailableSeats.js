@@ -50,7 +50,7 @@ const AvailableSeats = (props) => {
 
                     <React.Fragment>
                         <div className='col-12 tableTitle'>
-                            <h3>Available parking location</h3>
+                            <h3>Available meeting room location</h3>
                             <p>Refer below for the available seats based on the selected date and location.</p>
                         </div>
                         <div className='col tableWrapper'>
@@ -72,10 +72,11 @@ const AvailableSeats = (props) => {
                         <div className='col'>
                             <div className='floorWrapper'>
                                 <img src={FloorImg} alt="" />
+                                {/* src={require(`../../../Utilities/Images/Floor Plan/${seatData.reqSeatLocation}.jpg`)} */}
                             </div>
-                            <div className='floorName'>
+                            {/* <div className='floorName'>
                                 <p>29 Floor Segment 1</p>
-                            </div>
+                            </div> */}
                         </div>
                     </React.Fragment>
 
@@ -86,7 +87,7 @@ const AvailableSeats = (props) => {
                             <h3>Available meeting room</h3>
                         </div>
                         <div className='col-12 mt-5 noDisplay'>
-                            <p>To view available meeting rooms, please select an office location, date and time.</p>
+                            <p>To view the available meeting rooms, please select an office location, date and time.</p>
                         </div>
                     </React.Fragment>
             }

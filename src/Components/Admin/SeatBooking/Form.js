@@ -214,6 +214,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(Form)
 
 const MainWrapper = Styled.div`
     margin-top: 10rem;
+    margin-bottom: 5rem;
     background-image: url(${Squares});
     background-position: right bottom;
     background-repeat: no-repeat;
@@ -223,7 +224,7 @@ const MainWrapper = Styled.div`
     }
     .formWrapper{
         background: ${Colors.white};
-        border-radius: 24px;
+        border-radius: 5px;
         border: 1px solid ${Colors.gainsboroSolid};
         padding: 4rem;
         .formHeader{

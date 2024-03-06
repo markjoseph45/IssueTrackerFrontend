@@ -94,7 +94,7 @@ const MainWrapper = Styled.div`
                 color: ${Colors.charlestonGreen};
             }
             .badge{
-                background: ${Colors.charlestonGreen};
+                background: ${Colors.blackCow};
                 border-radius: 50%;
                 width: 30px;
                 height: 30px;

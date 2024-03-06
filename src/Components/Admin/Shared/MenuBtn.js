@@ -63,7 +63,7 @@ const MainWrapper = Styled.div`
         color: ${Colors.white};
         border-radius: 0;
         &.seat{
-            border-top-left-radius: 25px;
+            border-top-left-radius: 5px;
         }
         &.meeting{
             border-left: 1px solid ${Colors.muted};
@@ -79,7 +79,7 @@ const MainWrapper = Styled.div`
     }
     .utilitiesWrapper{
         button{
-            border-top-right-radius: 25px;
+            border-top-right-radius: 5px;
             &:focus{
                 background: ${Colors.charlestonGreen};
                 color: ${Colors.white};

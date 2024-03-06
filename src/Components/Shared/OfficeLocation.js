@@ -16,6 +16,19 @@ const OfficeLocation = (props) => {
 
     const Scroll = (scrollOffset) => {
         scrollRef.current.scrollLeft += scrollOffset;
+
+        // let scrollValue = scrollRef.current.scrollLeft;
+        // const canScrollRight = scrollRef.current.scrollWidth > scrollRef.current.scrollLeft + scrollRef.current.clientWidth;
+
+        // console.log(scrollRef.current.scrollLeft + canScrollRight)
+        // console.log(canScrollRight)
+        
+
+        // if (scrollValue === 0) {
+        //     console.log('left is inactive')
+        // } else if (canScrollRight)  {
+        //     console.log('right is active')
+        // }
     };
 
     const officeHandler = (item) => {
@@ -66,6 +79,10 @@ const OfficeLocation = (props) => {
         ));
     }
 
+  
+
+
+
     return (
             <MainWrapper className='row'>
                 <div className='col-12'>
@@ -73,7 +90,8 @@ const OfficeLocation = (props) => {
                         <p className='text-start titleLabel'>Available office location</p>
                         <div className='d-flex align-items-center'>
                             <div className='me-3'>
-                                <button className='btn arrowBtn'
+                                <button className='btn arrowBtn arrowBtn__left'
+                                    id='arrowBtn__left'
                                     onClick={() => Scroll(-100)}>
                                     <FontAwesomeIcon icon='angle-left' />
                                 </button>
@@ -82,10 +100,17 @@ const OfficeLocation = (props) => {
                                 {OfficeList()}
                             </div>
                             <div className='ms-3'>
-                                <button className='btn arrowBtn'
+                                <button className='btn arrowBtn arrowBtn__right'
                                     onClick={() => Scroll(+100)}>
                                     <FontAwesomeIcon icon='angle-right' />
                                 </button>
+                                {/* <button className='btn arrowBtn__right' 
+                                id='arrowBtn__right'
+                                onClick={() => Scroll(+100)} 
+                                style={arrowButtonStyle}
+                                >
+                                    <FontAwesomeIcon icon='angle-right' />
+                                </button> */}
                             </div>
                         </div>
                     </div>
@@ -136,19 +161,22 @@ const MainWrapper = Styled.div`
         padding: 2rem;
         border: 1px solid ${Colors.platinumSolid};
         border-top: none;
-        border-bottom-left-radius: 25px;
-        border-bottom-right-radius: 25px;
-        border-top-right-radius: 25px;
+        border-bottom-left-radius: 5px;
+        border-bottom-right-radius: 5px;
+        border-top-right-radius: 5px;
         .titleLabel{
             font-weight: 600;
             color: ${Colors.charlestonGreen};
         }
     }
+
     div{
+
         &.active{
             border: 1px solid ${Colors.darkPastelRed} !important;
         }
     }
+
     .checkedOfficeIcon{
         background: ${Colors.darkPastelRed};
         position: absolute;
@@ -160,6 +188,7 @@ const MainWrapper = Styled.div`
         padding: 2px;
         color: ${Colors.white};
     }
+
     .card{
         min-width: 16rem;
         border: 1px solid ${Colors.gray};
@@ -169,15 +198,27 @@ const MainWrapper = Styled.div`
             cursor: pointer;
         }
     }
+    
     .arrowBtn{
         border-radius: 50%;
         padding: 2px 10px;
         background: ${Colors.gainsboroSolid};
         color: ${Colors.white};
     }
+
+    .arrowBtn__right {
+        background: ${Colors.blackCow};
+    }
+
+
+
+    // .arrowBtn__active {
+    //     background: ${Colors.blackCow};
+    // }
     .menuOffice{
         width: 100%;
         overflow: hidden;
         scroll-behavior: smooth;
+        margin-right: 2px;
     }
 `

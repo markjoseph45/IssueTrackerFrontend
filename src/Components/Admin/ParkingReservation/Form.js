@@ -196,7 +196,7 @@ const MainWrapper = Styled.div`
     }
     .formWrapper{
         background: ${Colors.white};
-        border-radius: 24px;
+        border-radius: 5px;
         border: 1px solid ${Colors.gainsboroSolid};
         padding: 4rem;
         .formHeader{

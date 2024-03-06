@@ -92,6 +92,7 @@ const FormDate = (props) => {
                     <span className='asterisk'>*</span>
                 </label>
                 <CalendarPicker 
+                    // className="form-select"
                     format="mm/dd/yyyy" 
                     placeholder="MM/DD/YYYY" 
                     editable
@@ -108,6 +109,7 @@ const FormDate = (props) => {
 
                 <div className='startTimeWrapper'>
                     <Time time={startTime}
+                        className='disable'
                         options={'hour'}
                         changeTime={(e) => setStartTime({
                             ...startTime,
@@ -215,6 +217,37 @@ export default connect(mapStateToProps, mapDispatchToProps)(FormDate)
 
 
 const MainWrapper = Styled.div`
+    .startTimeWrapper{
+        position: relative;
+        display: flex;
+        z-index: 3;
+
+        .colonSeparator{
+            border: none;
+            border-top: 1px solid ${Colors.cottonSeed};
+            border-bottom: 1px solid ${Colors.cottonSeed};
+            border-radius: 0;
+            /* padding: 0; */
+            /* width: 15px; */
+            z-index: 3;
+            &:hover{
+                cursor: default;
+            }
+        }
+    }
+
+    // .startTimeWrapper::after {
+    //     content: '';
+    //     position: absolute;
+    //     top: 0;
+    //     left: 0;
+    //     bottom: 0;
+    //     right: 4px;
+    //     z-index: 2;
+    //     background: #F2F2F2;
+    //     // opacity: 0.2;
+    // }
+
     .datePickerWrapper{
         .a-calendar{
             height: 45px;
@@ -231,6 +264,9 @@ const MainWrapper = Styled.div`
                     }
                     &.disabled input{
                         cursor: default !important;
+                        background-color: #F2F2F2 !important;
+
+
                     }
                 }
                 .a-date-picker-header-date-input{
@@ -254,20 +290,9 @@ const MainWrapper = Styled.div`
             }
         }
     }
-    .startTimeWrapper{
-        display: flex;
-        .colonSeparator{
-            border: none;
-            border-top: 1px solid ${Colors.cottonSeed};
-            border-bottom: 1px solid ${Colors.cottonSeed};
-            border-radius: 0;
-            /* padding: 0; */
-            /* width: 15px; */
-            &:hover{
-                cursor: default;
-            }
-        }
-    }
+
+
+
     .timepickerWrapper{
         .dateGroupWrapper{
             height: 45px;
@@ -298,6 +323,7 @@ const MainWrapper = Styled.div`
                 }
             }
         }
+
         .minuteBtn{
             border: 1px solid ${Colors.cottonSeed};
             border-left: none;
@@ -329,4 +355,5 @@ const MainWrapper = Styled.div`
             }
         }
     }
+    
 `

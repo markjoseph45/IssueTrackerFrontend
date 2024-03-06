@@ -232,7 +232,7 @@ const Details = (props) => {
                         <div className="box">
                             <div className="boxBorder">
                                 <div className='row RowDownload RowDownload--p0'>
-                                    <div className='row m-0 mb-5 p-0'>
+                                    <div className='row m-0 p-0'>
 
                                         {
                                             ((timeDisplayChecker(item, 1) && item.isPresent === '0') && !item.ReqCancelDate) ?
@@ -255,17 +255,17 @@ const Details = (props) => {
                                             : null
                                         }
 
-                                        <div className='col-sm-12 col-md-5'>
+                                        <div className='col-sm-12 col-md-8'>
                                             <h5 className='seatReservation__header'>
                                                 {bookingTypeHandler(item.BookingType)}
                                                 {
                                                     item.ReqCancelDate ?
-                                                    <strong className='text-danger ms-2'>(Cancelled)</strong>
+                                                    <span className='text-danger ms-2'>(Cancelled)</span>
                                                     : null
                                                 } 
                                             </h5>
                                         </div>
-                                        <div className='col-sm-12 col-md-7 text-end DownloadBtnWrapper'>
+                                        <div className='col-sm-12 col-md-4 text-end DownloadBtnWrapper'>
 
                                             {
                                                 (moment(`${item.Reqdate} ${item.ReqTimeIn}`).add(1, 'hours') < moment()) ?

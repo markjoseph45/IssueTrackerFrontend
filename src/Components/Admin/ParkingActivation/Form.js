@@ -87,7 +87,7 @@ const Form = (props) => {
                             { (!Object.keys(activationData).length) ?
                                 (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                                     <div className='col'>
-                                        <p>To view available parking slot , please select a parking location.</p>
+                                        <p>To view the available parking slot , please select a parking location.</p>
                                     </div>
                                 </div>) 
                                 : (<>                      
@@ -175,7 +175,7 @@ const MainWrapper = Styled.div`
     }
     .formWrapper{
         background: ${Colors.white};
-        border-radius: 24px;
+        border-radius: 5px;
         border: 1px solid ${Colors.gainsboroSolid};
         padding: 4rem;
         .formHeader{

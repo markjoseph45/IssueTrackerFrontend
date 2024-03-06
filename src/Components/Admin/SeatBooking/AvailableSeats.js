@@ -222,9 +222,6 @@ const AvailableSeats = (props) => {
                             <div className='floorWrapper'>
                                 <img src={FloorImg} alt="" />
                             </div>
-                            <div className='floorName'>
-                                <p>29 Floor Segment 1</p>
-                            </div>
                         </div>
                     </React.Fragment>
                 : null
@@ -234,7 +231,7 @@ const AvailableSeats = (props) => {
                     <h3>Available seats</h3>
                 </div>
                 <div className='col-12 mt-5 noDisplay'>
-                    <p>To view available seats, please select a seat location</p>
+                    <p>To view the available seats, please select a seat location</p>
                 </div>
             </React.Fragment>
         }

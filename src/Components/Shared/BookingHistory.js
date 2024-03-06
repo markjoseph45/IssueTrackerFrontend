@@ -306,4 +306,8 @@ const MainWrapper = Styled.div`
             border-radius: 4px;
         }
     }
+
+    .m-0 {
+        font-weight: bold;
+    }
 `
