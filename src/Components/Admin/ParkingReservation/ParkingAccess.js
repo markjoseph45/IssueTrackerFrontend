@@ -158,7 +158,7 @@ const ParkingAccess = (props) => {
             { (!Object.keys(parkingData).length) ?
             (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                 <div className='col'>
-                    <p>To view the employee parking access status kindly input the employee or GUID on the search bar.</p>
+                    <p>To view the employee parking access status, kindly input the employee or GUID on the search bar.</p>
                 </div>
             </div>) 
             : (<>                      
