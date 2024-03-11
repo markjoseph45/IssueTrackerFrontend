@@ -27,10 +27,22 @@ export const _getMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                return dispatch({
-                    type: 'MONITORING_TABLE_DATA',
-                    payload: res.data.seats
-                })
+                console.log(res.data)
+                if (res.data.passed && res.data.seats.length === 0 ) {
+                    console.log('no item')
+                    dispatch({
+                        type: 'MONITORING_TABLE_DATA',
+                        payload: res.data.seats
+                    })
+                    return res
+                } else {
+                    dispatch({
+                        type: 'MONITORING_TABLE_DATA',
+                        payload: res.data.seats
+                    })
+                    return res
+                }
+          
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
@@ -67,10 +79,21 @@ export const _getMeetingRoomMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                return dispatch({
-                    type: 'MONITORING_TABLE_DATA',
-                    payload: res.data.meetings
-                })
+                console.log(res.data)
+                if(res.data.passed && res.data.meetings.length === 0 ){
+                    dispatch({
+                        type: 'MONITORING_TABLE_DATA',
+                        payload: res.data.meetings
+                    })
+                    return res
+                } else {
+                    dispatch({
+                        type: 'MONITORING_TABLE_DATA',
+                        payload: res.data.meetings
+                    })
+                    return res
+                }
+
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
@@ -108,11 +131,20 @@ export const _getParkingMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res)
-                return dispatch({
-                    type: 'MONITORING_TABLE_DATA',
-                    payload: res.data.parking
-                })
+                console.log(res.data)
+                if(res.data.passed && res.data.parking.length === 0 ){
+                    dispatch({
+                        type: 'MONITORING_TABLE_DATA',
+                        payload: res.data.parking
+                    })
+                    return res
+                } else {
+                    dispatch({
+                        type: 'MONITORING_TABLE_DATA',
+                        payload: res.data.parking
+                    })
+                    return res
+                }
             })
             .catch(error => {
                 console.log(`Error => ${error}`);

@@ -133,7 +133,8 @@ export const _getFloatingNotif = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
-            url: `/user/floatingNotif`
+            url: `/user/floatingNotif`,
+            data: { ...data}
         })
             .then(res => {
                 return res;

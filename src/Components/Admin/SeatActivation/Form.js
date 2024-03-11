@@ -1,10 +1,8 @@
 import React, { useState, useEffect} from 'react'
 import Styled from 'styled-components'
 import Colors from "./../../../Utilities/Styles/Colors";
-// import AvailableSeats from "./AvailableSeats";
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import ActivationSeats from "./ActivationSeats";
-import Select from "../../Shared/Select"
 import { connect } from 'react-redux';
 import {_getSeatlocations, _getSeats, _save} from "../../../Store/Actions/Admin/ActivationAction"
 import ModalActivation from "../Shared/ModalActivation"
@@ -18,8 +16,9 @@ const toActivateInit= {
 const Form = (props) => {
 
     const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
-    
 
+    const [seatID, setSeatID] = useState(null)
+    
     // Initialized fetch data needed
     useEffect(() => {
         props.ACTIVATION_TOACTIVATE(toActivateInit)
@@ -29,7 +28,6 @@ const Form = (props) => {
         e.preventDefault();
         setModal(true);
         return console.log('Save')
-        
     }
 
     useEffect(() => {
@@ -42,18 +40,15 @@ const Form = (props) => {
 
     const handleChangeSeatLoc = (e) => {
         let seatLocId = Number(e.target.value)
-        props._getSeats(seatLocId)
+        setSeatID(seatLocId)
+        let activationData = {
+            seat_location_id: seatLocId
+        }
+        props._getSeats(activationData)
         console.log(seatLocId)
     }
 
     const [modal, setModal] = useState(false);
-
-    // const submitRequest = () => {
-    //     setModal(true);
-    //     console.log(modal)
-    // };
-
-
 
     return (
         <MainWrapper className='container-fluid'>
@@ -106,7 +101,7 @@ const Form = (props) => {
                                 <div className='col-12 hrWrapper'>
                                     <hr />
                                 </div>
-                                <ActivationSeats />
+                                <ActivationSeats props={props} locationId={seatID} />
                             </>)
                             }
                         </div>

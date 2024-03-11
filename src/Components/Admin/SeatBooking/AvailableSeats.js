@@ -30,6 +30,11 @@ const AvailableSeats = (props) => {
     const [tempSeat, setTempSeat] = useState([])
     const [seatsList, setSeatsList] = useState([])
 
+    useEffect(() => {
+      console.log('seatList: ',seatsList)
+    }, [seatsList])
+    
+
     const pageHandler = (page) => {
         let data = {
             reqDate: seatBookingData.reqDate,

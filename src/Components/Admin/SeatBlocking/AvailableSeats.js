@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
 import { connect } from 'react-redux';
 import { _getAvailableSeats } from "../../../Store/Actions/Admin/SeatBlockingActions"
+import Pagination from "./../../Shared/Pagination";
 
 
 const AvailableSeats = (props) => {
@@ -14,6 +15,7 @@ const AvailableSeats = (props) => {
     // Added Start
     const [selectAllAvailable, setSelectAllAvailable] = useState(false)
     // Added end 
+    const [seatsList, setSeatsList] = useState([])
 
     const handleAvailableSeats = () => {
         let seatData = {
@@ -22,6 +24,19 @@ const AvailableSeats = (props) => {
             seatLocation: seatBlockingData.seatLocationId,
         }
         props._getAvailableSeats(seatData)
+    }
+
+    const pageHandler = (page) => {
+        let seatData = {
+            startDate: seatBlockingData.startDate,
+            endDate: seatBlockingData.endDate,
+            seatLocation: seatBlockingData.seatLocationId,
+            page: page
+        }
+        props._getAvailableSeats(seatData)
+        // .then(res => {
+        //     setTempSeat(res.data)
+        // })
     }
 
     useEffect(() => {
@@ -50,14 +65,17 @@ const AvailableSeats = (props) => {
     const handleAllAvailableSeats = () => {
         const availableSeats = seatBlockingSeats.data.filter(option => option.status === "Available")
         const availableSeatCodes = availableSeats.map(option => option.seat_code)
-        setSelectedSeat(availableSeatCodes)
+        // setSelectedSeat(availableSeatCodes)
+        setSelectedSeat(prevSelected => [...prevSelected, ...availableSeatCodes])
         setSelectAllAvailable(true)
+        
     }
 
     const handleAllSeats = () => {
         const availableSeats = seatBlockingSeats.data.filter(option => option.status === "Available" || option.status === "Reserve")
         const availableSeatCodes = availableSeats.map(option => option.seat_code)
-        setSelectedSeat(availableSeatCodes)
+        // setSelectedSeat(availableSeatCodes)
+        setSelectedSeat(prevSelected => [...prevSelected, ...availableSeatCodes])
         setSelectAllAvailable(true)
     }
     // Added end 
@@ -95,16 +113,20 @@ const AvailableSeats = (props) => {
                         </td>
                         <td>{option.seat_code}</td>
                         <td>
-                            <div className='statusWrapper'>
+                            <div className={`statusWrapper ${(option.status === "Blocked") ? "status__tooltip" : ''}`}>
                                 <span 
-                                className={`dotStatus me-1 ${
+                                className={`dotStatus  me-1 ${
                                     (option.status === "Available") ? "available" : 
                                     (option.status === "Blocked") ? "blocked" :
                                     (option.status === "Reserved") ? "reserved" : ""
                                 }`
                             }
                                 ></span>
-                                <span>{option.status}</span>
+                                <span>
+                                    {option.status}
+                                    {(option.status === "Blocked") ? (<span class="status__tooltip-text">Remarks: Reserved for specific event <br/> Designation: DSD</span>) : ''}
+                                </span>
+                               
                             </div>
                         </td>
                         <td>{option.assigned_admin}</td>
@@ -122,8 +144,8 @@ const AvailableSeats = (props) => {
         <MainWrapper className='row mt-4'>
             {<>
                     <div className='col-12 tableTitle'>
-                        <h3>Select seats you want to block</h3>
-                        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit, set diam nonumy eirmond tempor indivut ui.</p>
+                        <h3>Seat selection table</h3>
+                        <p>Select seats that you want to block for an event.</p>
                     </div>
                     <div className='col-12 mb-3'>
                         <div className='row'>
@@ -139,10 +161,10 @@ const AvailableSeats = (props) => {
                                     </div>
                                     <div className='col-sm-12 col-md-6 text-end bookSeatWrapper'>
                                         <button className='btn me-2' onClick={handleAllAvailableSeats}>
-                                            Book all available seat
+                                            Block all available seat
                                         </button>
                                         <button className='btn' onClick={handleAllSeats}>
-                                            Book all seat
+                                            Block all seat
                                         </button>
                                     </div>
                                 </div>
@@ -165,30 +187,7 @@ const AvailableSeats = (props) => {
                                 </tbody>
                             </table>
                         </div>
-                        <div className='row'>
-                            <div className='col showingPageDisplay'>
-                                <p>Showing 1 to 10</p>
-                            </div>
-                            <div className='col paginationWrapper'>
-                                <nav aria-label="Page navigation example">
-                                    <ul className="pagination justify-content-end">
-                                        <li className="page-item me-3">
-                                            <a className="page-link disabled arrowsLink" href="test.html" aria-label="Previous">
-                                                <FontAwesomeIcon icon="chevron-left" />
-                                            </a>
-                                        </li>
-                                        <li className="page-item active"><a className="page-link" href="test.html">1</a></li>
-                                        <li className="page-item"><a className="page-link" href="test.html">2</a></li>
-                                        <li className="page-item"><a className="page-link" href="test.html">3</a></li>
-                                        <li className="page-item ms-3">
-                                            <a className="page-link arrowsLink" href="test.html" aria-label="Next">
-                                                <FontAwesomeIcon icon="chevron-right" />
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </nav>
-                            </div>
-                        </div>
+                            <Pagination paginationData={seatBlockingSeats} changePage={(page) => pageHandler(page)} />
                     </div>
                     <div className='col-sm-12 col-md-5'>
                         <div className='floorWrapper'>
@@ -234,6 +233,8 @@ export default connect(mapStateToProps, mapDispatchToProps)(AvailableSeats)
 
 
 const MainWrapper = Styled.div`
+
+
     .tableTitle{
         h3{
             font-size: 26px;
@@ -358,5 +359,34 @@ const MainWrapper = Styled.div`
             }
         }
     }
+
+    .status__tooltip {
+        position: relative;
+        display: inline-block;
+       
+      }
+    
+      .status__tooltip .status__tooltip-text {
+        display: none;
+        width: 290px;
+        background-color: #464646;
+        color: #fff;
+        text-align: start;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 16px;
+
+      
+        /* Position the status__tooltip */
+        position: absolute;
+        right: -220px;
+        top: -16px;
+        z-index: 1;
+      }
+      
+      .status__tooltip:hover .status__tooltip-text {
+        display: inline-block;
+      }
+    
 `
 

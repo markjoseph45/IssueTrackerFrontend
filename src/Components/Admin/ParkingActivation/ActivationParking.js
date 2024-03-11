@@ -156,7 +156,7 @@ const ActivationParking = (props) => {
                                     <span className="input-group-text" >
                                         <FontAwesomeIcon icon='search' />
                                     </span>
-                                    <input type="text" className="form-control" placeholder="Search for seat no." />
+                                    <input type="text" className="form-control" placeholder="Search for parking slot" />
                                 </div>
                             </div>
                             <div className='col-sm-12 col-md-6 text-end activateSeatWrapper'>

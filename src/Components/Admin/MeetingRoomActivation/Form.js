@@ -4,10 +4,7 @@ import Colors from "./../../../Utilities/Styles/Colors";
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import ActivationMeetingRoom from "./ActivationMeetingRoom";
 import { connect } from 'react-redux';
-import {
-    // _getMeetingRoomLocations, 
-    _getSeats, 
-    _saveMeetingRoom} from "../../../Store/Actions/Admin/ActivationAction"
+import {_getMeetingRooms, _getMeetingRoomLocations, _saveMeetingRoom} from "../../../Store/Actions/Admin/ActivationAction"
 import ModalActivation from "../Shared/ModalActivation"
 
 const toActivateInit= {
@@ -19,32 +16,39 @@ const toActivateInit= {
 const Form = (props) => {
 
     const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
-    const [modal, setModal] = useState(false);
-    
-    const handleSave = (e) => {
-        e.preventDefault();
-        setModal(true);
-        return console.log('Save')
-        
-    }
+
+    // const [meetingRoomID, setMeetingRoomID] = useState(null)
 
     // Initialized fetch data needed
     useEffect(() => {
         props.ACTIVATION_TOACTIVATE(toActivateInit)
-        // props._saveParking()
     }, [])
 
-    // useEffect(() => {
-    //     if(Object.keys(activeOffice).length) {
-    //         props._getMeetingRoomLocations(activeOffice.office_id)
-    //     }
-    // }, [activeOffice])
-
-    const handleChangeParkingLoc = (e) => {
-        let parkingLocId = e.target.value
-        props._getParkings(parkingLocId)
-        console.log(parkingLocId)
+    const handleSave = (e) => {
+        e.preventDefault();
+        setModal(true);
+        return console.log('Save')
     }
+
+    useEffect(() => {
+        if(Object.keys(activeOffice).length) {
+            props._getMeetingRoomLocations(activeOffice.office_id)
+        }
+    }, [activeOffice])
+
+    const [errors, setErrors] = useState({});
+
+    const handleChangeMeetingRoomLoc = (e) => {
+        let meetingRoomLocId =  e.target.value
+        // setMeetingRoomID(meetingRoomLocId)
+        // let activationData = {
+        //     meeting_floor_id: meetingRoomLocId
+        // }
+        props._getMeetingRooms(meetingRoomLocId)
+        console.log(meetingRoomLocId)
+    }
+
+    const [modal, setModal] = useState(false);
 
     return (
         <MainWrapper className='container-fluid'>
@@ -69,16 +73,18 @@ const Form = (props) => {
                                         Meeting room location
                                         <span className='asterisk'>*</span>
                                     </label>
-                                     <select 
+                                    <select 
                                         className="form-select form-select__seat-location" 
-                                        onChange={handleChangeParkingLoc}
+                                        onChange={handleChangeMeetingRoomLoc}
                                         defaultValue={'default'}
                                         disabled={!Object.keys(activeOffice).length}
                                     >
-                                        <option value='default' className='d-none'>Select parking area</option>
+                                        <option value='default' className='d-none'>Select meeting room location</option>
                                         {seatLocationList.map(option => (
-                                            <option key={option.parkingLocationID} value={option.parkingLocationID}>
-                                                {option.desc}
+                                            <option 
+                                            key={option.meeting_floor_id} 
+                                            value={option.meeting_floor_id}>
+                                            {option.desc}
                                             </option>
                                         ))}
                                     </select>
@@ -89,14 +95,17 @@ const Form = (props) => {
                             { (!Object.keys(activationData).length) ?
                                 (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                                     <div className='col'>
-                                        <p>To view the available parking slot , please select a parking location.</p>
+                                        <p>To view the available meeting room, please select a meeting room location.</p>
                                     </div>
                                 </div>) 
                                 : (<>                      
                                     <div className='col-12 hrWrapper'>
                                         <hr />
                                     </div>
-                                    <ActivationMeetingRoom />
+                                    <ActivationMeetingRoom 
+                                    // props={props} 
+                                    // locationId={meetingRoomID}
+                                    />
                                 </>)
                                 }
                         </div>
@@ -138,9 +147,12 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = (dispatch) => {
     return {
-        // _getMeetingRoomLocations: (data) => dispatch(
-        //     _getMeetingRoomLocations(data)
-        // ),
+        _getMeetingRoomLocations: (data) => dispatch(
+            _getMeetingRoomLocations(data)
+        ),
+        _getMeetingRooms: (data) => dispatch(
+            _getMeetingRooms(data)
+        ),
         _saveMeetingRoom: (data) => dispatch(
             _saveMeetingRoom(data)
         ),
@@ -148,9 +160,6 @@ const mapDispatchToProps = (dispatch) => {
             type: "SEAT_BOOKING_DATA",
             payload: data
         }),
-        _getSeats: (data) => dispatch(
-            _getSeats(data)
-        ),
         ACTIVATION_SEATS: (data) => dispatch({
             type: "ACTIVATION_SEATS",
             payload: data
@@ -166,13 +175,19 @@ const mapDispatchToProps = (dispatch) => {
 export default connect(mapStateToProps, mapDispatchToProps)(Form)
 
 const MainWrapper = Styled.div`
-    margin: 10rem 0;
+margin: 10rem 0;
     background-image: url(${Squares});
     background-position: right bottom;
     background-repeat: no-repeat;
     .SquareImg{
         position: absolute;
         z-index: -1;
+    }
+
+    .noSeatsWrapper{
+        p{
+            font-weight: bold;
+        }
     }
     .formWrapper{
         background: ${Colors.white};
@@ -220,12 +235,12 @@ const MainWrapper = Styled.div`
 
         .cancelBtn {
             background: ${Colors.white};
-            color: ${Colors.charlestonGreen};
+            color: ${Colors.black};
             height: 45px;
             padding: 0 30px;
             border-radius: 4px;
             margin-right: 10px;
-            border: 1px solid ${Colors.mediumGrey};
+            border: 1px solid ${Colors.black};
         }
     }
 

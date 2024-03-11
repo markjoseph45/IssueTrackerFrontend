@@ -29,9 +29,9 @@ export const _getSeats = (data) => {
         return axios({
             method: 'post',
             url: `/admin/seatStatus/getSeats`,
-            data: {
-                seat_location_id: data
-            }
+            data: data
+
+            
         })
             .then(res => {
                 return dispatch({
@@ -154,15 +154,14 @@ export const _getMeetingRoomLocations = (data) => {
 
 export const _getMeetingRooms = (data) => {
     return (dispatch, getState) => {
+
         return axios({
             method: 'post',
             url: `/admin/meetingStatus/getMeetingRooms`,
-            data: {
-                meeting_floor_id: '1'
-            }
+            data: {meeting_floor_id: data}
         })
             .then(res => {
-                console.log(res)
+                console.log('from getmeet', res)
                 return dispatch({
                     type: 'ACTIVATION_SEATS',
                     payload: res.data
@@ -181,7 +180,7 @@ export const _saveMeetingRoom = (data) => {
         console.log('save Data', {data})
         return axios({
             method: 'post',
-            url: `/admin/parkingStatus/save`,
+            url: `/admin/meetingStatus/save`,
             data: data
         })
             .then(res => {

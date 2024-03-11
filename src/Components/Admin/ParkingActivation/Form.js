@@ -18,17 +18,16 @@ const Form = (props) => {
 
     const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
 
-        // Initialized fetch data needed
-        useEffect(() => {
-            props.ACTIVATION_TOACTIVATE(toActivateInit)
-            // props._saveParking()
-        }, [])
+    // Initialized fetch data needed
+    useEffect(() => {
+        props.ACTIVATION_TOACTIVATE(toActivateInit)
+        // props._saveParking()
+    }, [])
 
     const handleSave = (e) => {
         e.preventDefault();
         setModal(true);
         return console.log('Save')
-        
     }
 
     useEffect(() => {
@@ -75,8 +74,10 @@ const Form = (props) => {
                                         >
                                         <option value='default' className='d-none'>Select parking area</option>
                                         {seatLocationList.map(option => (
-                                            <option key={option.parkingLocationID} value={option.parkingLocationID}>
-                                                {option.desc}
+                                            <option 
+                                            key={option.parkingLocationID} 
+                                            value={option.parkingLocationID}>
+                                            {option.desc}
                                             </option>
                                         ))}
                                     </select>

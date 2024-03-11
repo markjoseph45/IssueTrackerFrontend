@@ -28,8 +28,12 @@ const FloatingNotification = (props) => {
 
     // Start Handler
 
+    // Get today to set mindate as today //
+    const currentDate = moment().format('YYYY-MM-DD');
+    console.log(currentDate)
+
     const getFloatingNotifHandler = () => {
-        props._getFloatingNotif({})
+        props._getFloatingNotif({reqDate: currentDate})
         .then(res => {
             const seatsArray = res.data.filter(obj => {
                 if (obj.BookingType === 'STS') {

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import Styled from 'styled-components';
 import { connect } from 'react-redux';
 import Download from "./../../Utilities/Images/Homepage/Icons-Outline-Download.svg";
@@ -23,14 +23,25 @@ const BookingHistory = (props) => {
     const { modalStatus, historyList } = props;
 
     const navigate = useNavigate();
-
+    const calendarRef = useRef(null);
     const [show, setShow] = useState(modalStatus);
     const [historyParams, setHistoryParams] = useState({
         searchType: { value: 1, label: 'All types' },
         searchDate: null
     });
 
-    const hideModal = () => {
+
+    
+
+    const hideModal = () => { 
+        // clear calendar picker
+        if (calendarRef.current) {
+            calendarRef.current.clearValue();
+        }
+        setHistoryParams({
+            searchType: { value: 1, label: 'All types' },
+            searchDate: null
+        })
         props.HISTORY_MODAL(false);
     }
 
@@ -124,12 +135,12 @@ const BookingHistory = (props) => {
 
 
     return (
-        <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
+        <MainWrapper className={` modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
             <div className="modal-dialog modal-xl">
                 <div className="modal-content">
                     <div className="modal-body p-4">
-                        <div className='contentWrapper'>
-                            <div className='row mb-4 d-flex align-items-center'>
+                        <div className='contentWrapper CalendarWrapper'>
+                            <div className='row mb-4 d-flex align-items-center '>
                                 <div className='col-8'>
                                     
                                     <div className='row'>
@@ -146,8 +157,12 @@ const BookingHistory = (props) => {
                                                 />
                                         </div>
                                         <div className='col datePickerWrapper'>
-                                            <CalendarPicker format="mm/dd/yyyy" placeholder="MM/DD/YYYY" editable
-                                                onChange={dateHandler} />
+                                            <CalendarPicker 
+                                            format="mm/dd/yyyy" 
+                                            placeholder="MM/DD/YYYY" 
+                                            editable
+                                            onChange={dateHandler}
+                                            ref={calendarRef} />
                                         </div>
                                     </div>
                                     

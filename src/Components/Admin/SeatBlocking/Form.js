@@ -334,7 +334,7 @@ const Form = (props) => {
                             : selectedRepeat === 2 ?
                                 (<div>
                                     <label className="form-label">Daily</label>
-                                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Adipisci maiores facilis est, maxime officia consectetur itaque nihil earum minima.</p>
+                                    <p>Select Saturday or Sunday if applicable for daily occurrence.</p>
                                     <div className='badgeWrapper'>
                                         <div className='checkbox__container'>
                                             <span className="badge">Monday</span>
@@ -374,7 +374,7 @@ const Form = (props) => {
                             : selectedRepeat === 3 ?
                                 (<div>
                                     <label className="form-label">Weekly</label>
-                                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Adipisci maiores facilis est, maxime officia consectetur itaque nihil earum minima.</p>
+                                    <p>Select specific day/s applicable for weekly occurrence.</p>
                                     <div className='badgeWrapper'>
                                         <div className='checkbox__container'>
                                             <label htmlFor="Monday" className='checkbox__label checkbox__label--monday '>
@@ -469,27 +469,33 @@ const Form = (props) => {
                                 </div>
                                 )
                             : selectedRepeat === 4 ?
-                                (<div className='custom'>      
-                                    <div className='custom__calendar-wrap'>
-                                        <Calendar 
-                                        selectRange={false} 
-                                        format="mm/dd/yyyy"
-                                        onChange={(e) => handleCustomCalendar(e)}
-                                        minDate={today}
-                                        />                                   
-                                    </div>                      
-                                    <div className='custom__selected'>
-                                        <div className='custom__selected-text'>Selected</div> 
-                                        
-                                        <div className='custom__selected-item-wrap'>
-                                            {customDates.length > 0 && customDates.map((date, index) => (
-                                            <div className='custom__selected-item' key={index}>{date}</div>
-                                            ))}
+                                (<>
+                                    <label className="form-label">Custom</label>
+                                    <p>Select specific dates applicable within the selected start and end date.</p>                                    
+                                    <div className='custom'> 
+                                            
+                                        <div className='custom__calendar-wrap'>
+                                            <Calendar 
+                                            selectRange={false} 
+                                            format="mm/dd/yyyy"
+                                            onChange={(e) => handleCustomCalendar(e)}
+                                            minDate={today}
+                                            />                                   
+                                        </div>                      
+                                        <div className='custom__selected'>
+                                            <div className='custom__selected-text'>Selected</div> 
+                                            
+                                            <div className='custom__selected-item-wrap'>
+                                                {customDates.length > 0 && customDates.map((date, index) => (
+                                                <div className='custom__selected-item' key={index}>{date}</div>
+                                                ))}
+                                            </div>
+
                                         </div>
 
-                                    </div>
-
-                                </div>)
+                                    </div>                                
+                                </>
+                                )
                             : ("")
                             }
                         </div>

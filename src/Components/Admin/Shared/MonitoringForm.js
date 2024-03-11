@@ -185,7 +185,7 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                     <div className='col mt-5'>
                         <h4>{monitoringTitle} monitoring</h4>
                         <p>
-                        This report generates the {monitoringTitle} reservations and cancellations made by the employees.
+                        This report generates the {monitoringTitle.toLowerCase()} reservations and cancellations made by the employees.
                         </p>
                     </div>
             </div>
@@ -198,6 +198,7 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                     <div className='form-check-input-container'>  
                         <div className='form-check-input-wrap '>
                             <input 
+                                disabled={!Object.keys(activeOffice).length}
                                 defaultChecked
                                 className="form-check-input" 
                                 type="radio" 
@@ -211,7 +212,8 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                             >{monitoringTitle} booking</label>
                         </div>
                         <div className='form-check-input-wrap '>
-                            <input 
+                            <input  
+                                disabled={!Object.keys(activeOffice).length}
                                     className="form-check-input" 
                                     type="radio" 
                                     name="monitoring_type" 
@@ -265,6 +267,7 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                                 <span className='asterisk'>*</span>
                             </label>
                             <CalendarPicker 
+                                disabled={!Object.keys(activeOffice).length}
                                 format="mm/dd/yyyy" 
                                 placeholder="MM/DD/YYYY" 
                                 editable 
@@ -278,6 +281,7 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                                 <span className='asterisk'>*</span>
                             </label>
                             <CalendarPicker 
+                                disabled={!Object.keys(activeOffice).length}
                                 onChange={(e) => dateHandler(e, 'endDate')}
                                 format="mm/dd/yyyy" 
                                 placeholder="MM/DD/YYYY" 

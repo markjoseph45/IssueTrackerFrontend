@@ -6,10 +6,12 @@ import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 1212
 import { Switch } from 'appkit-react';
 import { connect } from 'react-redux';
 import {_getSeatlocations, _save} from "../../../Store/Actions/Admin/ActivationAction"
+import Pagination from "./../../Shared/Pagination";
 
 
 
-const ActivationSeats = (props) => {
+const ActivationSeats = ( {props, locationId}) => {
+    console.log('Location ID: ', locationId)
 
     const { activationData, toActivate } = props
 
@@ -33,6 +35,14 @@ const ActivationSeats = (props) => {
             status: status
         })  
     }, [selectedSeat])
+
+    const pageHandler = (page) => {
+        let activationData = {
+            seat_location_id: locationId,
+            page: page
+        }
+        props._getSeats(activationData)
+    }
      
     const handleSwitchChange = (index, seatCode) => (checked ) =>{
         console.log(checked)
@@ -55,7 +65,6 @@ const ActivationSeats = (props) => {
 
         setData(newData)
     }
-
 
     const handleCheckbox = (e) => {
         console.log(e.target.value)
@@ -99,14 +108,10 @@ const ActivationSeats = (props) => {
         setData(updatedData)
     }
 
-
-
     useEffect(() => {
         setData(activationData.data)
     }, [activationData])
     
-    
-
     const trHandler = () => {
         return (
             Array.isArray(data) ? (
@@ -204,7 +209,7 @@ const ActivationSeats = (props) => {
                         </tbody>
                     </table>
                 </div>
-                <div className='row'>
+                {/* <div className='row'>
                     <div className='col showingPageDisplay'>
                         <p>Showing 1 to 10</p>
                     </div>
@@ -227,7 +232,8 @@ const ActivationSeats = (props) => {
                             </ul>
                         </nav>
                     </div>
-                </div>
+                </div> */}
+                <Pagination paginationData={activationData} changePage={(page) => pageHandler(page)} />
             </div>
             <div className='col-sm-12 col-md-5'>
                 <div className='floorWrapper'>

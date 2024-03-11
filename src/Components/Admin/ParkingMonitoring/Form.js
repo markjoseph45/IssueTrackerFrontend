@@ -22,6 +22,7 @@ const monitoringDataInit = {
 const Form = (props) => {
 
     const {activeOffice, seatLocationList, monitoringData,monitoringTableData } = props;
+    const [noData, setNoData] = useState(false)
 
     useEffect(() => {
         props.MONITORING_DATA(monitoringDataInit)
@@ -52,12 +53,26 @@ const Form = (props) => {
 
     const submitRequest = () => {
         props._getParkingMonitoring(monitoringData)
+        .then(res => {
+            if (res.data.passed === true && res.data.parking.length === 0 ) {
+                return setNoData(true)
+            } else {
+                return res
+            }
+            
+        })
     }
 
     const handleTime = (e) => {
         const time = e
         const time12 = moment(time, 'HH:mm:ss.SSSSSS').format('hh:mm A')
         return time12
+    }
+
+    const handleDate = (e) => {
+        const date = e
+        const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('YYYY-MM-DD')
+        return date12
     }
 
     return (
@@ -81,35 +96,71 @@ const Form = (props) => {
                     <div className='table_container'>
                         <div className='table-responsive'>
                             <table className='table'  id='table__data'>
-                                <thead>
-                                    <tr>
-                                        <th>Date</th>
-                                        <th>Employee name</th>
-                                        <th>Office location</th>
-                                        <th>Parking Slot</th>
-                                        <th>Reason for no seat booking</th>
-                                        <th>Time in</th>
-                                        <th>Time out</th>
-                                    </tr>                                        
-                                </thead>
-                                <tbody>
-                                    {(monitoringTableData.length) ? (
-                                        monitoringTableData.map((data, index) => (
-                                            <tr key={index}>
-                                                <td>{data.booking_date}</td>
-                                                <td>{data.employee_name}</td>
-                                                <td>{data.office_location}</td>
-                                                <td>{data.parking_slot}</td>
-                                                <td>{data.no_seat_booking_reason}</td>
-                                                <td>{handleTime(data.start_time)}</td>
-                                                <td>{handleTime(data.end_time)}</td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr></tr>
-                                    )
-                                    }
-                                </tbody>
+                                {(monitoringData.monitoring_type === '1' ) ? 
+                                (<>
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Employee name</th>
+                                            <th>Office location</th>
+                                            <th>Parking Slot</th>
+                                            <th>Reason for no seat booking</th>
+                                            <th>Time in</th>
+                                            <th>Time out</th>
+                                        </tr>                                        
+                                    </thead>
+                                    <tbody>
+                                        {(monitoringTableData.length) ? (
+                                            monitoringTableData.map((data, index) => (
+                                                <tr key={index}>
+                                                    <td>{data.booking_date}</td>
+                                                    <td>{data.employee_name}</td>
+                                                    <td>{data.office_location}</td>
+                                                    <td>{data.parking_slot}</td>
+                                                    <td>{data.no_seat_booking_reason}</td>
+                                                    <td>{handleTime(data.start_time)}</td>
+                                                    <td>{handleTime(data.end_time)}</td>
+                                                </tr>
+                                            ))
+                                        ) : (
+                                            <tr></tr>
+                                        )
+                                        }
+                                    </tbody>                                
+                                </>) : (<>
+                                    <thead>
+                                        <tr>
+                                            <th>Cancellation date</th>
+                                            <th>Employee name</th>
+                                            <th>Office location</th>
+                                            <th>Parking Slot</th>
+                                            <th>Reason for no seat booking</th>
+                                            <th>Booking date</th>
+                                            <th>Time in</th>
+                                            <th>Time out</th>
+                                        </tr>                                        
+                                    </thead>
+                                    <tbody>
+                                        {(monitoringTableData.length) ? (
+                                            monitoringTableData.map((data, index) => (
+                                                <tr key={index}>
+                                                    <td>{handleDate(data.cancel_date)}</td>
+                                                    <td>{data.employee_name}</td>
+                                                    <td>{data.office_location}</td>
+                                                    <td>{data.parking_slot}</td>
+                                                    <td>{data.no_seat_booking_reason}</td>
+                                                    <td>{data.booking_date}</td>
+                                                    <td>{handleTime(data.start_time)}</td>
+                                                    <td>{handleTime(data.end_time)}</td>
+                                                </tr>
+                                            ))
+                                        ) : (
+                                            <tr></tr>
+                                        )
+                                        }
+                                    </tbody>                                
+                                </>)}
+
                             </table>
                         </div>
                     </div>
@@ -117,9 +168,13 @@ const Form = (props) => {
                         null
  
                     ) : (
-                        <div className='no_required_data'>
-                        <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
-                    </div>
+                        (noData) ? (<div className='no_required_data'>No matching record found.</div>) : 
+                        (
+                            <div className='no_required_data'>
+                                <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
+                            </div>                            
+                        )
+
                     )
                     }
 
