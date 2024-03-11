@@ -74,9 +74,9 @@ const AvailableSeats = (props) => {
                                 <img src={FloorImg} alt="" />
                                 {/* src={require(`../../../Utilities/Images/Floor Plan/${seatData.reqSeatLocation}.jpg`)} */}
                             </div>
-                            {/* <div className='floorName'>
-                                <p>29 Floor Segment 1</p>
-                            </div> */}
+                            <div className='floorName'>
+                                <p>{meetingData}</p>
+                            </div>
                         </div>
                     </React.Fragment>
 

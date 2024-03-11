@@ -83,6 +83,9 @@ const FormDate = (props) => {
     
     // end useEffect
 
+    // Get today to set mindate as today //
+    let today = new Date();
+    today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
   return (
         <MainWrapper className='row'>
@@ -97,6 +100,7 @@ const FormDate = (props) => {
                     placeholder="MM/DD/YYYY" 
                     editable
                     onChange={(e) => dateHandler(e)} 
+                    minDate={today}
                     disabled={!Object.keys(activeOffice).length} 
                 />
                 <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>

@@ -64,13 +64,16 @@ const MainWrapper = Styled.div`
         border-radius: 0;
         &.seat{
             border-top-left-radius: 5px;
+            width: 198px;
         }
         &.meeting{
             border-left: 1px solid ${Colors.muted};
             border-right: 1px solid ${Colors.muted};
+            width: 294px;
         }
         &.parking{
             border-right: 1px solid ${Colors.muted};
+            width: 287px;
         }
         &.active{
             background: ${Colors.white};

@@ -236,7 +236,7 @@ const AvailableSeats = (props) => {
                     <h3>Available seats</h3>
                 </div>
                 <div className='col-12 mt-5 noDisplay'>
-                    <p>To view the available seats, please select a seat location</p>
+                    <p>To view the available seats, please select a seat location.</p>
                 </div>
             </React.Fragment>
         }

@@ -51,7 +51,7 @@ const MenuBtn = (props) => {
                 <button className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}
                     onClick={() => linkHandler('meeting')}>
                     <img src={`${activeMenu === 'meeting' ? MeetRoomBlk : MeetRoomWht}`} alt="" className='me-2' />
-                    <span className='d-none d-md-inline'>Meeting a room</span>
+                    <span className='d-none d-md-inline'>Book a meeting room</span>
                 </button>
 
 
@@ -122,18 +122,26 @@ const MainWrapper = Styled.div`
         border-radius: 0;
         &.seat{
             border-top-left-radius: 5px;
+            width: 198px;
         }
         &.meeting{
             border-left: 1px solid ${Colors.muted};
             border-right: 1px solid ${Colors.muted};
             border-top-right-radius: ${ (checkUserRole([2, 3])) ? '5px' : '0' };
+            width: 294px;
         }
         &.parking{
             border-top-right-radius: ${ (checkUserRole([1])) ? '0' : (checkUserRole([4])) ? '5px' : '0' };
+            width: 287px;
+            border-right: 1px solid ${Colors.muted};
         }
         &.active{
             background: ${Colors.white};
             color: ${Colors.black};
+            &:active {
+                background: ${Colors.white};
+                color: ${Colors.black};
+            }
         }
 
         &:active {

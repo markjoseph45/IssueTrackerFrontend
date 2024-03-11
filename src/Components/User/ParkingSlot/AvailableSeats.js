@@ -87,7 +87,7 @@ const AvailableSeats = (props) => {
                         <h3>Available parking slot</h3>
                     </div>
                     <div className='col-12 mt-5 noDisplay'>
-                        <p>To view the available parking slot, please select a parking location</p>
+                        <p>To view the available parking slot, please select a parking location.</p>
                     </div>
                 </React.Fragment>
             }

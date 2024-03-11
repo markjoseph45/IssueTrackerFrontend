@@ -815,6 +815,7 @@ const MainWrapper = Styled.div`
         }
     }
     .detailValue{
+        font-size: 18px;
         font-weight: 700;
         color: ${Colors.dune};
     }

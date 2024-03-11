@@ -72,7 +72,7 @@ const AvailableSeats = (props) => {
     }
 
     const handleAllSeats = () => {
-        const availableSeats = seatBlockingSeats.data.filter(option => option.status === "Available" || option.status === "Reserve")
+        const availableSeats = seatBlockingSeats.data.filter(option => option.status === "Available" || option.status === "Reserved")
         const availableSeatCodes = availableSeats.map(option => option.seat_code)
         // setSelectedSeat(availableSeatCodes)
         setSelectedSeat(prevSelected => [...prevSelected, ...availableSeatCodes])

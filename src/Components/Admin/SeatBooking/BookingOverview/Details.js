@@ -403,11 +403,13 @@ const MainWrapper = Styled.div`
             background-repeat: repeat-x;
         }
     }
-    .detailValue{
+
+    .detailValue {
         font-size: 18px;
-        font-weight: 700;
+        font-weight: 500;
         color: ${Colors.dune};
     }
+
     .SeatReservation{
         @media only screen and (min-width: 600px) {
             .box {
