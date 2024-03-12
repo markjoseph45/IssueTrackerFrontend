@@ -317,10 +317,25 @@ const mapDispatchToProps = (dispatch) => {
 }
 
 const MainWrapper = Styled.div`
+.datePickerWrapper{
+    .a-calendar{
+        .react-date-picker{
+            .a-date-picker-header{
+                &.disabled input{
+                    cursor: not-allowed; !important;
+                    background-color: #F2F2F2 !important;
+                }
+            }
+        }
+    }
+}
 
-// width: 424px;
-// height: 50px;
-// margin-right: 30px;
+.form-select:disabled {
+    cursor: not-allowed; !important;
+    background-color: #F2F2F2 !important;
+    opacity: .8;
+    border: 1px solid #BDBDBD;
+}
 
 `
 

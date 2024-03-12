@@ -269,8 +269,6 @@ const MainWrapper = Styled.div`
                     &.disabled input{
                         cursor: default !important;
                         background-color: #F2F2F2 !important;
-
-
                     }
                 }
                 .a-date-picker-header-date-input{

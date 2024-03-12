@@ -268,8 +268,7 @@ const Form = (props) => {
                         <div className='col mt-5'>
                             <h4>Admin utilities - Seat blocking</h4>
                             <p>
-                                Fill out the required data to be able to proceed with the booking, all seats on the
-                                selected area are displayed including their status of reservation. <br />
+                            Fill-out the required inputs to be able to proceed with the seat blocking, all seats on the selected area are displayed including their status of reservation. <br />
                                 Note that blocking a reserved seat will remove the reservation of other users.
                             </p>
                         </div>
@@ -280,7 +279,7 @@ const Form = (props) => {
                             <div className='row'>
                                 <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper' id='startDate'>
                                     <label className="form-label">
-                                        Start Date
+                                        Start date
                                         <span className='asterisk'>*</span>
                                     </label>
                                     <CalendarPicker 
@@ -295,7 +294,7 @@ const Form = (props) => {
                                 </div>
                                 <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper' id='endDate'>
                                     <label className="form-label">
-                                        End Date
+                                        End date
                                         <span className='asterisk'>*</span>
                                     </label>
                                     <CalendarPicker 
@@ -539,12 +538,14 @@ const Form = (props) => {
                                             reserveOption.map(option => (
                                                 <div className="form-check form-check-inline" key={option.id}>
                                                     <input 
+                                                    disabled={!Object.keys(activeOffice).length}
                                                     className="form-check-input" 
                                                     type="radio" 
                                                     name="reserve_option"
                                                     onChange={handleOptionChange}
                                                     id={option.id} 
-                                                    value={option.id} />
+                                                    value={option.id} 
+                                                    />
 
                                                     <label 
                                                         className="form-check-label" 
@@ -804,6 +805,10 @@ const MainWrapper = Styled.div`
                                     box-shadow: none;
                                 }
                             }
+                            &.disabled input{
+                                cursor: default !important;
+                                background-color: #F2F2F2 !important;
+                            }
                         }
                         .a-date-picker-header-date-input{
                             height: 45px;
@@ -908,6 +913,8 @@ const MainWrapper = Styled.div`
                 .repeatInput{
                     height: 45px;
                     border-radius: 4px;
+                    border: 1px solid #BDBDBD;
+                    opacity: .8;
                 }
             }
             .reserveToWrapper{
@@ -937,6 +944,12 @@ const MainWrapper = Styled.div`
                 border-radius: 4px;
             }
         }
+    }
+
+    .form-select:disabled {
+        cursor: default !important;
+        background-color: #F2F2F2 !important;
+        opacity: .8;
     }
 `
 

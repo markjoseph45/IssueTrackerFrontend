@@ -17,6 +17,10 @@ const ModalReason =  ( { props, modal, setModal}) => {
 
     const handleTextareaChange = (e) => {
         setTextareaValue(e.target.value)
+        props.SEAT_BLOCKING_DATA({
+            ...seatBlockingData,
+            blockingReason: e.target.value
+        })
         
     }
 
@@ -27,10 +31,6 @@ const ModalReason =  ( { props, modal, setModal}) => {
     };
 
     const submitHandler = () => {
-        props.SEAT_BLOCKING_DATA({
-            ...seatBlockingData,
-            blockingReason: textareaValue
-        })
         props._saveBlocking(seatBlockingData)
         .then(res => {
             if(res.data.passed === false) {
@@ -41,6 +41,9 @@ const ModalReason =  ( { props, modal, setModal}) => {
             }
         })
     }
+
+
+    
 
     if(modal) {
     document.body.classList.add('active-modal')

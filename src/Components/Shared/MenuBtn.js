@@ -71,14 +71,14 @@ const MenuBtn = (props) => {
                                 <span className='d-none d-md-inline'>Admin utilities</span>
                             </button>
                             <ul className="dropdown-menu">
-                                <li><a className="dropdown-item" href="/admin/seat_booking">Admin seat booking</a></li>
-                                <li><a className="dropdown-item" href="/admin/seat_blocking">Seat blocking</a></li>
-                                <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat monitoring</a></li>
-                                <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting room monitoring</a></li>
-                                <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking monitoring</a></li>
-                                <li><a className="dropdown-item" href="/admin/seat_activation">Seat activation/deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting room activation/deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/parking_activation">Parking slot activation/deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/seat_booking">Admin Seat Booking</a></li>
+                                <li><a className="dropdown-item" href="/admin/seat_blocking">Seat Blocking</a></li>
+                                <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a></li>
+                                <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting Room Monitoring</a></li>
+                                <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
+                                <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
+                                <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
                                 <li><a className="dropdown-item" href="/admin/parking_reservation">Parking reservation access</a></li>
                             </ul>
                         </div>
