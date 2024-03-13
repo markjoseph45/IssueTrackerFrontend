@@ -12,8 +12,6 @@ import Pagination from "./../../Shared/Pagination";
 const AvailableSeats = (props) => {
 
     const { seatData, paginationData, activeOffice } = props;
-    const [zoom, setZoom] = useState(false)
-    // const [zoomSize, setZoomSize] = useState(1)
 
     // Start Handlers
     const pageHandler = (page) => {
@@ -48,33 +46,23 @@ const AvailableSeats = (props) => {
         plus.classList.toggle("activeBtn--plus")
     }
 
-    let zoomEvent = 1
+    let zoomEvent = 100
     const zoomImg = (zoomType) => {
         const img = document.querySelector('.floor__img')
 
-        
-
-        console.log(zoomType)
-        if (zoomType === 'zoomOut' && zoomEvent > 1) {
-            zoomEvent = (zoomEvent - 0.1)
-            img.style.scale = zoomEvent
-            console.log(zoomEvent)
+        if (zoomType === 'zoomOut' && zoomEvent > 100) {
+            zoomEvent = (zoomEvent - 5)
+            img.style.width = zoomEvent+'%'
+            img.style.height = zoomEvent+'%'
             return zoomEvent
         } else if (zoomType === 'zoomIn') {
-            zoomEvent = (zoomEvent + 0.1)
-            img.style.scale = zoomEvent
-            console.log(zoomEvent)
+            zoomEvent = (zoomEvent + 5)
+            img.style.width = zoomEvent+'%'
+            img.style.height = zoomEvent+'%'
             return zoomEvent
         } else { return zoomEvent}
     }
 
-    // let floorimgwrapper = document.querySelector('.floor__img-wrapper')
-    // floorimgwrapper.addEventListener('mouseup', () => floorimgwrapper.style.cursor = 'auto')
-    // floorimgwrapper.addEventListener('mousedown', e => {
-    //     floorimgwrapper.style.cursor = 'grabbing'
-    // })
-
-    
 
     return (
     <MainWrapper className='row mt-4'>
@@ -191,12 +179,12 @@ const MainWrapper = Styled.div`
         position: relative;
         width: 615px;
         height: 561px;
-        overflow: hidden;
+        // overflow: hidden;
 
         .floor__img-wrapper{
             width: 100%;
             height: 561px;
-            overflow: hidden;
+            overflow: scroll;
         }
 
         .floor__img{

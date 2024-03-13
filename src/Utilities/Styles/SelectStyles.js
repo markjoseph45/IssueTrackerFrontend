@@ -15,6 +15,7 @@ const SelectStyles = {
     control: (provided, state) => ({
         ...provided,
         ...globalTimeStyles,
+        background: state.isDisabled ? Colors.porcelain : Colors.white,
     }),
     indicatorSeparator: state => ({
         display: 'none',

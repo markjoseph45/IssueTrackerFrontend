@@ -236,7 +236,7 @@ const Details = (props) => {
                 <div className='row mb-5 mt-5'>
                     <h3 className='bookingDetails'>Booking details</h3>
                     <p>
-                        Below are the details of the reservatio's. Notification email are sent to the employee's reserved by the admin.
+                        Below are the details of the reservation/s. Notification email are sent to the employee's reserved by the admin.
                     </p>
                 </div>
                 <div id='reservationDetails'>

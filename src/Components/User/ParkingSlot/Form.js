@@ -54,15 +54,17 @@ const Form = (props) => {
             ...parkingData,
             parkingID: parkingData.parkingID
         })
-        .then(res => {
-            if (res.data.passed) {
-                setErrors([]);
-                return navigate(`/user/seat_booking/overview/${parkingData.reqDate}`)
-            } else {
-                setErrors(res.data.errors)
-            }
-            setSubmitStatus(false)
-        })
+        // .then(res => {
+        //     if (res.data.passed) {
+        //         setErrors([]);
+        //         return navigate(`/user/seat_booking/overview/${parkingData.reqDate}`)
+        //     } else {
+        //         setErrors(res.data.errors)
+        //     }
+        //     setSubmitStatus(false)
+        // })
+
+        
     }
 
     const submitReadyHandler = () => {

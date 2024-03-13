@@ -57,14 +57,14 @@ const Navigation = (props) => {
                     <div className="collapse navbar-collapse" id="navbarSupportedContent">
 
                         <ul className="navbar-nav ms-auto mb-2 mb-lg-0 d-sm-block d-md-flex align-items-md-center">
-                            <li className="nav-item">
+                            <li className="nav-item nav-item--dnone">
                                 <Link className={isActive('/user/seat_booking')} aria-current="page" to="/user/seat_booking">Home</Link>
                             </li>
-                            <li className="nav-item">
+                            <li className="nav-item nav-item--dnone">
                                 <a className="nav-link" aria-current="page" href="history"
                                 onClick={(e) => historyModalHandler(e)}>Booking history</a>
                             </li>
-                            <div className="vr ms-4 me-4 d-none d-md-block"></div>
+                            <div className="vr ms-4 me-4 "></div>
                             <li className="nav-item dropdown profileWrapper">
                                 <div className="nav-link" id="profileMenu" data-bs-toggle="dropdown">
                                     <button className='btn profileMenu me-2'>

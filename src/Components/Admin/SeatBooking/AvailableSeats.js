@@ -2,11 +2,17 @@ import React, { useState, useEffect } from 'react';
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
+// import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
 import { connect } from 'react-redux';
 import { _getSeatCodes } from '../../../Store/Actions/Admin/SeatBookingActions';
 import Pagination from "./../../Shared/Pagination";
 import ReserveTo from "./ReserveTo";
+// import FloorPlan from '../../Shared/FloorPlan';
+
+import Magnify from "./../../../Utilities/Images/Homepage/search-fill.svg";
+import Minus from "./../../../Utilities/Images/Homepage/minus-fill.svg";
+import Plus from "./../../../Utilities/Images/Homepage/plus-fill.svg";
+import FloorPlan from '../../Shared/FloorPlan';
 
 
 const AvailableSeats = (props) => {
@@ -167,6 +173,32 @@ const AvailableSeats = (props) => {
     
     // end useEffect
 
+    const showZoom = () => {
+        const magnify =  document.querySelector(".floor__zoom-icon-wrap--magnify")
+        const minus =  document.querySelector(".floor__zoom-icon-wrap--minus")
+        const plus =  document.querySelector(".floor__zoom-icon-wrap--plus")
+        magnify.classList.toggle("activeBtn--magnify")
+        minus.classList.toggle("activeBtn--minus")
+        plus.classList.toggle("activeBtn--plus")
+    }
+
+    let zoomEvent = 100
+    const zoomImg = (zoomType) => {
+        const img = document.querySelector('.floor__img')
+
+        if (zoomType === 'zoomOut' && zoomEvent > 100) {
+            zoomEvent = (zoomEvent - 5)
+            img.style.width = zoomEvent+'%'
+            img.style.height = zoomEvent+'%'
+            return zoomEvent
+        } else if (zoomType === 'zoomIn') {
+            zoomEvent = (zoomEvent + 5)
+            img.style.width = zoomEvent+'%'
+            img.style.height = zoomEvent+'%'
+            return zoomEvent
+        } else { return zoomEvent}
+    }
+
     return (
         <MainWrapper className='row mt-4'>
 
@@ -224,9 +256,39 @@ const AvailableSeats = (props) => {
 
                         </div>
                         <div className='col-sm-12 col-md-5'>
-                            <div className='floorWrapper'>
-                                <img src={FloorImg} alt="" />
-                            </div>
+                        <div className='floorWrapper'>
+            <div className='floor__zoom-container'>
+                <div className='floor__zoom-wrapper'></div>
+                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
+                    onClick={showZoom}
+                >
+                    <img src={Magnify} alt=''/>
+                </button>
+                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
+                onClick={() => (zoomImg('zoomOut'))}
+                >
+                    <img src={Minus} alt=''/>
+                </button>
+                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
+                onClick={() => (zoomImg('zoomIn'))}
+                >
+                    <img src={Plus} alt=''/>
+                </button>
+            </div>
+            {/* <div className='floor__img-wrapper'>
+                <img 
+                // src={'src/Utilities/Images/Floor Plan/25th Floor Open Area 1.jpg'} 
+                src={require(`../../../Utilities/Images/Floor Plan/${seatBookingData.reqSeatLocation}.jpg`)}
+                alt="floor plan" 
+                className='floor__img'/>
+            </div> */}
+
+            <FloorPlan seatBookingData={seatBookingData}/>
+        </div>
+        {/* <div className='floorName'>
+            <p>{seatBookingData.reqSeatLocation}</p>
+        </div> */}
+
                         </div>
                     </React.Fragment>
                 : null
@@ -357,4 +419,130 @@ const MainWrapper = Styled.div`
             }
         }
     }
+    .floorWrapper{
+        position: relative;
+        width: 493px;
+        height: 450px;
+        overflow: hidden;
+
+        .floor__img-wrapper{
+            width: 100%;
+            height: 100%;
+            overflow: scroll;
+        }
+
+        .floor__img{
+            width: 100%;
+            height: 100%;
+            object-fit: fill ;
+        }
+    }
+
+    .floorName{
+        p{
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+    }
+
+    .noDisplay{
+        p{
+            text-align: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: ${Colors.blackCow};
+        }
+    }
+
+    .floor__zoom-container {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        z-index: 1;
+    }
+
+    .floor__zoom-wrapper {
+        position: relative;
+        overflow: auto;
+
+    }
+
+    .floor__zoom-icon-wrap {
+        width: 39px;
+        height: 35px;
+        box-shadow: 0px 3px 6px #00000029;
+        border-radius: 10px;
+        opacity: 1;
+        background: #DEDEDE;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+
+        img {
+            object-fit: cover;
+            width: 15px;
+            height: 15px;
+        }
+
+        &--magnify {
+            margin-bottom: 18px;
+            box-shadow: 0px 3px 6px #00000029;
+        }
+
+        &--minus {
+            margin-bottom: 6px;
+            position: absolute;
+            top: 0px;
+            z-index: -1;
+            transition: top .5s ease;
+            box-shadow: 0px 3px 6px #00000029;
+        }
+
+        &--plus {
+            margin-bottom: 6px;
+            position: absolute;
+            top: 0px;
+            z-index: -1;
+            transition: top .5s ease;
+            box-shadow: 0px 3px 6px #00000029;
+        }
+    }
+
+    .activeBtn--magnify img{
+        opacity: .5;
+    }
+
+    .activeBtn--minus {
+        top: 50px;
+        z-index: 2;
+    }
+
+    .activeBtn--plus {
+        top: 90px;
+        z-index: 2;
+    }
+
+    /* width */
+    ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;  
+    }
+
+    // /* Track */
+    // ::-webkit-scrollbar-track {
+    // background: #f1f1f1;
+    // }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+    background: #888;
+    }
+
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+    }
+    
 `

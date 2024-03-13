@@ -79,7 +79,7 @@ const MenuBtn = (props) => {
                                 <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
                                 <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
                                 <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/parking_reservation">Parking reservation access</a></li>
+                                <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
                             </ul>
                         </div>
                     :

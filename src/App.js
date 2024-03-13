@@ -4,6 +4,7 @@ import { HashRouter, BrowserRouter, Routes, Route } from "react-router-dom";
 
 
 // User Components
+import UserWarningBannerParent from "./Components/User/WarningBanner/Parent";
 import UserSeatBookingParent from "./Components/User/SeatBooking/Parent";
 import UserSeatBookingOverviewParent from "./../src/Components/User/SeatBooking/BookingOverview/Parent";
 import UserParkingSlotParent from "./Components/User/ParkingSlot/Parent";
@@ -52,6 +53,7 @@ function App() {
 
 
           {/* User */}
+          <Route path="/user/warning_banner" element={<UserWarningBannerParent />} />
           <Route path="/user/seat_booking" element={<UserSeatBookingParent />} />
           <Route path="/user/seat_booking/overview/:reqDate" element={<UserSeatBookingOverviewParent />} />
           <Route path="/user/history_booking/overview/:bookingType/:transID" element={<UserSeatBookingOverviewParent />} />

@@ -112,6 +112,7 @@ const FormDate = (props) => {
                 </label>
 
                 <div className='startTimeWrapper'>
+                {(!seats.reqDate) ? (<div className='overlay'></div>) : ('')}
                     <Time time={startTime}
                         className='disable'
                         options={'hour'}
@@ -155,6 +156,8 @@ const FormDate = (props) => {
                 </label>
 
                 <div className='startTimeWrapper'>
+                {(!seats.reqTimeIn) ? (<div className='overlay'></div>) : ('')}
+                    
                     <Time time={endTime}
                         options={'hour'}
                         changeTime={(e) => setEndTime({
@@ -230,6 +233,7 @@ const MainWrapper = Styled.div`
             border: none;
             border-top: 1px solid ${Colors.cottonSeed};
             border-bottom: 1px solid ${Colors.cottonSeed};
+            // background: #F2F2F2;
             border-radius: 0;
             /* padding: 0; */
             /* width: 15px; */
@@ -251,6 +255,17 @@ const MainWrapper = Styled.div`
     //     background: #F2F2F2;
     //     // opacity: 0.2;
     // }
+
+    .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 5px;
+            z-index: 10;
+            background: #727272;
+            opacity: 0.1;
+    }
 
     .datePickerWrapper{
         .a-calendar{

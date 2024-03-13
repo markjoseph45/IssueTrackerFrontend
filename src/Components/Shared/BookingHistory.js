@@ -104,10 +104,17 @@ const BookingHistory = (props) => {
 
     const dateHandler = (e) => {
         var date = new Date(e);
-        setHistoryParams({
-            ...historyParams,
-            searchDate: moment(date).format('YYYY-MM-DD')
-        })
+        if(date.toString() === 'Thu Jan 01 1970 08:00:00 GMT+0800 (China Standard Time)') {
+            setHistoryParams({
+                ...historyParams,
+                searchDate: null
+            })
+        } else {
+            setHistoryParams({
+                ...historyParams,
+                searchDate: moment(date).format('YYYY-MM-DD')
+            })
+        }
     }
 
     const pageHandler = (page) => {

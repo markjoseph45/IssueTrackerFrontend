@@ -18,16 +18,17 @@ const Login = (props) => {
         let result = res.data.result;
         localStorage.setItem('user', JSON.stringify(result.user));
         localStorage.setItem('token', result.token);
+        window.location.href = '/user/warning_banner'
 
-        let access = result.user.roles.find(obj => obj.id === 1);
-
-        if (access) {
-            window.location.href = '/admin/seat_booking';
-            // return navigate(`/admin/seat_booking`)
-          } else {
-            window.location.href = '/user/seat_booking';
-            // return navigate(`/user/seat_booking`)
-          }
+        // let access = result.user.roles.find(obj => obj.id === 1);
+        // if (access) {
+        //     // window.location.href = '/admin/seat_booking';
+        //     // return navigate(`/admin/seat_booking`)
+        //     window.location.href = '/user/warning_banner'
+        //   } else {
+        //     window.location.href = '/user/seat_booking';
+        //     // return navigate(`/user/seat_booking`)
+        //   }
 
       }else{
         alert('Credentials not found')

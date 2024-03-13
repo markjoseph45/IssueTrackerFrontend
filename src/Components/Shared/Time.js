@@ -21,9 +21,9 @@ const Time = (props) => {
     
     // Start react-select styles
     const globalTimeStyles = {
-        // background: Colors.white,
-        // backGround: '#F2F2F2',
-        background: 'transparent',
+        background: Colors.white,
+        // background: 'blue',
+        // background: 'transparent',
         'z-index': '3',
         borderColor: Colors.cottonSeed,
         minHeight: '45px',
