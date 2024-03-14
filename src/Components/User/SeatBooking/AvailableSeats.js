@@ -16,6 +16,7 @@ const AvailableSeats = (props) => {
     // Start Handlers
     const pageHandler = (page) => {
         props._getSeatCodePagination({
+            ...seatData,
             seatlocation: seatData.reqSeatLocation,
             page: page
         })

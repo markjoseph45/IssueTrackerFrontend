@@ -14,3 +14,10 @@ export const checkUserRole = (data) => {
 export const checkUser = (data) => {
     return user;
 }
+
+
+export const UnthenticatedUser = (error) => {
+    if (error.response.data.errors.message === 'Unauthenticated') {
+        window.location.href = '/unathorized'
+    }
+}

@@ -40,10 +40,15 @@ const Select = (props) => {
                 })
             } else {
                 props.SEAT_DATA(newData);
-                props._getSeatCode(reqSeatLocation.value); // uncomment
+                console.log({ newData })
+                props._getSeatCode({
+                    ...newData,
+                    seatlocation: newData.reqSeatLocation
+                }); // uncomment
                 // get seat pagination
                 props._getSeatCodePagination({
-                    seatlocation: reqSeatLocation.value,
+                    ...newData,
+                    seatlocation: newData.reqSeatLocation,
                     page: 1
                 })
             }

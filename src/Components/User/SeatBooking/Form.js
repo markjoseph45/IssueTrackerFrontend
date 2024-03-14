@@ -36,7 +36,6 @@ const Form = (props) => {
     const [seatCodeOptions, setSeatCodeOptions] = useState([])
     const [seatID, setSeatID] = useState('')
     const [submitStatus, setSubmitStatus] = useState(false)
-    const [duplicate, setDuplicate] = useState(false)
 
     const handleSelectChange = (selected) => {
         setSeatID(selected);
@@ -48,7 +47,7 @@ const Form = (props) => {
         .then(res => {
             if (res.data.passed) {
                 setErrors([]);
-                return navigate(`/user/seat_booking/overview/${seatData.reqDate}`)
+                return navigate(`/user/seat_booking/overview/${res.data.allBooking.id}`)
             } else {
                 setErrors(res.data.errors)
             }
