@@ -1,4 +1,5 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
+import { UnthenticatedUser } from "./../../../Components/Security/AuthUser";
 
 export const _getMeetingRooms = (data) => {
     return (dispatch, getState) => {
@@ -12,6 +13,7 @@ export const _getMeetingRooms = (data) => {
         })
         .catch(error => {
             console.log(`Error => ${error}`);
+            UnthenticatedUser(error);
         })
     }
 }
@@ -29,6 +31,7 @@ export const _getMeetingRoomsPaginated = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -45,6 +48,7 @@ export const _saveMeetingRoom = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }

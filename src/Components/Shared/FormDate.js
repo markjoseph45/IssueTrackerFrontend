@@ -21,7 +21,6 @@ const initEndTime = {
 const FormDate = (props) => {
 
     const { activeOffice, seats, type, errors } = props;
-    console.log(`Active office ${activeOffice.office_id}`)
 
     const [startTime, setStartTime] = useState(initStartTime)
 

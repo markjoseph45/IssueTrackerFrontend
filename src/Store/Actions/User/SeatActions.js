@@ -1,4 +1,5 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
+import { UnthenticatedUser } from "./../../../Components/Security/AuthUser";
 
 // user/getOffice
 export const _getOffices = (data) => {
@@ -16,6 +17,7 @@ export const _getOffices = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -38,41 +40,19 @@ export const _getSeatlocations = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
 
-
-// Not in use
-// export const _getSeatlocationsPagination = (data) => {
-//     return (dispatch, getState) => {
-//         return axios({
-//             method: 'get',
-//             url: `Seats/Avail/LocationPagi?page=${data.pageNumber}`,
-//             data: {
-//                 seatlocation: ''
-//             }
-//         })
-//             .then(res => {
-//                 return dispatch({
-//                     type: 'OFFICE_LOCATION',
-//                     payload: res.data
-//                 })
-//             })
-//             .catch(error => {
-//                 console.log(`Error => ${error}`);
-//             })
-//     }
-// }
-
-
 // getSeats
 export const _getSeatCode = (data) => {
+    console.log({ data })
     return (dispatch, getState) => {
         return axios({
             method: 'post',
             url: `/user/seats/getSeats`,
-            data: { seatlocation: data }
+            data: { ...data }
         })
             .then(res => {
                 return dispatch({
@@ -82,6 +62,7 @@ export const _getSeatCode = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -103,6 +84,7 @@ export const _getSeatCodePagination = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -123,6 +105,7 @@ export const _saveSeatBooking = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -141,6 +124,7 @@ export const _getFloatingNotif = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -164,6 +148,7 @@ export const _getBookingHistory = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -181,7 +166,7 @@ export const _login = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
-            })
+            })  
     }
 }
 

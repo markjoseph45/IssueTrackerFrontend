@@ -30,7 +30,6 @@ const FloatingNotification = (props) => {
 
     // Get today to set mindate as today //
     const currentDate = moment().format('YYYY-MM-DD');
-    console.log(currentDate)
 
     const getFloatingNotifHandler = () => {
         props._getFloatingNotif({reqDate: currentDate})
@@ -100,7 +99,7 @@ const FloatingNotification = (props) => {
     }
 
     const clickHandler = (item) => {
-        return navigate(`/user/seat_booking/overview/${item.Reqdate}`)
+        return navigate(`/user/seat_booking/overview/${item.TransID}`)
     }
 
     const listHandler = (data) => {

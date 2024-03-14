@@ -16,7 +16,7 @@ const AvailableSeats = (props) => {
 
     const pageHandler = (page) => {
         props._getMeetingRoomsPaginated({
-            office_id: activeOffice.office_id,
+            ...meetingData,
             page: page
         })
         .then(res => {
@@ -72,10 +72,9 @@ const AvailableSeats = (props) => {
                         <div className='col'>
                             <div className='floorWrapper'>
                                 <img src={FloorImg} alt="" />
-                                {/* src={require(`../../../Utilities/Images/Floor Plan/${seatData.reqSeatLocation}.jpg`)} */}
                             </div>
                             <div className='floorName'>
-                                <p>{meetingData}</p>
+                                {/* <p>{meetingData}</p> */}
                             </div>
                         </div>
                     </React.Fragment>

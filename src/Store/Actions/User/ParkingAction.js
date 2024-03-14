@@ -1,4 +1,5 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
+import { UnthenticatedUser } from "./../../../Components/Security/AuthUser";
 
 export const _getParkingLocation = (data) => {
     return (dispatch, getState) => {
@@ -12,6 +13,7 @@ export const _getParkingLocation = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -29,6 +31,7 @@ export const _getParkingSlots = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -46,6 +49,7 @@ export const _getParkingSlotsPaginate = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -63,6 +67,7 @@ export const _saveParking = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }

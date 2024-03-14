@@ -55,7 +55,7 @@ function App() {
           {/* User */}
           <Route path="/user/warning_banner" element={<UserWarningBannerParent />} />
           <Route path="/user/seat_booking" element={<UserSeatBookingParent />} />
-          <Route path="/user/seat_booking/overview/:reqDate" element={<UserSeatBookingOverviewParent />} />
+          <Route path="/user/seat_booking/overview/:all_bookings_id" element={<UserSeatBookingOverviewParent />} />
           <Route path="/user/history_booking/overview/:bookingType/:transID" element={<UserSeatBookingOverviewParent />} />
           <Route path="/user/meeting_room" element={<UserMeetingRoomParent />} />
 

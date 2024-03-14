@@ -51,7 +51,7 @@ const Details = (props) => {
 
     const { cancelData, markPresentData } = props;
 
-    const { reqDate, bookingType, transID } = useParams()
+    const { all_bookings_id, bookingType, transID } = useParams()
 
     const [overviewList, setOverviewList] = useState([])
     const [userInfo, setUserInfo] = useState({})
@@ -512,11 +512,11 @@ const Details = (props) => {
 
     const getOverViewList = () => {
         let params;
-        if (reqDate){ // all overview
+        if (all_bookings_id){ // all overview
             // url = `Booking/Overview/NewBook?reqGUID=${auth.GUID}&reqDate=${reqDate}`;
             params = {
                 url: `/user/bookingOverview`,
-                data: { reqDate }
+                data: { all_bookings_id }
             }
         }else{ // individual overview
             // url = `Booking/History/Overview?reqGUID=${auth.GUID}&bookingType=${bookingType}&transID=${transID}`;

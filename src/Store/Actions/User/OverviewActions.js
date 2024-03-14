@@ -1,4 +1,5 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
+import { UnthenticatedUser } from "./../../../Components/Security/AuthUser";
 
 
 // bookingOverview
@@ -14,6 +15,7 @@ export const _bookingOverviewList = (params) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -30,6 +32,7 @@ export const _bookingTimers = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -46,6 +49,7 @@ export const _userInformation = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -64,6 +68,7 @@ export const _bookingCancellation = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -81,6 +86,7 @@ export const _bookingAutoCancellation = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -99,6 +105,7 @@ export const _markAsPresent = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }
@@ -116,6 +123,7 @@ export const _leavingOffice = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }

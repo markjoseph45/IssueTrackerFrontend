@@ -65,7 +65,7 @@ const Form = (props) => {
             .then(res => {
                 if (res.data.passed) {
                     setErrors([]);
-                    return navigate(`/user/seat_booking/overview/${meetingData.reqDate}`)
+                    return navigate(`/user/seat_booking/overview/${res.data.allBooking.id}`)
                 } else {
                     setErrors(res.data.errors)
                 }
@@ -79,10 +79,7 @@ const Form = (props) => {
             ...meetingData,
             meetingRoomID: selected.value
         });
-        props._getMeetingRoomsPaginated({
-            office_id: activeOffice.office_id,
-            page: 1
-        })
+        props._getMeetingRoomsPaginated(meetingData)
         .then(res => {
             setRoomData(res.data)
         })
@@ -109,24 +106,27 @@ const Form = (props) => {
 
     useEffect(() => {
         if (Object.keys(activeOffice).length) {
-
             props.MEETING_DATA({
                 ...meetingData,
                 meetingRoomID: ''
             });
-
-            props._getMeetingRooms({
-                office_id: activeOffice.office_id
-            })
-            .then(res => {
-                let optionsArray = []
-                res.data.forEach(item => {
-                    optionsArray.push({ label: item.description, value: item.meetingRoomID })
-                });
-                setMeetingRoomOptions(optionsArray)
-            })
         }
     }, [activeOffice])
+
+
+    useEffect(() => {
+        if (meetingData.reqTimeOut){
+            props._getMeetingRooms(meetingData)
+                .then(res => {
+                    let optionsArray = []
+                    res.data.forEach(item => {
+                        optionsArray.push({ label: item.description, value: item.meetingRoomID })
+                    });
+                    setMeetingRoomOptions(optionsArray)
+                })
+        }
+    }, [meetingData])
+    
 
     // End useEffect
 
