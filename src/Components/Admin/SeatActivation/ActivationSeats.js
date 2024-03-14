@@ -19,8 +19,6 @@ const ActivationSeats = ( {props, locationId}) => {
     const [selectedSeat, setSelectedSeat] = useState([])
     const [status, setStatus] = useState('')
 
-
-    
     // only for checkinf of data
     useEffect(() => {
         return console.log("selectedSeat", selectedSeat)
@@ -209,30 +207,6 @@ const ActivationSeats = ( {props, locationId}) => {
                         </tbody>
                     </table>
                 </div>
-                {/* <div className='row'>
-                    <div className='col showingPageDisplay'>
-                        <p>Showing 1 to 10</p>
-                    </div>
-                    <div className='col paginationWrapper'>
-                        <nav aria-label="Page navigation example">
-                            <ul className="pagination justify-content-end">
-                                <li className="page-item me-3">
-                                    <a className="page-link disabled arrowsLink" href="test.html" aria-label="Previous">
-                                        <FontAwesomeIcon icon="chevron-left" />
-                                    </a>
-                                </li>
-                                <li className="page-item active"><a className="page-link" href="test.html">1</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">2</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">3</a></li>
-                                <li className="page-item ms-3">
-                                    <a className="page-link arrowsLink" href="test.html" aria-label="Next">
-                                        <FontAwesomeIcon icon="chevron-right" />
-                                    </a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div> */}
                 <Pagination paginationData={activationData} changePage={(page) => pageHandler(page)} />
             </div>
             <div className='col-sm-12 col-md-5'>

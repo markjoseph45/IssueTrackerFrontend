@@ -8,10 +8,7 @@ import { connect } from 'react-redux';
 import {_getSeatlocations, _saveMeetingRoom} from "../../../Store/Actions/Admin/ActivationAction"
 import Pagination from "./../../Shared/Pagination";
 
-const ActivationSeats = (
-    // {props, locationId}
-    props
-    ) => {
+const ActivationSeats = ({props, locationId}) => {
     // console.log('Location ID: ', locationId)
 
     const { activationData, toActivate } = props
@@ -22,9 +19,9 @@ const ActivationSeats = (
 
     // only for checkinf of data
     useEffect(() => {
-        return console.log("selected data", data)
+        return console.log("activationData", activationData)
         
-    }, [data])
+    }, [activationData])
 
     useEffect(() => {
         props.ACTIVATION_TOACTIVATE({
@@ -33,6 +30,14 @@ const ActivationSeats = (
             status: status
         })  
     }, [selectedSeat])
+
+    const pageHandler = (page) => {
+        let activationData = {
+            meeting_floor_id: locationId,
+            page: page
+        }
+        props._getMeetingRooms(activationData)
+    }
 
     const handleSwitchChange = (index, seatCode) => (checked ) =>{
         console.log(checked)
@@ -99,7 +104,7 @@ const ActivationSeats = (
     }
 
     useEffect(() => {
-        setData(activationData)
+        setData(activationData.data)
     }, [activationData])
     
     const trHandler = () => {
@@ -199,31 +204,7 @@ const ActivationSeats = (
                         </tbody>
                     </table>
                 </div>
-                <div className='row'>
-                    <div className='col showingPageDisplay'>
-                        <p>Showing 1 to 10</p>
-                    </div>
-                    <div className='col paginationWrapper'>
-                        <nav aria-label="Page navigation example">
-                            <ul className="pagination justify-content-end">
-                                <li className="page-item me-3">
-                                    <a className="page-link disabled arrowsLink" href="test.html" aria-label="Previous">
-                                        <FontAwesomeIcon icon="chevron-left" />
-                                    </a>
-                                </li>
-                                <li className="page-item active"><a className="page-link" href="test.html">1</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">2</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">3</a></li>
-                                <li className="page-item ms-3">
-                                    <a className="page-link arrowsLink" href="test.html" aria-label="Next">
-                                        <FontAwesomeIcon icon="chevron-right" />
-                                    </a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div>
-               
+                <Pagination paginationData={activationData} changePage={(page) => pageHandler(page)} />
             </div>
             <div className='col-sm-12 col-md-5'>
                 <div className='floorWrapper'>

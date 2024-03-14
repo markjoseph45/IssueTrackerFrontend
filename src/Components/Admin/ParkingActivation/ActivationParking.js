@@ -5,17 +5,18 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import ParkingImg from "../../../Utilities/Images/Floor Plan/B2-ParkingFloorPlan.jpg";
 import { Switch } from 'appkit-react';
 import { connect } from 'react-redux';
-import {_getSeatlocations, _saveParking} from "../../../Store/Actions/Admin/ActivationAction"
+import {_getSeatlocations, _saveParking, _getParkings} from "../../../Store/Actions/Admin/ActivationAction"
+import Pagination from '../../Shared/Pagination';
 
 
-const ActivationParking = (props) => {
+const ActivationParking = ( {props, locationId}) => {
 
     const { activationData, toActivate } = props
 
-    const [data, setData] = useState(activationData)
+    const [data, setData] = useState(activationData.data)
     const [selectedSeat, setSelectedSeat] = useState([])
     const [status, setStatus] = useState('')
-    const [toActivateSeat, setToActivateSeat] = useState([])
+
 
     // only for checkinf of data
     useEffect(() => {
@@ -30,6 +31,14 @@ const ActivationParking = (props) => {
             status: status
         })  
     }, [selectedSeat])
+
+    const pageHandler = (page) => {
+        let activationData = {
+            parkingLocationID: locationId,
+            page: page
+        }
+        props._getParkings(activationData)
+    }
 
     const handleSwitchChange = (index, seatCode) => (checked ) =>{
         console.log(checked)
@@ -99,7 +108,7 @@ const ActivationParking = (props) => {
 
 
     useEffect(() => {
-        setData(activationData)
+        setData(activationData.data)
         console.log(data)
     }, [activationData])
 
@@ -201,30 +210,7 @@ const ActivationParking = (props) => {
                         </tbody>
                     </table>
                 </div>
-                <div className='row'>
-                    <div className='col showingPageDisplay'>
-                        <p>Showing 1 to 10</p>
-                    </div>
-                    <div className='col paginationWrapper'>
-                        <nav aria-label="Page navigation example">
-                            <ul className="pagination justify-content-end">
-                                <li className="page-item me-3">
-                                    <a className="page-link disabled arrowsLink" href="test.html" aria-label="Previous">
-                                        <FontAwesomeIcon icon="chevron-left" />
-                                    </a>
-                                </li>
-                                <li className="page-item active"><a className="page-link" href="test.html">1</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">2</a></li>
-                                <li className="page-item"><a className="page-link" href="test.html">3</a></li>
-                                <li className="page-item ms-3">
-                                    <a className="page-link arrowsLink" href="test.html" aria-label="Next">
-                                        <FontAwesomeIcon icon="chevron-right" />
-                                    </a>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-                </div>
+                <Pagination paginationData={activationData} changePage={(page) => pageHandler(page)} />
             </div>
             <div className='col-sm-12 col-md-5'>
                 <div className='floorWrapper'>
@@ -257,6 +243,9 @@ const mapDispatchToProps = (dispatch) => {
         ),
         _saveParking: (data) => dispatch(
             _saveParking(data)
+        ),
+        _getParkings: (data) => dispatch(
+            _getParkings(data)
         ),
         ACTIVATION_SEATS: (data) => dispatch({
             type: "ACTIVATION_SEATS",

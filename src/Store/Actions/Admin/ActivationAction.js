@@ -93,9 +93,7 @@ export const _getParkings = (data) => {
         return axios({
             method: 'post',
             url: `/admin/parkingStatus/getParkingSlots`,
-            data: {
-                parkingLocationID: data
-            }
+            data: data
         })
             .then(res => {
                 console.log(res)
@@ -121,7 +119,7 @@ export const _saveParking = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res.data)
+                console.log('Data from parking', res)
                 return res 
             })
             .catch(error => {
@@ -140,7 +138,6 @@ export const _getMeetingRoomLocations = (data) => {
             }
         })
             .then(res => {
-                // console.log(res)
                 return dispatch({
                     type: 'OFFICE_LOCATION',
                     payload: res.data
@@ -158,7 +155,7 @@ export const _getMeetingRooms = (data) => {
         return axios({
             method: 'post',
             url: `/admin/meetingStatus/getMeetingRooms`,
-            data: {meeting_floor_id: data}
+            data: data
         })
             .then(res => {
                 console.log('from getmeet', res)
@@ -184,7 +181,6 @@ export const _saveMeetingRoom = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res.data)
                 return res 
             })
             .catch(error => {

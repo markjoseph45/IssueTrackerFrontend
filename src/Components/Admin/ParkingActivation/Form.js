@@ -17,6 +17,7 @@ const toActivateInit= {
 const Form = (props) => {
 
     const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
+    const [parkingID, setParkingID] = useState(null)
 
     // Initialized fetch data needed
     useEffect(() => {
@@ -36,9 +37,15 @@ const Form = (props) => {
         }
     }, [activeOffice])
 
+    const [errors, setErrors] = useState({});
+
     const handleChangeParkingLoc = (e) => {
         let parkingLocId = e.target.value
-        props._getParkings(parkingLocId)
+        setParkingID(parkingLocId)
+        let activationData = {
+            parkingLocationID: parkingLocId
+        }
+        props._getParkings(activationData)
         console.log(parkingLocId)
     }
 
@@ -74,10 +81,8 @@ const Form = (props) => {
                                         >
                                         <option value='default' className='d-none'>Select parking area</option>
                                         {seatLocationList.map(option => (
-                                            <option 
-                                            key={option.parkingLocationID} 
-                                            value={option.parkingLocationID}>
-                                            {option.desc}
+                                            <option key={option.parkingLocationID} value={option.parkingLocationID}>
+                                                {option.desc}
                                             </option>
                                         ))}
                                     </select>
@@ -95,7 +100,7 @@ const Form = (props) => {
                                     <div className='col-12 hrWrapper'>
                                         <hr />
                                     </div>
-                                    <ActivationParking />
+                                    <ActivationParking props={props} locationId={parkingID}/>
                                 </>)
                                 }
                         </div>

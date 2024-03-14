@@ -17,7 +17,7 @@ const Form = (props) => {
 
     const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
 
-    // const [meetingRoomID, setMeetingRoomID] = useState(null)
+    const [meetingRoomID, setMeetingRoomID] = useState(null)
 
     // Initialized fetch data needed
     useEffect(() => {
@@ -40,11 +40,11 @@ const Form = (props) => {
 
     const handleChangeMeetingRoomLoc = (e) => {
         let meetingRoomLocId =  e.target.value
-        // setMeetingRoomID(meetingRoomLocId)
-        // let activationData = {
-        //     meeting_floor_id: meetingRoomLocId
-        // }
-        props._getMeetingRooms(meetingRoomLocId)
+        setMeetingRoomID(meetingRoomLocId)
+        let activationData = {
+            meeting_floor_id: meetingRoomLocId
+        }
+        props._getMeetingRooms(activationData)
         console.log(meetingRoomLocId)
     }
 
@@ -103,8 +103,8 @@ const Form = (props) => {
                                         <hr />
                                     </div>
                                     <ActivationMeetingRoom 
-                                    // props={props} 
-                                    // locationId={meetingRoomID}
+                                    props={props} 
+                                    locationId={meetingRoomID}
                                     />
                                 </>)
                                 }

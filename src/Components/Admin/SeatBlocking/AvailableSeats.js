@@ -124,7 +124,7 @@ const AvailableSeats = (props) => {
                                 ></span>
                                 <span>
                                     {option.status}
-                                    {(option.status === "Blocked") ? (<span class="status__tooltip-text">Remarks: Reserved for specific event <br/> Designation: DSD</span>) : ''}
+                                    {(option.status === "Blocked") ? (<span class="status__tooltip-text">Remarks: {option.reason} <br/> Designation: {option.reserve_value}</span>) : ''}
                                 </span>
                                
                             </div>

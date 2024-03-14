@@ -25,9 +25,13 @@ const ModalReason =  ( { props, modal, setModal}) => {
     }
 
     const isTextareaEmpty = textareaValue.trim() === '';
+    const textCount = textareaValue.length
 
     const toggleModal = () => {
         setModal(!modal);
+        if(modal) {
+            setTextareaValue('')
+        }
     };
 
     const submitHandler = () => {
@@ -59,16 +63,17 @@ const ModalReason =  ( { props, modal, setModal}) => {
             <div onClick={toggleModal} className="modal__overlay"></div>
             <div className='modal__content'>
                 <h3 className='modal__header'>Previous reservation will be cancelled</h3>
-                <p className='modal__text'>Are you sure you want to proceed? Kindly enter you reason for blocking the seat. <span className='asterisk'>*</span></p>
+                <p className='modal__text'>Are you sure you want to proceed? Kindly enter your reason for blocking the seat. <span className='asterisk'>*</span></p>
                 <div>
                 <form>
-                    
                     <textarea 
                     className='modal__textarea'
                     placeholder='Type here...'
                     onChange={handleTextareaChange}
                     value={textareaValue}
-                    />   
+                    maxLength={140}
+                    />
+                <p className='text-end'>{textCount}/140</p>   
                     
                 </form>
                 </div>

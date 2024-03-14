@@ -303,7 +303,7 @@ const Form = (props) => {
                                     editable 
                                     minDate={today}
                                     onChange={(e) => dateHandler(e, 'endDate')} 
-                                    disabled={!Object.keys(activeOffice).length}
+                                    disabled={!seatBlockingData.startDate}
                                     />
                                     
                                 </div>
@@ -315,7 +315,7 @@ const Form = (props) => {
                                     <select 
                                         className="form-select repeatInput" 
                                         name='item-selected' 
-                                        disabled={!Object.keys(activeOffice).length}
+                                        disabled={!seatBlockingData.startDate || !seatBlockingData.endDate}
                                         onChange={handleChange} >
                                         {repeatType.map(option => (
                                             <option key={option.id} value={option.type}>
@@ -514,7 +514,7 @@ const Form = (props) => {
                                         className="form-select form-select__seat-location" 
                                         onChange={handleChangeSeatLoc}
                                         defaultValue={'default'}
-                                        disabled={!Object.keys(activeOffice).length}
+                                        disabled={!seatBlockingData.startDate || !seatBlockingData.endDate || !seatBlockingData.dates.length}
                                     >
                                         <option value='default' className='d-none'>Select seat location</option>
                                         {seatLocationList.map(option => (
@@ -533,12 +533,13 @@ const Form = (props) => {
                                         <span className='asterisk'>*</span>
                                     </label>
                                     <div className="form-check form-check-inline"
-                                    disabled={!Object.keys(activeOffice).length}>
+                                    // disabled={}
+                                    >
                                         {Array.isArray(reserveOption) ? (
                                             reserveOption.map(option => (
                                                 <div className="form-check form-check-inline" key={option.id}>
                                                     <input 
-                                                    disabled={!Object.keys(activeOffice).length}
+                                                    disabled={!seatBlockingData.seatLocationId}
                                                     className="form-check-input" 
                                                     type="radio" 
                                                     name="reserve_option"
@@ -546,7 +547,6 @@ const Form = (props) => {
                                                     id={option.id} 
                                                     value={option.id} 
                                                     />
-
                                                     <label 
                                                         className="form-check-label" 
                                                         htmlFor={option.id}>{option.type}</label>
