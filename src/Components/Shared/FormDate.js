@@ -88,7 +88,7 @@ const FormDate = (props) => {
 
   return (
         <MainWrapper className='row'>
-            <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper'>
+            <div className='col-sm-12 col-md-4 col-lg-5 mb-3 datePickerWrapper'>
                 <label className="form-label">
                     Date
                     <span className='asterisk'>*</span>
@@ -104,7 +104,7 @@ const FormDate = (props) => {
                 />
                 <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>
             </div>
-            <div className='col-sm-12 col-md-4 col-lg-4 mb-3 timepickerWrapper'>
+            <div className='col-sm-12 col-md-4 col-lg-3 mb-3 timepickerWrapper'>
                 <label className="form-label">
                     Start time
                     <span className='asterisk'>*</span>
@@ -148,9 +148,9 @@ const FormDate = (props) => {
 
             </div>
 
-            <div className='col-sm-12 col-md-4 col-lg-4 mb-3 timepickerWrapper'>
+            <div className='col-sm-12 col-md-4 col-lg-3 mb-3 timepickerWrapper'>
                 <label className="form-label">
-                    End time
+                    End time (Maximum of 11:30 PM)
                     <span className='asterisk'>*</span>
                 </label>
 

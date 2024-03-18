@@ -130,7 +130,7 @@ const Form = (props) => {
                 </div>
 
                 <div className='row formContent mt-4'>
-                    <div className='col-9'>
+                    <div className='col-12'>
                         
                         <FormDate seats={seatBookingData} type={'admin'} errors={errors} />
 
@@ -140,9 +140,9 @@ const Form = (props) => {
                         <hr />
                     </div>
 
-                    <div className='col-9'>
+                    <div className='col-12'>
                         <div className='row seatWrapper'>
-                            <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
+                            <div className='col-sm-12 col-md-4 col-lg-5 mb-3'>
                                 <label className="form-label">
                                     Seat location
                                     <span className='asterisk'>*</span>

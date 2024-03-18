@@ -161,7 +161,7 @@ const Form = (props) => {
                                 : null
                         }
 
-                        <div className='col-sm-12 col-md-9'>
+                        <div className='col-sm-12 col-md-12'>
                             <FormDate seats={meetingData} type={'user'} errors={errors} />
                         </div>
 
@@ -169,10 +169,10 @@ const Form = (props) => {
                             <hr />
                         </div>
 
-                        <div className='col-sm-12 col-md-9'>
+                        <div className='col-sm-12 col-md-12'>
                             <div className='row seatWrapper'>
 
-                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
+                                <div className='col-sm-12 col-md-4 col-lg-5 mb-3'>
                                     <label className="form-label">
                                         <span>Meeting room </span>
                                         <span className='asterisk'>*</span>
@@ -189,7 +189,7 @@ const Form = (props) => {
 
                                 </div>
 
-                                <div className='col-sm-12 col-md-8 col-lg-8 mb-3'>
+                                <div className='col-sm-12 col-md-8 col-lg-6 mb-3'>
                                     <label className="form-label me-3">
                                         <span>Meeting participants </span>
                                         <span className='asterisk'>*</span>
@@ -343,5 +343,13 @@ const MainWrapper = Styled.div`
                 border-radius: 4px;
             }
         }
+    }
+
+    .form-check-input{
+        box-shadow: none;
+    }
+    .form-check-input:checked {
+        background-color: ${Colors.grenadier};
+        border-color: ${Colors.grenadier};
     }
 `

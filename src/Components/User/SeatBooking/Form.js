@@ -120,7 +120,7 @@ const Form = (props) => {
                 </div>
 
                 <div className='row formContent mt-4'>
-                    <div className='col-sm-12 col-md-9'>
+                    <div className='col-sm-12 col-md-12'>
                         {
                             (errors.length) ?
                                 <div className='col-sm-12 col-md-9'>
@@ -140,10 +140,10 @@ const Form = (props) => {
                         <hr />
                     </div>
 
-                    <div className='col-sm-12 col-md-9'>
+                    <div className='col-sm-12 col-md-12'>
                         <div className='row seatWrapper'>
 
-                            <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
+                            <div className='col-sm-12 col-md-4 col-lg-5 mb-3'>
                                 <label className="form-label">
                                     Seat location
                                     <span className='asterisk'>*</span>
@@ -151,7 +151,7 @@ const Form = (props) => {
                                 <Select seats={seatData} type={'user'} errors={errors} />
                             </div>
 
-                            <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
+                            <div className='col-sm-12 col-md-4 col-lg-6 mb-3'>
                                 <label className="form-label">
                                     Seat number
                                     <span className='asterisk'>*</span>

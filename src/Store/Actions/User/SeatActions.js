@@ -141,10 +141,11 @@ export const _getBookingHistory = (data) => {
             }
         })
             .then(res => {
-                return dispatch({
+                dispatch({
                     type: 'HISTORY_LIST',
                     payload: res.data
                 })
+                return res
             })
             .catch(error => {
                 console.log(`Error => ${error}`);

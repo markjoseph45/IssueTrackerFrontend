@@ -4,12 +4,14 @@ import Colors from "./../../../Utilities/Styles/Colors";
 import Milestone from "./../../Shared/Milestone";
 import AvailableSeats from "./AvailableSeats";
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
+import Close from "./../../../Utilities/Images/Overview/close-fill.svg";
 import { connect } from 'react-redux';
 import Sel from 'react-select'
 import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
 import SelectStyles from "./../../../Utilities/Styles/SelectStyles";
-import { _getParkingLocation, _getParkingSlots, _getParkingSlotsPaginate, _saveParking } from '../../../Store/Actions/User/ParkingAction';
+import { _getParkingLocation, _getParkingSlots, _getParkingSlotsPaginate, _saveParking,_noSeatBooking } from '../../../Store/Actions/User/ParkingAction';
+import { _getBookingHistory } from '../../../Store/Actions/User/SeatActions';
 import { MileStoneOne } from "./../../../Utilities/Shared/MilestoneType";
 
 const mileStoneOne = MileStoneOne();
@@ -36,6 +38,48 @@ const Form = (props) => {
     const [parkingLocation, setParkingLocation] = useState('')
     const [slotID, setSlotID] = useState('')
     const [slotsData, setSlotsData] = useState([])
+    const [modal, setModal] = useState(false);
+    const [modalReason, setModalReason] = useState(false);
+    const [textareaValue, setTextareaValue] = useState('')
+    const textCount = textareaValue.length
+
+    const toggleModal = (btnType) => {
+        if (btnType === 'no') {
+            setModal(!modal);
+            setModalReason(!modalReason)
+        } else if (btnType === 'yes') {
+            props._saveParking({
+                ...parkingData,
+                parkingID: parkingData.parkingID
+            })
+            .then(
+                navigate(`/user/seat_booking`)
+            )
+            
+        }  else if (btnType === 'cancel') {
+            setTextareaValue('')
+            setModalReason(!modalReason)
+        }  else if (btnType === 'proceed') {
+            props._saveParking({
+                ...parkingData,
+                parkingID: parkingData.parkingID
+            }).then(res => {
+                const bookingId = res.data.allBooking.id
+                props._noSeatBooking({
+                    reason: textareaValue,
+                    all_booking_id: bookingId
+                })
+                return navigate(`/user/seat_booking/overview/${res.data.allBooking.id}`)
+            })
+        } else {
+            return setModal(!modal);
+        }
+    };
+
+    const handleTextareaChange = (e) => {
+        setTextareaValue(e.target.value)
+        console.log(textareaValue)
+    }
 
 
     // Start Handlers
@@ -50,16 +94,13 @@ const Form = (props) => {
 
     const submitHandler = () => {
         setSubmitStatus(true)
-        props._saveParking({
-            ...parkingData,
-            parkingID: parkingData.parkingID
+        props._getBookingHistory({
+            searchDate: parkingData.reqDate,
+            searchType: 2,
         })
         .then(res => {
-            if (res.data.passed) {
-                setErrors([]);
-                return navigate(`/user/seat_booking/overview/${res.data.allBooking.id}`)
-            } else {
-                setErrors(res.data.errors)
+            if(!res.data.data.length) {
+                setModal(true)
             }
             setSubmitStatus(false)
         })
@@ -188,7 +229,7 @@ const Form = (props) => {
                             : null
                         }
 
-                        <div className='col-sm-12 col-md-9'>
+                        <div className='col-sm-12 col-md-12'>
                             <FormDate seats={parkingData} type={'user'} errors={errors} />
                         </div>
 
@@ -196,10 +237,10 @@ const Form = (props) => {
                             <hr />
                         </div>
 
-                        <div className='col-sm-12 col-md-9'>
+                        <div className='col-sm-12 col-md-12'>
                             <div className='row seatWrapper'>
 
-                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
+                                <div className='col-sm-12 col-md-4 col-lg-5 mb-3'>
                                     <label className="form-label">
                                         <span>Parking location </span>
                                         <span className='asterisk'>*</span>
@@ -212,11 +253,11 @@ const Form = (props) => {
                                         onChange={locationHandler}
                                         value={parkingLocation}
                                         isDisabled={disabledPrkLocation()}
-                                         />
+                                        />
 
                                 </div>
 
-                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
+                                <div className='col-sm-12 col-md-4 col-lg-6 mb-3'>
                                     <label className="form-label">
                                         <span>Parking slot </span>
                                         <span className='asterisk'>*</span>
@@ -258,6 +299,78 @@ const Form = (props) => {
 
                 </div>
             </div>
+            <div>
+            {modal ? 
+                (<div className='modal'>
+                    <div className='modal__overlay' 
+                    onClick={() => toggleModal('')} 
+                    ></div>
+                    <div className='modal__content'>
+                        <div className='modal__content-wrap'>
+                            <h3 className='modal__header'>You haven't book a seat yet.                        
+                            </h3>
+                            <div className='modal__text' >
+                                Do you want to book a seat?
+                            </div>
+                            <div className='modal__btn'>
+                                <button 
+                                    className='modal__close'
+                                    onClick={() => toggleModal('no')}
+                                >
+                                    No
+                                </button>
+                                <button 
+                                    className='modal__confirm btn'
+                                    onClick={() => toggleModal('yes')}
+                                >
+                                        Yes
+                                </button>
+                            </div>
+                            <div className='modal__close-x'
+                            onClick={() => toggleModal('')}>
+                                <img src={Close} alt=''/>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>) : ""
+            }       
+            {modalReason ? 
+                (<div className='modal'>
+                    <div className='modal__overlay' 
+                    onClick={() => toggleModal('cancel')} 
+                    ></div>
+                    <div className='modal__content modal__content--reason'>
+                        <div className='modal__content-wrap'>
+                            <h3 className='modal__header'>Please state your reason<span className='asterisk'>*</span></h3>
+                            <form className='modal__form'>
+                                <textarea 
+                                className='modal__textarea'
+                                placeholder='Type here...'
+                                onChange={handleTextareaChange}
+                                value={textareaValue}
+                                maxLength={140}
+                                />
+                                <p className='text-end'>{textCount}/140</p>   
+                            </form>
+                            <div className='modal__btn'>
+                                <button 
+                                    className='modal__close'
+                                    onClick={() => toggleModal('cancel')}
+                                >Cancel</button>
+                                <button 
+                                    className='modal__confirm btn'
+                                    onClick={() => toggleModal('proceed')}
+                                    disabled={!textareaValue}>
+                                Proceed</button>
+                            </div>
+                        </div>
+                       
+                    </div>
+                </div>) : ""
+            }         
+            </div>
+
         </MainWrapper>
     )
 }
@@ -278,6 +391,12 @@ const mapDispatchToProps = (dispatch) => {
         ),
         _getParkingSlotsPaginate: (data) => dispatch(
             _getParkingSlotsPaginate(data)
+        ),
+        _getBookingHistory: (data) => dispatch(
+            _getBookingHistory(data)
+        ),
+        _noSeatBooking: (data) => dispatch(
+            _noSeatBooking(data)
         ),
         MEETING_DATA: (data) => dispatch({
             type: "SEAT_DATA",
@@ -357,5 +476,122 @@ const MainWrapper = Styled.div`
                 border-radius: 4px;
             }
         }
+    }
+
+    .modal {
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        position: fixed;
+        display: block;
+    
+        &__btn {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+        }
+    
+        &__textarea {
+            width: 484px;
+            height: 126px;
+            border: 1px solid #bdbdbd7d;
+            border-radius: 4px;
+            padding: 12px 14px;
+            resize: none;
+            // opacity: 0.5;
+    
+        }
+
+        &__form {
+            position: relative;
+        }
+    
+        &__header {
+            font-size: 20px;
+            font-weight: bold;
+            font-family: Arial;
+            margin-bottom: 20px;
+        }
+    
+        &__overlay {
+            background: rgba(49,49,49,0.8);
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            position: fixed;
+        }
+        
+        &__content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #FFFFFF;
+            padding: 41px 36px;
+            border-radius: 8px;
+            width: 555px;
+            height: 245px;
+            border: 1px solid #707070;
+
+            &--reason {
+                height: 345px;
+            }
+        }
+
+        &__content-wrap {
+            position: relative;
+        }
+
+        .text-end {
+            position: absolute;
+            bottom: 3px;
+            right: 19px;
+        }
+    
+        &__close {
+            background: #FFFFFF;
+            width: 128px;
+            height: 45px;
+            color: #464646;
+            opacity: 1;
+            border: 1px solid #7D7D7D;
+            border-radius: 4px;
+        }
+
+        &__close-x {
+            position: absolute;
+            top: 0;
+            right: 0;
+            
+
+            img {
+                width: 19px;
+                height: 19px;
+            }
+
+            &:hover {
+                cursor: pointer;
+            }
+        }
+    
+        &__confirm {
+            width: 124px;
+            height: 45px;
+            background: #D04A02;
+            border-radius: 4px;
+            // opacity: 1;
+            border: 1px solid #C84702;
+            color: #FFFFFF;
+        }
+    }
+
+    .asterisk{
+        color: ${Colors.grenadier};
     }
 `

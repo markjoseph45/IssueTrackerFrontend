@@ -207,18 +207,26 @@ const Form = (props) => {
     const handleOptionChange = (e) => {
         const reserveToOptionsId = Number(e.target.value)
         const reserveTo = {reserveTo: reserveToOptionsId}
-        if (reserveToOptionsId === '2') {
-            props.SEAT_BLOCKING_RESERVETO(
-                [{option: "Visitor"}]
-            )
+        if (reserveToOptionsId === 2) {
+            // console.log('reserveToOptionsId is 2')
+            // props.SEAT_BLOCKING_RESERVETO(
+            //     [{option: "Visitor"}]
+            // )
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                reserveToValue: 'Visitor',
+                reserveToId: reserveToOptionsId
+            })
         }
          else {
             props._getReserveTo(reserveTo)
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                reserveToId: reserveToOptionsId
+            })
         }
-        props.SEAT_BLOCKING_DATA({
-            ...seatBlockingData,
-            reserveToId: reserveToOptionsId
-        })
+
+
     }
 
     // this handle the reserve to value //
@@ -275,7 +283,7 @@ const Form = (props) => {
                     </div>
 
                     <div className='row formContent mt-4'>
-                        <div className='col-9 mb-3'>
+                        <div className='col-12 mb-3'>
                             <div className='row'>
                                 <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper' id='startDate'>
                                     <label className="form-label">
@@ -503,9 +511,9 @@ const Form = (props) => {
                             <hr />
                         </div>
 
-                        <div className='col-9'>
+                        <div className='col-10'>
                             <div className='row seatWrapper'>
-                                <div className='col-sm-12 col-md-4 col-lg-4 mb-3'>
+                                <div className='col-sm-12 col-md-4 col-lg-6 mb-3'>
                                     <label className="form-label">
                                         Seat location
                                         <span className='asterisk'>*</span>
@@ -527,13 +535,12 @@ const Form = (props) => {
                                     </select>
                                     
                                 </div>
-                                <div className='col-sm-12 col-md-8 col-lg-8 mb-3 reserveToWrapper'>
+                                <div className='col-sm-12 col-md-8 col-lg-6 mb-3 reserveToWrapper'>
                                     <label className="form-label me-4">
                                         Reserve to
                                         <span className='asterisk'>*</span>
                                     </label>
                                     <div className="form-check form-check-inline"
-                                    // disabled={}
                                     >
                                         {Array.isArray(reserveOption) ? (
                                             reserveOption.map(option => (
@@ -559,11 +566,19 @@ const Form = (props) => {
                                     <select 
                                     className="form-select"
                                     onChange={handleReserveToValue}
-                                    // defaultValue={'default'}
-                                    disabled={!reserveTo.length}
-                                    > <option value='default' className='d-none'>Select designation</option>
+                                    disabled={!reserveTo.length || (seatBlockingData.reserveToId === 2 ||seatBlockingData.reserveToId === "")}
+                                    > <option 
+                                        value='default' 
+                                        className='d-none' 
+                                        selected={seatBlockingData.reserveToId === 2}>
+                                        {seatBlockingData.reserveToId === 2 ? ('Visitor') : ('Select designation')}
+                                    </option>
+                                    
                                         {reserveTo.map((optionItem,index )=> (
-                                            <option key={index} value={optionItem.option}>{optionItem.option}</option>
+                                            <option 
+                                            key={index} 
+                                            value={optionItem.option}
+                                            >{optionItem.option}</option>
                                         ))}
                                     </select>
                                 </div>

@@ -123,6 +123,11 @@ export default connect(mapStateToProps, mapDispatchToProps)(Navigation)
 
 
 const NavWrapper = Styled.nav`
+    
+        position: fixed;
+        width: 100%;
+        z-index: 9999;
+    
     /* padding: 0; */
     .navbar-brand{
         display: flex;

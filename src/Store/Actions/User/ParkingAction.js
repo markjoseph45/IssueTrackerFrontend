@@ -71,3 +71,20 @@ export const _saveParking = (data) => {
             })
     }
 }
+
+export const _noSeatBooking = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/user/parking/noSeatBooking`,
+            data: { ...data }
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
+            })
+    }
+}

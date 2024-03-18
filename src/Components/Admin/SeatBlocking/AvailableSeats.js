@@ -16,6 +16,7 @@ const AvailableSeats = (props) => {
     const [selectAllAvailable, setSelectAllAvailable] = useState(false)
     // Added end 
     const [seatsList, setSeatsList] = useState([])
+    const [selectedReserve, setSelectedReserve] = useState(false)
 
     const handleAvailableSeats = () => {
         let seatData = {
@@ -34,9 +35,6 @@ const AvailableSeats = (props) => {
             page: page
         }
         props._getAvailableSeats(seatData)
-        // .then(res => {
-        //     setTempSeat(res.data)
-        // })
     }
 
     useEffect(() => {
@@ -124,7 +122,7 @@ const AvailableSeats = (props) => {
                                 ></span>
                                 <span>
                                     {option.status}
-                                    {(option.status === "Blocked") ? (<span class="status__tooltip-text">Remarks: {option.reason} <br/> Designation: {option.reserve_value}</span>) : ''}
+                                    {(option.status === "Blocked") ? (<span className="status__tooltip-text">Remarks: {option.reason} <br/> Designation: {option.reserve_value}</span>) : ''}
                                 </span>
                                
                             </div>

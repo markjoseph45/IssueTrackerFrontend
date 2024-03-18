@@ -104,19 +104,19 @@ const Form = (props) => {
                             Are you sure you want to proceed with the updates for the shared transponder or parking access?
                         </div>
                         <div className='modal__btn'>
-                    <button 
-                        className='modal__close'
-                        onClick={() => toggleModal('')}
-                    >
-                        Go back
-                    </button>
-                    <button 
-                        className='modal__confirm btn'
-                        onClick={submitHandler}
-                    >
-                            Proceed
-                    </button>
-                </div>
+                            <button 
+                                className='modal__close'
+                                onClick={() => toggleModal('')}
+                            >
+                                Go back
+                            </button>
+                            <button 
+                                className='modal__confirm btn'
+                                onClick={submitHandler}
+                            >
+                                    Proceed
+                            </button>
+                        </div>
                     </div>
                 </div>) : ""
             }
