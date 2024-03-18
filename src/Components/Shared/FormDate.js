@@ -21,6 +21,7 @@ const initEndTime = {
 const FormDate = (props) => {
 
     const { activeOffice, seats, type, errors } = props;
+    console.log("seats:",seats)
 
     const [startTime, setStartTime] = useState(initStartTime)
 
@@ -86,6 +87,11 @@ const FormDate = (props) => {
     let today = new Date();
     today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
+    const getError = (e) => {
+        console.log(errors.indexOf(e))
+        return errors.indexOf(e)
+    }
+
   return (
         <MainWrapper className='row'>
             <div className='col-sm-12 col-md-4 col-lg-5 mb-3 datePickerWrapper'>
@@ -102,7 +108,7 @@ const FormDate = (props) => {
                     minDate={today}
                     disabled={!Object.keys(activeOffice).length} 
                 />
-                <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>
+                {/* <small className='text-danger'>{('start time' in errors) ? errors[0] : null}</small> */}
             </div>
             <div className='col-sm-12 col-md-4 col-lg-3 mb-3 timepickerWrapper'>
                 <label className="form-label">
@@ -144,7 +150,7 @@ const FormDate = (props) => {
                         timeStyles={'meridian'}
                         isDisabled={startTime.hh.value === '00'} />
                 </div>
-                <small className='text-danger'>{('reqTimeIn' in errors) ? errors.reqTimeIn[0] : null}</small>
+                <small className='text-danger'>{(getError('Selected start time cannot be less than the current time.') === -1) ? '' : 'Selected start time cannot be less than the current time.'}</small>
 
             </div>
 
@@ -188,7 +194,9 @@ const FormDate = (props) => {
                         timeStyles={'meridian'}
                         isDisabled={endTime.hh.value === '00'} />
                 </div>
-                <small className='text-danger'>{('reqTimeOut' in errors) ? errors.reqTimeOut[0] : null}</small>
+                <small className='text-danger'>{(getError('Selected end time cannot be less than or equal the start time.') === -1) ? '' : 'Selected end time cannot be less than or equal the start time.'}</small>
+                <br></br><small className='text-danger'>{(seats.reqTimeOut === "12:00 AM") ? '11:30 PM is the allowed maximum reservation end time.' : null}</small>
+                
 
             </div>
 

@@ -121,18 +121,6 @@ const Form = (props) => {
 
                 <div className='row formContent mt-4'>
                     <div className='col-sm-12 col-md-12'>
-                        {
-                            (errors.length) ?
-                                <div className='col-sm-12 col-md-9'>
-                                    <div className='alert alert-danger'>
-                                        <ul>
-                                            {errorHandler()}
-                                        </ul>
-                                    </div>
-                                </div>
-                                : null
-                        }
-
                         <FormDate seats={seatData} type={'user'} errors={errors} />
                     </div>
 

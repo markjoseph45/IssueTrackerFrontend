@@ -5,6 +5,7 @@ import BldgBackdrop from "./../../Shared/BldgBackdrop";
 import Form from "./Form";
 import Colors from "./../../../Utilities/Styles/Colors";
 import Footer from "./../../Boilerplate/Footer";
+import BookingHistory from "./../../Shared/BookingHistory";
 
 const Parent = () => {
     return (
@@ -13,6 +14,7 @@ const Parent = () => {
             <BldgBackdrop booking_type={1} />
             <Form />
             <Footer />
+            <BookingHistory/>
             <Helmet>
                 <style>{`body { background-color: ${Colors.whiteSolid} }`}</style>
             </Helmet>

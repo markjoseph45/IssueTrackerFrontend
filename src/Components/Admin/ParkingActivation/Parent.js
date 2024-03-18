@@ -6,7 +6,7 @@ import Form from "./Form";
 import Colors from "./../../../Utilities/Styles/Colors";
 import Footer from "./../../Boilerplate/Footer";
 import FloatingNotification from "./../../Shared/FloatingNotification";
-// import BookingHistory from "./../../Shared/BookingHistory";
+import BookingHistory from "./../../Shared/BookingHistory";
 
 const Parent = () => {
     return (
@@ -16,7 +16,7 @@ const Parent = () => {
             <Form />
             <Footer />
             <FloatingNotification/>
-            {/* <BookingHistory/> */}
+            <BookingHistory/>
             <Helmet>
                 <style>{`body { background-color: ${Colors.whiteSolid} }`}</style>
             </Helmet>

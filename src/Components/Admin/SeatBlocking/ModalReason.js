@@ -65,7 +65,7 @@ const ModalReason =  ( { props, modal, setModal}) => {
                 <h3 className='modal__header'>Previous reservation will be cancelled</h3>
                 <p className='modal__text'>Are you sure you want to proceed? Kindly enter your reason for blocking the seat. <span className='asterisk'>*</span></p>
                 <div>
-                <form>
+                <form className='modal__form'>
                     <textarea 
                     className='modal__textarea'
                     placeholder='Type here...'
@@ -73,7 +73,7 @@ const ModalReason =  ( { props, modal, setModal}) => {
                     value={textareaValue}
                     maxLength={140}
                     />
-                <p className='text-end'>{textCount}/140</p>   
+                    <p className='text-end'>{textCount}/140</p>   
                     
                 </form>
                 </div>
@@ -203,6 +203,16 @@ boday.active-modal {
         // opacity: 1;
         border: 1px solid #C84702;
         color: #FFFFFF;
+    }
+
+    &__form {
+        position: relative;
+    }
+
+    .text-end {
+        position: absolute;
+        bottom: 3px;
+        right: 19px;
     }
 }
 
