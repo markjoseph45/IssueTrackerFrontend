@@ -89,8 +89,18 @@ const FormDate = (props) => {
 
     const getError = (e) => {
         console.log(errors.indexOf(e))
-        return errors.indexOf(e)
+        
+        if (errors.length) {
+            return errors.indexOf(e)
+        }
+        
+    
+
     }
+
+    useEffect(() => {
+        console.log(errors)
+    }, [errors])
 
   return (
         <MainWrapper className='row'>
@@ -150,7 +160,12 @@ const FormDate = (props) => {
                         timeStyles={'meridian'}
                         isDisabled={startTime.hh.value === '00'} />
                 </div>
-                <small className='text-danger'>{(getError('Selected start time cannot be less than the current time.') === -1) ? '' : 'Selected start time cannot be less than the current time.'}</small>
+                <small className='text-danger'>{
+                
+                (errors.length) ? (getError('Selected start time cannot be less than the current time.') === -1) ? (null): ('Selected start time cannot be less than the current time.') :("no error")
+                    
+                
+                }</small>
 
             </div>
 
@@ -194,7 +209,9 @@ const FormDate = (props) => {
                         timeStyles={'meridian'}
                         isDisabled={endTime.hh.value === '00'} />
                 </div>
-                <small className='text-danger'>{(getError('Selected end time cannot be less than or equal the start time.') === -1) ? '' : 'Selected end time cannot be less than or equal the start time.'}</small>
+                <small className='text-danger'>{
+                (errors.length) ? (getError('Selected end time cannot be less than or equal the start time.') === -1) ? (null): ('"Selected end time cannot be less than or equal the start time.') :("no error")
+                }</small>
                 <br></br><small className='text-danger'>{(seats.reqTimeOut === "12:00 AM") ? '11:30 PM is the allowed maximum reservation end time.' : null}</small>
                 
 
