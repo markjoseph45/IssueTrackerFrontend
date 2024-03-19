@@ -16,7 +16,8 @@ const initState = {
         label: 'in',
         date: new Date(),
         location: ''
-    }
+    },
+    parkingSeatData: {}
 };
 
 const HistoryReducer = (state = initState, action) => {
@@ -55,6 +56,11 @@ const HistoryReducer = (state = initState, action) => {
             return {
                 ...state,
                 timeDetails: action.payload
+            };
+        case "PARKING_SEAT_DATA":
+            return {
+                ...state,
+                parkingSeatData: action.payload
             };
         default:
             return state;

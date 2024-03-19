@@ -173,6 +173,7 @@ const Form = (props) => {
                                         value={meetingRoomLocation}
                                         isDisabled={disabledMeetingRoomLocation()}
                                     />
+                                    <small className='text-danger'>{('meetingRoomID' in errors) ? errors.meetingRoomID[0] : null}</small>
 
                                 </div>
 
@@ -203,6 +204,8 @@ const Form = (props) => {
 
                                     <textarea rows="5" className='form-control'
                                     onChange={(e) => changeHandler(e, 'participants')}></textarea>
+
+                                    <small className='text-danger'>{('participants' in errors) ? errors.participants[0] : null}</small>
 
                                 </div>
 

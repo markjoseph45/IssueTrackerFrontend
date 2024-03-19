@@ -72,6 +72,43 @@ export const _saveParking = (data) => {
     }
 }
 
+
+export const _validateParking = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/user/parking/validateParking`,
+            data: { ...data }
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
+            })
+    }
+}
+
+
+export const _saveParkingAndSeats = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/user/parking/saveParkingAndSeats`,
+            data: { ...data }
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
+            })
+    }
+}
+
+
 export const _noSeatBooking = (data) => {
     return (dispatch, getState) => {
         return axios({
@@ -88,3 +125,5 @@ export const _noSeatBooking = (data) => {
             })
     }
 }
+
+
