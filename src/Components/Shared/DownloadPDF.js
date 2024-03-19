@@ -22,7 +22,7 @@ const DownloadPDF = ({ targetElementId }) => {
             let pageHeight = 297; // A4 height in mm
             let imgHeight = canvas.height * imgWidth / canvas.width;
             let heightLeft = imgHeight;
-            let position = 0;
+            let position = 20;
 
             const createPDF = () => {
                 let pdf = new jsPDF('p', 'mm', 'a4');
@@ -34,7 +34,7 @@ const DownloadPDF = ({ targetElementId }) => {
                     pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
                     heightLeft -= pageHeight;
                 }
-                pdf.save('Report.pdf');
+                pdf.save('Reservation_Management_System(Reservation Details).pdf');
             };
 
             createPDF();
