@@ -162,7 +162,7 @@ const FormDate = (props) => {
                 </div>
                 <small className='text-danger'>{
                 
-                (errors.length) ? (getError('Selected start time cannot be less than the current time.') === -1) ? (null): ('Selected start time cannot be less than the current time.') :("no error")
+                (errors.length) ? (getError('Selected start time cannot be less than the current time.') === -1) ? (null): ('Selected start time cannot be less than the current time.') :(null)
                     
                 
                 }</small>
@@ -210,7 +210,7 @@ const FormDate = (props) => {
                         isDisabled={endTime.hh.value === '00'} />
                 </div>
                 <small className='text-danger'>{
-                (errors.length) ? (getError('Selected end time cannot be less than or equal the start time.') === -1) ? (null): ('"Selected end time cannot be less than or equal the start time.') :("no error")
+                (errors.length) ? (getError('Selected end time cannot be less than or equal the start time.') === -1) ? (null): ('"Selected end time cannot be less than or equal the start time.') :(null)
                 }</small>
                 <br></br><small className='text-danger'>{(seats.reqTimeOut === "12:00 AM") ? '11:30 PM is the allowed maximum reservation end time.' : null}</small>
                 
