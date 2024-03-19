@@ -92,6 +92,10 @@ const FormDate = (props) => {
         // return errors.indexOf(e)
     }
 
+    useEffect(() => {
+        console.log(errors)
+    }, [errors])
+
   return (
         <MainWrapper className='row'>
             <div className='col-sm-12 col-md-4 col-lg-5 mb-3 datePickerWrapper'>
