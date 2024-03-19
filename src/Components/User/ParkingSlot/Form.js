@@ -10,7 +10,7 @@ import Sel from 'react-select'
 import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
 import SelectStyles from "./../../../Utilities/Styles/SelectStyles";
-import { _getParkingLocation, _getParkingSlots, _getParkingSlotsPaginate, _saveParking,_noSeatBooking } from '../../../Store/Actions/User/ParkingAction';
+import { _getParkingLocation, _getParkingSlots, _getParkingSlotsPaginate, _saveParking, _noSeatBooking, _validateParking } from '../../../Store/Actions/User/ParkingAction';
 import { _getBookingHistory } from '../../../Store/Actions/User/SeatActions';
 import { MileStoneOne } from "./../../../Utilities/Shared/MilestoneType";
 
@@ -47,15 +47,13 @@ const Form = (props) => {
         if (btnType === 'no') {
             setModal(!modal);
             setModalReason(!modalReason)
-        } else if (btnType === 'yes') {
-            props._saveParking({
+        } else if (btnType === 'yes') { // store parking data on redux
+
+            props.PARKING_SEAT_DATA({
                 ...parkingData,
                 parkingID: parkingData.parkingID
-            })
-            .then(
-                navigate(`/user/seat_booking`)
-            )
-            
+            });
+            return navigate(`/user/seat_booking`);
         }  else if (btnType === 'cancel') {
             setTextareaValue('')
             setModalReason(!modalReason)
@@ -64,12 +62,12 @@ const Form = (props) => {
                 ...parkingData,
                 parkingID: parkingData.parkingID
             }).then(res => {
-                const bookingId = res.data.allBooking.id
+                const all_booking_id = res.data.allBooking.id
                 props._noSeatBooking({
                     reason: textareaValue,
-                    all_booking_id: bookingId
+                    all_booking_id: all_booking_id
                 })
-                return navigate(`/user/seat_booking/overview/${res.data.allBooking.id}`)
+                return navigate(`/user/seat_booking/overview/${all_booking_id}`)
             })
         } else {
             return setModal(!modal);
@@ -78,7 +76,6 @@ const Form = (props) => {
 
     const handleTextareaChange = (e) => {
         setTextareaValue(e.target.value)
-        console.log(textareaValue)
     }
 
 
@@ -94,13 +91,16 @@ const Form = (props) => {
 
     const submitHandler = () => {
         setSubmitStatus(true)
-        props._getBookingHistory({
-            searchDate: parkingData.reqDate,
-            searchType: 2,
-        })
+        props._validateParking(parkingData)
         .then(res => {
-            if(!res.data.data.length) {
-                setModal(true)
+            if(res.data.passed){
+                if (res.data.hasSeatBooking){ // if has seat booking
+
+                }else{ // show modal
+                    setModal(true)
+                }
+            }else{
+                setErrors(res.data.errors)
             }
             setSubmitStatus(false)
         })
@@ -158,11 +158,11 @@ const Form = (props) => {
         });
     }
 
-    const errorHandler = () => {
-        return errors.map((item, i) => (
-            <li key={i}>{item}</li>
-        ));
-    }
+    // const errorHandler = () => {
+    //     return errors.map((item, i) => (
+    //         <li key={i}>{item}</li>
+    //     ));
+    // }
 
     // End Handlers
 
@@ -257,6 +257,7 @@ const Form = (props) => {
                                         onChange={slotHandler}
                                         value={slotID}
                                         isDisabled={disabledSlot()} />
+                                    <small className='text-danger'>{('parkingID' in errors) ? errors.parkingID[0] : null}</small>
 
                                 </div>
 
@@ -392,6 +393,9 @@ const mapDispatchToProps = (dispatch) => {
         _saveParking: (data) => dispatch(
             _saveParking(data)
         ), 
+        _validateParking: (data) => dispatch(
+            _validateParking(data)
+        ), 
         MILESTONE_LIST: (data) => dispatch({
             type: "MILESTONE_LIST",
             payload: data
@@ -401,6 +405,10 @@ const mapDispatchToProps = (dispatch) => {
         ),
         ACTIVE_MENU: (data) => dispatch({
             type: "ACTIVE_MENU",
+            payload: data
+        }),
+        PARKING_SEAT_DATA: (data) => dispatch({
+            type: "PARKING_SEAT_DATA",
             payload: data
         }),
     }

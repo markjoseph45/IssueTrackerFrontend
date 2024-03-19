@@ -5,7 +5,9 @@ import Milestone from "./../../Shared/Milestone";
 import AvailableSeats from "./AvailableSeats";
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import { connect } from 'react-redux';
-import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from '../../../Store/Actions/User/SeatActions';
+// import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from './../../Store/Actions/User/SeatActions';
+import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from "./../../../Store/Actions/User/SeatActions";
+import { _saveParking, _saveParkingAndSeats } from "./../../../Store/Actions/User/ParkingAction";
 import Sel from 'react-select'
 import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
@@ -28,7 +30,7 @@ const seatDataInit = {
 
 const Form = (props) => {
 
-    const { seatData, seatCodeList } = props;
+    const { seatData, seatCodeList, parkingSeatData } = props;
 
     const navigate = useNavigate();
 
@@ -43,15 +45,35 @@ const Form = (props) => {
 
     const submitHandler = () => {
         setSubmitStatus(true)
+
+        // save seats
         props._saveSeatBooking(seatData)
-        .then(res => {
-            if (res.data.passed) {
+        .then(seatRes => {
+
+            if (seatRes.data.passed) {
                 setErrors([]);
-                return navigate(`/user/seat_booking/overview/${res.data.allBooking.id}`)
+
+                // save parking
+                if (Object.keys(parkingSeatData).length){
+                    props._saveParking(parkingSeatData)
+                        .then(parkingRes => {
+                            // save parking and seats
+                            props._saveParkingAndSeats({
+                                parking_ref: parkingRes.data.allBooking.id,
+                                seat_ref: seatRes.data.allBooking.id
+                            })
+                            .then(res => {
+                                props.PARKING_SEAT_DATA({}) // clear parking seat data
+                                return navigate(`/user/seat_booking/overview/${parkingRes.data.allBooking.id}`)
+                            })
+                        })
+                }else{
+                    return navigate(`/user/seat_booking/overview/${seatRes.data.allBooking.id}`)
+                }
             } else {
-                setErrors(res.data.errors)
+                setErrors(seatRes.data.errors)
+                setSubmitStatus(false)
             }
-            setSubmitStatus(false)
         })
     }
 
@@ -63,6 +85,10 @@ const Form = (props) => {
         return errors.map((item, i) => (
             <li key={i}>{item}</li>
         ));
+    }
+
+    const goParkingPage = () => {
+        return navigate(`/user/parking_slot`)
     }
 
     // End Handlers
@@ -137,6 +163,7 @@ const Form = (props) => {
                                     <span className='asterisk'>*</span>
                                 </label>
                                 <Select seats={seatData} type={'user'} errors={errors} />
+
                             </div>
 
                             <div className='col-sm-12 col-md-4 col-lg-6 mb-3'>
@@ -152,7 +179,7 @@ const Form = (props) => {
                                     onChange={handleSelectChange}
                                     value={seatID}
                                     isDisabled={!seatData.reqSeatLocation || !seatCodeOptions.length} />
-
+                                  <small className='text-danger'>{('seatID' in errors) ? errors.seatID[0] : null}</small>
                             </div>
                         </div>
                     </div>
@@ -166,8 +193,17 @@ const Form = (props) => {
                 <AvailableSeats/>
 
                 <div className='row submitBtn mt-5'>
+                    {
+                        (Object.keys(parkingSeatData).length) ?
+                              <div className='col text-start'>
+                                  <button type='button' className='btn btn-outline-dark goBack' onClick={() => goParkingPage()}>
+                                      Go back
+                                  </button>
+                              </div>
+                        : null
+                    }
                     <div className='col text-end'>
-                        <button type='button' className='btn btn-inline'
+                        <button type='button' className='btn btn-inline submit'
                               onClick={() => submitHandler()}
                               disabled={!submitReadyHandler() || submitStatus}>
                               {
@@ -191,6 +227,7 @@ const mapStateToProps = (state, ownProps) => {
         seatLocationList: state.seats.seatLocationList,
         seatCodeList: state.seats.seatCodeList,
         activeOffice: state.shared.activeOffice,
+        parkingSeatData: state.seats.parkingSeatData,
     }
 }
 
@@ -212,6 +249,12 @@ const mapDispatchToProps = (dispatch) => {
         _saveSeatBooking: (data) => dispatch(
             _saveSeatBooking(data)
         ),
+        _saveParking: (data) => dispatch(
+            _saveParking(data)
+        ),
+        _saveParkingAndSeats: (data) => dispatch(
+            _saveParkingAndSeats(data)
+        ),
         SEAT_PAGINATION: (data) => dispatch({
             type: "SEAT_PAGINATION",
             payload: data
@@ -222,6 +265,10 @@ const mapDispatchToProps = (dispatch) => {
         }),
         ACTIVE_MENU: (data) => dispatch({
             type: "ACTIVE_MENU",
+            payload: data
+        }),
+        PARKING_SEAT_DATA: (data) => dispatch({
+            type: "PARKING_SEAT_DATA",
             payload: data
         }),
     }
@@ -277,11 +324,17 @@ const MainWrapper = Styled.div`
         }
         .submitBtn{
             button{
-                background: ${Colors.grenadier};
-                color: ${Colors.white};
                 height: 45px;
                 padding: 0 30px;
                 border-radius: 4px;
+                &.submit{
+                    background: ${Colors.grenadier};
+                    color: ${Colors.white};
+                }
+                &.goBack{
+                    background: ${Colors.white};
+                    color: ${Colors.black};
+                }
             }
         }
     }
