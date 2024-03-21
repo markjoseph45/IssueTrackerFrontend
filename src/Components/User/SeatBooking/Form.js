@@ -182,6 +182,15 @@ const Form = (props) => {
                 </div>
 
                 <div className='row formContent mt-4'>
+                    {
+                        ('seatID' in errors) ?
+                            <div className='col-sm-12 col-md-9'>
+                                <div className='alert alert-danger'>
+                               {errors.seatID[0]}
+                                </div>
+                            </div>
+                            : null
+                    }
                     <div className='col-sm-12 col-md-12'>
                         <FormDate seats={seatData} type={'user'} errors={errors} />
                     </div>
@@ -215,7 +224,6 @@ const Form = (props) => {
                                     onChange={handleSelectChange}
                                     value={seatID}
                                     isDisabled={!seatData.reqSeatLocation || !seatCodeOptions.length} />
-                                  <small className='text-danger'>{('seatID' in errors) ? errors.seatID[0] : null}</small>
                             </div>
                         </div>
                     </div>

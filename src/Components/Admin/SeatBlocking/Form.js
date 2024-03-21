@@ -101,6 +101,7 @@ const Form = (props) => {
         const selected = repeatType.find(option => option.type === e.target.value)
         const selectedId = selected.id
         console.log("handleChange", selectedId)
+        setCustomDates([])
         // if(selectedId) {
         //     props.SEAT_BLOCKING_DATA({
         //         ...seatBlockingData,
@@ -173,20 +174,26 @@ const Form = (props) => {
     const handleCustomCalendar = (event) => {
         let date = new Date(event);
         let reqDates = moment(date).format('YYYY-MM-DD');
-
+    
         // NEW FORMAT FOR UI
         const newDate = new Date(reqDates)
         const formattedDate = newDate.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'})
-        
+       
         if(seatBlockingData.dates.includes(reqDates)) {
-            setCustomDates(customDates.filter(e => e !== formattedDate))
+            setCustomDates(prevCustomDates => {
+                const updatedDates = prevCustomDates.filter(e => e !== formattedDate);
+                return updatedDates.sort((a, b) => new Date(a) - new Date(b)); // Sorting dates in ascending order
+            });
             const updateDate = seatBlockingData.dates.filter(e => e !== reqDates)
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 dates: updateDate,
             })
         } else {
-            setCustomDates(customDates => [...customDates, formattedDate])
+            setCustomDates(prevCustomDates => {
+                const updatedDates = [...prevCustomDates, formattedDate];
+                return updatedDates.sort((a, b) => new Date(a) - new Date(b)); // Sorting dates in ascending order
+            });
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 dates: [...seatBlockingData.dates, reqDates],
@@ -194,7 +201,6 @@ const Form = (props) => {
         }        
     }
 
-    
     const handleChangeSeatLoc = (e) => {
         let seatLocId = Number(e.target.value)
         props.SEAT_BLOCKING_DATA({

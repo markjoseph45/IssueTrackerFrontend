@@ -95,10 +95,10 @@ const MarkPresent = (props) => {
         <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
             <div className="modal-dialog">
                 <div className="modal-content">
-                    <div className="modal-body p-4">
+                    <div className="modal-body">
                         <div className='bodyWrapper'>
-                            <p className='fw-bold mb-2'>Are you sure you want to mark yourself present?</p>
-                            <small>Marking yourself present will notify the system your current location and the log time of this action.</small>
+                            <p className='fw-bold mb-2 '>Are you sure you want to mark yourself present?</p>
+                            <p className='body__text'>Marking yourself present will notify the system of your current location and log the time of this action.</p>
                             <div className='btnWrapper mt-5'>
                                 <button className='btn goBack' onClick={() => hideModal()}
                                     disabled={submitStatus}>
@@ -154,9 +154,42 @@ export default connect(mapStateToProps, mapDispatchToProps)(MarkPresent)
 const MainWrapper = Styled.div`
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
+
+    .modal-dialog {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) !important;
+    }
+
+    .modal-content {
+        width: 555px;
+        height: 240px;
+        padding: 20px;
+    }
+
+    .bodyWrapper {
+        p {
+            font-size: 20px;
+            letter-spacing: 0px;
+            color: #000000;
+            opacity: 1;
+        }
+
+        .body__text {
+                font-size: 16px;
+                letter-spacing: 0px;
+                color: #000000;
+                opacity: 1;
+           
+        }
+    }
+
     .btnWrapper{
         display: flex;
         justify-content: space-between;
+
+
         .goBack{
             width: 100px;
             border: 1px solid ${Colors.mediumGrey};

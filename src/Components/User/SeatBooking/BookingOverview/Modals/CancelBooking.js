@@ -17,7 +17,12 @@ const CancelBooking = (props) => {
     }, [cancelBooking])
 
     const hideModal = () => {
+""
         props.CANCEL_BOOKING(false);
+        props.CANCEL_DATA({
+            ...cancelData,
+            reasonForCancel: ""
+        })
     }
 
     const changeHandler = (e) => {
@@ -49,7 +54,7 @@ const CancelBooking = (props) => {
     <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
         <div className="modal-dialog">
             <div className="modal-content">
-                <div className="modal-body p-4">
+                <div className="modal-body">
                     <div className='bodyWrapper'>
                         <p className='fw-bold mb-2'>Are you sure you want to cancel this booking?</p>
                         <textarea name="" id="" cols="30" rows="5" className='form-control shadow-none'
@@ -58,7 +63,8 @@ const CancelBooking = (props) => {
                               onKeyUp={countChar}
                               maxLength={140}></textarea>
                         <p className='text-end'>{countChar()}/140</p>
-                        <div className='btnWrapper mt-5'>
+                    </div>
+                    <div className='btnWrapper mt-5'>
                             <button className='btn goBack' onClick={() => hideModal()}
                                   disabled={submitStatus}>
                                 Cancel
@@ -72,7 +78,6 @@ const CancelBooking = (props) => {
                                 Confirm
                             </button>
                         </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -109,8 +114,29 @@ export default connect(mapStateToProps, mapDispatchToProps)(CancelBooking)
 const MainWrapper = Styled.div`
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
+    
+
+    .modal-dialog {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) !important;
+    }
+
+    .modal-content {
+        width: 556px;
+        height: 354px;
+        padding: 20px;
+    }
+    
     .bodyWrapper{
+        position: relative;
+
         textarea{
+            resize: none;
+            width: 484px;
+            height: 126px;
+
             &:focus{
                 border: 1px solid ${Colors.gray};
             }
@@ -131,5 +157,12 @@ const MainWrapper = Styled.div`
             border-radius: 4px;
             color: ${Colors.white};
         }
+    }
+
+    .text-end {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        margin: 0 30px 15px 0;
     }
 `
