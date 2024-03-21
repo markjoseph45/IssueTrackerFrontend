@@ -13,7 +13,7 @@ const BreadcrumbLinks = () => {
                         <Link to="/user/seat_booking">Home</Link>
                     </li>
                     <li className="breadcrumb-item">
-                        <Link to="" className='active'>Request form</Link>
+                        <Link to="" className='active'>Booking Overview</Link>
                     </li>
                 </ol>
             </nav>
@@ -25,6 +25,9 @@ const BreadcrumbLinks = () => {
 const MainWrapper = Styled.div`
     border-top: 1px solid ${Colors.gray};
     --bs-breadcrumb-divider: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPjxwYXRoIGQ9Ik0yLjUgMEwxIDEuNSAzLjUgNCAxIDYuNSAyLjUgOGw0LTQtNC00eiIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9zdmc+);
+
+    margin-top: 72px;
+    
     nav{
         margin-top: 15px;
     }
@@ -39,7 +42,6 @@ const MainWrapper = Styled.div`
         max-width: 95%;
         padding-left: 0;
     }
-
 `
 
 export default BreadcrumbLinks

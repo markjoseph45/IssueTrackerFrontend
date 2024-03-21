@@ -22,6 +22,9 @@ const CurvedWrapper = Styled.div`
     position: relative;
     overflow: hidden;
     height: 100px;
+    
+
+
     &:before{
         border-radius: 100%;
         position: absolute;

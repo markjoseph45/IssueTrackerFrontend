@@ -227,12 +227,27 @@ const Details = (props) => {
     const overviewListHandler = () => {
         if (overviewList.length){
             return overviewList.map((item, i) => (
-                <div className="row SeatReservation " key={i}>
-                    <div className='col-md-8 m-auto'>
+                <div 
+                // className="row SeatReservation" 
+                className="SeatReservation" 
+                key={i}>
+                    <div 
+                    // className='col-md-8 m-auto SeatReservation__col'
+                    className='SeatReservation__col'
+                    >
                         <div className="box">
                             <div className="boxBorder">
-                                <div className='row RowDownload RowDownload--p0'>
-                                    <div className='row m-0 p-0'>
+                            <div className='row RowDownload RowDownload--p0'>
+                                    {
+                                        (item.cancelState) ?
+                                        <div className="alert alert-danger cancelledBooking" role="alert">
+                                            <FontAwesomeIcon icon='xmark-circle' className='fa-lg me-2' />
+                                            Booking request has been cancelled.
+                                        </div>
+                                        : null
+                                    }
+                                    <div className='m-0 p-12 seatReservation__header-wrap'
+                                    >
 
                                         {
                                             ((timeDisplayChecker(item, 1) && item.isPresent === '0') && !item.ReqCancelDate) ?
@@ -246,16 +261,12 @@ const Details = (props) => {
                                                 : null
                                         }
 
-                                        {
-                                            (item.cancelState) ?
-                                            <div className="alert alert-danger cancelledBooking" role="alert">
-                                                <FontAwesomeIcon icon='xmark-circle' className='fa-lg me-2' />
-                                                Booking request has been cancelled.
-                                            </div>
-                                            : null
-                                        }
+             
 
-                                        <div className='col-sm-12 col-md-8'>
+                                        <div 
+                                        // className='col-sm-12 col-md-8'
+                                        className=''
+                                        >
                                             <h5 className='seatReservation__header'>
                                                 {bookingTypeHandler(item.BookingType)}
                                                 {
@@ -265,7 +276,9 @@ const Details = (props) => {
                                                 } 
                                             </h5>
                                         </div>
-                                        <div className='col-sm-12 col-md-4 text-end DownloadBtnWrapper'>
+                                        <div className='text-end DownloadBtnWrapper'
+                                        // className='col-sm-12 col-md-4 text-end DownloadBtnWrapper'
+                                        >
 
                                             {
                                                 (moment(`${item.Reqdate} ${item.ReqTimeIn}`).add(1, 'hours') < moment()) ?
@@ -419,7 +432,7 @@ const Details = (props) => {
                         <div className='col-md-8 m-auto'>
                             <div className="alert alert-success successBooking" role="alert">
                                 <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
-                                <span className='text-dark'>You have successfully marked yourself as present, below are the gathered details for this action.</span>
+                                <span className='text-dark'>You have successfully marked yourself present, below are the gathered details for this action.</span>
                             </div>
                             <TimeDetails />
                         </div>
@@ -666,6 +679,9 @@ const MainWrapper = Styled.div`
     .box {
         position: relative;
         overflow: hidden;
+        min-height: 315px;
+        height: auto;
+
     }
     .boxBorder {
         height: 100%;
@@ -768,8 +784,20 @@ const MainWrapper = Styled.div`
         font-size: 24px;
         font-family: Arial, Regular;
         font-weight: 700;
+
     }
+
+    .seatReservation__header-wrap {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 24px;
+    }
+
     .ReservationDetails{
+        .box {
+            height: 105px;
+            min-height: unset;
+        }
         @media only screen and (min-width: 600px) {
             .box {
                 height: 105px;
@@ -794,6 +822,7 @@ const MainWrapper = Styled.div`
             background-repeat: repeat-x;
         }
     }
+
     .EmployeeDetails{
         @media only screen and (min-width: 600px) {
             .box {
@@ -814,21 +843,17 @@ const MainWrapper = Styled.div`
             background-repeat: repeat-x;
         }
     }
+
     .detailValue{
         font-size: 18px;
         font-weight: 700;
         color: ${Colors.dune};
     }
     .SeatReservation{
-        @media only screen and (min-width: 600px) {
-            .box {
-                height: 315px;
-            }
-        }
-        @media only screen and (max-width: 600px) {
-            .box {
-                height: 430px;
-            }
+
+        .box {
+            min-height: auto;
+            height: auto;
         }
         
         .boxBorder{
@@ -837,7 +862,9 @@ const MainWrapper = Styled.div`
             border-bottom-right-radius: 15px;
             overflow-y: auto;
             overflow-x: hidden;
+            position: relative;
         }
+
         .SeatInfo{
             display: flex;
             align-items: center;
@@ -904,5 +931,11 @@ const MainWrapper = Styled.div`
                 }
             }
         }
+    }
+
+    .SeatReservation__col {
+        padding: 0 5px;
+        width: 66.66666667%;
+        margin: 0 auto !important;
     }
 `

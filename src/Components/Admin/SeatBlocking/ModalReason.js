@@ -60,7 +60,7 @@ const ModalReason =  ( { props, modal, setModal}) => {
 
     {modal && (
         <div className='modal'>
-            <div onClick={toggleModal} className="modal__overlay"></div>
+            <div className="modal__overlay"></div>
             <div className='modal__content'>
                 <h3 className='modal__header'>Previous reservation will be cancelled</h3>
                 <p className='modal__text'>Are you sure you want to proceed? Kindly enter your reason for blocking the seat. <span className='asterisk'>*</span></p>
