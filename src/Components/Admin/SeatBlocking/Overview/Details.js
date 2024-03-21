@@ -210,8 +210,8 @@ function Details(props) {
                             </div>
                             <div className="scoop scoop1"></div>
                             <div className="scoop scoop2"></div>
-                            <div className="scoop scoop3"></div>
-                            <div className="scoop scoop4"></div>
+                            {/* <div className="scoop scoop3"></div>
+                            <div className="scoop scoop4"></div> */}
                         </div>
                     </div>
                 </div>
@@ -270,7 +270,7 @@ const MainWrapper = Styled.div`
     overflow: hidden;
 }
 .boxBorder {
-    height: 100%;
+    /* height: 100%; */
     width: 100%;
     position: absolute;
     border: 1px solid ${Colors.gray};
@@ -389,11 +389,13 @@ const MainWrapper = Styled.div`
     }
     .boxBorder{
         border-top: none;
-        border-bottom: none;
-        background-image: linear-gradient(to right, #ccc 50%, rgba(255, 255, 255, 0) 0%);
+        /* border-bottom: none;
+        background-image: linear-gradient(to right, #ccc 50%, rgba(255, 255, 255, 0) 0%); */
         background-position: bottom;
         background-size: 7px 2px;
         background-repeat: repeat-x;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
     }
 }
 

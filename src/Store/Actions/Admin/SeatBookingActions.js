@@ -60,6 +60,28 @@ export const _searchEmployees = (data) => {
     }
 }
 
+
+export const _adminGetBookingHistory = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/admin/bookingHistory`,
+            data: { ...data }
+        })
+            .then(res => {
+                dispatch({
+                    type: 'HISTORY_LIST',
+                    payload: res.data
+                })
+                return res
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}
+
+
 // admin/saveBooking
 export const _saveMultipleBooking = (data) => {
     return (dispatch, getState) => {

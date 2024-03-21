@@ -3,7 +3,8 @@ import Styled from 'styled-components';
 import { connect } from 'react-redux';
 import Download from "./../../Utilities/Images/Homepage/Icons-Outline-Download.svg";
 import Colors from "./../../Utilities/Styles/Colors";
-import { _getBookingHistory } from '../../Store/Actions/User/SeatActions';
+import { _userGetBookingHistory } from '../../Store/Actions/User/SeatActions';
+import { _adminGetBookingHistory } from '../../Store/Actions/Admin/SeatBookingActions';
 import Select from 'react-select'
 import { CalendarPicker } from 'appkit-react-datepicker';
 import moment from "moment";
@@ -29,9 +30,6 @@ const BookingHistory = (props) => {
         searchType: { value: 1, label: 'All types' },
         searchDate: null
     });
-
-
-    
 
     const hideModal = () => { 
         // clear calendar picker
@@ -74,13 +72,9 @@ const BookingHistory = (props) => {
                     <tr key={i} className='trWrapper' onClick={() => historyOverviewHandler(item)}>
                         <td>{item.BookingRefNo}</td>
                         <td>{item.BookingTypeDesc}</td>
-                        <td>
-                            <span className='dateWrapper'>
-                                {moment(item.ReqDate).format('DD MMM YYYY')}
-                            </span>
-                        </td>
-                        <td>{moment(`${item.ReqDate} ${item.ReqTimeIn}`).format('hh:mm A')}</td>
-                        <td>{moment(`${item.ReqDate} ${item.ReqTimeOUt}`).format('hh:mm A')}</td>
+                        <td>{item.ReqDate}</td>
+                        <td>{(item.ReqTimeIn) ? moment(`${item.ReqDate} ${item.ReqTimeIn}`).format('hh:mm A') : '-'}</td>
+                        <td>{(item.ReqTimeOUt) ? moment(`${item.ReqDate} ${item.ReqTimeOUt}`).format('hh:mm A') : '-'}</td>
                         <td>{item.BookingStatus}</td>
                     </tr>
                 ));
@@ -98,7 +92,13 @@ const BookingHistory = (props) => {
 
 
     const historyOverviewHandler = (item) => {
-        return navigate(`/user/history_booking/overview/${item.BookingType}/${item.TransID}`)
+        if (item.BookingType === 'SBL'){
+            return navigate(`/admin/seat_blocking/overview/${item.seat_blocking_id}`)
+        }else if (item.BookingType === 'STB') {
+            return navigate(`/admin/seat_booking/overview/${item.booking_id}`)
+        }else{
+            return navigate(`/user/history_booking/overview/${item.BookingType}/${item.all_booking_id}`)
+        }
     }
 
 
@@ -118,11 +118,21 @@ const BookingHistory = (props) => {
     }
 
     const pageHandler = (page) => {
-        props._getBookingHistory({
+
+        let user = JSON.parse(localStorage.getItem('user'));
+        let adminAccess = user.roles.find(obj => obj.id === 1);
+
+        let data = {
             searchDate: historyParams.searchDate,
             searchType: historyParams.searchType.value,
             page: page
-        })
+        };
+        if (adminAccess){
+            props._adminGetBookingHistory(data)
+        }else{
+            props._userGetBookingHistory(data)
+        }
+        // props._getBookingHistory()
     }
 
     const searchTypeHandler = (selected) => {
@@ -235,8 +245,11 @@ const mapDispatchToProps = (dispatch) => {
             type: "HISTORY_MODAL",
             payload: data
         }),
-        _getBookingHistory: (data) => dispatch(
-            _getBookingHistory(data)
+        _adminGetBookingHistory: (data) => dispatch(
+            _adminGetBookingHistory(data)
+        ),
+        _userGetBookingHistory: (data) => dispatch(
+            _userGetBookingHistory(data)
         ),
     }
 }

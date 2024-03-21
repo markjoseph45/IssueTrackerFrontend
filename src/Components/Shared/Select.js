@@ -40,17 +40,16 @@ const Select = (props) => {
                 })
             } else {
                 props.SEAT_DATA(newData);
-                console.log({ newData })
-                props._getSeatCode({
-                    ...newData,
-                    seatlocation: newData.reqSeatLocation
-                }); // uncomment
-                // get seat pagination
-                props._getSeatCodePagination({
-                    ...newData,
-                    seatlocation: newData.reqSeatLocation,
-                    page: 1
-                })
+                // props._getSeatCode({
+                //     ...newData,
+                //     seatlocation: newData.reqSeatLocation
+                // }); // uncomment
+                // // get seat pagination
+                // props._getSeatCodePagination({
+                //     ...newData,
+                //     seatlocation: newData.reqSeatLocation,
+                //     page: 1
+                // })
             }
         }
     }, [reqSeatLocation])

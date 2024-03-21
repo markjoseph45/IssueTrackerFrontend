@@ -91,6 +91,24 @@ const Form = (props) => {
         return navigate(`/user/parking_slot`)
     }
 
+    const seatCodeHandler = () => {
+        let newSeatData = { ...seatData }
+        delete newSeatData.seatID
+        if (Object.values(newSeatData).every(v => v)){
+            setSeatID('')
+            setSeatCodeOptions([])
+            props._getSeatCode({
+                ...seatData,
+                seatlocation: seatData.reqSeatLocation
+            });
+            props._getSeatCodePagination({
+                ...seatData,
+                seatlocation: seatData.reqSeatLocation,
+                page: 1
+            })
+        }
+    }
+
     // End Handlers
 
 
@@ -104,10 +122,28 @@ const Form = (props) => {
         setSeatCodeOptions(filteredSeats)
     }, [seatCodeList])
 
+    useEffect(() => {
+        if (seatData.reqDate){
+            seatCodeHandler()
+        }
+    }, [seatData.reqDate])
 
     useEffect(() => {
-        setSeatID('')
-        setSeatCodeOptions([])
+        if (seatData.reqTimeIn) {
+            seatCodeHandler()
+        }
+    }, [seatData.reqTimeIn])
+
+    useEffect(() => {
+        if (seatData.reqTimeOut) {
+            seatCodeHandler()
+        }
+    }, [seatData.reqTimeOut])
+
+    useEffect(() => {
+        if (seatData.reqSeatLocation) {
+            seatCodeHandler()
+        }
     }, [seatData.reqSeatLocation])
 
 

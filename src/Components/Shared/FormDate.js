@@ -21,7 +21,6 @@ const initEndTime = {
 const FormDate = (props) => {
 
     const { activeOffice, seats, type, errors } = props;
-    console.log("errors:", errors)
 
     const [startTime, setStartTime] = useState(initStartTime)
 
@@ -33,7 +32,6 @@ const FormDate = (props) => {
         var reqDate = moment(date).format('YYYY-MM-DD');
 
         if(type === 'admin'){
-            console.log('admin')
             props.SEAT_BOOKING_DATA({
                 ...seats,
                 reqDate: reqDate
@@ -92,9 +90,6 @@ const FormDate = (props) => {
         // return errors.indexOf(e)
     }
 
-    useEffect(() => {
-        console.log(errors)
-    }, [errors])
 
   return (
         <MainWrapper className='row'>

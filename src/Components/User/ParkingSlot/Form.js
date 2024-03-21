@@ -11,7 +11,6 @@ import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
 import SelectStyles from "./../../../Utilities/Styles/SelectStyles";
 import { _getParkingLocation, _getParkingSlots, _getParkingSlotsPaginate, _saveParking, _noSeatBooking, _validateParking } from '../../../Store/Actions/User/ParkingAction';
-import { _getBookingHistory } from '../../../Store/Actions/User/SeatActions';
 import { MileStoneOne } from "./../../../Utilities/Shared/MilestoneType";
 
 const mileStoneOne = MileStoneOne();
@@ -379,9 +378,6 @@ const mapDispatchToProps = (dispatch) => {
         ),
         _getParkingSlotsPaginate: (data) => dispatch(
             _getParkingSlotsPaginate(data)
-        ),
-        _getBookingHistory: (data) => dispatch(
-            _getBookingHistory(data)
         ),
         _noSeatBooking: (data) => dispatch(
             _noSeatBooking(data)

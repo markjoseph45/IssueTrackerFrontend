@@ -131,7 +131,7 @@ export const _getFloatingNotif = (data) => {
 
 
 // user/bookingHistory
-export const _getBookingHistory = (data) => {
+export const _userGetBookingHistory = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
