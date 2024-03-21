@@ -7,7 +7,8 @@ const Loader = (props) => {
 
     const { officeList } = props;
 
-    const loaderStatus = (officeList.length) ? false : true;
+    // const loaderStatus = (officeList.length) ? false : true;
+    const loaderStatus = false;
 
     return (
         <MainWrapper className="overlay-loader" style={{ display: (loaderStatus) ? 'block' : 'none'}}>

@@ -21,7 +21,6 @@ const initEndTime = {
 const FormDate = (props) => {
 
     const { activeOffice, seats, type, errors } = props;
-    console.log("errors:", errors)
 
     const [startTime, setStartTime] = useState(initStartTime)
 
@@ -33,7 +32,6 @@ const FormDate = (props) => {
         var reqDate = moment(date).format('YYYY-MM-DD');
 
         if(type === 'admin'){
-            console.log('admin')
             props.SEAT_BOOKING_DATA({
                 ...seats,
                 reqDate: reqDate
@@ -86,6 +84,12 @@ const FormDate = (props) => {
     // Get today to set mindate as today //
     let today = new Date();
     today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    const getError = (e) => {
+        // console.log(errors.indexOf(e))
+        // return errors.indexOf(e)
+    }
+
 
   return (
         <MainWrapper className='row'>
