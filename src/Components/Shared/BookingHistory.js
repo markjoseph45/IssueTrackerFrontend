@@ -97,7 +97,8 @@ const BookingHistory = (props) => {
         }else if (item.BookingType === 'STB') {
             return navigate(`/admin/seat_booking/overview/${item.booking_id}`)
         }else{
-            return navigate(`/user/history_booking/overview/${item.BookingType}/${item.all_booking_id}`)
+            // return navigate(`/user/history_booking/overview/${item.BookingType}/${item.all_booking_id}`)
+            return navigate(`/user/seat_booking/overview/${item.all_booking_id}`)
         }
     }
 
