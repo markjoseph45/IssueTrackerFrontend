@@ -19,7 +19,7 @@ import DownloadPDF from '../../../Shared/DownloadPDF';
 
 const mileStone = [
     {
-        circle_display: 1,
+        circle_display: 'check',
         text: 'Request form',
         status: 'active',
     },
@@ -60,14 +60,14 @@ const Details = (props) => {
     const [showLocationStatus, setShowLocationStatus] = useState(true)
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
-    // console.log(userInfo)
+
     const milestoneHandler = () => {
         let newMilestone;
         if (overviewList.length === 1){
             switch (overviewList[0].BookingStatus) {
                 case 'Completed':
                     newMilestone = {
-                        circle_display: 3,
+                        circle_display: 'check',
                         text: 'Completed',
                         status: 'active',
                     };
