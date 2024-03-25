@@ -19,10 +19,10 @@ const ActivationParking = ( {props, locationId}) => {
 
 
     // only for checkinf of data
-    useEffect(() => {
-        return console.log("selectedSeat", data)
+    // useEffect(() => {
+    //     return console.log("selectedSeat", data)
         
-    }, [data])
+    // }, [data])
 
     useEffect(() => {
         props.ACTIVATION_TOACTIVATE({
@@ -41,7 +41,6 @@ const ActivationParking = ( {props, locationId}) => {
     }
 
     const handleSwitchChange = (index, seatCode) => (checked ) =>{
-        console.log(checked)
         const newData = [ ...data]
         newData[index].status = checked ? '1' : '0';
 
@@ -64,7 +63,6 @@ const ActivationParking = ( {props, locationId}) => {
 
 
     const handleCheckbox = (e) => {
-        console.log(e.target.value)
         const value = e.target.value
         const isChecked = e.target.checked;
         if (isChecked) {
@@ -79,7 +77,6 @@ const ActivationParking = ( {props, locationId}) => {
         let updatedData = data
 
         if(btnAction === 'setToActivate') {
-            console.log(btnAction)
             updatedData = data.map(seat => ({
                 ...seat, 
                 status: selectedSeat.includes(seat.parking_id) ? "1" : seat.status
@@ -91,7 +88,6 @@ const ActivationParking = ( {props, locationId}) => {
             })
 
         } else  {
-            console.log(btnAction)
             updatedData = data.map(seat => ({
                 ...seat, 
                 status: selectedSeat.includes(seat.parking_id) ? "0" : seat.status
@@ -109,7 +105,6 @@ const ActivationParking = ( {props, locationId}) => {
 
     useEffect(() => {
         setData(activationData.data)
-        console.log(data)
     }, [activationData])
 
 

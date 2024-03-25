@@ -28,7 +28,6 @@ const Form = (props) => {
     const handleSave = (e) => {
         e.preventDefault();
         setModal(true);
-        return console.log('Save')
     }
 
     useEffect(() => {
@@ -46,7 +45,6 @@ const Form = (props) => {
             parkingLocationID: parkingLocId
         }
         props._getParkings(activationData)
-        console.log(parkingLocId)
     }
 
 

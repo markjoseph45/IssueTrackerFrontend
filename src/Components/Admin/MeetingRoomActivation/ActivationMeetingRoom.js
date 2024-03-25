@@ -9,7 +9,6 @@ import {_getSeatlocations, _saveMeetingRoom} from "../../../Store/Actions/Admin/
 import Pagination from "./../../Shared/Pagination";
 
 const ActivationSeats = ({props, locationId}) => {
-    // console.log('Location ID: ', locationId)
 
     const { activationData, toActivate } = props
 
@@ -18,10 +17,10 @@ const ActivationSeats = ({props, locationId}) => {
     const [status, setStatus] = useState('')
 
     // only for checkinf of data
-    useEffect(() => {
-        return console.log("activationData", activationData)
+    // useEffect(() => {
+    //     return console.log("activationData", activationData)
         
-    }, [activationData])
+    // }, [activationData])
 
     useEffect(() => {
         props.ACTIVATION_TOACTIVATE({
@@ -40,7 +39,6 @@ const ActivationSeats = ({props, locationId}) => {
     }
 
     const handleSwitchChange = (index, seatCode) => (checked ) =>{
-        console.log(checked)
         const newData = [ ...data]
         newData[index].status = checked ? '1' : '0';
 
@@ -62,7 +60,6 @@ const ActivationSeats = ({props, locationId}) => {
     }
 
     const handleCheckbox = (e) => {
-        console.log(e.target.value)
         const value = e.target.value
         const isChecked = e.target.checked;
         if (isChecked) {
@@ -77,7 +74,6 @@ const ActivationSeats = ({props, locationId}) => {
         let updatedData = data
 
         if(btnAction === 'setToActivate') {
-            console.log(btnAction)
             updatedData = data.map(seat => ({
                 ...seat, 
                 status: selectedSeat.includes(seat.meeting_id) ? "1" : seat.status
@@ -89,7 +85,6 @@ const ActivationSeats = ({props, locationId}) => {
             })
 
         } else  {
-            console.log(btnAction)
             updatedData = data.map(seat => ({
                 ...seat, 
                 status: selectedSeat.includes(seat.meeting_id) ? "0" : seat.status

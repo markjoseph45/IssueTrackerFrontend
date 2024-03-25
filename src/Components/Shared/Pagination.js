@@ -121,6 +121,8 @@ const MainWrapper = Styled.div`
     }
     .paginationWrapper{
         .page-item{
+            outline: none;
+
             &.active>.page-link{
                 background-color: ${Colors.grenadier};;
                 color: ${Colors.white};
@@ -130,14 +132,23 @@ const MainWrapper = Styled.div`
                 border-radius: 50%;
                 color: ${Colors.mediumGrey};
                 font-size: 13px;
+                outline: none;
                 &.disabled{
                     background: ${Colors.gainsboroSolid}; !important;
                 }
+
+                &:focus {
+                    box-shadow: none;
+                }
             }
+
+
+
             .arrowsLink{
                 background: ${Colors.blackCow};
                 color: ${Colors.white};
             }
         }
+
     }
 `

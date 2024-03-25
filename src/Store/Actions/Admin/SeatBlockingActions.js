@@ -116,11 +116,6 @@ export const _saveBlocking = (data) => {
             data: {...data}
         })
             .then(res => {
-                // return dispatch({
-                //     type: 'SEAT_BLOCKING_SEATS',
-                //     payload: res.data
-                // })
-                console.log("Save success", res.data)
                 return res
                 
             })

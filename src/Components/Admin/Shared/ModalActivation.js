@@ -11,7 +11,6 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
     const [errors, setErrors] = useState({});
     const [textareaValue, setTextareaValue] = useState('')
     const [showAlert, setShowAlert] = useState(false)
-
     const { toActivate } = props
 
     const handleTextareaChange = (e) => {
@@ -19,8 +18,10 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
     }
 
     const isTextareaEmpty = textareaValue.trim() === '';
+    const textCount = textareaValue.length
 
     const toggleModal = () => {
+        setTextareaValue('')
         setModal(!modal);
     };
 
@@ -89,21 +90,20 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
     <MainWrapper>
         {modal && (
         <div className='modal'>
-        <div 
-            onClick={toggleModal} 
-            className="modal__overlay"
-        ></div>
+        <div className="modal__overlay"></div>
         <div className='modal__content'>
             <h3 className='modal__header'>{activationType} activation and deactivation confirmation</h3>
-            <p className='modal__text'>Are you sure you want to proceed on activating or deactivating the {activationType.toLowerCase()}? Please indicate the reason for changing the status of the {activationType.toLowerCase()} <span className='asterisk'>*</span></p>
+            <p className='modal__text'>Are you sure you want to proceed on activating or deactivating the {activationType.toLowerCase()}? Please indicate the reason for changing the status of the {activationType.toLowerCase()}. <span className='asterisk'>*</span></p>
             <div>
-            <form>
+            <form className='modal__form'>
                 <textarea 
                 className='modal__textarea'
                 placeholder='Type here...'
                 onChange={handleTextareaChange}
                 value={textareaValue}
+                maxLength={240}
                 />   
+                 <p className='text-end'>{textCount}/240</p>
             </form>
             </div>
             <div className='modal__btn'>
@@ -182,12 +182,12 @@ const MainWrapper = Styled.div`
     &__btn {
         display: flex;
         justify-content: space-between;
-        margin-top: 50px;
+        margin-top: 25px;
     }
 
     &__textarea {
-        width: 484px;
-        height: 126px;
+        width: 498px;
+        height: 150px;
         border: 1px solid #bdbdbd7d;
         border-radius: 4px;
         padding: 12px 14px;
@@ -215,7 +215,7 @@ const MainWrapper = Styled.div`
     
     &__content {
         position: absolute;
-        top: 40%;
+        top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         background: #FFFFFF;
@@ -245,6 +245,16 @@ const MainWrapper = Styled.div`
         border: 1px solid #C84702;
         color: #FFFFFF;
     }
+
+    &__form {
+        position: relative;
+    }
+
+    .text-end {
+        position: absolute;
+        bottom: 3px;
+        right: 19px;
+    }
 }
 
 .alert {
@@ -272,7 +282,7 @@ const MainWrapper = Styled.div`
 
 .alert__content {
     position: absolute;
-    top: 40%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background: #22992E;

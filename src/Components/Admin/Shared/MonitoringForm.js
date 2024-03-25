@@ -7,12 +7,7 @@ import Colors from "./../../../Utilities/Styles/Colors";
 
 
 const MonitoringForm = ({props, monitoringTitle }) => {
-
-    console.log(monitoringTitle)
-
     const { monitoringData, activeOffice, seatLocationList,  } = props
-
-
     const [monitoringType, setMonitoringType] = useState('1')
     const [searchDate, setSearchDate] = useState('')
 
@@ -27,7 +22,6 @@ const MonitoringForm = ({props, monitoringTitle }) => {
 
     const handleSearchDate = (e) => {
         const selectedValue = e.target.value;
-        console.log(selectedValue)
         setSearchDate(selectedValue)
         props.MONITORING_DATA({
             ...monitoringData,
@@ -38,7 +32,6 @@ const MonitoringForm = ({props, monitoringTitle }) => {
     const dateHandler = (e, datePick) => {
         var date = new Date(e);
         var reqDate = moment(date).format('YYYY-MM-DD');
-        console.log(reqDate, datePick)
 
         if(datePick === 'endDate') {
             props.MONITORING_DATA({
@@ -171,7 +164,7 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                 )
                 
             default:
-                console.log("error")
+                
         }
     }
 

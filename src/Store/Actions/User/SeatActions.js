@@ -47,7 +47,6 @@ export const _getSeatlocations = (data) => {
 
 // getSeats
 export const _getSeatCode = (data) => {
-    console.log({ data })
     return (dispatch, getState) => {
         return axios({
             method: 'post',

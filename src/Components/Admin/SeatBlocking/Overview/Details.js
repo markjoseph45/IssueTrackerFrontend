@@ -52,9 +52,9 @@ function Details(props) {
         props.MILESTONE_LIST(mileStone)
     }, [])
 
-    useEffect(() => {
-        console.log(overviewList)
-    }, [overviewList] )
+    // useEffect(() => {
+    //     console.log(overviewList)
+    // }, [overviewList] )
 
     const handleCustomCalendar = (event) => {
         let date = new Date(event);

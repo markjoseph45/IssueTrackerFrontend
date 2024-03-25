@@ -12,8 +12,6 @@ export const _getSearchUser = (data) => {
                     type: 'SEARCH_DATA',
                     payload: res.data
                 })
-                // console.log(res.data)
-                // return res.data
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
@@ -23,7 +21,6 @@ export const _getSearchUser = (data) => {
 
 export const _save = (data) => {
     return (dispatch, getState) => {
-        console.log(data)
         return axios({
             method: 'post',
             url: `admin/parkingAccess/save`,
@@ -31,12 +28,6 @@ export const _save = (data) => {
             
         })
             .then(res => {
-                // return dispatch({
-                //     type: 'OFFICE_LOCATION',
-                //     payload: res.data
-                // })
-                console.log(res)
-
                 return res
             })
             .catch(error => {

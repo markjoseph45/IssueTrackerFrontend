@@ -47,14 +47,12 @@ const AvailableSeats = (props) => {
     const handleCheckSeats = (e) => {
         const value = e.target.value;
         const isChecked = e.target.checked;
-        console.log(selectAllAvailable)
         if (isChecked) {
             
             setSelectedSeat(prevSelected => [...prevSelected, value])
             
         } else {
             setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== value))
-            console.log('Uncheck')
             setSelectAllAvailable(false)
 
         }
@@ -79,7 +77,6 @@ const AvailableSeats = (props) => {
     // Added end 
 
     useEffect(() => {
-        // console.log(selectedSeat)
         props.SEAT_BLOCKING_DATA({
             ...seatBlockingData,
             seatsData: selectedSeat

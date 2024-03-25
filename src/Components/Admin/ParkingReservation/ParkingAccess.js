@@ -29,7 +29,6 @@ const ParkingAccess = (props) => {
     const handleSearch = (e) => {
         const value = e.target.value
         setSearchUser(value)
-        console.log(value)
     }
 
     useEffect(() => {
@@ -57,7 +56,6 @@ const ParkingAccess = (props) => {
         newData[index][switchType] = checked ? '1' : '0';
         const checkEmployeeCode = selectedUser.findIndex(item => item.EmployeeCode === EmployeeCode)
         if (checkEmployeeCode === -1) {
-            console.log(checkEmployeeCode)
             setSelectedUser(prevSelected => [
                 ...prevSelected, 
                 {
@@ -76,7 +74,6 @@ const ParkingAccess = (props) => {
                 }
                     return updateSelected 
             })
-            console.log(checkEmployeeCode)
         }
         setData(newData)
     }

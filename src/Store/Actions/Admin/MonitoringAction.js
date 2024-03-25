@@ -27,9 +27,7 @@ export const _getMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res.data)
                 if (res.data.passed && res.data.seats.length === 0 ) {
-                    console.log('no item')
                     dispatch({
                         type: 'MONITORING_TABLE_DATA',
                         payload: res.data.seats
@@ -79,7 +77,6 @@ export const _getMeetingRoomMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res.data)
                 if(res.data.passed && res.data.meetings.length === 0 ){
                     dispatch({
                         type: 'MONITORING_TABLE_DATA',
@@ -111,7 +108,6 @@ export const _getParkingSlot = (data) => {
             data: { office_id: '6'}
         })
             .then(res => {
-                console.log(res)
                 return dispatch({
                     type: 'OFFICE_LOCATION',
                     payload: res.data
@@ -131,7 +127,6 @@ export const _getParkingMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res.data)
                 if(res.data.passed && res.data.parking.length === 0 ){
                     dispatch({
                         type: 'MONITORING_TABLE_DATA',
