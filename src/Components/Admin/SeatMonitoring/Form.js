@@ -23,7 +23,7 @@ const Form = (props) => {
 
     const {activeOffice, seatLocationList, monitoringData, monitoringTableData } = props;
 
-    console.log(monitoringData.monitoring_type)
+    // console.log(monitoringData.monitoring_type)
     const [noData, setNoData] = useState(false)
 
     useEffect(() => {

@@ -38,9 +38,6 @@ export const _getSeats = (data) => {
                     type: 'ACTIVATION_SEATS',
                     payload: res.data
                 })
-                // console.log(res.data)
-            
-                
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
@@ -50,7 +47,6 @@ export const _getSeats = (data) => {
 
 export const _save = (data) => {
     return (dispatch, getState) => {
-        console.log('Saving Seat')
         return axios({
             method: 'post',
             url: `/admin/seatStatus/save`,
@@ -76,7 +72,6 @@ export const _getParkingLocations = (data) => {
             }
         })
             .then(res => {
-                // console.log(res)
                 return dispatch({
                     type: 'OFFICE_LOCATION',
                     payload: res.data
@@ -96,7 +91,6 @@ export const _getParkings = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res)
                 return dispatch({
                     type: 'ACTIVATION_SEATS',
                     payload: res.data
@@ -112,14 +106,12 @@ export const _getParkings = (data) => {
 
 export const _saveParking = (data) => {
     return (dispatch, getState) => {
-        console.log('save Data', {data})
         return axios({
             method: 'post',
             url: `/admin/parkingStatus/save`,
             data: data
         })
             .then(res => {
-                console.log('Data from parking', res)
                 return res 
             })
             .catch(error => {
@@ -158,7 +150,6 @@ export const _getMeetingRooms = (data) => {
             data: data
         })
             .then(res => {
-                console.log('from getmeet', res)
                 return dispatch({
                     type: 'ACTIVATION_SEATS',
                     payload: res.data
@@ -174,7 +165,6 @@ export const _getMeetingRooms = (data) => {
 
 export const _saveMeetingRoom = (data) => {
     return (dispatch, getState) => {
-        console.log('save Data', {data})
         return axios({
             method: 'post',
             url: `/admin/meetingStatus/save`,

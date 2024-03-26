@@ -21,9 +21,7 @@ const initEndTime = {
 const FormDate = (props) => {
 
     const { activeOffice, seats, type, errors } = props;
-
     const [startTime, setStartTime] = useState(initStartTime)
-
     const [endTime, setEndTime] = useState(initEndTime)
 
     // start handlers

@@ -424,20 +424,20 @@ const Details = (props) => {
     const detailsHandler = () => {
         return (
             <div className='detailsMainWrapper mb-4' id='detailsMainWrapper'>
-
-
-                {
-                    (markPresentStatus) ?
-                    <div className='row'>
-                        <div className='col-md-8 m-auto'>
-                            <div className="alert alert-success successBooking" role="alert">
-                                <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
-                                <span className='text-dark'>You have successfully marked yourself present, below are the gathered details for this action.</span>
-                            </div>
-                            <TimeDetails />
+                {   (leavingStatus) ? (
+                        null
+                ) : ((markPresentStatus) ?
+                <div className='row'>
+                    <div className='col-md-8 m-auto'>
+                        <div className="alert alert-success successBooking" role="alert">
+                            <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
+                            <span className='text-dark'>You have successfully marked yourself present, below are the gathered details for this action.</span>
                         </div>
+                        <TimeDetails />
                     </div>
-                    : null
+                </div>
+                : null)
+ 
                 }
 
                 {

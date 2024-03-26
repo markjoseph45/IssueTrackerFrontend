@@ -97,7 +97,7 @@ const Form = (props) => {
             {/* submit confirmation modal */}
             {modal ? 
                 (<div className='modal'>
-                    <div className='modal__overlay' onClick={() => toggleModal('')} ></div>
+                    <div className='modal__overlay' ></div>
                     <div className='modal__content'>
                         <h3 className='modal__header'>Parking reservation access confirmation</h3>
                         <div className='modan__text' >
@@ -124,7 +124,7 @@ const Form = (props) => {
             {/* cancel confirmation modal */}
             {modalCancel ? 
                 (<div className='modal'>
-                    <div className='modal__overlay' onClick={() => toggleModal('cancel')} ></div>
+                    <div className='modal__overlay'></div>
                     <div className='modal__content'>
                         <h3 className='modal__header'>Parking reservation access confirmation</h3>
                         <div className='modan__text' >
@@ -295,7 +295,7 @@ const MainWrapper = Styled.div`
         
         &__content {
             position: absolute;
-            top: 40%;
+            top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             background: #FFFFFF;
@@ -352,7 +352,7 @@ const MainWrapper = Styled.div`
     
     .alert__content {
         position: absolute;
-        top: 40%;
+        top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
         background: #22992E;

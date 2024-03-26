@@ -52,6 +52,12 @@ const Form = (props) => {
         reserveTo, repeatValue,
     } = props;
     
+    const [endDate, setEndDate] = useState()
+
+    // useEffect(() => {
+    //     console.log(endDate)
+    // }, [endDate])
+
     // Initialized fetch data needed
     useEffect(() => {
         props.MILESTONE_LIST(mileStone)
@@ -67,11 +73,15 @@ const Form = (props) => {
         }
     }, [activeOffice])
 
-    // const [dates, setDates] = useState([])
-
     // DATE PICKER
     const dateHandler = (e, datePick) => {
         var date = new Date(e);
+
+        // End date validation
+        let endDate = moment(date).format('YYYY, M, DD')
+        let inputID = document.querySelector(".endDatePicker .a-date-picker-header-date-input");
+        // End date validation
+
         var reqDate = moment(date).format('YYYY-MM-DD');
         if(datePick === 'endDate') {
             props.SEAT_BLOCKING_DATA({
@@ -79,14 +89,14 @@ const Form = (props) => {
                 endDate: reqDate
             })
         } else if (datePick === 'startDate' && selectedRepeat === 1){
+            
+            
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 startDate: reqDate,
                 dates: [reqDate]
             })
         }  
-        // else if (selectedRepeat === 2) {
-        // } 
         else {
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
@@ -100,7 +110,6 @@ const Form = (props) => {
     const handleChange = (e) => {
         const selected = repeatType.find(option => option.type === e.target.value)
         const selectedId = selected.id
-        console.log("handleChange", selectedId)
         setCustomDates([])
         // if(selectedId) {
         //     props.SEAT_BLOCKING_DATA({
@@ -111,14 +120,12 @@ const Form = (props) => {
         // }
 
         if(selectedId === 1 ) {
-            console.log(selected)
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 dates: [seatBlockingData.startDate],
                 repeatTypeId: selectedId,
             })
         } else if (selectedId === 2) {
-            console.log(selected)
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 dates: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -126,7 +133,6 @@ const Form = (props) => {
             })
         }
         else if (selectedId === 3) {
-            console.log(selected)
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 dates: [],
@@ -134,14 +140,12 @@ const Form = (props) => {
             })
         }
         else if (selectedId === 4) {
-            console.log(selected)
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 dates: [],
                 repeatTypeId: selectedId,
             })
         } else {
-            console.log(selected)
         }
     }
 
@@ -263,7 +267,6 @@ const Form = (props) => {
 
     const submitRequest = () => {
         setModal(true);
-        console.log(modal)
     };
 
     // Get today to set mindate as today //
@@ -312,12 +315,18 @@ const Form = (props) => {
                                         <span className='asterisk'>*</span>
                                     </label>
                                     <CalendarPicker 
+                                    cl
                                     format="mm/dd/yyyy" 
                                     placeholder="MM/DD/YYYY" 
                                     editable 
                                     minDate={today}
+                                    className='endDatePicker'
+                                    // value={new Date(2024, 4, 13)}
+                                    // value={(seatBlockingData.repeatTypeId === 1) ? (new Date(endDate)) : (null)}
+                                    // value={new Date(2024, 4, 13)}
+                                    
                                     onChange={(e) => dateHandler(e, 'endDate')} 
-                                    disabled={!seatBlockingData.startDate}
+                                    disabled={!seatBlockingData.startDate || seatBlockingData.repeatTypeId === 1}
                                     />
                                     
                                 </div>
@@ -329,7 +338,7 @@ const Form = (props) => {
                                     <select 
                                         className="form-select repeatInput" 
                                         name='item-selected' 
-                                        disabled={!seatBlockingData.startDate || !seatBlockingData.endDate}
+                                        disabled={!seatBlockingData.startDate}
                                         onChange={handleChange} >
                                         {repeatType.map(option => (
                                             <option key={option.id} value={option.type}>
@@ -528,7 +537,7 @@ const Form = (props) => {
                                         className="form-select form-select__seat-location" 
                                         onChange={handleChangeSeatLoc}
                                         defaultValue={'default'}
-                                        disabled={!seatBlockingData.startDate || !seatBlockingData.endDate || !seatBlockingData.dates.length}
+                                        disabled={!seatBlockingData.startDate || !seatBlockingData.dates.length}
                                     >
                                         <option value='default' className='d-none'>Select seat location</option>
                                         {seatLocationList.map(option => (

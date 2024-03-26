@@ -27,7 +27,6 @@ const Form = (props) => {
     const handleSave = (e) => {
         e.preventDefault();
         setModal(true);
-        return console.log('Save')
     }
 
     useEffect(() => {
@@ -45,7 +44,6 @@ const Form = (props) => {
             meeting_floor_id: meetingRoomLocId
         }
         props._getMeetingRooms(activationData)
-        console.log(meetingRoomLocId)
     }
 
     const [modal, setModal] = useState(false);
