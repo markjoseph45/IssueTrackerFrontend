@@ -61,6 +61,10 @@ const Details = (props) => {
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
 
+    useEffect(() => {
+      console.log(overviewList)
+    }, [overviewList])
+    
     const milestoneHandler = () => {
         let newMilestone;
         if (overviewList.length === 1){
@@ -284,7 +288,9 @@ const Details = (props) => {
                                                 (moment(`${item.Reqdate} ${item.ReqTimeIn}`).add(1, 'hours') < moment()) ?
                                                 null
                                                 :
-                                                <React.Fragment>
+
+                                                (item.cancelState) ? (null) : (
+                                                    <React.Fragment>
 
                                                     {
                                                         (item.ReqCancelDate || item.isPresent === '1') ?
@@ -315,6 +321,8 @@ const Details = (props) => {
                                                     }
 
                                                 </React.Fragment>
+                                                )
+
                                             }
 
                                         </div>
@@ -552,7 +560,7 @@ const Details = (props) => {
 
     const reloadTimeout = () => {
         setTimeout(() => {
-            getOverViewList()
+            // getOverViewList()
         }, 3000);
     }
 
@@ -592,7 +600,7 @@ const Details = (props) => {
                     : null
                 }
 
-                <CancelBooking reloadOverview={() => reloadTimeout()} showCancelAlert={() => showCancelAlertHandler()} />
+                <CancelBooking showCancelAlert={() => showCancelAlertHandler()} />
                 <MarkPresent reloadOverview={() => reloadTimeout()} showPresentAlert={() => showPresentAlertHandler()}
                     showLocation={() => showLocationHandler()}/>
 

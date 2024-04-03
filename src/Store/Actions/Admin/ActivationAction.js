@@ -30,10 +30,9 @@ export const _getSeats = (data) => {
             method: 'post',
             url: `/admin/seatStatus/getSeats`,
             data: data
-
-            
         })
             .then(res => {
+                console.log(res)
                 return dispatch({
                     type: 'ACTIVATION_SEATS',
                     payload: res.data

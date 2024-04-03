@@ -98,7 +98,7 @@ const MarkPresent = (props) => {
                     <div className="modal-body">
                         <div className='bodyWrapper'>
                             <p className='fw-bold mb-2 '>Are you sure you want to mark yourself present?</p>
-                            <p className='body__text'>Marking yourself present will notify the system of your current location and log the time of this action.</p>
+                            <p className='body__text'>Marking yourself present will notify the system the time of this action.</p>
                             <div className='btnWrapper mt-5'>
                                 <button className='btn goBack' onClick={() => hideModal()}
                                     disabled={submitStatus}>

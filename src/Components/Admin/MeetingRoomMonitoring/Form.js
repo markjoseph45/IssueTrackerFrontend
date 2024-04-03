@@ -21,6 +21,7 @@ const monitoringDataInit = {
 const Form = (props) => {
     const {activeOffice, seatLocationList, monitoringData, monitoringTableData } = props;
     const [noData, setNoData] = useState(false)
+    const [errors, setErrors] = useState({})
 
     useEffect(() => {
         props.MONITORING_DATA(monitoringDataInit)
@@ -51,10 +52,17 @@ const Form = (props) => {
     const submitRequest = () => {
         props._getMeetingRoomMonitoring(monitoringData)
         .then(res => {
-            if (res.data.passed === true && res.data.meetings.length === 0 ) {
-                return setNoData(true)
+            if (res.data.passed) {
+                setErrors([])
+                    if (res.data.meetings.length === 0) {
+                        return setNoData(true)
+                    } else {
+                        return res
+                    }
+            } else if (!res.data.passed) {
+                setErrors(res.data.errors)
             } else {
-                return res
+                setErrors([])
             }
             
         })
@@ -77,8 +85,7 @@ const Form = (props) => {
             <img src={Squares} alt="" className='SquareImg' />
             <div className='container'>
                 <div className='formWrapper'>
-                    <MonitoringForm props={props} monitoringTitle={'Meeting room'}/>
-
+                    <MonitoringForm props={props} monitoringTitle={'Meeting room'} errors={errors}/>
                     <div className='search_wrap'>
                         <button 
                             type='button'
@@ -177,10 +184,7 @@ const Form = (props) => {
                         (<div className='no_required_data'>
                             <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
                         </div>)
-
-                    )
-                    }
-
+                    )}
                 </div>
             </div>
 

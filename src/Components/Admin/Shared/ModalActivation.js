@@ -178,6 +178,7 @@ const MainWrapper = Styled.div`
     bottom: 0;
     position: fixed;
     display: block;
+    z-index: 10;
 
     &__btn {
         display: flex;
@@ -186,7 +187,8 @@ const MainWrapper = Styled.div`
     }
 
     &__textarea {
-        width: 498px;
+        width: 100%;
+        // width: 498px;
         height: 150px;
         border: 1px solid #bdbdbd7d;
         border-radius: 4px;
@@ -221,7 +223,7 @@ const MainWrapper = Styled.div`
         background: #FFFFFF;
         padding: 46px;
         border-radius: 8px;
-        width: 590px;
+        width: 620px;
         height: 418px;
         border: 1px solid #707070;
     }
@@ -266,6 +268,7 @@ const MainWrapper = Styled.div`
     bottom: 0;
     position: fixed;
     display: block;
+    z-index: 10;
 }
 
 .alert__overlay {

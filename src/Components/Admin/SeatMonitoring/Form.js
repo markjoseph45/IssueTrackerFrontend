@@ -10,7 +10,6 @@ import {_getSeatLocation, _getMonitoring} from "../../../Store/Actions/Admin/Mon
 import moment from "moment";
 import DownloadExcel from "../Shared/DownloadExcel"
 
-
 const monitoringDataInit = {
     monitoring_type: '1',
     search_date_by: '1',
@@ -20,15 +19,12 @@ const monitoringDataInit = {
 }
 
 const Form = (props) => {
-
     const {activeOffice, seatLocationList, monitoringData, monitoringTableData } = props;
-
-    // console.log(monitoringData.monitoring_type)
     const [noData, setNoData] = useState(false)
+    const [errors, setErrors] = useState({})
 
     useEffect(() => {
         props.MONITORING_DATA(monitoringDataInit)
-
     }, [])
 
     useEffect(() => {
@@ -56,10 +52,18 @@ const Form = (props) => {
     const submitRequest = () => {
         props._getMonitoring(monitoringData)
         .then(res => {
-            if (res.data.passed === true && res.data.seats.length === 0 ) {
-                return setNoData(true)
+            if (res.data.passed) {
+                console.log(errors)
+                setErrors([])
+                    if (res.data.seats.length === 0) {
+                        return setNoData(true)
+                    } else {
+                        return res
+                    }
+            } else if (!res.data.passed) {
+                setErrors(res.data.errors)
             } else {
-                return res
+                setErrors([])
             }
             
         })
@@ -82,7 +86,7 @@ const Form = (props) => {
             <img src={Squares} alt="" className='SquareImg' />
             <div className='container'>
                 <div className='formWrapper'>
-                    <MonitoringForm props={props} monitoringTitle={'Seat'}/>
+                    <MonitoringForm props={props} monitoringTitle={'Seat'} errors={errors}/>
                     <div className='search_wrap'>
                         <button 
                             type='button'
@@ -172,17 +176,12 @@ const Form = (props) => {
                     </div>
                     {(monitoringTableData.length) ? (
                         null
- 
-                    ) : (
-                    (noData) ? (<div className='no_required_data'>No matching record found.</div>) : (                    
-                    <div className='no_required_data'>
+                    ) : ((noData) ? (<div className='no_required_data'>No matching record found.</div>) : 
+                    (<div className='no_required_data'>
                         <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
                     </div>
-                    )    
-
-                    )
+                    ))
                     }
-
                 </div>
             </div>
 
