@@ -142,8 +142,7 @@ const Form = (props) => {
                     <div className='row formHeader'>
                         <div className='col mt-5'>
                             <h4>Book a meeting room</h4>
-                            <p>Fill out the required data to be able to proceed with booking, 
-                                all available meeting rooms will be displayed after providing the desired date and time.</p>
+                            <p>Fill-out the required inputs to be able to proceed with the booking,all available meeting rooms will be displayed after providing the desired date and time.</p>
                         </div>
                     </div>
 
@@ -202,8 +201,14 @@ const Form = (props) => {
                                         <label className="form-check-label" htmlFor="client">Client</label>
                                     </div>
 
-                                    <textarea rows="5" className='form-control'
-                                    onChange={(e) => changeHandler(e, 'participants')}></textarea>
+                                    <div>
+                                        <textarea rows="5" className='form-control' maxLength={240}
+                                            onChange={(e) => changeHandler(e, 'participants')}></textarea>
+                                        <span className='d-block text-end'>
+                                            {(meetingData.participants) ? meetingData.participants.length : 0}/{240}
+                                        </span>
+                                    </div>
+                                    
 
                                     <small className='text-danger'>{('participants' in errors) ? errors.participants[0] : null}</small>
 

@@ -24,8 +24,8 @@ const Unathorized = (props) => {
                         <h3 className="text-uppercase">Unathorized access.</h3>
                     </div>
 
-                    <button className='btn btn-dark' onClick={refreshPage}>
-                        Refresh Page
+                    <button className='btn btn-outline-dark' onClick={refreshPage}>
+                        Go to Login Page
                     </button>
 
                 </div>
