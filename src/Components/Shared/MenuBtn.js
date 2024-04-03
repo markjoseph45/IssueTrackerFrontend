@@ -64,22 +64,28 @@ const MenuBtn = (props) => {
 
 
                 {
-                    (checkUserRole([1])) ? // Admin
+                    (checkUserRole([1, 3])) ? // Admin
                         <div className="btn-group utilitiesWrapper">
                             <button className={`btn dropdown-toggle menuBtn ${activeMenu === 'utilities' ? 'active' : null}`} type="button" data-bs-toggle="dropdown">
                                 <FontAwesomeIcon icon='gear' className='me-2 gearIcon' />
                                 <span className='d-none d-md-inline'>Admin utilities</span>
                             </button>
                             <ul className="dropdown-menu">
-                                <li><a className="dropdown-item" href="/admin/seat_booking">Admin Seat Booking</a></li>
-                                <li><a className="dropdown-item" href="/admin/seat_blocking">Seat Blocking</a></li>
-                                <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a></li>
-                                <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting Room Monitoring</a></li>
-                                <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
-                                <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
-                                <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
+                                <li className={(checkUserRole([1, 3])) ? 'd-block' : ''}><a className="dropdown-item" href="/admin/seat_booking">Admin Seat Booking</a></li>
+                                {
+                                    (checkUserRole([1])) ? 
+                                        <React.Fragment>
+                                            <li><a className="dropdown-item" href="/admin/seat_blocking">Seat Blocking</a></li>
+                                            <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a></li>
+                                            <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting Room Monitoring</a></li>
+                                            <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
+                                            <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
+                                            <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
+                                            <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
+                                            <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
+                                        </React.Fragment>
+                                    : null
+                                }
                             </ul>
                         </div>
                     :
@@ -127,7 +133,7 @@ const MainWrapper = Styled.div`
         &.meeting{
             border-left: 1px solid ${Colors.muted};
             border-right: 1px solid ${Colors.muted};
-            border-top-right-radius: ${ (checkUserRole([2, 3])) ? '5px' : '0' };
+            border-top-right-radius: ${ (checkUserRole([2])) ? '5px' : '0' };
             width: 294px;
         }
         &.parking{
@@ -151,7 +157,7 @@ const MainWrapper = Styled.div`
     }
     .utilitiesWrapper{
         button{
-            border-top-right-radius: ${ (checkUserRole([1])) ? '5px' : '0' };
+            border-top-right-radius: ${ (checkUserRole([1, 3])) ? '5px' : '0' };
             &:focus{
                 background: ${Colors.charlestonGreen};
                 color: ${Colors.white};
