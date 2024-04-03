@@ -6,7 +6,7 @@ import { connect } from 'react-redux';
 import Colors from "./../../../Utilities/Styles/Colors";
 
 
-const MonitoringForm = ({props, monitoringTitle }) => {
+const MonitoringForm = ({props, monitoringTitle, errors }) => {
     const { monitoringData, activeOffice, seatLocationList,  } = props
     const [monitoringType, setMonitoringType] = useState('1')
     const [searchDate, setSearchDate] = useState('')
@@ -280,6 +280,7 @@ const MonitoringForm = ({props, monitoringTitle }) => {
                                 placeholder="MM/DD/YYYY" 
                                 editable 
                             />
+                            <small className='text-danger'>{('end_date' in errors) ? errors.end_date[0] : null}</small>
                         </div>
                         {handleCurrentMonitoring()}
 

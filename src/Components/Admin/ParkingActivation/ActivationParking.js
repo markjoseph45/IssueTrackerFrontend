@@ -8,29 +8,49 @@ import { connect } from 'react-redux';
 import {_getSeatlocations, _saveParking, _getParkings} from "../../../Store/Actions/Admin/ActivationAction"
 import Pagination from '../../Shared/Pagination';
 
-
-const ActivationParking = ( {props, locationId}) => {
+const ActivationParking = ({props, locationId}) => {
 
     const { activationData, toActivate } = props
 
     const [data, setData] = useState(activationData.data)
-    const [selectedSeat, setSelectedSeat] = useState([])
+    // const [selectedSeat, setSelectedSeat] = useState([])
+    const [selectedCheck, setSelectedCheck] = useState([])
+    const [checkBoxAll, setCheckBoxAll] = useState([])
     const [status, setStatus] = useState('')
-
+    const [deactivateParking, setDeactivateParking] = useState([])
+    const [activateParking, setActivateParking] = useState([])
+    // const [searchKey, setSearchKey] = useState('')
+    const [submitStatus, setSubmitStatus] = useState(false)
 
     // only for checkinf of data
+    useEffect(() => {
+        console.log("activateParking", activateParking)
+        console.log("deactivateParking", deactivateParking)
+    }, [activateParking, deactivateParking])
+
     // useEffect(() => {
-    //     return console.log("selectedSeat", data)
-        
+    //     return console.log("selectedCheck", selectedCheck)
+    // }, [selectedCheck])
+    
+    // useEffect(() => {
+    //     return console.log("data", data)
     // }, [data])
+
+    // useEffect(() => {
+    //     props.ACTIVATION_TOACTIVATE({
+    //         ...toActivate, 
+    //         parking_id: selectedSeat,
+    //         status: status
+    //     })  
+    // }, [selectedSeat])
 
     useEffect(() => {
         props.ACTIVATION_TOACTIVATE({
             ...toActivate, 
-            parking_id: selectedSeat,
-            status: status
-        })  
-    }, [selectedSeat])
+            parkingCodesDeactivate: deactivateParking,
+            parkingCodesActivate: activateParking
+        }) 
+    }, [deactivateParking,activateParking])
 
     const pageHandler = (page) => {
         let activationData = {
@@ -40,74 +60,169 @@ const ActivationParking = ( {props, locationId}) => {
         props._getParkings(activationData)
     }
 
-    const handleSwitchChange = (index, seatCode) => (checked ) =>{
+    const handleSwitchChange = (index, parkingCode) => (checked ) =>{
         const newData = [ ...data]
         newData[index].status = checked ? '1' : '0';
-
-        if(checked && !selectedSeat.includes(seatCode)) {
-            setSelectedSeat(prevSeatCode => [...prevSeatCode, seatCode])
-            setStatus('1')
-        } else if (!checked && selectedSeat.includes(seatCode)) {
-            setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== seatCode))
+        if(checked && 
+            !activateParking.includes(parkingCode) && 
+            !deactivateParking.includes(parkingCode)) {
+            setActivateParking(prevParkingCode => [...prevParkingCode, parkingCode])
+        } else if (!checked && 
+            activateParking.includes(parkingCode) && 
+            !deactivateParking.includes(parkingCode)){
+            setActivateParking(prevSelected => prevSelected.filter(item =>item !== parkingCode))
             setStatus('')
-        } else if (!checked && !selectedSeat.includes(seatCode)){
-            setSelectedSeat(prevSeatCode => [...prevSeatCode, seatCode])
-            setStatus('0')
+        } else if (!checked && 
+            !activateParking.includes(parkingCode)) {
+            setDeactivateParking(prevParkingCode => [...prevParkingCode, parkingCode])
         } else {
-            setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== seatCode))
-            setStatus('')
+            setDeactivateParking(prevSelected => prevSelected.filter(item =>item !== parkingCode)) 
         }
-
         setData(newData)
     }
-
 
     const handleCheckbox = (e) => {
         const value = e.target.value
         const isChecked = e.target.checked;
-        if (isChecked) {
-            setSelectedSeat(prevSelected => [...prevSelected, value])            
+        if(value === "selectAll") {
+            const allSeatCodes = data.map(option => option.code)
+            if(isChecked) {
+                setSelectedCheck([...selectedCheck,...allSeatCodes])
+            } else {
+                setSelectedCheck(prevSelected => 
+                    prevSelected.filter(item => !allSeatCodes.includes(item))
+                )
+            }
+        } else if (isChecked) {
+            setSelectedCheck(prevSelected => [...prevSelected, value])            
         } else {
-            setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== value))
+            checkBoxAll.checked = false
+            setSelectedCheck(prevSelected => prevSelected.filter(item =>item !== value))
         }
     }
 
     const handleActivateBtn = (e) => {
         const btnAction = e.target.value
         let updatedData = data
-
         if(btnAction === 'setToActivate') {
             updatedData = data.map(seat => ({
                 ...seat, 
-                status: selectedSeat.includes(seat.parking_id) ? "1" : seat.status
+                status: selectedCheck.includes(seat.code) ? "1" : seat.status
             }))
-            props.ACTIVATION_TOACTIVATE({
-                ...toActivate, 
-                parking_id: selectedSeat,
-                status: "1"
-            })
 
+            // Define a wrapper function to retain the old value and add seat code
+            const activateAndUpdate = (oldActivateSeat, newSeatCode) => {
+                // Invoke the original setDeactivateSeat with both old and new values
+                oldActivateSeat(oldValue => [...oldValue, newSeatCode]);
+            };
+
+            // Filter seats to deactivate
+            let toActivate = data.filter(seat => {
+                // Check if seat code is included in selectedCheck and status is '0'
+                return selectedCheck.includes(seat.code) && seat.status === '0';
+            });
+
+            // Now deactivate the filtered seats
+            toActivate.forEach(seat => {
+                if (!deactivateParking.includes(seat.code)) {
+                    activateAndUpdate(setActivateParking, seat.code);
+                } else if (deactivateParking.includes(seat.code)) {
+                    setDeactivateParking(prevSelected => prevSelected.filter(item =>item !== seat.code))
+                }
+            });
+
+            // props.ACTIVATION_TOACTIVATE({
+            //     ...toActivate, 
+            //     seatCodes: selectedSeat,
+            //     status: "1"
+            // })
+
+            // props.ACTIVATION_TOACTIVATE({
+            //     ...toActivate, 
+            //     seatCodesActivate: activateSeat
+            // })
         } else  {
             updatedData = data.map(seat => ({
                 ...seat, 
-                status: selectedSeat.includes(seat.parking_id) ? "0" : seat.status
+                status: selectedCheck.includes(seat.code) ? "0" : seat.status
             }))
-            props.ACTIVATION_TOACTIVATE({
-                ...toActivate, 
-                parking_id: selectedSeat,
-                status: "0"
-            })
+
+            const deactivateAndUpdate = (oldDeactivateSeat, newSeatCode) => {
+                oldDeactivateSeat(oldValue => [...oldValue, newSeatCode]);
+            };
+
+            let toDeactivate = data.filter(seat => {
+                return selectedCheck.includes(seat.code) && seat.status === '1';
+            });
+
+            toDeactivate.forEach(seat => {
+                if (!activateParking.includes(seat.code)) {
+                    deactivateAndUpdate(setDeactivateParking, seat.code);
+                } else if (activateParking.includes(seat.code)) {
+                    setActivateParking(prevSelected => prevSelected.filter(item =>item !== seat.code)) 
+                }
+            });
+
+        //     // console.log('UpdateData', updatedData)
+        //     // props.ACTIVATION_TOACTIVATE({
+        //     //     ...toActivate, 
+        //     //     seatCodes: selectedSeat,
+        //     //     status: "0"
+        //     // })
+
+        
+        // props.ACTIVATION_TOACTIVATE({
+        //     ...toActivate, 
+        //     seatCodesDeactivate: deactivateSeat
+        // })
+
+        
         }
+
+        console.log('PROPS seatCodesDeactivate', deactivateParking)
         setData(updatedData)
     }
 
+    const searchHandler = (e) => {
+        let searchValue = e.target.value
+        let searchData = {
+            parkingLocationID: locationId,
+            searchKey: searchValue
+        }
+        const delayDebounceFn = setTimeout(() => {
+            setSubmitStatus(true);
+            props._getParkings(searchData)
+            .then(res => {
+                setSubmitStatus(false);
+            })
+        }, 1000)
+        return () => clearTimeout(delayDebounceFn)
+    
+        }
 
-
-    useEffect(() => {
-        setData(activationData.data)
-    }, [activationData])
-
-
+        useEffect(() => {
+            setData(activationData.data)
+            let setA = new Set()
+            let setB = new Set(selectedCheck)
+            activationData.data.forEach(obj => {
+                setA.add(obj.code)
+            })
+    
+            let allInB = [...setA].every(element => setB.has(element))
+            if (checkBoxAll) {
+            switch(allInB) {
+                case true:
+                    checkBoxAll.checked = true 
+                    break;
+                case false:
+                    checkBoxAll.checked = false 
+                    break;
+                default:
+                }
+    
+                console.log(checkBoxAll)
+            }
+        }, [activationData])
 
     const trHandler = () => {
         return (
@@ -120,22 +235,23 @@ const ActivationParking = ( {props, locationId}) => {
                                 className="form-check-input" 
                                 type="checkbox" 
                                 id={`inlineCheckbox${index}` }
-                                value={option.parking_id}
+                                value={option.code}
                                 onChange={handleCheckbox} 
+                                checked={selectedCheck.includes(option.code)}
                             />
                         </div>
                     </td>
                     <td>{option.code}</td>
                     <td>
-                       {option.remarks}
+                        {option.remarks}
                     </td>
                     <td>
                         <Switch
                             checked={option.status === '1'}
-                            onChange={handleSwitchChange(index, option.parking_id)}
+                            onChange={handleSwitchChange(index, option.code)}
                             onText="Activated  "
-                            offText="Deactivate"
-                            value={option.parking_id}
+                            offText="Deactivated"
+                            value={option.code}
                             
                         />
                     </td>
@@ -155,12 +271,21 @@ const ActivationParking = ( {props, locationId}) => {
                 <div className='row'>
                     <div className='col-sm-12 col-md-7'>
                         <div className='row'>
-                            <div className='col-sm-12 col-md-6 searchWrapper'>
+                            <div className="col-sm-12 col-md-6 searchWrapper">
                                 <div className="input-group">
                                     <span className="input-group-text" >
-                                        <FontAwesomeIcon icon='search' />
+                                        {
+                                            (submitStatus) ?
+                                                <FontAwesomeIcon icon='spinner' className='spinner' />
+                                            :
+                                                <FontAwesomeIcon icon='search' />
+                                        }
                                     </span>
-                                    <input type="text" className="form-control" placeholder="Search for parking slot" />
+                                    <input type="text" className="form-control" id="name" 
+                                    placeholder='Search for seat no.'
+                                    autoComplete='off'
+                                    onChange={searchHandler}
+                                    />
                                 </div>
                             </div>
                             <div className='col-sm-12 col-md-6 text-end activateSeatWrapper'>
@@ -168,16 +293,17 @@ const ActivationParking = ( {props, locationId}) => {
                                     className='btn me-2'
                                     onClick={handleActivateBtn}
                                     value={'setToActivate'}
-                                    
+                                    disabled={!selectedCheck.length}
                                 >
-                                    Set to activate
+                                    Set to Activate
                                 </button>
                                 <button 
                                     className='btn'
                                     onClick={handleActivateBtn}
                                     value={'setToDeactivate'}
+                                    disabled={!selectedCheck.length}
                                 >
-                                    Set to deactivate
+                                    Set to Deactivate
                                 </button>
                             </div>  
 
@@ -192,7 +318,13 @@ const ActivationParking = ( {props, locationId}) => {
                             <tr>
                                 <th>
                                     <div className="form-check form-check-inline checkboxIcon">
-                                        <input className="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1" />
+                                        <input 
+                                            className="form-check-input" 
+                                            type="checkbox" 
+                                            id="inlineCheckbox" 
+                                            value="selectAll" 
+                                            onChange={handleCheckbox}
+                                            ref={ref => setCheckBoxAll(ref)}/>
                                     </div>
                                 </th>
                                 <th><span>Parking slot</span></th>

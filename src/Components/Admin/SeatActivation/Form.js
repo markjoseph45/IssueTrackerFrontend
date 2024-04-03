@@ -6,19 +6,30 @@ import ActivationSeats from "./ActivationSeats";
 import { connect } from 'react-redux';
 import {_getSeatlocations, _getSeats, _save} from "../../../Store/Actions/Admin/ActivationAction"
 import ModalActivation from "../Shared/ModalActivation"
+import ModalActivationCancel from "../Shared/ModalActivationCancel"
 
 const toActivateInit= {
-    status: "",
-    seatCodes: [],
+    seatCodesActivate: [],
+    seatCodesDeactivate: [],
     remarks: "default"
 }
 
 const Form = (props) => {
 
-    const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
+    const { 
+        seatBookingData, 
+        activeOffice, 
+        seatLocationList, 
+        activationData, 
+        toActivate 
+    } = props;
 
     const [seatID, setSeatID] = useState(null)
-    
+    const [errors, setErrors] = useState({});
+    const [modal, setModal] = useState(false);
+    const [modalCancel, setModalCancel] = useState(false);
+    const [toActivateValue, setToActivateValue] = useState(toActivateInit);
+
     // Initialized fetch data needed
     useEffect(() => {
         props.ACTIVATION_TOACTIVATE(toActivateInit)
@@ -29,13 +40,20 @@ const Form = (props) => {
         setModal(true);
     }
 
+    const handleCancel = (e) => {
+        e.preventDefault();
+        setModalCancel(true);
+    }
+
+    useEffect(() => {
+        setToActivateValue(toActivate)
+    }, [toActivate])
+
     useEffect(() => {
         if(Object.keys(activeOffice).length) {
             props._getSeatlocations(activeOffice.office_id)
         }
     }, [activeOffice])
-
-    const [errors, setErrors] = useState({});
 
     const handleChangeSeatLoc = (e) => {
         let seatLocId = Number(e.target.value)
@@ -46,19 +64,15 @@ const Form = (props) => {
         props._getSeats(activationData)
     }
 
-    const [modal, setModal] = useState(false);
-
     return (
         <MainWrapper className='container-fluid'>
             <img src={Squares} alt="" className='SquareImg' />
             <div className='container'>
                 <div className='formWrapper'>
-
                     <div className='row formHeader'>
                             <div className='col mt-5'>
                                 <h4>Seat activation and deactivation</h4>
-                                <p>
-                                Fill-out the required data to be able to proceed with the booking, all seats on the selected area are displayed including their status of reservation. Note that you can only book multiple seats on a spefic day only.
+                                <p>This module will handle the activation and deactivation of seats on a selected location.
                                 </p>
                             </div>
                     </div>
@@ -79,7 +93,9 @@ const Form = (props) => {
                                     >
                                     <option value='default' className='d-none'>Select seat location</option>
                                     {seatLocationList.map(option => (
-                                        <option key={option.id} value={option.id}>
+                                        <option 
+                                        key={option.id} 
+                                        value={option.id}>
                                             {option.SeatLocation}
                                         </option>
                                     ))}
@@ -87,19 +103,20 @@ const Form = (props) => {
                                 </div>
                             </div>
                         </div>
-
                         <div>
                             { (!Object.keys(activationData).length) ?
                             (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                                 <div className='col'>
-                                    <p>To view the available seats , please select a seat location.</p>
+                                    <p>To view the list of seats, please select a seat location.</p>
                                 </div>
                             </div>) 
                             : (<>                      
                                 <div className='col-12 hrWrapper'>
                                     <hr />
                                 </div>
-                                <ActivationSeats props={props} locationId={seatID} />
+                                <ActivationSeats 
+                                props={props} 
+                                locationId={seatID} />
                             </>)
                             }
                         </div>
@@ -107,14 +124,19 @@ const Form = (props) => {
 
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
-                            <button type='button' className='btn btn-inline cancelBtn'>
+                            <button 
+                            type='button' 
+                            className='btn btn-inline cancelBtn'
+                            disabled={!toActivateValue.seatCodesDeactivate.length && !toActivateValue.seatCodesActivate.length}
+                            onClick={handleCancel}
+                            >
                                 Cancel
                             </button>
                             <button 
                                 type='button' 
                                 className='btn btn-inline saveBtn' 
                                 onClick={handleSave}
-                                disabled={!toActivate.seatCodes || !toActivate.seatCodes.length}
+                                disabled={!toActivateValue.seatCodesDeactivate.length &&!toActivateValue.seatCodesActivate.length}
                             >
                                 Save
                             </button>
@@ -122,6 +144,7 @@ const Form = (props) => {
                     </div>
                 </div>
                 <ModalActivation props={props} modal={modal} setModal={setModal} activationType={'Seat'}/>
+                <ModalActivationCancel props={props} modalCancel={modalCancel} setModalCancel={setModalCancel} activationType={'Seat'}/>
             </div>
 
         </MainWrapper>

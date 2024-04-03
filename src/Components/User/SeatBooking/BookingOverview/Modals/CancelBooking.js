@@ -44,7 +44,7 @@ const CancelBooking = (props) => {
             hideModal()
             setSubmitStatus(false)
             props.showCancelAlert(true)
-            props.reloadOverview(true)
+            // props.reloadOverview(false)
             // window.location.reload()
         })
     }
@@ -56,7 +56,8 @@ const CancelBooking = (props) => {
             <div className="modal-content">
                 <div className="modal-body">
                     <div className='bodyWrapper'>
-                        <p className='fw-bold mb-2'>Are you sure you want to cancel this booking?</p>
+                        <p className='fw-bold mb-2'>Are you sure you want to cancel this booking?
+                        <span className='asterisk'>*</span></p>
                         <textarea name="" id="" cols="30" rows="5" className='form-control shadow-none'
                               value={cancelData.reasonForCancel} 
                               onChange={(e) => changeHandler(e)}
@@ -164,5 +165,9 @@ const MainWrapper = Styled.div`
         bottom: 0;
         right: 0;
         margin: 0 30px 15px 0;
+    }
+
+    .asterisk{
+        color: ${Colors.grenadier};
     }
 `
