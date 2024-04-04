@@ -485,16 +485,21 @@ const MainWrapper = Styled.div`
         }
     }
 
+
+
     .a-toggle {
         .a-toggle-mark {
             width: 95px;
             
             .on{
                 background-color: #22992E;
+                padding-left: .8rem;
             }     
             
             .off {
                 background-color: #C52A1A;
+                padding-top: 1px !important;
+                padding-left: 1.5rem !important;
             }
         }
     }
