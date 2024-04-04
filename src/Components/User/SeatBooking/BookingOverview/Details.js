@@ -169,8 +169,8 @@ const Details = (props) => {
 
     const autoCancel = (item) => {
         props._bookingAutoCancellation({
-            bookingType: item.BookingType,
-            transID: item.TransID,
+            bookingType: item.item.BookingType,
+            transID: item.item.TransID,
             reasonForCancel: 'Auto Cancel'
         })
         .then(res => {
@@ -560,7 +560,7 @@ const Details = (props) => {
 
     const reloadTimeout = () => {
         setTimeout(() => {
-            // getOverViewList()
+            getOverViewList()
         }, 3000);
     }
 
@@ -600,7 +600,7 @@ const Details = (props) => {
                     : null
                 }
 
-                <CancelBooking showCancelAlert={() => showCancelAlertHandler()} />
+                <CancelBooking showCancelAlert={() => showCancelAlertHandler()} reloadOverview={() => reloadTimeout()} />
                 <MarkPresent reloadOverview={() => reloadTimeout()} showPresentAlert={() => showPresentAlertHandler()}
                     showLocation={() => showLocationHandler()}/>
 

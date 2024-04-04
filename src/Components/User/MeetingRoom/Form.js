@@ -201,14 +201,10 @@ const Form = (props) => {
                                         <label className="form-check-label" htmlFor="client">Client</label>
                                     </div>
 
-                                    <div className='textarea__container'>
-                                        <textarea 
-                                        placeholder='Meeting participants'
-                                        rows="5" 
-                                        className='form-control textarea' 
-                                        maxLength={240}
-                                        onChange={(e) => changeHandler(e, 'participants')}></textarea>
-                                        <span className='d-block text-end'>
+                                    <div className='textAreaWrapper'>
+                                        <textarea rows="5" className='form-control' maxLength={240}
+                                            onChange={(e) => changeHandler(e, 'participants')}></textarea>
+                                        <span className='charCounter'>
                                             {(meetingData.participants) ? meetingData.participants.length : 0}/{240}
                                         </span>
                                     </div>
@@ -351,22 +347,14 @@ const MainWrapper = Styled.div`
         background-color: ${Colors.grenadier};
         border-color: ${Colors.grenadier};
     }
-
-    .textarea {
-        resize: none;
-        
-
-    &__container {
+    .textAreaWrapper{
         position: relative;
-
-        .text-end {
-            position: absolute !important;
-            right: 10px;
-            bottom: 20px;
+        .charCounter{
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            margin: 0 30px 15px 0;
+            color: ${Colors.muted}
         }
-    }      
-
     }
-
-
 `
