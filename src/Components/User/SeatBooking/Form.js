@@ -177,7 +177,7 @@ const Form = (props) => {
                 <div className='row formHeader'>
                     <div className='col mt-5'>
                         <h4>Book a seat</h4>
-                        <p>Fill out the required data to be able to proceed with the reservation.</p>
+                        <p>Fill-out the required data to be able to proceed with the reservation.</p>
                     </div>
                 </div>
 

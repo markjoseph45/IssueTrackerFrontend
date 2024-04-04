@@ -528,6 +528,16 @@ const MainWrapper = Styled.div`
         }
     }
 
+    .a-toggle .a-toggle-mark{
+        .off  { 
+            padding-top: 1px !important;
+            padding-left: 1.5rem !important;
+        }
+
+        .on {
+            padding-left: .8rem;
+        }
+    }
 
 `
 

@@ -42,6 +42,14 @@ const Form = (props) => {
     const [textareaValue, setTextareaValue] = useState('')
     const textCount = textareaValue.length
 
+    useEffect(() => {
+      console.log('prkLocOptions',prkLocOptions)
+      console.log('prkSlotOptions',prkSlotOptions)
+      console.log('parkingLocation',parkingLocation)
+      
+    }, [parkingLocation,prkSlotOptions,prkLocOptions])
+    
+
     const toggleModal = (btnType) => {
         if (btnType === 'no') {
             setModal(!modal);
@@ -210,7 +218,7 @@ const Form = (props) => {
                     <div className='row formHeader'>
                         <div className='col mt-5'>
                             <h4>Book a parking slot</h4>
-                            <p>Fill out the required data to be able to proceed with the reservation.</p>
+                            <p>Fill-out the required data to be able to proceed with the reservation.</p>
                         </div>
                     </div>
 
@@ -269,7 +277,11 @@ const Form = (props) => {
 
                     </div>
 
-                    <AvailableSeats slots={slotsData} parkingData={parkingData} />
+                    <AvailableSeats 
+                    slots={slotsData} 
+                    parkingData={parkingData} 
+                    parkingLocation={parkingLocation}
+                    />
 
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
