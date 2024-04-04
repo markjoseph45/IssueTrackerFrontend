@@ -201,10 +201,10 @@ const Form = (props) => {
                                         <label className="form-check-label" htmlFor="client">Client</label>
                                     </div>
 
-                                    <div>
+                                    <div className='textAreaWrapper'>
                                         <textarea rows="5" className='form-control' maxLength={240}
                                             onChange={(e) => changeHandler(e, 'participants')}></textarea>
-                                        <span className='d-block text-end'>
+                                        <span className='charCounter'>
                                             {(meetingData.participants) ? meetingData.participants.length : 0}/{240}
                                         </span>
                                     </div>
@@ -346,5 +346,15 @@ const MainWrapper = Styled.div`
     .form-check-input:checked {
         background-color: ${Colors.grenadier};
         border-color: ${Colors.grenadier};
+    }
+    .textAreaWrapper{
+        position: relative;
+        .charCounter{
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            margin: 0 30px 15px 0;
+            color: ${Colors.muted}
+        }
     }
 `

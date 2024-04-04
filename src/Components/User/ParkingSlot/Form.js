@@ -94,7 +94,7 @@ const Form = (props) => {
         .then(res => {
             if(res.data.passed){
                 if (res.data.hasSeatBooking){ // if has seat booking
-
+                    return window.location.href = `/user/seat_booking/overview/${res.data.allBooking.id}`;
                 }else{ // show modal
                     setModal(true)
                 }
