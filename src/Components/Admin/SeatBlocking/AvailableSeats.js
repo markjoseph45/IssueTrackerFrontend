@@ -48,13 +48,10 @@ const AvailableSeats = (props) => {
         const value = e.target.value;
         const isChecked = e.target.checked;
         if (isChecked) {
-            
             setSelectedSeat(prevSelected => [...prevSelected, value])
-            
         } else {
             setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== value))
             setSelectAllAvailable(false)
-
         }
     }
     // Added Start
@@ -86,7 +83,6 @@ const AvailableSeats = (props) => {
     
 
     const trHandler = () => {
-// console.log((`seat blocing seats`,seatBlockingSeats))
         return (
             Array.isArray(seatBlockingSeats.data) ? (
                 seatBlockingSeats.data.map((option, index) => (

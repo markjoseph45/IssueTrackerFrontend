@@ -92,13 +92,17 @@ const BookingHistory = (props) => {
 
 
     const historyOverviewHandler = (item) => {
+        hideModal()
         if (item.BookingType === 'SBL'){
-            return navigate(`/admin/seat_blocking/overview/${item.seat_blocking_id}`)
+            // return navigate(`/admin/seat_blocking/overview/${item.seat_blocking_id}`)
+            return window.location.href = `/admin/seat_blocking/overview/${item.seat_blocking_id}`;
         }else if (item.BookingType === 'STB') {
-            return navigate(`/admin/seat_booking/overview/${item.booking_id}`)
+            // return navigate(`/admin/seat_booking/overview/${item.booking_id}`)
+            return window.location.href = `/admin/seat_booking/overview/${item.booking_id}`;
         }else{
             // return navigate(`/user/history_booking/overview/${item.BookingType}/${item.all_booking_id}`)
-            return navigate(`/user/seat_booking/overview/${item.all_booking_id}`)
+            // return navigate(`/user/seat_booking/overview/${item.all_booking_id}`)
+            return window.location.href = `/user/seat_booking/overview/${item.all_booking_id}`;
         }
     }
 
@@ -146,6 +150,8 @@ const BookingHistory = (props) => {
     useEffect(() => {
         setShow(modalStatus)
     }, [modalStatus])
+
+    console.log({ historyParams });
 
     useEffect(() => {
         pageHandler(1)

@@ -1,28 +1,42 @@
 import React, { useState,useEffect} from 'react'
 import Styled from 'styled-components'
 import Colors from "./../../../Utilities/Styles/Colors";
-// import AvailableSeats from "./AvailableSeats";
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import ActivationParking from "./ActivationParking";
 import { connect } from 'react-redux';
 import {_getParkingLocations, _getParkings, _saveParking} from "../../../Store/Actions/Admin/ActivationAction"
 import ModalActivation from "../Shared/ModalActivation"
+import ModalActivationCancel from "../Shared/ModalActivationCancel"
 
 const toActivateInit= {
-    status: "",
-    parking_id: [],
+    parkingCodesActivate: [],
+    parkingCodesDeactivate: [],
     remarks: "default"
 }
 
 const Form = (props) => {
 
-    const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
+    const { 
+        seatBookingData, 
+        activeOffice, 
+        seatLocationList, 
+        activationData, 
+        toActivate 
+    } = props;
+
     const [parkingID, setParkingID] = useState(null)
+    const [errors, setErrors] = useState({});
+    const [modal, setModal] = useState(false);
+    const [modalCancel, setModalCancel] = useState(false);
+    const [toActivateValue, setToActivateValue] = useState(toActivateInit);
+
+    useEffect(() => {
+        console.log(toActivateValue)
+    }, [toActivateValue])
 
     // Initialized fetch data needed
     useEffect(() => {
         props.ACTIVATION_TOACTIVATE(toActivateInit)
-        // props._saveParking()
     }, [])
 
     const handleSave = (e) => {
@@ -30,13 +44,20 @@ const Form = (props) => {
         setModal(true);
     }
 
+    const handleCancel = (e) => {
+        e.preventDefault();
+        setModalCancel(true);
+    }
+
+    useEffect(() => {
+        setToActivateValue(toActivate)
+    }, [toActivate])
+
     useEffect(() => {
         if(Object.keys(activeOffice).length) {
             props._getParkingLocations(activeOffice.office_id)
         }
     }, [activeOffice])
-
-    const [errors, setErrors] = useState({});
 
     const handleChangeParkingLoc = (e) => {
         let parkingLocId = e.target.value
@@ -46,9 +67,6 @@ const Form = (props) => {
         }
         props._getParkings(activationData)
     }
-
-
-    const [modal, setModal] = useState(false);
 
     return (
         <MainWrapper className='container-fluid'>
@@ -79,7 +97,9 @@ const Form = (props) => {
                                         >
                                         <option value='default' className='d-none'>Select parking area</option>
                                         {seatLocationList.map(option => (
-                                            <option key={option.parkingLocationID} value={option.parkingLocationID}>
+                                            <option 
+                                            key={option.parkingLocationID} 
+                                            value={option.parkingLocationID}>
                                                 {option.desc}
                                             </option>
                                         ))}
@@ -91,37 +111,44 @@ const Form = (props) => {
                             { (!Object.keys(activationData).length) ?
                                 (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                                     <div className='col'>
-                                        <p>To view the available parking slot , please select a parking location.</p>
+                                        <p>To view the list of parking slot , please select a parking location.</p>
                                     </div>
                                 </div>) 
                                 : (<>                      
                                     <div className='col-12 hrWrapper'>
                                         <hr />
                                     </div>
-                                    <ActivationParking props={props} locationId={parkingID}/>
+                                    <ActivationParking 
+                                    props={props} 
+                                    locationId={parkingID}/>
                                 </>)
                                 }
                         </div>
                     </div>
 
-
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
-                            <button type='button' className='btn btn-inline cancelBtn'>
+                            <button 
+                            type='button' 
+                            className='btn btn-inline cancelBtn'
+                            disabled={!toActivateValue.parkingCodesActivate.length && !toActivateValue.parkingCodesDeactivate.length}
+                            onClick={handleCancel}
+                            >
                                 Cancel
                             </button>
                             <button 
                                 type='button' 
                                 className='btn btn-inline saveBtn' 
                                 onClick={handleSave}
-                                disabled={!toActivate.parking_id || !toActivate.parking_id.length}
+                                disabled={!toActivateValue.parkingCodesActivate.length && !toActivateValue.parkingCodesDeactivate.length}
                             >
                                 Save
                             </button>
                         </div>
                     </div>
                 </div>
-                <ModalActivation props={props} modal={modal} setModal={setModal} activationType={'Parking'}/>
+                <ModalActivation props={props} modal={modal} setModal={setModal} activationType={'Parking slot'}/>
+                <ModalActivationCancel props={props} modalCancel={modalCancel} setModalCancel={setModalCancel} activationType={'Parking slot'}/>
             </div>
 
         </MainWrapper>

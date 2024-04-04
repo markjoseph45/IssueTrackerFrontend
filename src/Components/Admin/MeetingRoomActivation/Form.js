@@ -6,18 +6,29 @@ import ActivationMeetingRoom from "./ActivationMeetingRoom";
 import { connect } from 'react-redux';
 import {_getMeetingRooms, _getMeetingRoomLocations, _saveMeetingRoom} from "../../../Store/Actions/Admin/ActivationAction"
 import ModalActivation from "../Shared/ModalActivation"
+import ModalActivationCancel from "../Shared/ModalActivationCancel"
 
 const toActivateInit= {
-    status: "",
-    meeting_id: [],
+    meetingRoomCodesActivate: [],
+    meetingRoomCodesDeactivate: [],
     remarks: "default"
 }
 
 const Form = (props) => {
 
-    const { seatBookingData, activeOffice, seatLocationList, activationData, toActivate } = props;
+    const { 
+        seatBookingData, 
+        activeOffice, 
+        seatLocationList, 
+        activationData, 
+        toActivate 
+    } = props;
 
     const [meetingRoomID, setMeetingRoomID] = useState(null)
+    const [errors, setErrors] = useState({});
+    const [modal, setModal] = useState(false);
+    const [modalCancel, setModalCancel] = useState(false);
+    const [toActivateValue, setToActivateValue] = useState(toActivateInit);
 
     // Initialized fetch data needed
     useEffect(() => {
@@ -29,13 +40,21 @@ const Form = (props) => {
         setModal(true);
     }
 
+    const handleCancel = (e) => {
+        console.log('Modal cancel')
+        e.preventDefault();
+        setModalCancel(true);
+    }
+
+    useEffect(() => {
+        setToActivateValue(toActivate)
+    }, [toActivate])
+
     useEffect(() => {
         if(Object.keys(activeOffice).length) {
             props._getMeetingRoomLocations(activeOffice.office_id)
         }
     }, [activeOffice])
-
-    const [errors, setErrors] = useState({});
 
     const handleChangeMeetingRoomLoc = (e) => {
         let meetingRoomLocId =  e.target.value
@@ -46,19 +65,15 @@ const Form = (props) => {
         props._getMeetingRooms(activationData)
     }
 
-    const [modal, setModal] = useState(false);
-
     return (
         <MainWrapper className='container-fluid'>
             <img src={Squares} alt="" className='SquareImg' />
             <div className='container'>
                 <div className='formWrapper'>
-
                     <div className='row formHeader'>
                             <div className='col mt-5'>
                                 <h4>Meeting room activation and deactivation</h4>
-                                <p>
-                                This module will handle the activation and deactivation of meeting rooms on a selected location.
+                                <p>This module will handle the activation and deactivation of meeting rooms on a selected location.
                                 </p>
                             </div>
                     </div>
@@ -82,7 +97,7 @@ const Form = (props) => {
                                             <option 
                                             key={option.meeting_floor_id} 
                                             value={option.meeting_floor_id}>
-                                            {option.desc}
+                                                {option.desc}
                                             </option>
                                         ))}
                                     </select>
@@ -93,7 +108,7 @@ const Form = (props) => {
                             { (!Object.keys(activationData).length) ?
                                 (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                                     <div className='col'>
-                                        <p>To view the available meeting room, please select a meeting room location.</p>
+                                        <p>To view the list of meeting room, please select a seat location.</p>
                                     </div>
                                 </div>) 
                                 : (<>                      
@@ -111,21 +126,27 @@ const Form = (props) => {
 
                     <div className='row submitBtn mt-5'>
                     <div className='col text-end'>
-                            <button type='button' className='btn btn-inline cancelBtn'>
+                            <button 
+                            type='button' 
+                            className='btn btn-inline cancelBtn'
+                            disabled={!toActivateValue.meetingRoomCodesDeactivate.length && !toActivateValue.meetingRoomCodesActivate.length}
+                            onClick={handleCancel}
+                            >
                                 Cancel
                             </button>
                             <button 
                                 type='button' 
                                 className='btn btn-inline saveBtn' 
                                 onClick={handleSave}
-                                disabled={!toActivate.meeting_id || !toActivate.meeting_id.length}
+                                disabled={!toActivateValue.meetingRoomCodesDeactivate.length &&!toActivateValue.meetingRoomCodesActivate.length}
                             >
                                 Save
                             </button>
                         </div>
                     </div>
                 </div>
-                <ModalActivation props={props} modal={modal} setModal={setModal} activationType={'MeetingRoom'}/>
+                <ModalActivation props={props} modal={modal} setModal={setModal} activationType={'Meeting room'}/>
+                <ModalActivationCancel props={props} modalCancel={modalCancel} setModalCancel={setModalCancel} activationType={'Meeting room'}/>
             </div>
 
         </MainWrapper>
