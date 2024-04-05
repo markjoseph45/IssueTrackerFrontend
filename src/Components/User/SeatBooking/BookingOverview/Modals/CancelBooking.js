@@ -44,7 +44,7 @@ const CancelBooking = (props) => {
             hideModal()
             setSubmitStatus(false)
             props.showCancelAlert(true)
-            // props.reloadOverview(false)
+            props.reloadOverview(true)
             // window.location.reload()
         })
     }
@@ -165,6 +165,7 @@ const MainWrapper = Styled.div`
         bottom: 0;
         right: 0;
         margin: 0 30px 15px 0;
+        color: ${Colors.muted}
     }
 
     .asterisk{

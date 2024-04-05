@@ -301,4 +301,15 @@ const MainWrapper = Styled.div`
     ::-webkit-scrollbar-thumb:hover {
     background: #555;
     }
+
+    .a-toggle .a-toggle-mark{
+        .off  { 
+            padding-top: 2px !important;
+            padding-left: 1.5rem !important;
+        }
+
+        .on {
+            padding-left: .8rem;
+        }
+    }
 `

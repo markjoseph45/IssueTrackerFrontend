@@ -14,8 +14,8 @@ import Pagination from "./Pagination";
 
 const typeOptions = [
     { value: 1, label: 'All types' },
-    { value: 2, label: 'Seats' },
-    { value: 3, label: 'Meeting' },
+    { value: 2, label: 'Seat' },
+    { value: 3, label: 'Meeting room' },
     { value: 4, label: 'Parking' }
 ]
 
@@ -36,10 +36,6 @@ const BookingHistory = (props) => {
         if (calendarRef.current) {
             calendarRef.current.clearValue();
         }
-        setHistoryParams({
-            searchType: { value: 1, label: 'All types' },
-            searchDate: null
-        })
         props.HISTORY_MODAL(false);
     }
 
@@ -124,6 +120,7 @@ const BookingHistory = (props) => {
 
     const pageHandler = (page) => {
 
+        console.log('aaa')
         let user = JSON.parse(localStorage.getItem('user'));
         let adminAccess = user.roles.find(obj => obj.id === 1);
 
@@ -149,14 +146,17 @@ const BookingHistory = (props) => {
 
     useEffect(() => {
         setShow(modalStatus)
+        if (modalStatus) {
+            setHistoryParams({
+                searchType: { value: 1, label: 'All types' },
+                searchDate: null
+            })
+        }
     }, [modalStatus])
-
-    console.log({ historyParams });
 
     useEffect(() => {
         pageHandler(1)
     }, [historyParams])
-
 
     return (
         <MainWrapper className={` modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">

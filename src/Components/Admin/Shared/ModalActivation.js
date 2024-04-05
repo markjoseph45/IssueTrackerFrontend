@@ -93,7 +93,7 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
         <div className="modal__overlay"></div>
         <div className='modal__content'>
             <h3 className='modal__header'>{activationType} activation and deactivation confirmation</h3>
-            <p className='modal__text'>Are you sure you want to proceed on activating or deactivating the {activationType.toLowerCase()}? Please indicate the reason for changing the status of the {activationType.toLowerCase()}. <span className='asterisk'>*</span></p>
+            <p className='modal__text'>Are you sure you want to proceed on activating or deactivating the {activationType.toLowerCase()}s? Please indicate the reason for changing the status of the {activationType.toLowerCase()}. <span className='asterisk'>*</span></p>
             <div>
             <form className='modal__form'>
                 <textarea 
