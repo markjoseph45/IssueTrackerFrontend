@@ -41,13 +41,6 @@ const Form = (props) => {
     const [modalReason, setModalReason] = useState(false);
     const [textareaValue, setTextareaValue] = useState('')
     const textCount = textareaValue.length
-
-    useEffect(() => {
-      console.log('prkLocOptions',prkLocOptions)
-      console.log('prkSlotOptions',prkSlotOptions)
-      console.log('parkingLocation',parkingLocation)
-      
-    }, [parkingLocation,prkSlotOptions,prkLocOptions])
     
 
     const toggleModal = (btnType) => {

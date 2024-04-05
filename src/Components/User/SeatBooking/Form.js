@@ -122,6 +122,14 @@ const Form = (props) => {
         setSeatCodeOptions(filteredSeats)
     }, [seatCodeList])
 
+
+    // let tempSeatData = seatData;
+    // delete tempSeatData.seatID
+
+    // useEffect(() => {
+    //     seatCodeHandler()
+    // }, [...Object.keys(tempSeatData).map(key => seatData[key])])
+
     useEffect(() => {
         if (seatData.reqDate){
             seatCodeHandler()

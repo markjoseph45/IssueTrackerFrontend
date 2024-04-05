@@ -60,10 +60,6 @@ const Details = (props) => {
     const [showLocationStatus, setShowLocationStatus] = useState(true)
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
-
-    useEffect(() => {
-      console.log(overviewList)
-    }, [overviewList])
     
     const milestoneHandler = () => {
         let newMilestone;
@@ -92,12 +88,34 @@ const Details = (props) => {
                     break;
             }
         }else{
-            newMilestone = {
-                circle_display: 3,
-                text: 'Completed',
-                status: 'inactive',
-            };
+
+            let cancelStatus = false;
+            for (const [key, value] of Object.entries(overviewList)) {
+                if(value.ReqCancelDate){
+                    cancelStatus = true;
+                }else{
+                    cancelStatus = false;
+                    break;
+                }
+            }
+
+            if (cancelStatus){
+                newMilestone = {
+                    circle_display: 'xmark',
+                    text: 'Cancelled',
+                    status: 'cancelled',
+                };
+            }else{
+                newMilestone = {
+                    circle_display: 3,
+                    text: 'Completed',
+                    status: 'inactive',
+                };
+            }
         }
+
+        
+
         props.MILESTONE_LIST([
             ...mileStone,
             newMilestone
@@ -210,16 +228,25 @@ const Details = (props) => {
         setMarkPresentStatus(true)
     }
 
-    const timeDisplayChecker = (item, oras) => {
+    const timeDisplayChecker = (item, type, hr) => {
         // let startTime = moment('2023-08-29 12:00:10').format('YYYY-MM-DD HH:mm:ss')
         let startTime = moment(`${item.Reqdate} ${item.ReqTimeIn}`)
         let end = moment()
         var duration = moment.duration(startTime.diff(end));
         var hours = duration.asHours();
-        if (oras === 1){
-            return (hours <= 0 && hours > -1) ? true : false;
-        } else if (oras === 6){
-            return (hours <= 6 && hours > -1) ? true : false;
+
+        // show mark present button 5 hrs before start time
+        if (type === 'markPresent') // Seats and SeatBooking
+        {
+            return (hours <= hr && hours > -2) ? true : false;
+        }
+        if (type === 'cancel') // Seats and SeatBooking
+        {
+            if(item.BookingType === 'PRK'){
+                return (hours <= 0 && hours > -0.5) ? true : false;
+            }else{
+                return (hours <= 0 && hours > -1) ? true : false;
+            }
         }
     }
 
@@ -254,12 +281,12 @@ const Details = (props) => {
                                     >
 
                                         {
-                                            ((timeDisplayChecker(item, 1) && item.isPresent === '0') && !item.ReqCancelDate) ?
+                                            ((timeDisplayChecker(item, 'cancel', 1) && item.isPresent === '0') && !item.ReqCancelDate) ?
                                                 <div className="alert alert-danger cancelledBooking" role="alert">
                                                     <FontAwesomeIcon icon='exclamation-triangle' className='fa-lg me-2' />
                                                     <span className='text-dark'>Booking will be automatically cancelled in </span>
                                                     <strong>
-                                                        <Countdown date={moment(`${item.Reqdate} ${item.ReqTimeIn}`).add(1, 'hours').format('YYYY-MM-DD HH:mm:ss')} renderer={(props) => rendererProp(props, { item: item })} />
+                                                        <Countdown date={moment(`${item.Reqdate} ${item.ReqTimeIn}`).add(item.BookingType === 'PRK' ? 0.5 : 1, 'hours').format('YYYY-MM-DD HH:mm:ss')} renderer={(props) => rendererProp(props, { item: item })} />
                                                     </strong>
                                                 </div>
                                                 : null
@@ -303,7 +330,7 @@ const Details = (props) => {
                                                     }
 
                                                     {
-                                                        ((timeDisplayChecker(item, 6) && item.isPresent !== '1') && !item.ReqCancelDate) ?
+                                                        ((timeDisplayChecker(item, 'markPresent', 5) && item.isPresent !== '1') && !item.ReqCancelDate) ?
                                                         <button className='btn markPresent' onClick={() => markPresentModalHandler(item)}>
                                                             <FontAwesomeIcon icon='check' className='' />
                                                             <span className='ms-2'>Mark yourself present</span>
