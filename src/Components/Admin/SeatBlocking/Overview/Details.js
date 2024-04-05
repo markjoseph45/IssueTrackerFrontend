@@ -89,7 +89,7 @@ function Details(props) {
                             status: 'active',
                         },
                         {
-                            circle_display: 3,
+                            circle_display: 'xmark',
                             text: 'Cancelled',
                             status: 'active',
                         }
@@ -184,12 +184,18 @@ function Details(props) {
                                             <span className='text-gray'>Assigned admin</span>
                                             <p className='detailValue mt-2'>{overviewList.AssignedAdmin}</p>
                                             <span className='text-gray '>Repeat</span>
-                                            <p className='detailValue detailValue--wrap mt-2'><span className='details__repeat '>{overviewList.RepeatType}: </span>
+                                            <p className='detailValue detailValue--wrap mt-2'><span className='details__repeat '>{overviewList.RepeatType === "No repeat" ? (overviewList.RepeatType) : (overviewList.RepeatType + ":")} </span>
                                             {
+                                                // Array.isArray(overviewList.RepeatValue) ? (
+                                                //     overviewList.RepeatValue.map((repeat, index) => (
+                                                //         `${repeat}, `
+                                                //     ))
+                                                // ) : ("")
                                                 Array.isArray(overviewList.RepeatValue) ? (
                                                     overviewList.RepeatValue.map((repeat, index) => (
+                                                        index === overviewList.RepeatValue.length -1 ? repeat :
                                                         `${repeat}, `
-                                                    ))
+                                                    )).join("")
                                                 ) : ("")
                                                 
                                                 

@@ -116,6 +116,7 @@ export const _saveBlocking = (data) => {
             data: {...data}
         })
             .then(res => {
+                console.log(res)
                 return res
                 
             })
@@ -155,6 +156,7 @@ export const _cancelBlocking = (data) => {
             data: { ...data }
         })
             .then(res => {
+                console.log(res)
                 // res.data.forEach((item, i) => {
                 //     let showStatus = (i === 0) ? true : false;
                 //     item.show = showStatus;

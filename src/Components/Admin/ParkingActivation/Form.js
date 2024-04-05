@@ -9,8 +9,8 @@ import ModalActivation from "../Shared/ModalActivation"
 import ModalActivationCancel from "../Shared/ModalActivationCancel"
 
 const toActivateInit= {
-    parkingCodesActivate: [],
-    parkingCodesDeactivate: [],
+    parkingActivate: [],
+    parkingDeactivate: [],
     remarks: "default"
 }
 
@@ -29,6 +29,7 @@ const Form = (props) => {
     const [modal, setModal] = useState(false);
     const [modalCancel, setModalCancel] = useState(false);
     const [toActivateValue, setToActivateValue] = useState(toActivateInit);
+    const [seatDesc, setSeatDesc] = useState(null)
 
     useEffect(() => {
         console.log(toActivateValue)
@@ -62,6 +63,10 @@ const Form = (props) => {
     const handleChangeParkingLoc = (e) => {
         let parkingLocId = e.target.value
         setParkingID(parkingLocId)
+        let location = seatLocationList.find(item => item.parkingLocationID === parkingLocId)?.desc
+        setSeatDesc(location)
+        console.log('seatDesc', seatDesc)
+        console.log('parkingLocId',parkingLocId)
         let activationData = {
             parkingLocationID: parkingLocId
         }
@@ -120,7 +125,9 @@ const Form = (props) => {
                                     </div>
                                     <ActivationParking 
                                     props={props} 
-                                    locationId={parkingID}/>
+                                    locationId={parkingID}
+                                    seatDesc={seatDesc}
+                                    />
                                 </>)
                                 }
                         </div>
@@ -131,7 +138,7 @@ const Form = (props) => {
                             <button 
                             type='button' 
                             className='btn btn-inline cancelBtn'
-                            disabled={!toActivateValue.parkingCodesActivate.length && !toActivateValue.parkingCodesDeactivate.length}
+                            disabled={!toActivateValue.parkingActivate.length && !toActivateValue.parkingDeactivate.length}
                             onClick={handleCancel}
                             >
                                 Cancel
@@ -140,7 +147,7 @@ const Form = (props) => {
                                 type='button' 
                                 className='btn btn-inline saveBtn' 
                                 onClick={handleSave}
-                                disabled={!toActivateValue.parkingCodesActivate.length && !toActivateValue.parkingCodesDeactivate.length}
+                                disabled={!toActivateValue.parkingActivate.length && !toActivateValue.parkingDeactivate.length}
                             >
                                 Save
                             </button>
