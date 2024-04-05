@@ -120,7 +120,7 @@ const MainWrapper = Styled.div`
         background: #FFFFFF;
         padding: 46px;
         border-radius: 8px;
-        width: 590px;
+        width: 620px;
         height: 284px;
         border: 1px solid #707070;
     }

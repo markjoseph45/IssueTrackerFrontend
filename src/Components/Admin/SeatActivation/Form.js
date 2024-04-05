@@ -29,6 +29,7 @@ const Form = (props) => {
     const [modal, setModal] = useState(false);
     const [modalCancel, setModalCancel] = useState(false);
     const [toActivateValue, setToActivateValue] = useState(toActivateInit);
+    const [seatDesc, setSeatDesc] = useState(null)
 
     // Initialized fetch data needed
     useEffect(() => {
@@ -48,7 +49,7 @@ const Form = (props) => {
     useEffect(() => {
         setToActivateValue(toActivate)
     }, [toActivate])
-
+    
     useEffect(() => {
         if(Object.keys(activeOffice).length) {
             props._getSeatlocations(activeOffice.office_id)
@@ -58,6 +59,11 @@ const Form = (props) => {
     const handleChangeSeatLoc = (e) => {
         let seatLocId = Number(e.target.value)
         setSeatID(seatLocId)
+        let location = seatLocationList.find(item => item.id === seatLocId)?.SeatLocation
+        setSeatDesc(location)
+        console.log('seatDesc',seatDesc)
+        console.log('seatLocId',seatLocId)
+
         let activationData = {
             seat_location_id: seatLocId
         }
@@ -116,7 +122,9 @@ const Form = (props) => {
                                 </div>
                                 <ActivationSeats 
                                 props={props} 
-                                locationId={seatID} />
+                                locationId={seatID}
+                                seatDesc={seatDesc}
+                                />
                             </>)
                             }
                         </div>

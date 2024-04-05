@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import Styled from 'styled-components'
 import { connect } from 'react-redux';
 import moment from "moment";
@@ -52,8 +52,10 @@ const Form = (props) => {
         reserveTo, repeatValue,
     } = props;
     
-    const [endDate, setEndDate] = useState()
+    const [endDate, setEndDate] = useState(null)
+    const [selectedSeatLocation, setSelectedSeatLocation] = useState(null)
 
+    // const endDateFormat = moment(endDate).format('MM-DD-YYYY')
     // useEffect(() => {
     //     console.log(endDate)
     // }, [endDate])
@@ -78,19 +80,18 @@ const Form = (props) => {
         var date = new Date(e);
 
         // End date validation
-        let endDate = moment(date).format('YYYY, M, DD')
-        let inputID = document.querySelector(".endDatePicker .a-date-picker-header-date-input");
+        // let inputID = document.querySelector(".endDatePicker .a-date-picker-header-date-input");
         // End date validation
 
         var reqDate = moment(date).format('YYYY-MM-DD');
         if(datePick === 'endDate') {
+            
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 endDate: reqDate
             })
         } else if (datePick === 'startDate' && selectedRepeat === 1){
-            
-            
+            setEndDate(moment(date).format('MM/DD/YYYY'))
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 startDate: reqDate,
@@ -111,19 +112,14 @@ const Form = (props) => {
         const selected = repeatType.find(option => option.type === e.target.value)
         const selectedId = selected.id
         setCustomDates([])
-        // if(selectedId) {
-        //     props.SEAT_BLOCKING_DATA({
-        //         ...seatBlockingData,
-        //         repeatTypeId: selectedId,
-                
-        //     })
-        // }
-
         if(selectedId === 1 ) {
+            clearCalendar()
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 dates: [seatBlockingData.startDate],
                 repeatTypeId: selectedId,
+                endDate: ''
+                
             })
         } else if (selectedId === 2) {
             props.SEAT_BLOCKING_DATA({
@@ -207,6 +203,9 @@ const Form = (props) => {
 
     const handleChangeSeatLoc = (e) => {
         let seatLocId = Number(e.target.value)
+        let location = seatLocationList.find(item => item.id === seatLocId)?.SeatLocation
+        setSelectedSeatLocation(location)
+       
         props.SEAT_BLOCKING_DATA({
             ...seatBlockingData,
             seatLocationId: seatLocId
@@ -254,8 +253,20 @@ const Form = (props) => {
                 if (Array.isArray(obj[key]) && obj[key].length === 0 ) {
                     return false
                 }
-                if (obj[key] === '') {
-                    return false; // If any property has default value, return false
+                // if 
+                if(seatBlockingData.repeatTypeId === 1) {
+                    console.log('Submit validation')
+                    // If repeatTypeId is 1, disregard checking if endDate is empty or ""
+                    if (key === 'endDate' && (obj[key] === '' || obj[key] === null)) {
+                        continue;
+                    }
+                    if (obj[key] === '') {
+                        return false; // If any property is empty, return false
+                    }
+                } else {
+                    if (obj[key] === '') {
+                        return false; // If any property has default value, return false
+                    }
                 }
             }
         }
@@ -266,12 +277,29 @@ const Form = (props) => {
     const [modal, setModal] = useState(false);
 
     const submitRequest = () => {
+        if(seatBlockingData.repeatTypeId === 1) {
+            props.SEAT_BLOCKING_DATA({
+                ...seatBlockingData,
+                endDate: seatBlockingData.startDate
+            })
+        }
         setModal(true);
     };
 
     // Get today to set mindate as today //
     let today = new Date();
     today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    const calendarRef = useRef(null);
+    const doubleCalendarRef = useRef(null);
+    const timeRef = useRef(null);
+
+    const clearCalendar = () => {
+        if (calendarRef.current) {
+            calendarRef.current.clearValue();
+        }
+    };
+
 
     return (
         <MainWrapper className='container-fluid'>
@@ -314,17 +342,14 @@ const Form = (props) => {
                                         End date
                                         <span className='asterisk'>*</span>
                                     </label>
+                                    {/* <button onClick={onClick1} size="sm"> clean calendar</button> */}
                                     <CalendarPicker 
-                                    cl
+                                    ref={calendarRef}
                                     format="mm/dd/yyyy" 
-                                    placeholder="MM/DD/YYYY" 
+                                    placeholder={(seatBlockingData.startDate && seatBlockingData.repeatTypeId === 1) ? endDate: "MM/DD/YYYY" }
                                     editable 
                                     minDate={today}
                                     className='endDatePicker'
-                                    // value={new Date(2024, 4, 13)}
-                                    // value={(seatBlockingData.repeatTypeId === 1) ? (new Date(endDate)) : (null)}
-                                    // value={new Date(2024, 4, 13)}
-                                    
                                     onChange={(e) => dateHandler(e, 'endDate')} 
                                     disabled={!seatBlockingData.startDate || seatBlockingData.repeatTypeId === 1}
                                     />
@@ -611,7 +636,7 @@ const Form = (props) => {
                                 <p>To view the available seats , please select a seat location.</p>
                             </div>
                         </div>) 
-                        : (<AvailableSeats />)
+                        : (<AvailableSeats selectedSeatLocation={selectedSeatLocation} props={props}/>)
                         }
                     </div>
                     <div className='row submitBtn mt-5'>

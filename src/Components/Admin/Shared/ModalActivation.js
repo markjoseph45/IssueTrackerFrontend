@@ -45,7 +45,7 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
                     handleAlert()
                 }
             })
-        } else if (activationType === "Parking" && toActivate.remarks !== 'default') {
+        } else if (activationType === "Parking slot" && toActivate.remarks !== 'default') {
             props._saveParking(toActivate)
             .then(res => {
                 if(res.data.passed === false) {
@@ -56,7 +56,7 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
                     handleAlert()
                 }
             })
-        } else if (activationType === "MeetingRoom" && toActivate.remarks !== 'default'){
+        } else if (activationType === "Meeting room" && toActivate.remarks !== 'default'){
             props._saveMeetingRoom(toActivate)
             .then(res => {
                 if(res.data.passed === false) {
@@ -125,14 +125,14 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
     </div>
         )}
 
-        {showAlert && 
+        { showAlert &&
         <div className='alert'>
         <div className='alert__overlay'></div>
         <div className='alert__content'>
             <Alert
                 className="a-example-alert"
                 duration={5}
-                message={'You have successfully changed the status of the seats.'}
+                message={`You have successfully changed the status of the ${activationType}.`}
                 icon={<span className="appkiticon icon-circle-checkmark-fill" style={{fontSize: "22px"}}></span>}
             />  
         </div>
@@ -291,14 +291,14 @@ const MainWrapper = Styled.div`
     background: #22992E;
     border-radius: 8px;
     z-index: 2;
-    width: 499px;
+    width: 550px;
     height: 59px;
 }
 
 .a-alert-has-icon {
     color: #ffffff;
     background: #22992E;
-    width: 499px;
+    width: 550px;
     height: 59px;
     display: flex;
     align-items: center;
@@ -315,7 +315,7 @@ const MainWrapper = Styled.div`
 }
 
 .a-alert-wrapper {
-    width: 499px!important;
+    width: 550px!important;
     height: 59px;
     display: inline-block!important;
 }

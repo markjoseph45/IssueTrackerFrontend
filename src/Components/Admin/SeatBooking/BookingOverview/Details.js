@@ -225,6 +225,11 @@ const Details = (props) => {
     }, [])
 
     useEffect(() => {
+        console.log(overviewList)
+      }, [overviewList])
+
+    useEffect(() => {
+        
         props.MILESTONE_LIST(mileStone)
     }, [])
     

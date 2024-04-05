@@ -13,7 +13,7 @@ const TimeDetails = (props) => {
         <MainWrapper className="row m-0 mb-3">
             <div className='DateTimeDetails'>
                 <div className='row mb-2'>
-                    <h4>Time {timeDetails.label} confirmation details</h4>
+                    <h4>Time In confirmation details</h4>
                 </div>
                 <div className="mb-1 row">
                     <div className='col'>
