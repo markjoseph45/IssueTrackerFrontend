@@ -120,7 +120,6 @@ const BookingHistory = (props) => {
 
     const pageHandler = (page) => {
 
-        console.log('aaa')
         let user = JSON.parse(localStorage.getItem('user'));
         let adminAccess = user.roles.find(obj => obj.id === 1);
 
