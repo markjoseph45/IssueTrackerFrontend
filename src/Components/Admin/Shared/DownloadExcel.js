@@ -1,9 +1,12 @@
 import React, {useState, useEffect} from 'react'
 import * as XLSX from 'xlsx'
+import { connect } from 'react-redux';
 
-const ExcelReport = ({allHaveVal, title}) => {
+const ExcelReport = ({allHaveVal, title, props}) => {
     const [allHaveValue, setAllHaveValue] = useState(allHaveVal)
-
+    const { monitoringTableData } = props
+    
+    
     useEffect(() => {
         setAllHaveValue(allHaveVal)
     }, [allHaveVal])
@@ -35,10 +38,30 @@ const ExcelReport = ({allHaveVal, title}) => {
             className='btn download__btn'
             id='download__btn'
             onClick={handleDownload}
-            disabled={!allHaveValue}
+            disabled={!monitoringTableData.length}
         >Download
         </button>
     )
 }
 
-export default ExcelReport
+
+const mapStateToProps = (state, ownProps) => {
+    return {
+        activeOffice: state.shared.activeOffice,
+        monitoringTableData: state.admin_monitoring.monitoringData.monitoringTableData,
+        seatLocationList: state.seats.seatLocationList,
+    }
+}
+
+const mapDispatchToProps = (dispatch) => {
+    return {
+        // MONITORING_DATA: (data) => dispatch({
+        //     type: "MONITORING_DATA",
+        //     payload: data
+        // }),
+
+    }
+}
+
+// export default ExcelReport
+export default connect(mapStateToProps, mapDispatchToProps)(ExcelReport)

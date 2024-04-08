@@ -96,7 +96,7 @@ const Form = (props) => {
                         >
                             Search
                         </button>
-                        <DownloadExcel allHaveVal={allHaveValue} title={'Meeting room monitoring'}/>
+                        <DownloadExcel allHaveVal={allHaveValue} title={'Meeting room monitoring'} props={props}/>
                     </div>
                     <div className='table_container'>
                         <div className='table-responsive'>
@@ -362,38 +362,30 @@ const MainWrapper = Styled.div`
         }
 
         .table_container {
-            //     margin-top: 54px;
-            //     width: 100%;
-    
-                thead {
-                    background: #F3F3F3;
-                    border: none;
-                    font-weight: bold;
-                    color: #464646;
-            //         letter-spacing: 0;
-            //         text-align: left;
-            //         align-items:center;
-            //         border:1px solid black;
-                }
-    
-            //     tr {
-            //         display: flex;
-            //         justify-content: space-around;
-            //         height: 60px;
-            //         align-items: center;
-            //         border:1px solid black;
-            //     }
-    
-                th {
-                    background: #F3F3F3;
-                    border: none;
-            //         border:1px solid black;
-                }
-    
-            //     td {
-            //         border:1px solid black;
-            //     }
+
+            table {
+                width: 100%;
+                overflow: auto;
             }
+
+            thead {
+                background: #F3F3F3;
+                border: none;
+                font-weight: bold;
+                color: #464646;
+            }
+
+            th {
+                text-wrap: nowrap;
+                background: #F3F3F3;
+                border: none;
+                max-width: 260px;
+            }
+
+            td {
+                max-width: 260px;
+            }
+        }
     
 
         .no_required_data {

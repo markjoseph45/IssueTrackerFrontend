@@ -190,7 +190,6 @@ const FormDate = (props) => {
                         timeStyles={'meridian'}
                         isDisabled={endTime.hh.value === '00'} />
                 </div>
-                {(seats.reqTimeOut === "12:00 AM") ? (<small className='text-danger'>11:30 PM is the allowed maximum reservation end time.</small> ) : (null)}
                 <small className='text-danger'>{('reqTimeOut' in errors) ? errors.reqTimeOut[0] : null}</small>
             </div>
         </MainWrapper>

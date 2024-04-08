@@ -68,7 +68,7 @@ function Details(props) {
     const startDate = handleCustomCalendar(overviewList.startDate)
     const endDate = handleCustomCalendar(overviewList.endDate)
 
-    const handleCancleBlocking = () => {
+    const handleCancelBlocking = () => {
         props._cancelBlocking({
             seat_blocking_id: id
         })
@@ -119,7 +119,7 @@ function Details(props) {
                                         </div>
                                         <div className='col text-end DownloadBtnWrapper'>
                                             <DownloadPDF targetElementId={'reservationDetails'}/>
-                                            <button className='btn me-2' onClick={handleCancleBlocking} >
+                                            <button className='btn me-2' onClick={handleCancelBlocking} >
                                                 <img src={IconsSolidClose} alt="" />
                                                 <span className='ms-2'>Cancel booking</span>
                                             </button>
@@ -186,19 +186,12 @@ function Details(props) {
                                             <span className='text-gray '>Repeat</span>
                                             <p className='detailValue detailValue--wrap mt-2'><span className='details__repeat '>{overviewList.RepeatType === "No repeat" ? (overviewList.RepeatType) : (overviewList.RepeatType + ":")} </span>
                                             {
-                                                // Array.isArray(overviewList.RepeatValue) ? (
-                                                //     overviewList.RepeatValue.map((repeat, index) => (
-                                                //         `${repeat}, `
-                                                //     ))
-                                                // ) : ("")
                                                 Array.isArray(overviewList.RepeatValue) ? (
                                                     overviewList.RepeatValue.map((repeat, index) => (
                                                         index === overviewList.RepeatValue.length -1 ? repeat :
                                                         `${repeat}, `
                                                     )).join("")
                                                 ) : ("")
-                                                
-                                                
                                             }
                                             </p>
                                         </div>
