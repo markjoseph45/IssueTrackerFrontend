@@ -60,6 +60,7 @@ const Details = (props) => {
     const [showLocationStatus, setShowLocationStatus] = useState(true)
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
+    const [leavingItem, setLeavingItem] = useState({})
     
     const milestoneHandler = () => {
         let newMilestone;
@@ -71,7 +72,18 @@ const Details = (props) => {
                         text: 'Completed',
                         status: 'active',
                     };
-                    break;
+
+                    let newMile = [...mileStone];
+                    newMile.pop()
+                    return props.MILESTONE_LIST([
+                        ...newMile,
+                        {
+                            circle_display: 'check',
+                            text: 'Booking confirmed',
+                            status: 'active',
+                        },
+                        newMilestone
+                    ]);
                 case 'Cancelled':
                     newMilestone = {
                         circle_display: 'xmark',
@@ -113,8 +125,6 @@ const Details = (props) => {
                 };
             }
         }
-
-        
 
         props.MILESTONE_LIST([
             ...mileStone,
@@ -208,6 +218,7 @@ const Details = (props) => {
     }
 
     const leavingOfficeHandler = (item) => {
+        setLeavingItem(item)
         props._leavingOffice({
             bookingType: item.BookingType,
             transID: item.TransID
@@ -466,6 +477,15 @@ const Details = (props) => {
         }
     }
 
+    const leavingItemHandler = () => {
+        if (leavingItem.BookingType === 'STS' || leavingItem.BookingType === 'STB'){
+            return ' seat ';
+        } else if (leavingItem.BookingType === 'MTR'){
+            return ' meeting room ';
+        }else{
+            return ' parking slot ';
+        }
+    }
 
     const detailsHandler = () => {
         return (
@@ -493,7 +513,9 @@ const Details = (props) => {
                                 <div className="alert alert-success successBooking" role="alert">
                                     <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
                                     <span className='text-dark'>
-                                        You have successfully logged out and made the seat available to other users.
+                                        You have successfully logged out and made the 
+                                        { leavingItemHandler() }
+                                        available to other users.
                                     </span>
                                 </div>
                                 <TimeDetails />
@@ -599,7 +621,7 @@ const Details = (props) => {
     const reloadTimeout = () => {
         setTimeout(() => {
             getOverViewList()
-        }, 3000);
+        }, 2000);
     }
 
     // End Handlers

@@ -123,36 +123,36 @@ const Form = (props) => {
     }, [seatCodeList])
 
 
-    // let tempSeatData = seatData;
-    // delete tempSeatData.seatID
+    let tempSeatData = {...seatData};
+    delete tempSeatData.seatID
+
+    useEffect(() => {
+        seatCodeHandler()
+    }, [...Object.keys(tempSeatData).map(key => seatData[key])])
 
     // useEffect(() => {
-    //     seatCodeHandler()
-    // }, [...Object.keys(tempSeatData).map(key => seatData[key])])
+    //     if (seatData.reqDate){
+    //         seatCodeHandler()
+    //     }
+    // }, [seatData.reqDate])
 
-    useEffect(() => {
-        if (seatData.reqDate){
-            seatCodeHandler()
-        }
-    }, [seatData.reqDate])
+    // useEffect(() => {
+    //     if (seatData.reqTimeIn) {
+    //         seatCodeHandler()
+    //     }
+    // }, [seatData.reqTimeIn])
 
-    useEffect(() => {
-        if (seatData.reqTimeIn) {
-            seatCodeHandler()
-        }
-    }, [seatData.reqTimeIn])
+    // useEffect(() => {
+    //     if (seatData.reqTimeOut) {
+    //         seatCodeHandler()
+    //     }
+    // }, [seatData.reqTimeOut])
 
-    useEffect(() => {
-        if (seatData.reqTimeOut) {
-            seatCodeHandler()
-        }
-    }, [seatData.reqTimeOut])
-
-    useEffect(() => {
-        if (seatData.reqSeatLocation) {
-            seatCodeHandler()
-        }
-    }, [seatData.reqSeatLocation])
+    // useEffect(() => {
+    //     if (seatData.reqSeatLocation) {
+    //         seatCodeHandler()
+    //     }
+    // }, [seatData.reqSeatLocation])
 
 
     useEffect(() => {

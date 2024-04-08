@@ -41,6 +41,34 @@ const Form = (props) => {
 
     // End useState
 
+    console.log({ meetingData })
+
+    let tempData = { ...meetingData };
+    delete tempData.meetingRoomID
+    delete tempData.participants
+
+    useEffect(() => {
+        meetingRoomIDHandler()
+    }, [...Object.keys(tempData).map(key => meetingData[key])])
+
+    const meetingRoomIDHandler = () => {
+        setMeetingRoomOptions([])
+        setMeetingRoomLocation('')
+        props.MEETING_DATA({
+            ...meetingData,
+            meetingRoomID: ''
+        });
+
+        props._getMeetingRooms(meetingData)
+            .then(res => {
+                let optionsArray = []
+                res.data.forEach(item => {
+                    optionsArray.push({ label: item.description, value: item.meetingRoomID })
+                });
+                setMeetingRoomOptions(optionsArray)
+            })
+
+    }
 
     // Start Handlers
 
@@ -115,22 +143,18 @@ const Form = (props) => {
     }, [activeOffice])
 
 
-    useEffect(() => {
-        if (meetingData.reqTimeOut){
-            props._getMeetingRooms(meetingData)
-            .then(res => {
-                let optionsArray = []
-                res.data.forEach(item => {
-                    optionsArray.push({ label: item.description, value: item.meetingRoomID })
-                });
-                setMeetingRoomOptions(optionsArray)
-            })
-            props._getMeetingRoomsPaginated(meetingData)
-            .then(res => {
-                setRoomData(res.data)
-            })
-        }
-    }, [meetingData])
+    // useEffect(() => {
+    //     if (meetingData.reqTimeOut){
+    //         props._getMeetingRooms(meetingData)
+    //             .then(res => {
+    //                 let optionsArray = []
+    //                 res.data.forEach(item => {
+    //                     optionsArray.push({ label: item.description, value: item.meetingRoomID })
+    //                 });
+    //                 setMeetingRoomOptions(optionsArray)
+    //             })
+    //     }
+    // }, [meetingData])
     
 
     // End useEffect
