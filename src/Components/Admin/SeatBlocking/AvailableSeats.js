@@ -21,11 +21,15 @@ const AvailableSeats = ( props) => {
     // Added end 
     const [seatsList, setSeatsList] = useState([])
     const [selectedReserve, setSelectedReserve] = useState(false)
+    const [submitStatus, setSubmitStatus] = useState(false)
 
     const handleAvailableSeats = () => {
+
+        let endDate = (seatBlockingData.repeatTypeId === 1) ? (seatBlockingData.startDate) : (seatBlockingData.endDate)
+
         let seatData = {
             startDate: seatBlockingData.startDate,
-            endDate: seatBlockingData.endDate,
+            endDate: endDate,
             seatLocation: seatBlockingData.seatLocationId,
         }
         props._getAvailableSeats(seatData)
@@ -40,6 +44,42 @@ const AvailableSeats = ( props) => {
         }
         props._getAvailableSeats(seatData)
     }
+
+    // const searchHandler = (e) => {
+    //     let searchValue = e.target.value
+    //     let searchData = {
+    //         meeting_floor_id: locationId,
+    //         searchKey: searchValue
+    //     }
+    //     const delayDebounceFn = setTimeout(() => {
+    //         setSubmitStatus(true);
+    //         props._getMeetingRooms(searchData)
+    //         .then(res => {
+    //             setSubmitStatus(false);
+    //         })
+    //     }, 1000)
+    //     return () => clearTimeout(delayDebounceFn)
+    // }
+
+    const searchHandler = (e) => {
+        let searchValue = e.target.value
+        let searchData = {
+            startDate: seatBlockingData.startDate,
+            endDate: seatBlockingData.endDate,
+            seatLocation: seatBlockingData.seatLocationId,
+            searchKey: searchValue
+        }
+
+        const delayDebounceFn = setTimeout(() => {
+            setSubmitStatus(true);
+            props._getAvailableSeats(searchData)
+            .then(res => {
+                setSubmitStatus(false);
+            })
+        }, 1000)
+        return () => clearTimeout(delayDebounceFn)
+    }
+
 
     useEffect(() => {
         if(seatBlockingData.seatLocationId) {
@@ -100,6 +140,7 @@ const AvailableSeats = ( props) => {
                                     onChange={handleCheckSeats}
                                     id={`inlineCheckbox${index}`}
                                     checked={selectedSeat.includes(option.seat_code)}
+                                    disabled={option.status === "Blocked"}
                                 />
                             </div>
                         </td>
@@ -157,6 +198,9 @@ const AvailableSeats = ( props) => {
         } else { return zoomEvent}
     }
 
+
+
+
     return (
         <MainWrapper className='row mt-4'>
             {<>
@@ -169,14 +213,23 @@ const AvailableSeats = ( props) => {
                         <div className='row'>
                             <div className='col-sm-12 col-md-7'>
                                 <div className='row'>
-                                    <div className='col-sm-12 col-md-6 searchWrapper'>
-                                        <div className="input-group">
-                                            <span className="input-group-text" >
+                                <div className="col-sm-12 col-md-6 searchWrapper">
+                                <div className="input-group">
+                                    <span className="input-group-text" >
+                                        {
+                                            (submitStatus) ?
+                                                <FontAwesomeIcon icon='spinner' className='spinner' />
+                                            :
                                                 <FontAwesomeIcon icon='search' />
-                                            </span>
-                                            <input type="text" className="form-control" placeholder="Search for seat no." />
-                                        </div>
-                                    </div>
+                                        }
+                                    </span>
+                                    <input type="text" className="form-control" id="name" 
+                                    placeholder='Search for seat no.'
+                                    autoComplete='off'
+                                    onChange={searchHandler}
+                                    />
+                                </div>
+                            </div>
                                     <div className='col-sm-12 col-md-6 text-end bookSeatWrapper'>
                                         <button className='btn me-2' onClick={handleAllAvailableSeats}>
                                             Block all available seat
@@ -276,7 +329,17 @@ export default connect(mapStateToProps, mapDispatchToProps)(AvailableSeats)
 
 
 const MainWrapper = Styled.div`
-
+    .spinner {
+        animation: spin infinite 5s linear;
+    }
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
 
     .tableTitle{
         h3{
@@ -446,7 +509,7 @@ const MainWrapper = Styled.div`
         .floor__img{
             width: 100%;
             height: 100%;
-            object-fit: fill ;
+            // object-fit: fill ;
         }
     }
 
@@ -555,6 +618,10 @@ const MainWrapper = Styled.div`
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
     background: #555;
+    }
+
+    .table-responsive {
+        overflow: visible;
     }
 
     

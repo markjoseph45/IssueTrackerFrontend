@@ -97,7 +97,7 @@ const Form = (props) => {
                         >
                             Search
                         </button>
-                        <DownloadExcel allHaveVal={allHaveValue} title={'Seat monitoring'}/>
+                        <DownloadExcel allHaveVal={allHaveValue} title={'Reservation Management System_Seat Monitoring'} props={props}/>
                     </div>
                     <div className='table_container'>
                         <div className='table-responsive'>
@@ -126,8 +126,8 @@ const Form = (props) => {
                                                 <td>{data.office_location}</td>
                                                 <td>{data.seat_code}</td>
                                                 <td>{data.seat_location}</td>
-                                                <td>{data.marked_present_date}</td>
-                                                <td>{data.leaving_date}</td>
+                                                <td>{(data.marked_present_date) ? (handleTime(data.marked_present_date)) : null}</td>
+                                                <td>{(data.leaving_date) ? (handleTime(data.marked_present_date)) : null}</td>
                                                 <td>{handleTime(data.start_time)}</td>
                                                 <td>{handleTime(data.end_time)}</td>
                                             </tr>
@@ -144,7 +144,7 @@ const Form = (props) => {
                                             <th>Employee name</th>
                                             <th>Office location</th>
                                             <th>Seat code</th>
-                                            <th>Reason for no seat booking</th>
+                                            <th>Reason for cancellation</th>
                                             <th>Booking date</th>
                                             <th>Time in</th>
                                             <th>Time out</th>
@@ -230,6 +230,8 @@ const MainWrapper = Styled.div`
     background-image: url(${Squares});
     background-position: right bottom;
     background-repeat: no-repeat;
+
+
     .SquareImg{
         position: absolute;
         z-index: -1;
@@ -363,6 +365,12 @@ const MainWrapper = Styled.div`
 
 
         .table_container {
+
+            table {
+                width: 100%;
+                overflow: auto;
+            }
+
             thead {
                 background: #F3F3F3;
                 border: none;
@@ -371,14 +379,15 @@ const MainWrapper = Styled.div`
             }
 
             th {
+                text-wrap: nowrap;
                 background: #F3F3F3;
                 border: none;
-        //         border:1px solid black;
+                max-width: 260px;
             }
 
-        //     td {
-        //         border:1px solid black;
-        //     }
+            td {
+                max-width: 260px;
+            }
         }
 
         .no_required_data {

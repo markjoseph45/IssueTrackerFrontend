@@ -442,6 +442,19 @@ const mapDispatchToProps = (dispatch) => {
 export default connect(mapStateToProps, mapDispatchToProps)(ActivationParking)
 
 const MainWrapper = Styled.div`
+
+    .spinner {
+        animation: spin infinite 5s linear;
+    }
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
     .tableTitle{
         h3{
             font-size: 26px;
@@ -611,7 +624,8 @@ const MainWrapper = Styled.div`
         .floor__img{
             width: 100%;
             height: 100%;
-            object-fit: fill ;
+            // object-fit: fill ;
+            object-fit: contain;
         }
     }
 

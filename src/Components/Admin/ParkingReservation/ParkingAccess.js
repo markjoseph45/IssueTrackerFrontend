@@ -87,7 +87,7 @@ const ParkingAccess = (props) => {
                         <td>{item.Name}</td>
                         <td>{item.GUID}</td>
                         <td>{item.Email}</td>
-                        <td>
+                        <td className='switch'>
                             <Switch
                                 checked={item.Transponder === '1'}
                                 onChange={handleSwitchChange(index,item.EmployeeCode, 'Transponder')}
@@ -97,7 +97,7 @@ const ParkingAccess = (props) => {
                                 
                             />
                         </td>
-                        <td>
+                        <td className='switch'>
                             <Switch
                                 checked={item.ParkingAccess === '1'}
                                 onChange={handleSwitchChange(index, item.EmployeeCode , 'ParkingAccess')}
@@ -398,12 +398,9 @@ const MainWrapper = Styled.div`
         }
     }
 
-    .txt-center {
+    .txt-center, .switch {
         text-align: center;
     }
-
-
-
 
 `
 

@@ -164,6 +164,17 @@ const Details = (props) => {
         }
     }
 
+    const bookingTypeNumber = (BookingType) => {
+        switch (BookingType) {
+            case 'PRK':
+                return 'Parking number'
+            case 'MTR':
+                return 'Meeting room number'
+            default:
+                return 'Seat number'
+        }
+    }
+
 
     // Renderer callback with condition
     const rendererProp = ({ hours, minutes, seconds, completed }, props) => {
@@ -429,7 +440,7 @@ const Details = (props) => {
                                         </div>
                                         <div className='col'>
                                             <div>
-                                                <span className='me-2 text-secondary d-block'>Seat number:</span>
+                                                <span className='me-2 text-secondary d-block'>{bookingTypeNumber(item.BookingType)}:</span>
                                                 <strong className='detailValue'>{item.BookingID}</strong>
                                             </div>
                                         </div>

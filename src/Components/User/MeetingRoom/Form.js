@@ -102,15 +102,16 @@ const Form = (props) => {
     }
 
     const locationHandler = (selected) => {
+        
         setMeetingRoomLocation(selected)
         props.MEETING_DATA({
             ...meetingData,
             meetingRoomID: selected.value
         });
-        props._getMeetingRoomsPaginated(meetingData)
-        .then(res => {
-            setRoomData(res.data)
-        })
+        // props._getMeetingRoomsPaginated(meetingData)
+        // .then(res => {
+        //     setRoomData(res.data)
+        // })
     }
 
     const changeHandler = (e, key) => {
@@ -217,13 +218,17 @@ const Form = (props) => {
                                         name="type" 
                                         id="internal" 
                                         value="1"
-                                        
                                         onChange={(e) => changeHandler(e, 'type')}
                                         checked={meetingData.type === "1"} />
                                         <label className="form-check-label" htmlFor="internal">Internal</label>
                                     </div>
                                     <div className="form-check form-check-inline">
-                                        <input className="form-check-input" type="radio" name="type" id="client" value="2"
+                                        <input 
+                                        className="form-check-input" 
+                                        type="radio" 
+                                        name="type" 
+                                        id="client" 
+                                        value="2"
                                         onChange={(e) => changeHandler(e, 'type')}
                                         checked={meetingData.type === "2"} />
                                         <label className="form-check-label" htmlFor="client">Client</label>
@@ -240,22 +245,19 @@ const Form = (props) => {
                                             {(meetingData.participants) ? meetingData.participants.length : 0}/{240}
                                         </span>
                                     </div>
-                                    
-
                                     <small className='text-danger'>{('participants' in errors) ? errors.participants[0] : null}</small>
-
                                 </div>
-
                             </div>
                         </div>
-
                         <div className='col-12 hrWrapper'>
                             <hr />
                         </div>
-
                     </div>
 
-                    <AvailableSeats room={roomData} meetingData={meetingData} />
+                    <AvailableSeats 
+                    room={roomData} 
+                    meetingData={meetingData} 
+                    meetingRoomLocation={meetingRoomLocation}/>
 
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
@@ -326,6 +328,21 @@ const MainWrapper = Styled.div`
         position: absolute;
         z-index: -1;
     }
+
+    .textarea__container {
+        position: relative;
+        
+        .textarea {
+            resize: none;
+        }
+
+        .text-end {
+            position: absolute;
+            right: 10px;
+            bottom: 5px;
+        }
+        
+    }
     .formWrapper{
         background: ${Colors.white};
         border-radius: 5px;
@@ -383,16 +400,19 @@ const MainWrapper = Styled.div`
     .textarea {
         resize: none;
         
-
-    &__container {
-        position: relative;
-
-        .text-end {
-            position: absolute !important;
-            right: 10px;
-            bottom: 20px;
+        &::placeholder {
+            color: #BDBDBD;
         }
-    }      
+
+        &__container {
+            position: relative;
+
+            .text-end {
+                position: absolute !important;
+                right: 10px;
+                bottom: 05px;
+            }
+        }      
 
     }
 

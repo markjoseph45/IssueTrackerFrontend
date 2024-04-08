@@ -295,7 +295,6 @@ const Form = (props) => {
             {modal ? 
                 (<div className='modal'>
                     <div className='modal__overlay' 
-                    onClick={() => toggleModal('')} 
                     ></div>
                     <div className='modal__content'>
                         <div className='modal__content-wrap'>
@@ -330,7 +329,6 @@ const Form = (props) => {
             {modalReason ? 
                 (<div className='modal'>
                     <div className='modal__overlay' 
-                    onClick={() => toggleModal('cancel')} 
                     ></div>
                     <div className='modal__content modal__content--reason'>
                         <div className='modal__content-wrap'>

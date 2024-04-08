@@ -18,7 +18,8 @@ const Parent = () => {
             <Footer />
             <BookingHistory />
             <Helmet>
-                <style>{`body { background-color: ${Colors.whiteSolid} }`}</style>
+                <style>{`body { background-color: ${Colors.whiteSolid} }
+                    `}</style>
             </Helmet>
         </HelmetProvider>
     )
