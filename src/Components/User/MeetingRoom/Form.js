@@ -41,6 +41,34 @@ const Form = (props) => {
 
     // End useState
 
+    console.log({ meetingData })
+
+    let tempData = { ...meetingData };
+    delete tempData.meetingRoomID
+    delete tempData.participants
+
+    useEffect(() => {
+        meetingRoomIDHandler()
+    }, [...Object.keys(tempData).map(key => meetingData[key])])
+
+    const meetingRoomIDHandler = () => {
+        setMeetingRoomOptions([])
+        setMeetingRoomLocation('')
+        props.MEETING_DATA({
+            ...meetingData,
+            meetingRoomID: ''
+        });
+
+        props._getMeetingRooms(meetingData)
+            .then(res => {
+                let optionsArray = []
+                res.data.forEach(item => {
+                    optionsArray.push({ label: item.description, value: item.meetingRoomID })
+                });
+                setMeetingRoomOptions(optionsArray)
+            })
+
+    }
 
     // Start Handlers
 
@@ -114,18 +142,18 @@ const Form = (props) => {
     }, [activeOffice])
 
 
-    useEffect(() => {
-        if (meetingData.reqTimeOut){
-            props._getMeetingRooms(meetingData)
-                .then(res => {
-                    let optionsArray = []
-                    res.data.forEach(item => {
-                        optionsArray.push({ label: item.description, value: item.meetingRoomID })
-                    });
-                    setMeetingRoomOptions(optionsArray)
-                })
-        }
-    }, [meetingData])
+    // useEffect(() => {
+    //     if (meetingData.reqTimeOut){
+    //         props._getMeetingRooms(meetingData)
+    //             .then(res => {
+    //                 let optionsArray = []
+    //                 res.data.forEach(item => {
+    //                     optionsArray.push({ label: item.description, value: item.meetingRoomID })
+    //                 });
+    //                 setMeetingRoomOptions(optionsArray)
+    //             })
+    //     }
+    // }, [meetingData])
     
 
     // End useEffect
@@ -351,18 +379,6 @@ const MainWrapper = Styled.div`
         background-color: ${Colors.grenadier};
         border-color: ${Colors.grenadier};
     }
-<<<<<<< HEAD
-    .textAreaWrapper{
-        position: relative;
-        .charCounter{
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            margin: 0 30px 15px 0;
-            color: ${Colors.muted}
-        }
-    }
-=======
 
     .textarea {
         resize: none;
@@ -381,5 +397,4 @@ const MainWrapper = Styled.div`
     }
 
 
->>>>>>> 0416749 (bugfixing)
 `

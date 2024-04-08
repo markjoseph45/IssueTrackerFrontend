@@ -10,14 +10,29 @@ import { CalendarPicker } from 'appkit-react-datepicker';
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import Pagination from "./Pagination";
+import { checkUserRole } from "./../Security/AuthUser";
 
 
-const typeOptions = [
+let typeOptions = [
     { value: 1, label: 'All types' },
     { value: 2, label: 'Seat' },
     { value: 3, label: 'Meeting room' },
     { value: 4, label: 'Parking' }
 ]
+
+if (checkUserRole([1, 3])) {
+    typeOptions = [
+        ...typeOptions,
+        { value: 5, label: 'Admin Seat Booking' }
+    ]
+}
+
+if (checkUserRole([1])) {
+    typeOptions = [
+        ...typeOptions,
+        { value: 6, label: 'Seat Blocking' }
+    ]
+}
 
 const BookingHistory = (props) => {
 

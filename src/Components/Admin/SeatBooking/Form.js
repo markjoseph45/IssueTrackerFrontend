@@ -32,8 +32,6 @@ const mileStone = [
 ];
 
 const seatDataInit = {
-    // reqEmail: email,
-    // reqGUID: guid,
     reqOffice: '',
     reqDate: '',
     reqTimeIn: '',
@@ -122,8 +120,7 @@ const Form = (props) => {
                     <div className='col mt-5'>
                         <h4>Admin utilities - Admin Seat Booking</h4>
                         <p>
-                            Fill-out the required data to be able to proceed with the booking, all seats on the
-                            selected area are displayed including their status of reservation. <br />
+                            Fill-out the required data to be able to proceed with the booking, all seats on the selected area are displayed including their status of reservation. <br/>
                             Note that you can only book multiple seats on a specific day only.
                         </p>
                     </div>

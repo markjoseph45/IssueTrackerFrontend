@@ -100,7 +100,7 @@ const ReserveTo = (props) => {
 
     return (
         <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
-            <div className="modal-dialog">
+            <div className="modal-dialog modal-dialog-centered">
                 <div className="modal-content">
                     <div className="modal-body p-4">
                         <div className='bodyWrapper'>

@@ -239,12 +239,12 @@ const AvailableSeats = (props) => {
                                     }
                             </div>
                         </div>
-                        <div className='col tableWrapper'>
+                        <div className='col-8 tableWrapper'>
                             <div className='table-responsive'>
                                 <table className="table">
                                     <thead>
                                         <tr>
-                                            <th>Seat number</th>
+                                            <th width="20%" className='text-center'>Seat number</th>
                                             <th>Employee name</th>
                                             <th>Group</th>
                                             <th>Status</th>
@@ -260,35 +260,37 @@ const AvailableSeats = (props) => {
                             <Pagination paginationData={seatsList} changePage={(page) => pageHandler(page)} />
 
                         </div>
-                <div className='col'>
-                    <div className='floorWrapper'>
-                        <div className='floor__zoom-container'>
-                            <div className='floor__zoom-wrapper'></div>
-                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
-                                onClick={showZoom}
-                            >
-                                <img src={Magnify} alt=''/>
-                            </button>
-                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
-                            onClick={() => (zoomImg('zoomOut'))}
-                            >
-                                <img src={Minus} alt=''/>
-                            </button>
-                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
-                            onClick={() => (zoomImg('zoomIn'))}
-                            >
-                                <img src={Plus} alt=''/>
-                            </button>
+                <div className='col-4'>
+                    <div className='row'>
+                        <div className='floorWrapper'>
+                            <div className='floor__zoom-container'>
+                                <div className='floor__zoom-wrapper'></div>
+                                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
+                                    onClick={showZoom}
+                                >
+                                    <img src={Magnify} alt=''/>
+                                </button>
+                                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
+                                onClick={() => (zoomImg('zoomOut'))}
+                                >
+                                    <img src={Minus} alt=''/>
+                                </button>
+                                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
+                                onClick={() => (zoomImg('zoomIn'))}
+                                >
+                                    <img src={Plus} alt=''/>
+                                </button>
+                            </div>
+                            {(seatBookingData.reqSeatLocation.length) ? (<div className='floor__img-wrapper'>
+                                <img 
+                                src={require(`../../../Utilities/Images/Floor Plan/${seatBookingData.reqSeatLocation}.jpg`)}
+                                alt="floor plan" 
+                                className='floor__img'/>
+                            </div>) : (null)}
                         </div>
-                        {(seatBookingData.reqSeatLocation.length) ? (<div className='floor__img-wrapper'>
-                            <img 
-                            src={require(`../../../Utilities/Images/Floor Plan/${seatBookingData.reqSeatLocation}.jpg`)}
-                            alt="floor plan" 
-                            className='floor__img'/>
-                        </div>) : (null)}
-                    </div>
-                    <div className='floorName'>
-                        <p>{seatBookingData.reqSeatLocation}</p>
+                        <div className='floorName'>
+                            <p>{seatBookingData.reqSeatLocation}</p>
+                        </div>
                     </div>
                 </div>
             </React.Fragment>
