@@ -7,6 +7,8 @@ import Milestone from "./../../../Shared/Milestone";
 import CurvedTitle from "./../../../Shared/CurvedTitle";
 import Details from "./Details";
 import BreadcrumbLinks from "./../../../Shared/BreadcrumbLinks";
+import FloatingNotification from "./../../../Shared/FloatingNotification";
+import BookingHistory from "./../../../Shared/BookingHistory";
 
 const Parent = () => {
     return (
@@ -19,6 +21,8 @@ const Parent = () => {
             </div>
             <Details />
             <Footer />
+            <FloatingNotification/>
+            <BookingHistory/>
             <Helmet>
                 <style>{`body { background-color: ${Colors.white} }`}</style>
             </Helmet>

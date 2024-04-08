@@ -9,8 +9,8 @@ import ModalActivation from "../Shared/ModalActivation"
 import ModalActivationCancel from "../Shared/ModalActivationCancel"
 
 const toActivateInit= {
-    meetingRoomCodesActivate: [],
-    meetingRoomCodesDeactivate: [],
+    meetingActivate: [],
+    meetingDeactivate: [],
     remarks: "default"
 }
 
@@ -29,6 +29,7 @@ const Form = (props) => {
     const [modal, setModal] = useState(false);
     const [modalCancel, setModalCancel] = useState(false);
     const [toActivateValue, setToActivateValue] = useState(toActivateInit);
+    const [seatDesc, setSeatDesc] = useState(null)
 
     // Initialized fetch data needed
     useEffect(() => {
@@ -41,7 +42,6 @@ const Form = (props) => {
     }
 
     const handleCancel = (e) => {
-        console.log('Modal cancel')
         e.preventDefault();
         setModalCancel(true);
     }
@@ -59,6 +59,12 @@ const Form = (props) => {
     const handleChangeMeetingRoomLoc = (e) => {
         let meetingRoomLocId =  e.target.value
         setMeetingRoomID(meetingRoomLocId)
+        let location = seatLocationList.find(item => item.meeting_floor_id === meetingRoomLocId)?.desc
+        setSeatDesc(location)
+        console.log('setSeatDesc', seatLocationList)
+        console.log('setSeatDesc', location)
+        console.log('meetingRoomLocId',meetingRoomLocId)
+
         let activationData = {
             meeting_floor_id: meetingRoomLocId
         }
@@ -108,7 +114,7 @@ const Form = (props) => {
                             { (!Object.keys(activationData).length) ?
                                 (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                                     <div className='col'>
-                                        <p>To view the list of meeting room, please select a seat location.</p>
+                                        <p>To view the list of meeting rooms, please select a meeting room location.</p>
                                     </div>
                                 </div>) 
                                 : (<>                      
@@ -118,6 +124,7 @@ const Form = (props) => {
                                     <ActivationMeetingRoom 
                                     props={props} 
                                     locationId={meetingRoomID}
+                                    seatDesc={seatDesc}
                                     />
                                 </>)
                                 }
@@ -129,7 +136,7 @@ const Form = (props) => {
                             <button 
                             type='button' 
                             className='btn btn-inline cancelBtn'
-                            disabled={!toActivateValue.meetingRoomCodesDeactivate.length && !toActivateValue.meetingRoomCodesActivate.length}
+                            disabled={!toActivateValue.meetingDeactivate.length && !toActivateValue.meetingActivate.length}
                             onClick={handleCancel}
                             >
                                 Cancel
@@ -138,7 +145,7 @@ const Form = (props) => {
                                 type='button' 
                                 className='btn btn-inline saveBtn' 
                                 onClick={handleSave}
-                                disabled={!toActivateValue.meetingRoomCodesDeactivate.length &&!toActivateValue.meetingRoomCodesActivate.length}
+                                disabled={!toActivateValue.meetingDeactivate.length &&!toActivateValue.meetingActivate.length}
                             >
                                 Save
                             </button>

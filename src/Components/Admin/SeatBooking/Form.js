@@ -158,7 +158,7 @@ const Form = (props) => {
 
                 </div>
 
-                <AvailableSeats newAddedEmp={(item) => setAddedEmp(item)} errors={errors} />
+                <AvailableSeats newAddedEmp={(item) => setAddedEmp(item)} errors={errors} activeOffice={activeOffice} />
 
                 <div className='row submitBtn mt-5'>
                     <div className='col text-end'>

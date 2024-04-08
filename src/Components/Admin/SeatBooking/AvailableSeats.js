@@ -18,7 +18,11 @@ import FloorPlan from '../../Shared/FloorPlan';
 const AvailableSeats = (props) => {
 
     // const { seatBookingData, seatsList } = props;
-    const { seatBookingData, errors } = props;
+    const { 
+        seatBookingData, 
+        errors, 
+        activeOffice
+    } = props;
 
     const [editItem, setEditItem] = useState({});
     const [addedEmp, setAddedEmp] = useState([
@@ -36,9 +40,9 @@ const AvailableSeats = (props) => {
     const [tempSeat, setTempSeat] = useState([])
     const [seatsList, setSeatsList] = useState([])
 
-    // useEffect(() => {
-    //   console.log('seatList: ',seatsList)
-    // }, [seatsList])
+    useEffect(() => {
+      console.log('seatList: ',seatsList)
+    }, [seatsList])
     
 
     const pageHandler = (page) => {
@@ -206,6 +210,7 @@ const AvailableSeats = (props) => {
 
         {
             (Object.keys(seatsList).length) ?
+            // (Object.keys(activeOffice).length) ?
                 (seatsList.data.length) ?
                     <React.Fragment>
                         
@@ -255,42 +260,38 @@ const AvailableSeats = (props) => {
                             <Pagination paginationData={seatsList} changePage={(page) => pageHandler(page)} />
 
                         </div>
-                        <div className='col-sm-12 col-md-5'>
-                        <div className='floorWrapper'>
-            <div className='floor__zoom-container'>
-                <div className='floor__zoom-wrapper'></div>
-                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
-                    onClick={showZoom}
-                >
-                    <img src={Magnify} alt=''/>
-                </button>
-                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
-                onClick={() => (zoomImg('zoomOut'))}
-                >
-                    <img src={Minus} alt=''/>
-                </button>
-                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
-                onClick={() => (zoomImg('zoomIn'))}
-                >
-                    <img src={Plus} alt=''/>
-                </button>
-            </div>
-            {/* <div className='floor__img-wrapper'>
-                <img 
-                // src={'src/Utilities/Images/Floor Plan/25th Floor Open Area 1.jpg'} 
-                src={require(`../../../Utilities/Images/Floor Plan/${seatBookingData.reqSeatLocation}.jpg`)}
-                alt="floor plan" 
-                className='floor__img'/>
-            </div> */}
-
-            <FloorPlan seatBookingData={seatBookingData}/>
-        </div>
-        {/* <div className='floorName'>
-            <p>{seatBookingData.reqSeatLocation}</p>
-        </div> */}
-
+                <div className='col'>
+                    <div className='floorWrapper'>
+                        <div className='floor__zoom-container'>
+                            <div className='floor__zoom-wrapper'></div>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
+                                onClick={showZoom}
+                            >
+                                <img src={Magnify} alt=''/>
+                            </button>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
+                            onClick={() => (zoomImg('zoomOut'))}
+                            >
+                                <img src={Minus} alt=''/>
+                            </button>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
+                            onClick={() => (zoomImg('zoomIn'))}
+                            >
+                                <img src={Plus} alt=''/>
+                            </button>
                         </div>
-                    </React.Fragment>
+                        {(seatBookingData.reqSeatLocation.length) ? (<div className='floor__img-wrapper'>
+                            <img 
+                            src={require(`../../../Utilities/Images/Floor Plan/${seatBookingData.reqSeatLocation}.jpg`)}
+                            alt="floor plan" 
+                            className='floor__img'/>
+                        </div>) : (null)}
+                    </div>
+                    <div className='floorName'>
+                        <p>{seatBookingData.reqSeatLocation}</p>
+                    </div>
+                </div>
+            </React.Fragment>
                 : null
             : 
             <React.Fragment>
