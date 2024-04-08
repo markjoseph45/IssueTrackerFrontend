@@ -97,7 +97,7 @@ const Form = (props) => {
                         >
                             Search
                         </button>
-                        <DownloadExcel allHaveVal={allHaveValue} title={'Seat monitoring'} props={props}/>
+                        <DownloadExcel allHaveVal={allHaveValue} title={'Reservation Management System_Seat Monitoring'} props={props}/>
                     </div>
                     <div className='table_container'>
                         <div className='table-responsive'>

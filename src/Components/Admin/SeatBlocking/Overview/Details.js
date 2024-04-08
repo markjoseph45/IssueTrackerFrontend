@@ -166,21 +166,38 @@ function Details(props) {
                                             </div>                                       
                                         </div>
                                     </div>
-                                    <div className='details__row'>
-                                        <div className='details__col'>
+                                    <div className='details__row row'>
+                                        {/* <div className='details__col'>
                                             <span className='text-gray '>Reserve to</span>
                                             <p className='detailValue mt-2'>{overviewList.ReserveTo}</p>
                                             <span className='text-gray'>Start date</span>
                                             <p className='detailValue mt-2'>{startDate}</p>
+                                        </div> */}
+                                        <div className='col'>
+                                            <div className='details__reserveTo'>
+                                                <div className='details__reserveTo__wrap'>
+                                                    <span className='text-gray '>Reserve to</span>
+                                                    <p className='detailValue mt-2 details__reserveTo__value'>{overviewList.ReserveTo}</p>
+                                                </div>
+                                                <div>
+                                                    <span className='text-gray'>Seat count's</span>
+                                                    <p className='detailValue mt-2'>{overviewList.SeatCount}</p>
+                                                </div>
+                                            </div>
+                                            <div className='details__reserveTo'>
+                                                <div className='details__reserveTo__wrap'>
+                                                    <span className='text-gray'>Start date</span>
+                                                    <p className='detailValue mt-2'>{startDate}</p>
+                                                </div>
+                                                <div>
+                                                    <span className='text-gray'>End date</span>
+                                                    <p className='detailValue mt-2'>{endDate}</p>
+                                                </div>
 
+
+                                            </div>
                                         </div>
-                                        <div className='details__col'>
-                                            <span className='text-gray'>Seat count's</span>
-                                            <p className='detailValue mt-2'>{overviewList.SeatCount}</p>
-                                            <span className='text-gray'>End date</span>
-                                            <p className='detailValue mt-2'>{endDate}</p>
-                                        </div>
-                                        <div className='details__col'>
+                                        <div className='col'>
                                             <span className='text-gray'>Assigned admin</span>
                                             <p className='detailValue mt-2'>{overviewList.AssignedAdmin}</p>
                                             <span className='text-gray '>Repeat</span>
@@ -200,7 +217,7 @@ function Details(props) {
                                     <div className='details__row details__row--seat'>
                                     {Array.isArray(overviewList.SeatNumber) ? (
                                         overviewList.SeatNumber.map((seat, index) => (
-                                            <span className='detailValue mt-2' key={index}>{seat}</span>
+                                            <span className='detailValue mt-2 seatNumber' key={index}>{seat}</span>
                                         ))
                                     ) : ("")
                                     }
@@ -404,7 +421,7 @@ const MainWrapper = Styled.div`
     &--seat {
         flex-wrap: wrap;
         justify-content: flex-start;
-        gap: 10px 24px;
+        gap: 10px 5px;
         align-content:flex-start;
     }
 }
@@ -417,6 +434,19 @@ const MainWrapper = Styled.div`
     color: #D04A02;
 }
 
+.details__reserveTo {
+    display: flex;
+}
 
+.details__reserveTo__wrap {
+    max-width: 280px;
+    width: 100%;
+    margin-right: 70px;
+}
+
+.seatNumber {
+    // width: 200px;
+    flex: 0 1 calc(20% - 8px)
+}
 `
 
