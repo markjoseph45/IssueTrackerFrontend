@@ -335,14 +335,12 @@ const Form = (props) => {
                                     onChange={(e) => dateHandler(e, 'startDate')} 
                                     disabled={!Object.keys(activeOffice).length}
                                     />
-                                    {/* <small className='text-danger'>Date error</small> */}
                                 </div>
                                 <div className='col-sm-12 col-md-4 col-lg-4 mb-3 datePickerWrapper' id='endDate'>
                                     <label className="form-label">
                                         End date
                                         <span className='asterisk'>*</span>
                                     </label>
-                                    {/* <button onClick={onClick1} size="sm"> clean calendar</button> */}
                                     <CalendarPicker 
                                     ref={calendarRef}
                                     format="mm/dd/yyyy" 

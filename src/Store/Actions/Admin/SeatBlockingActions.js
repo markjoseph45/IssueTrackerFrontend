@@ -89,6 +89,7 @@ export const _getReserveTo = (data) => {
 export const _getAvailableSeats = (data) => {
     
     return (dispatch, getState) => {
+        console.log("Available seats",data)
         return axios({
             method: 'post',
             url: `/admin/blocking/getSeats`,

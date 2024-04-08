@@ -14,7 +14,10 @@ const Parent = () => {
             <Form />
             <Footer />
             <Helmet>
-                <style>{`body { background-color: ${Colors.whiteSolid} }`}</style>
+                <style>{`
+                body { background-color: ${Colors.whiteSolid} }
+                .container { max-width: 1710px;}
+                `}</style>
             </Helmet>
         </HelmetProvider>
     )

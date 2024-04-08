@@ -86,7 +86,7 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
                     className="form-select seatLocationSelect"
                     onChange={handleChangeSeatLoc}
                     defaultValue={'all'}
-                    disabled={!Object.keys(activeOffice).length}
+                    disabled={!monitoringData.end_date}
                     >
                         <option 
                             key={'all'} 
@@ -116,7 +116,7 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
                         className="form-select seatLocationSelect"
                         onChange={handleChangeSeatLoc}
                         defaultValue={'all'}
-                        disabled={!Object.keys(activeOffice).length}
+                        disabled={!monitoringData.end_date}
                     >
                         <option 
                         key={'all'} 
@@ -145,7 +145,7 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
                     className="form-select seatLocationSelect"
                     onChange={handleChangeSeatLoc}
                     defaultValue={'all'}
-                    disabled={!Object.keys(activeOffice).length}
+                    disabled={!monitoringData.end_date}
                     >
                         <option 
                         key={'all'} 
@@ -274,7 +274,7 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
                                 <span className='asterisk'>*</span>
                             </label>
                             <CalendarPicker 
-                                disabled={!Object.keys(activeOffice).length}
+                                disabled={!monitoringData.start_date}
                                 onChange={(e) => dateHandler(e, 'endDate')}
                                 format="mm/dd/yyyy" 
                                 placeholder="MM/DD/YYYY" 
