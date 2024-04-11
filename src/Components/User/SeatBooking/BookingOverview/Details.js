@@ -62,28 +62,34 @@ const Details = (props) => {
     const [cancelItem, setCancelItem] = useState({})
     const [leavingItem, setLeavingItem] = useState({})
     
+
+    const completedHandler = () => {
+        let newMilestone;
+        newMilestone = {
+            circle_display: 'check',
+            text: 'Completed',
+            status: 'active',
+        };
+
+        let newMile = [...mileStone];
+        newMile.pop()
+        return props.MILESTONE_LIST([
+            ...newMile,
+            {
+                circle_display: 'check',
+                text: 'Booking confirmed',
+                status: 'active',
+            },
+            newMilestone
+        ]);
+    }
+
     const milestoneHandler = () => {
         let newMilestone;
         if (overviewList.length === 1){
             switch (overviewList[0].BookingStatus) {
                 case 'Completed':
-                    newMilestone = {
-                        circle_display: 'check',
-                        text: 'Completed',
-                        status: 'active',
-                    };
-
-                    let newMile = [...mileStone];
-                    newMile.pop()
-                    return props.MILESTONE_LIST([
-                        ...newMile,
-                        {
-                            circle_display: 'check',
-                            text: 'Booking confirmed',
-                            status: 'active',
-                        },
-                        newMilestone
-                    ]);
+                    return completedHandler();
                 case 'Cancelled':
                     newMilestone = {
                         circle_display: 'xmark',
@@ -101,32 +107,35 @@ const Details = (props) => {
             }
         }else{
 
-            let cancelStatus = false;
+            let statuArray = [];
             for (const [key, value] of Object.entries(overviewList)) {
-                if(value.ReqCancelDate){
-                    cancelStatus = true;
-                }else{
-                    cancelStatus = false;
-                    break;
-                }
+                statuArray.push(value.BookingStatus)
             }
 
-            if (cancelStatus){
-                newMilestone = {
-                    circle_display: 'xmark',
-                    text: 'Cancelled',
-                    status: 'cancelled',
-                };
-            }else{
-                newMilestone = {
-                    circle_display: 3,
-                    text: 'Completed',
-                    status: 'inactive',
-                };
+            let finalArray =
+            statuArray.filter((value, index, array) => {
+                return array.indexOf(value) === index;
+            })
+            
+            newMilestone = {
+                circle_display: 3,
+                text: 'Completed',
+                status: 'inactive',
+            };
+            if(finalArray.length === 1){
+                if(finalArray[0] === 'Completed'){
+                    return completedHandler();
+                } else if (finalArray[0] === 'Cancelled'){
+                    newMilestone = {
+                        circle_display: 'xmark',
+                        text: 'Cancelled',
+                        status: 'cancelled',
+                    };
+                }
             }
         }
 
-        props.MILESTONE_LIST([
+        return props.MILESTONE_LIST([
             ...mileStone,
             newMilestone
         ])
