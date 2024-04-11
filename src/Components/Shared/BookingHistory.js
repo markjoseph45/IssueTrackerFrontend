@@ -107,7 +107,7 @@ const BookingHistory = (props) => {
         if (item.BookingType === 'SBL'){
             // return navigate(`/admin/seat_blocking/overview/${item.seat_blocking_id}`)
             return window.location.href = `/admin/seat_blocking/overview/${item.seat_blocking_id}`;
-        }else if (item.BookingType === 'STB') {
+        }else if (item.BookingType === 'STB' && checkUserRole([1, 3])) {
             // return navigate(`/admin/seat_booking/overview/${item.booking_id}`)
             return window.location.href = `/admin/seat_booking/overview/${item.booking_id}`;
         }else{
