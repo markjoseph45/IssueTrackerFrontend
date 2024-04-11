@@ -60,18 +60,36 @@ const Details = (props) => {
     const [showLocationStatus, setShowLocationStatus] = useState(true)
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
+    const [leavingItem, setLeavingItem] = useState({})
     
+
+    const completedHandler = () => {
+        let newMilestone;
+        newMilestone = {
+            circle_display: 'check',
+            text: 'Completed',
+            status: 'active',
+        };
+
+        let newMile = [...mileStone];
+        newMile.pop()
+        return props.MILESTONE_LIST([
+            ...newMile,
+            {
+                circle_display: 'check',
+                text: 'Booking confirmed',
+                status: 'active',
+            },
+            newMilestone
+        ]);
+    }
+
     const milestoneHandler = () => {
         let newMilestone;
         if (overviewList.length === 1){
             switch (overviewList[0].BookingStatus) {
                 case 'Completed':
-                    newMilestone = {
-                        circle_display: 'check',
-                        text: 'Completed',
-                        status: 'active',
-                    };
-                    break;
+                    return completedHandler();
                 case 'Cancelled':
                     newMilestone = {
                         circle_display: 'xmark',
@@ -89,34 +107,35 @@ const Details = (props) => {
             }
         }else{
 
-            let cancelStatus = false;
+            let statuArray = [];
             for (const [key, value] of Object.entries(overviewList)) {
-                if(value.ReqCancelDate){
-                    cancelStatus = true;
-                }else{
-                    cancelStatus = false;
-                    break;
-                }
+                statuArray.push(value.BookingStatus)
             }
 
-            if (cancelStatus){
-                newMilestone = {
-                    circle_display: 'xmark',
-                    text: 'Cancelled',
-                    status: 'cancelled',
-                };
-            }else{
-                newMilestone = {
-                    circle_display: 3,
-                    text: 'Completed',
-                    status: 'inactive',
-                };
+            let finalArray =
+            statuArray.filter((value, index, array) => {
+                return array.indexOf(value) === index;
+            })
+            
+            newMilestone = {
+                circle_display: 3,
+                text: 'Completed',
+                status: 'inactive',
+            };
+            if(finalArray.length === 1){
+                if(finalArray[0] === 'Completed'){
+                    return completedHandler();
+                } else if (finalArray[0] === 'Cancelled'){
+                    newMilestone = {
+                        circle_display: 'xmark',
+                        text: 'Cancelled',
+                        status: 'cancelled',
+                    };
+                }
             }
         }
 
-        
-
-        props.MILESTONE_LIST([
+        return props.MILESTONE_LIST([
             ...mileStone,
             newMilestone
         ])
@@ -151,6 +170,17 @@ const Details = (props) => {
                 return 'Meeting room reservation'
             default:
                 return 'Seat reservation'
+        }
+    }
+
+    const bookingTypeNumber = (BookingType) => {
+        switch (BookingType) {
+            case 'PRK':
+                return 'Parking number'
+            case 'MTR':
+                return 'Meeting room number'
+            default:
+                return 'Seat number'
         }
     }
 
@@ -197,6 +227,7 @@ const Details = (props) => {
     }
 
     const leavingOfficeHandler = (item) => {
+        setLeavingItem(item)
         props._leavingOffice({
             bookingType: item.BookingType,
             transID: item.TransID
@@ -418,7 +449,7 @@ const Details = (props) => {
                                         </div>
                                         <div className='col'>
                                             <div>
-                                                <span className='me-2 text-secondary d-block'>Seat number:</span>
+                                                <span className='me-2 text-secondary d-block'>{bookingTypeNumber(item.BookingType)}:</span>
                                                 <strong className='detailValue'>{item.BookingID}</strong>
                                             </div>
                                         </div>
@@ -455,6 +486,15 @@ const Details = (props) => {
         }
     }
 
+    const leavingItemHandler = () => {
+        if (leavingItem.BookingType === 'STS' || leavingItem.BookingType === 'STB'){
+            return ' seat ';
+        } else if (leavingItem.BookingType === 'MTR'){
+            return ' meeting room ';
+        }else{
+            return ' parking slot ';
+        }
+    }
 
     const detailsHandler = () => {
         return (
@@ -482,7 +522,9 @@ const Details = (props) => {
                                 <div className="alert alert-success successBooking" role="alert">
                                     <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
                                     <span className='text-dark'>
-                                        You have successfully logged out and made the seat available to other users.
+                                        You have successfully logged out and made the 
+                                        { leavingItemHandler() }
+                                        available to other users.
                                     </span>
                                 </div>
                                 <TimeDetails />
@@ -588,7 +630,7 @@ const Details = (props) => {
     const reloadTimeout = () => {
         setTimeout(() => {
             getOverViewList()
-        }, 3000);
+        }, 2000);
     }
 
     // End Handlers

@@ -140,6 +140,7 @@ const AvailableSeats = ( props) => {
                                     onChange={handleCheckSeats}
                                     id={`inlineCheckbox${index}`}
                                     checked={selectedSeat.includes(option.seat_code)}
+                                    disabled={option.status === "Blocked"}
                                 />
                             </div>
                         </td>
@@ -617,6 +618,10 @@ const MainWrapper = Styled.div`
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
     background: #555;
+    }
+
+    .table-responsive {
+        overflow: visible;
     }
 
     

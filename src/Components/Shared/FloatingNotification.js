@@ -35,7 +35,7 @@ const FloatingNotification = (props) => {
         props._getFloatingNotif({reqDate: currentDate})
         .then(res => {
             const seatsArray = res.data.filter(obj => {
-                if (obj.BookingType === 'STS') {
+                if (obj.BookingType === 'STS' || obj.BookingType === 'STB') {
                     return obj;
                 }
             });
