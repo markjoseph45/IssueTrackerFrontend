@@ -5,7 +5,7 @@ export const _getSearchUser = (data) => {
         return axios({
             method: 'post',
             url: `/admin/parkingAccess/searchUser`,
-            data: {searchKey : data}
+            data: data
         })
             .then(res => {
                 return dispatch({

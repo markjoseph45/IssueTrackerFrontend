@@ -5,26 +5,26 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { Switch } from 'appkit-react';
 import { _getSearchUser, _save } from "./../../../Store/Actions/Admin/ParkingReservationAction";
 import { connect } from 'react-redux';
+import Pagination from "./../../Shared/Pagination";
 
 const ParkingAccess = (props) => {
 
-    const {parkingData, toAccess, activeOffice} = props
+    const {searchEmployeeData, toAccess, activeOffice} = props
 
-    const [searchUser, setSearchUser] = useState("")
+    const [searchUser, setSearchUser] = useState(null)
     const [submitStatus, setSubmitStatus] = useState(false)
-
-    const [data, setData] = useState([])
+    const [data, setData] = useState(searchEmployeeData.data)
     const [selectedUser, setSelectedUser] = useState([])
 
 
         // only for checkinf of data
-    // useEffect(() => {
-    //     return console.log("selected User", selectedUser)
-    // }, [selectedUser])
+    useEffect(() => {
+        return console.log("selectedUser:", selectedUser)
+    }, [selectedUser])
 
     useEffect(() => {
-        setData(parkingData.data)
-    }, [parkingData])
+        setData(searchEmployeeData.data)
+    }, [searchEmployeeData])
 
     const handleSearch = (e) => {
         const value = e.target.value
@@ -34,9 +34,11 @@ const ParkingAccess = (props) => {
     useEffect(() => {
         const delayDebounceFn = setTimeout(() => {
             
-            if(searchUser !== "") {
+            if(searchUser === "") {
+                props.SEARCH_DATA({})
+            } else if(searchUser !== null) {
                 setSubmitStatus(true);
-                props._getSearchUser(searchUser)
+                props._getSearchUser({searchKey : searchUser})
                 .then(res => {
                     setSubmitStatus(false);
                 })
@@ -52,32 +54,57 @@ const ParkingAccess = (props) => {
 
 
     const handleSwitchChange = (index, EmployeeCode,  switchType) => (checked ) => {
-        const newData = [ ...data]
+         /* deep copy the data*/
+        const newData = JSON.parse(JSON.stringify(data))
         newData[index][switchType] = checked ? '1' : '0';
+
+         /* get the userdata of the click switch */
+        const userData = {
+            'EmployeeCode': newData[index]['EmployeeCode'],
+            'Transponder': newData[index]['Transponder'],
+            'ParkingAccess': newData[index]['ParkingAccess'],
+        }
+
+        /* check if the item click is in the selecterUser array then return index and, return -1 if not */
         const checkEmployeeCode = selectedUser.findIndex(item => item.EmployeeCode === EmployeeCode)
+
+        /* check if not in selecterUser array */
         if (checkEmployeeCode === -1) {
             setSelectedUser(prevSelected => [
                 ...prevSelected, 
-                {
-                        'EmployeeCode': newData[index]['EmployeeCode'],
-                        'Transponder': newData[index]['Transponder'],
-                        'Access': newData[index]['ParkingAccess'],
-                }
+                userData
             ])
-        } else {
-            setSelectedUser(prevSelected => {
-                const updateSelected = [...prevSelected];
-                updateSelected[checkEmployeeCode] = {
-                        'EmployeeCode': newData[index]['EmployeeCode'],
-                        'Transponder': newData[index]['Transponder'],
-                        'Access': newData[index]['ParkingAccess'],
+        } else { 
+             /*checking if in origin data, getting the data from the original userdata */
+            const originalData = searchEmployeeData.data[searchEmployeeData.data.findIndex(item => item.EmployeeCode === userData.EmployeeCode)]
+            
+            if (originalData) {
+                const matches = Object.keys(userData).every(key => userData[key] === originalData[key])
+
+                if (matches) {
+                /* Remove matched userData from selectedUser array */
+                    setSelectedUser(prevSelected => prevSelected.filter(item => item.EmployeeCode !== userData.EmployeeCode));
+                } else {
+                    /* Update the specific  selectedUser array */
+                    setSelectedUser(prevSelected => prevSelected.map(item => {
+                        if (item.EmployeeCode === userData.EmployeeCode) {
+                            return userData
+                        } 
+                        return item
+                    }))
                 }
-                    return updateSelected 
-            })
+            }
         }
-        setData(newData)
+        return setData(newData)
     }
 
+    const pageHandler = (page) => {
+        let activationData = {
+            searchKey: searchUser,
+            page: page
+        }
+        props._getSearchUser(activationData)
+    }
 
     const trHandler = () => {
         return (
@@ -109,7 +136,7 @@ const ParkingAccess = (props) => {
                         </td>
                     </tr>
                     )) 
-            ) : ("")
+            ) : (null)
 
             
         )
@@ -149,10 +176,7 @@ const ParkingAccess = (props) => {
                     </div>
                 </div>
             </div>  
-
-            
-
-            { (!Object.keys(parkingData).length) ?
+            { (!Object.keys(searchEmployeeData).length || !searchUser) ?
             (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                 <div className='col'>
                     <p>To view the employee parking access status, kindly input the employee or GUID on the search bar.</p>
@@ -182,7 +206,7 @@ const ParkingAccess = (props) => {
                         </tbody>
                     </table>
                 </div>
-                <div className='row'>
+                {/* <div className='row'>
                     <div className='col showingPageDisplay'>
                         <p>Showing 1 to 10</p>
                     </div>
@@ -205,7 +229,8 @@ const ParkingAccess = (props) => {
                             </ul>
                         </nav>
                     </div>
-                </div>
+                </div> */}
+                <Pagination paginationData={searchEmployeeData} changePage={(page) => pageHandler(page)} />
             </div>
             </>)
             }
@@ -216,7 +241,7 @@ const ParkingAccess = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        parkingData: state.admin_parkingAccess.searchEmployeeData,
+        searchEmployeeData: state.admin_parkingAccess.searchEmployeeData,
         toAccess: state.admin_parkingAccess.accessData,
         activeOffice: state.shared.activeOffice,
     }
@@ -233,6 +258,10 @@ const mapDispatchToProps = (dispatch) => {
         ),
         ACCESS_DATA: (data) => dispatch({
             type: "ACCESS_DATA",
+            payload: data
+        }),
+        SEARCH_DATA: (data) => dispatch({
+            type: "SEARCH_DATA",
             payload: data
         }),
     }

@@ -49,11 +49,11 @@ const Form = (props) => {
         activeOffice, seatBlockingData, 
         repeatType, selectedRepeat, 
         seatLocationList, reserveOption,
-        reserveTo, repeatValue,
+        reserveTo, repeatValue, seatBookingData
     } = props;
     
     const [endDate, setEndDate] = useState(null)
-    const [selectedSeatLocation, setSelectedSeatLocation] = useState(null)
+    const [selectedSeatLocation, setSelectedSeatLocation] = useState("")
 
     // const endDateFormat = moment(endDate).format('MM-DD-YYYY')
     // useEffect(() => {
@@ -70,8 +70,12 @@ const Form = (props) => {
 
     // check for activeOffice to get the seatlocation
     useEffect(() => {
+        setSelectedSeatLocation("")
         if(Object.keys(activeOffice).length) {
+
+            // props.SEAT_BLOCKING_DATA(seatBlockDataInit)
             props._getSeatlocations(activeOffice.office_id)
+
         }
     }, [activeOffice])
 
@@ -628,15 +632,20 @@ const Form = (props) => {
                         </div>
                     </div>
                     <div>
-                        { (!seatBlockingData.seatLocationId) ?
+                        {/* { (!seatBlockingData.seatLocationId) ?
                         (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
                             <div className='col'>
                                 <p>To view the available seats , please select a seat location.</p>
                             </div>
                         </div>) 
                         : (<AvailableSeats selectedSeatLocation={selectedSeatLocation} props={props}/>)
-                        }
+                        } */}
+                        
                     </div>
+                    <AvailableSeats 
+                    selectedSeatLocation={selectedSeatLocation} 
+                    // props={props}
+                    />
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
                             <button 
@@ -667,7 +676,7 @@ const mapStateToProps = (state, ownProps) => {
         selectedRepeat: state.admin_seatblocking.seatBlockingData.repeatTypeId,
         reserveOption: state.admin_seatblocking.reserveOption,
         reserveTo: state.admin_seatblocking.reserveTo,
-        
+        seatBookingData: state.admin_seats.seatBookingData,
         
         // seatType: state
     }
@@ -695,6 +704,10 @@ const mapDispatchToProps = (dispatch) => {
             type: "SEAT_BLOCKING_REPEATVALUE",
             payload: data
         }),
+        SEAT_BOOKING_DATA: (data) => dispatch({
+            type: "SEAT_BOOKING_DATA",
+            payload: data
+        }),
         _getSeatlocations: (data) => dispatch(
             _getSeatlocations(data)
         ),
@@ -710,6 +723,7 @@ const mapDispatchToProps = (dispatch) => {
         _saveBlocking: (data) => dispatch(
             _saveBlocking(data)
         ),
+        
     }
 }
 

@@ -28,7 +28,7 @@ const ModalActivationCancel = ({props, activationType, modalCancel, setModalCanc
         <div className="modal__overlay"></div>
         <div className='modal__content'>
             <h3 className='modal__header'>{activationType} activation and deactivation cancellation</h3>
-            <p className='modal__text'>All fields will reset, are you sure you what to cancel the activation or deactivation of the selected {activationType.toLowerCase()}s?</p>
+            <p className='modal__text'>All fields will reset, are you sure you want to cancel the activation or deactivation of the {activationType.toLowerCase()}s?</p>
             <div className='modal__btn'>
                 <button 
                     className='modal__close'

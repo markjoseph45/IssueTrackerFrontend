@@ -6,6 +6,7 @@ import Form from "./Form";
 import Colors from "./../../../Utilities/Styles/Colors";
 import Footer from "./../../Boilerplate/Footer";
 import BookingHistory from "./../../Shared/BookingHistory";
+import FloatingNotification from "./../../Shared/FloatingNotification";
 
 const Parent = () => {
     return (
@@ -14,6 +15,7 @@ const Parent = () => {
             <BldgBackdrop booking_type={3} />
             <Form />
             <Footer />
+            <FloatingNotification/>
             <BookingHistory/>
             <Helmet>
                 <style>{`

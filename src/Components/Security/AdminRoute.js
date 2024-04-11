@@ -10,7 +10,7 @@ const AdminRoute = (props) => {
     }, [])
     
     return (
-        (checkUserRole([1])) ? <Outlet /> : <Navigate to="/admin/seat_booking" />
+        (checkUserRole([1, 3])) ? <Outlet /> : <Navigate to="/admin/seat_booking" />
     )
 }
 
