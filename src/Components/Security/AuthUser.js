@@ -5,7 +5,9 @@ if (user) {
 }
 
 export const checkUserRole = (data) => {
+    console.log(user)
     return data.some(role => {
+        // console.log(roles.find(obj => obj.id === role))
         return roles.find(obj => obj.id === role);
     })
 }

@@ -15,7 +15,8 @@ const monitoringDataInit = {
     search_date_by: '1',
     start_date: '',
     end_date: '',
-    meetingRoomID: 'all'
+    meetingRoomID: 'all',
+    office_id: ''
 }
 
 const Form = (props) => {
@@ -29,6 +30,10 @@ const Form = (props) => {
 
     useEffect(() => {
         if(Object.keys(activeOffice).length) {
+            props.MONITORING_DATA({
+                ...monitoringData,
+                office_id: activeOffice.office_id
+            })
             props._getMeetingRoomLocation(activeOffice.office_id)
         }
     }, [activeOffice])
@@ -384,6 +389,7 @@ const MainWrapper = Styled.div`
 
             td {
                 max-width: 260px;
+                vertical-align: middle;
             }
         }
     

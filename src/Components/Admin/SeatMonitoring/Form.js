@@ -15,7 +15,8 @@ const monitoringDataInit = {
     search_date_by: '1',
     start_date: '',
     end_date: '',
-    seat_location_id: 'all'
+    seat_location_id: 'all',
+    office_id: ''
 }
 
 const Form = (props) => {
@@ -29,6 +30,10 @@ const Form = (props) => {
 
     useEffect(() => {
         if(Object.keys(activeOffice).length) {
+            props.MONITORING_DATA({
+                ...monitoringData,
+                office_id: activeOffice.office_id
+            })
             props._getSeatLocation(activeOffice.office_id)
         }
     }, [activeOffice])
@@ -76,8 +81,15 @@ const Form = (props) => {
     }
 
     const handleDate = (e) => {
+        // 2024-04-11 13:56:05.860
         const date = e
         const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('YYYY-MM-DD')
+        return date12
+    }
+
+    const handleDateTime = (e) => {
+        const date = e
+        const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('hh:mm A')
         return date12
     }
 
@@ -126,8 +138,8 @@ const Form = (props) => {
                                                 <td>{data.office_location}</td>
                                                 <td>{data.seat_code}</td>
                                                 <td>{data.seat_location}</td>
-                                                <td>{(data.marked_present_date) ? (handleTime(data.marked_present_date)) : null}</td>
-                                                <td>{(data.leaving_date) ? (handleTime(data.marked_present_date)) : null}</td>
+                                                <td>{(data.marked_present_date) ? (handleDateTime(data.marked_present_date)) : null}</td>
+                                                <td>{(data.leaving_date) ? (handleDateTime(data.leaving_date)) : null}</td>
                                                 <td>{handleTime(data.start_time)}</td>
                                                 <td>{handleTime(data.end_time)}</td>
                                             </tr>
@@ -387,6 +399,7 @@ const MainWrapper = Styled.div`
 
             td {
                 max-width: 260px;
+                vertical-align: middle;
             }
         }
 

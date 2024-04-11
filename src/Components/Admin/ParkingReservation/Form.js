@@ -10,7 +10,7 @@ import { Alert, } from 'appkit-react';
 
 const Form = (props) => {
 
-    const {parkingData, accessData} = props
+    const {searchEmployeeData, accessData} = props
 
    const [modal, setModal] = useState(false)
    const [modalCancel, setModalCancel] = useState(false)
@@ -128,7 +128,7 @@ const Form = (props) => {
                     <div className='modal__content'>
                         <h3 className='modal__header'>Parking reservation access confirmation</h3>
                         <div className='modan__text' >
-                        All fields will reset, are you sure you what to cancel all search results and updates made for the staff reservation access?
+                        All fields will reset, are you sure you want to cancel all search results and updates made for the staff reservation access?
                         </div>
                         <div className='modal__btn'>
                     <button 
@@ -167,7 +167,7 @@ const Form = (props) => {
 
 const mapStateToProps = (state, ownProps) => {
     return {
-        parkingData: state.admin_parkingAccess.searchEmployeeData,
+        searchEmployeeData: state.admin_parkingAccess.searchEmployeeData,
         accessData: state.admin_parkingAccess.accessData,
     }
 }

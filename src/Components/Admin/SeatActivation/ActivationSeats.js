@@ -87,6 +87,7 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
     const handleCheckbox = (e) => {
         const value = e.target.value
         const isChecked = e.target.checked;
+        console.log(data)
         if(value === "selectAll") {
             const allSeatCodes = data.map(option => option.code)
             if(isChecked) {

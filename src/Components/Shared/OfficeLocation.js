@@ -33,6 +33,7 @@ const OfficeLocation = (props) => {
 
     const officeHandler = (item) => {
         props.ACTIVE_OFFICE(item)
+        console.log(type)
         if(type === 'admin'){
             props.SEAT_BOOKING_DATA({
                 ...seatBookingData,

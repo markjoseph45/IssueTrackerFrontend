@@ -12,6 +12,7 @@ import Pagination from "./../../Shared/Pagination";
 const AvailableSeats = (props) => {
 
     const { seatData, paginationData, activeOffice } = props;
+    console.log("AvailableSeats", seatData)
 
     // Start Handlers
     const pageHandler = (page) => {

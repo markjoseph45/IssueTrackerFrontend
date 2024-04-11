@@ -31,9 +31,9 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
         console.log("deactivateParking", deactivateParking)
     }, [activateParking, deactivateParking])
 
-    // useEffect(() => {
-    //     return console.log("selectedCheck", selectedCheck)
-    // }, [selectedCheck])
+    useEffect(() => {
+        return console.log("selectedCheck", selectedCheck)
+    }, [selectedCheck])
     
     // useEffect(() => {
     //     return console.log("data", data)
@@ -87,8 +87,9 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
     const handleCheckbox = (e) => {
         const value = e.target.value
         const isChecked = e.target.checked;
+        console.log(data)
         if(value === "selectAll") {
-            const allSeatCodes = data.map(option => option.code)
+            const allSeatCodes = data.map(option => option.parking_id)
             if(isChecked) {
                 setSelectedCheck([...selectedCheck,...allSeatCodes])
             } else {
@@ -110,7 +111,7 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
         if(btnAction === 'setToActivate') {
             updatedData = data.map(seat => ({
                 ...seat, 
-                status: selectedCheck.includes(seat.code) ? "1" : seat.status
+                status: selectedCheck.includes(seat.parking_id) ? "1" : seat.status
             }))
 
             // Define a wrapper function to retain the old value and add seat code
@@ -122,15 +123,15 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
             // Filter seats to deactivate
             let toActivate = data.filter(seat => {
                 // Check if seat code is included in selectedCheck and status is '0'
-                return selectedCheck.includes(seat.code) && seat.status === '0';
+                return selectedCheck.includes(seat.parking_id) && seat.status === '0';
             });
 
             // Now deactivate the filtered seats
             toActivate.forEach(seat => {
-                if (!deactivateParking.includes(seat.code)) {
-                    activateAndUpdate(setActivateParking, seat.code);
-                } else if (deactivateParking.includes(seat.code)) {
-                    setDeactivateParking(prevSelected => prevSelected.filter(item =>item !== seat.code))
+                if (!deactivateParking.includes(seat.parking_id)) {
+                    activateAndUpdate(setActivateParking, seat.parking_id);
+                } else if (deactivateParking.includes(seat.parking_id)) {
+                    setDeactivateParking(prevSelected => prevSelected.filter(item =>item !== seat.parking_id))
                 }
             });
 
@@ -147,7 +148,7 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
         } else  {
             updatedData = data.map(seat => ({
                 ...seat, 
-                status: selectedCheck.includes(seat.code) ? "0" : seat.status
+                status: selectedCheck.includes(seat.parking_id) ? "0" : seat.status
             }))
 
             const deactivateAndUpdate = (oldDeactivateSeat, newSeatCode) => {
@@ -155,14 +156,14 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
             };
 
             let toDeactivate = data.filter(seat => {
-                return selectedCheck.includes(seat.code) && seat.status === '1';
+                return selectedCheck.includes(seat.parking_id) && seat.status === '1';
             });
 
             toDeactivate.forEach(seat => {
-                if (!activateParking.includes(seat.code)) {
-                    deactivateAndUpdate(setDeactivateParking, seat.code);
-                } else if (activateParking.includes(seat.code)) {
-                    setActivateParking(prevSelected => prevSelected.filter(item =>item !== seat.code)) 
+                if (!activateParking.includes(seat.parking_id)) {
+                    deactivateAndUpdate(setDeactivateParking, seat.parking_id);
+                } else if (activateParking.includes(seat.parking_id)) {
+                    setActivateParking(prevSelected => prevSelected.filter(item =>item !== seat.parking_id)) 
                 }
             });
 
@@ -208,7 +209,7 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
             let setA = new Set()
             let setB = new Set(selectedCheck)
             activationData.data.forEach(obj => {
-                setA.add(obj.code)
+                setA.add(obj.parking_id)
             })
     
             let allInB = [...setA].every(element => setB.has(element))
@@ -254,7 +255,7 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
                             onChange={handleSwitchChange(index, option.parking_id)}
                             onText="Activated  "
                             offText="Deactivated"
-                            value={option.code}
+                            value={option.parking_id}
                             
                         />
                     </td>
