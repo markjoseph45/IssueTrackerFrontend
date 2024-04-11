@@ -54,6 +54,9 @@ const Form = (props) => {
     const meetingRoomIDHandler = () => {
         setMeetingRoomOptions([])
         setMeetingRoomLocation('')
+
+        setRoomData([])
+
         props.MEETING_DATA({
             ...meetingData,
             meetingRoomID: ''
@@ -108,10 +111,10 @@ const Form = (props) => {
             ...meetingData,
             meetingRoomID: selected.value
         });
-        // props._getMeetingRoomsPaginated(meetingData)
-        // .then(res => {
-        //     setRoomData(res.data)
-        // })
+        props._getMeetingRoomsPaginated(meetingData)
+        .then(res => {
+            setRoomData(res.data)
+        })
     }
 
     const changeHandler = (e, key) => {
