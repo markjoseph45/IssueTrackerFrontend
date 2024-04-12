@@ -112,8 +112,7 @@ const Form = (props) => {
 
     const locationHandler = (selected) => {
 
-        setPrkSlotOptions([])
-        setSlotID('')
+        
 
         setParkingLocation(selected)
 
@@ -123,26 +122,35 @@ const Form = (props) => {
             parkingID: ''
         });
 
-        props._getParkingSlots({
-            ...parkingData,
-            parkingLocationID: selected.value
-        })
-        .then(res => {
-            let optionsArray = []
-            res.data.forEach(item => {
-                optionsArray.push({ label: item.code, value: item.parkingID })
-            });
-            setPrkSlotOptions(optionsArray)
-        })
-
-        getParkingSlotPaginate(selected);
+        parkingSlotHandler()
 
     }
 
-    const getParkingSlotPaginate = (selected) => {
+
+    const parkingSlotHandler = () => {
+        setPrkSlotOptions([])
+        setSlotID('')
+
+        props._getParkingSlots({
+            ...parkingData
+            // parkingLocationID: parkingData.parkingLocationID
+        })
+            .then(res => {
+                let optionsArray = []
+                res.data.forEach(item => {
+                    optionsArray.push({ label: item.code, value: item.parkingID })
+                });
+                setPrkSlotOptions(optionsArray)
+            })
+
+        // getParkingSlotPaginate(selected);
+        getParkingSlotPaginate();
+    }
+
+    const getParkingSlotPaginate = () => {
         props._getParkingSlotsPaginate({
             ...parkingData,
-            parkingLocationID: selected.value,
+            // parkingLocationID: selected.value,
             page: 1
         })
         .then(res => {
@@ -174,6 +182,15 @@ const Form = (props) => {
         props.MEETING_DATA(dataInit);
         props.ACTIVE_MENU('parking')
     }, [])
+
+
+    let tempParkingData = { ...parkingData };
+    delete tempParkingData.parkingID
+
+    useEffect(() => {
+        parkingSlotHandler()
+    }, [...Object.keys(tempParkingData).map(key => parkingData[key])])
+
 
     useEffect(() => {
         if (Object.keys(activeOffice).length) {

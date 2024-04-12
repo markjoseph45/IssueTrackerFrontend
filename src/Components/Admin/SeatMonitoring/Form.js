@@ -70,9 +70,10 @@ const Form = (props) => {
     }
 
     const handleTime = (e) => {
-        const time = e
-        const time12 = moment(time, 'HH:mm:ss.SSSSSS').format('hh:mm A')
-        return time12
+        return moment(e).format('hh:mm A')
+        // const time = e
+        // const time12 = moment(time, 'HH:mm:ss.SSSSSS').format('hh:mm A')
+        // return time12
     }
 
     const handleDate = (e) => {
@@ -127,7 +128,7 @@ const Form = (props) => {
                                                 <td>{data.seat_code}</td>
                                                 <td>{data.seat_location}</td>
                                                 <td>{(data.marked_present_date) ? (handleTime(data.marked_present_date)) : null}</td>
-                                                <td>{(data.leaving_date) ? (handleTime(data.marked_present_date)) : null}</td>
+                                                <td>{(data.leaving_date) ? (handleTime(data.leaving_date)) : null}</td>
                                                 <td>{handleTime(data.start_time)}</td>
                                                 <td>{handleTime(data.end_time)}</td>
                                             </tr>

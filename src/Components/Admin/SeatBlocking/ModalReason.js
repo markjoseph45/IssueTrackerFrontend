@@ -40,6 +40,10 @@ const ModalReason =  ( { props, modal, setModal}) => {
         .then(res => {
             if(res.data.passed === false) {
                 setErrors(res.data.errors);
+                if (res.data.duplicate){
+                    alert('Sorry but a blocking request with the selected seats has already been saved previously, please refresh page.')
+                    return window.location.reload();
+                }
             } else {
                 setErrors({});
                 return navigate(`/admin/seat_blocking/overview/${res.data.seat_blocking_id}`)
