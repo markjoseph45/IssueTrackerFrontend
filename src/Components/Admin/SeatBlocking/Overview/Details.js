@@ -36,6 +36,8 @@ function Details(props) {
 
     const { id } = useParams()
     const [errors, setErrors] = useState({})
+    const [cancelled, setCancelled] = useState(false)
+    const [modal, setModal] = useState(false)
 
     useEffect(() => {
         props._blockingOverview({
@@ -69,6 +71,11 @@ function Details(props) {
     const endDate = handleCustomCalendar(overviewList.endDate)
 
     const handleCancelBlocking = () => {
+        toggleModal()
+    }
+    
+    const submitCancelHandler = () => {
+        toggleModal()
         props._cancelBlocking({
             seat_blocking_id: id
         })
@@ -76,6 +83,7 @@ function Details(props) {
             if(res.data.passed === false) {
                 setErrors(res.data.errors);
             } else {
+                setCancelled(true)
                 setErrors({});
                 props.MILESTONE_LIST([
                         {
@@ -100,7 +108,23 @@ function Details(props) {
         })
     }
 
+    const toggleModal = () => {
+        setModal(!modal);
+    };
 
+    const handleFormatDate = (e) => {
+        let date = new Date(e);
+        let reqDates = moment(date).format('YYYY-MM-DD');
+
+        const newDate = new Date(reqDates)
+        return newDate.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'})
+    }
+
+    if(modal) {
+        document.body.classList.add('active-modal')
+        } else {
+        document.body.classList.remove('active-modal')
+        }
 
   return (
     <MainWrapper className='container-fluid mb-5'>
@@ -119,10 +143,10 @@ function Details(props) {
                                         </div>
                                         <div className='col text-end DownloadBtnWrapper'>
                                             <DownloadPDF targetElementId={'reservationDetails'}/>
-                                            <button className='btn me-2' onClick={handleCancelBlocking} >
+                                            {(cancelled) ? (null) : (                                           <button className='btn me-2' onClick={handleCancelBlocking} >
                                                 <img src={IconsSolidClose} alt="" />
                                                 <span className='ms-2'>Cancel booking</span>
-                                            </button>
+                                            </button>)}
                                         </div>
                                     </div>
                                 </div>
@@ -234,7 +258,34 @@ function Details(props) {
             </div>
             {/* {accordionHandler()} */}
         </div>
-      
+        {modal && (
+        <div className='modal'>
+            <div className="modal__overlay"></div>
+            <div className='modal__content'>
+                {/* <h3 className='modal__header'>Previous reservation will be cancelled</h3> */}
+                <p className='modal__text'>Are you sure you want to cancel this seat blocking record?<span className='asterisk'>*</span></p>
+                <div>
+                    <p><span className='modal__text'>Booking number:</span> {overviewList.BookingRefNo}</p>
+                    <p><span className='modal__text'>Reserved to:</span> {overviewList.ReserveTo}</p>
+                    <p><span className='modal__text'>Reservation Period:</span> {`${handleFormatDate(overviewList.startDate)} to ${handleFormatDate(overviewList.endDate)}`}</p>
+                </div>
+                <div className='modal__btn'>
+                    <button 
+                        className='modal__close'
+                        onClick={toggleModal}>
+                            Go back
+                    </button>
+                    <button 
+                        className='modal__confirm btn'
+                        onClick={submitCancelHandler}
+                        // disabled={isTextareaEmpty}
+                    >
+                            Confirm
+                    </button>
+                </div>
+        </div>
+    </div>
+    )}
     </MainWrapper>
   )
 }
@@ -447,6 +498,107 @@ const MainWrapper = Styled.div`
 .seatNumber {
     // width: 200px;
     flex: 0 1 calc(20% - 8px)
+}
+
+body.active-modal {
+    overflow-y: hidden;
+}
+
+
+.modal {
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: fixed;
+    display: block;
+
+    &__btn {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 50px;
+    }
+
+    &__textarea {
+        width: 484px;
+        height: 126px;
+        border: 1px solid #bdbdbd7d;
+        border-radius: 4px;
+        padding: 12px 14px;
+        resize: none;
+        // opacity: 0.5;
+
+    }
+
+    &__header {
+        font-size: 20px;
+        font-weight: bold;
+        font-family: Arial;
+    }
+
+    &__overlay {
+        background: rgba(49,49,49,0.8);
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        position: fixed;
+    }
+    
+    &__content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #FFFFFF;
+        padding: 46px;
+        border-radius: 8px;
+        width: 580px;
+        height: 335px;
+        border: 1px solid #707070;
+    }
+
+    &__close {
+        background: #FFFFFF;
+        width: 128px;
+        height: 45px;
+        color: #464646;
+        opacity: 1;
+        border: 1px solid #7D7D7D;
+        border-radius: 4px;
+    }
+
+    &__confirm {
+        width: 124px;
+        height: 45px;
+        background: #D04A02;
+        border-radius: 4px;
+        // opacity: 1;
+        border: 1px solid #C84702;
+        color: #FFFFFF;
+    }
+
+    &__form {
+        position: relative;
+    }
+
+    &__text {
+        font-weight: 700;
+    }
+
+    .text-end {
+        position: absolute;
+        bottom: 3px;
+        right: 19px;
+    }
+}
+
+.asterisk{
+    color: ${Colors.grenadier};
 }
 `
 

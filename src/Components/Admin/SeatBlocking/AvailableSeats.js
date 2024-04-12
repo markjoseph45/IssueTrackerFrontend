@@ -13,8 +13,8 @@ import Plus from "./../../../Utilities/Images/Homepage/plus-fill.svg";
 
 const AvailableSeats = ( props) => {
 
-    const {seatBlockingData, seatBlockingSeats, selectedSeatLocation} = props
-    console.log(props)
+    const {seatBlockingData, seatBlockingSeats, selectedSeatLocation, activeOffice, seatBookingData} = props
+    console.log("AvailableSeats", seatBlockingData)
     const [ selectedSeat, setSelectedSeat] = useState([])
     // Added Start
     const [selectAllAvailable, setSelectAllAvailable] = useState(false)
@@ -45,22 +45,6 @@ const AvailableSeats = ( props) => {
         props._getAvailableSeats(seatData)
     }
 
-    // const searchHandler = (e) => {
-    //     let searchValue = e.target.value
-    //     let searchData = {
-    //         meeting_floor_id: locationId,
-    //         searchKey: searchValue
-    //     }
-    //     const delayDebounceFn = setTimeout(() => {
-    //         setSubmitStatus(true);
-    //         props._getMeetingRooms(searchData)
-    //         .then(res => {
-    //             setSubmitStatus(false);
-    //         })
-    //     }, 1000)
-    //     return () => clearTimeout(delayDebounceFn)
-    // }
-
     const searchHandler = (e) => {
         let searchValue = e.target.value
         let searchData = {
@@ -85,7 +69,7 @@ const AvailableSeats = ( props) => {
         if(seatBlockingData.seatLocationId) {
             handleAvailableSeats()
         }
-    }, [seatBlockingData.seatLocationId])
+    }, [seatBlockingData.seatLocationId, seatBlockingData.startDate, seatBlockingData.endDate])
 
 
     const handleCheckSeats = (e) => {
@@ -125,7 +109,32 @@ const AvailableSeats = ( props) => {
 
     }, [selectedSeat])
     
+    const showZoom = () => {
+        const magnify =  document.querySelector(".floor__zoom-icon-wrap--magnify")
+        const minus =  document.querySelector(".floor__zoom-icon-wrap--minus")
+        const plus =  document.querySelector(".floor__zoom-icon-wrap--plus")
+        magnify.classList.toggle("activeBtn--magnify")
+        minus.classList.toggle("activeBtn--minus")
+        plus.classList.toggle("activeBtn--plus")
+    }
 
+    let zoomEvent = 100
+    const zoomImg = (zoomType) => {
+        const img = document.querySelector('.floor__img')
+
+        if (zoomType === 'zoomOut' && zoomEvent > 100) {
+            zoomEvent = (zoomEvent - 5)
+            img.style.width = zoomEvent+'%'
+            img.style.height = zoomEvent+'%'
+            return zoomEvent
+        } else if (zoomType === 'zoomIn') {
+            zoomEvent = (zoomEvent + 5)
+            img.style.width = zoomEvent+'%'
+            img.style.height = zoomEvent+'%'
+            return zoomEvent
+        } else { return zoomEvent}
+    }
+    
     const trHandler = () => {
         return (
             Array.isArray(seatBlockingSeats.data) ? (
@@ -172,39 +181,12 @@ const AvailableSeats = ( props) => {
     }
 
    
-    const showZoom = () => {
-        const magnify =  document.querySelector(".floor__zoom-icon-wrap--magnify")
-        const minus =  document.querySelector(".floor__zoom-icon-wrap--minus")
-        const plus =  document.querySelector(".floor__zoom-icon-wrap--plus")
-        magnify.classList.toggle("activeBtn--magnify")
-        minus.classList.toggle("activeBtn--minus")
-        plus.classList.toggle("activeBtn--plus")
-    }
-
-    let zoomEvent = 100
-    const zoomImg = (zoomType) => {
-        const img = document.querySelector('.floor__img')
-
-        if (zoomType === 'zoomOut' && zoomEvent > 100) {
-            zoomEvent = (zoomEvent - 5)
-            img.style.width = zoomEvent+'%'
-            img.style.height = zoomEvent+'%'
-            return zoomEvent
-        } else if (zoomType === 'zoomIn') {
-            zoomEvent = (zoomEvent + 5)
-            img.style.width = zoomEvent+'%'
-            img.style.height = zoomEvent+'%'
-            return zoomEvent
-        } else { return zoomEvent}
-    }
-
-
 
 
     return (
         <MainWrapper className='row mt-4'>
-            {<>
-            
+            {(selectedSeatLocation.length &&  Object.keys(activeOffice).length) ? 
+                <React.Fragment>
                     <div className='col-12 tableTitle'>
                         <h3>Seat selection table</h3>
                         <p>Select seats that you want to block for an event.</p>
@@ -291,11 +273,17 @@ const AvailableSeats = ( props) => {
                         <div className='floorName'>
                             <p>{selectedSeatLocation}</p>
                         </div>
-                    </div> 
-                  
-            </>
+                    </div>                 
+                </React.Fragment> 
+                : 
+                <React.Fragment>
+                    <div className='row mt-5 mb-5 text-center noSeatsWrapper'>
+                        <div className='col'>
+                            <p>To view the available seats , please select a seat location.</p>
+                        </div>
+                    </div>
+                </React.Fragment>
             }
-
         </MainWrapper>
     )
 }
@@ -303,9 +291,9 @@ const AvailableSeats = ( props) => {
 const mapStateToProps = (state, ownProps) => {
     return {
         seatBlockingData: state.admin_seatblocking.seatBlockingData,
-        seatBlockingSeats: state.admin_seatblocking.seats
-        // activeOffice: state.shared.activeOffice,
-
+        seatBlockingSeats: state.admin_seatblocking.seats,
+        activeOffice: state.shared.activeOffice,
+        seatBookingData: state.admin_seats.seatBookingData,
     }
 }
 

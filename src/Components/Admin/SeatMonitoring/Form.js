@@ -15,7 +15,8 @@ const monitoringDataInit = {
     search_date_by: '1',
     start_date: '',
     end_date: '',
-    seat_location_id: 'all'
+    seat_location_id: 'all',
+    office_id: ''
 }
 
 const Form = (props) => {
@@ -29,6 +30,10 @@ const Form = (props) => {
 
     useEffect(() => {
         if(Object.keys(activeOffice).length) {
+            props.MONITORING_DATA({
+                ...monitoringData,
+                office_id: activeOffice.office_id
+            })
             props._getSeatLocation(activeOffice.office_id)
         }
     }, [activeOffice])
@@ -77,8 +82,16 @@ const Form = (props) => {
     }
 
     const handleDate = (e) => {
+        return moment(e).format('hh:mm A');
+        // 2024-04-11 13:56:05.860
+        // const date = e
+        // const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('YYYY-MM-DD')
+        // return date12
+    }
+
+    const handleDateTime = (e) => {
         const date = e
-        const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('YYYY-MM-DD')
+        const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('hh:mm A')
         return date12
     }
 
@@ -388,6 +401,7 @@ const MainWrapper = Styled.div`
 
             td {
                 max-width: 260px;
+                vertical-align: middle;
             }
         }
 

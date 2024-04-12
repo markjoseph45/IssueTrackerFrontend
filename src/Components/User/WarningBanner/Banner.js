@@ -8,7 +8,7 @@ function Banner() {
         const storedData = localStorage.getItem('user')
         
         const parsedData = JSON.parse(storedData)
-        let access = parsedData.roles.find(obj => obj.id === 1)
+        let access = parsedData.roles.find(obj => obj.id === 1 || obj.id === 3)
         // console.log(parsedData)
         if (access) {
             window.location.href = '/admin/seat_booking';

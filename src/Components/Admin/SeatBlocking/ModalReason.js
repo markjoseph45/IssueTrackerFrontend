@@ -68,7 +68,7 @@ const ModalReason =  ( { props, modal, setModal}) => {
             <div className="modal__overlay"></div>
             <div className='modal__content'>
                 {/* <h3 className='modal__header'>Previous reservation will be cancelled</h3> */}
-                <p className='modal__text'>Are you sure you want to proceed? Kindly enter your reason for blocking the seat. <span className='asterisk'>*</span></p>
+                <p className='modal__text'>Are you sure you want to proceed? Kindly enter your reason for blocking the seat.<span className='asterisk'>*</span></p>
                 <div>
                 <form className='modal__form'>
                     <textarea 
@@ -128,7 +128,7 @@ const mapDispatchToProps = (dispatch) => {
 export default connect(mapStateToProps, mapDispatchToProps)(ModalReason)
 
 const MainWrapper = Styled.div`
-boday.active-modal {
+body.active-modal {
     overflow-y: hidden;
 }
 
