@@ -130,31 +130,7 @@ const Form = (props) => {
         seatCodeHandler()
     }, [...Object.keys(tempSeatData).map(key => seatData[key])])
 
-    // useEffect(() => {
-    //     if (seatData.reqDate){
-    //         seatCodeHandler()
-    //     }
-    // }, [seatData.reqDate])
-
-    // useEffect(() => {
-    //     if (seatData.reqTimeIn) {
-    //         seatCodeHandler()
-    //     }
-    // }, [seatData.reqTimeIn])
-
-    // useEffect(() => {
-    //     if (seatData.reqTimeOut) {
-    //         seatCodeHandler()
-    //     }
-    // }, [seatData.reqTimeOut])
-
-    // useEffect(() => {
-    //     if (seatData.reqSeatLocation) {
-    //         seatCodeHandler()
-    //     }
-    // }, [seatData.reqSeatLocation])
-
-
+    
     useEffect(() => {
         if (seatID) {
             props.SEAT_DATA({
