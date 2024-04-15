@@ -140,7 +140,7 @@ const AvailableSeats = ( props) => {
             Array.isArray(seatBlockingSeats.data) ? (
                 seatBlockingSeats.data.map((option, index) => (
                     <tr key={index}>
-                        <td>
+                        <td className='td__checkbox'>
                             <div className="form-check form-check-inline checkboxIcon">
                                 <input 
                                     className="form-check-input" 
@@ -355,7 +355,15 @@ const MainWrapper = Styled.div`
             }
             tbody{
                 tr{
+
+                    .td__checkbox {
+                        display: flex;
+                        align-items: center;
+                    }
+
                     td{
+
+                        vertical-align: middle;
                         .checkboxIcon{
                             input{
                                 border-color: ${Colors.mediumGrey};
@@ -400,6 +408,7 @@ const MainWrapper = Styled.div`
     .showingPageDisplay{
         p{
             color: ${Colors.mediumGrey};
+            text-wrap: nowrap;
         }
     }
     .paginationWrapper{

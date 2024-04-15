@@ -572,6 +572,7 @@ to {
     .showingPageDisplay{
         p{
             color: ${Colors.mediumGrey};
+            text-wrap: nowrap;
         }
     }
     .paginationWrapper{

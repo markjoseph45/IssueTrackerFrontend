@@ -343,9 +343,11 @@ const MainWrapper = Styled.div`
                     height: 45px;
                     border-radius: 4px;
                     border: 1px solid ${Colors.cottonSeed};
+                    z-index: 4;
                     &:focus{
                         outline: none !important;
                         box-shadow: none;
+                        z-index: 4;
                     }
                 }
             }

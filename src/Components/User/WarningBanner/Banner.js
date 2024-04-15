@@ -2,6 +2,7 @@ import React from 'react'
 import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import WarningBg from "../../../Utilities/Images/Homepage/warning-bg.png"
+import Bldg from "../../../Utilities/Images/Homepage/Bgbanner.png";
 
 function Banner() {
     const handleProceed = () => {
@@ -34,15 +35,9 @@ function Banner() {
                 </div>
                 <div className='banner__content-text'>
                 Information stored or processed in this system is the property of Isla Lipana & Co./PricewaterhouseCoopers. <br/>By accessing and using this system, you are consenting to system monitoring for law enforcement and other purposes.<br/> Unauthorized use of this application may subject you to criminal prosecution and penalties.
-                </div>
-                <div className='banner__content-header'>
-                Privacy Notice
-                </div>
-                <div className='banner__content-text'>
-                If you are to proceed with the usage of the hoteling application, please be informed that the system will collect and use information regarding your current location. This will help our administrators keep track of the real time utilization of the available office amenities such as seats, meeting rooms and parking slots. Do you agree to proceed in using this application?
-                </div>                
+                </div>              
                 <div className='banner__btn-wrap'>
-                    <button className='banner__btn-cancel' href="">Cancel</button>
+                    {/* <button className='banner__btn-cancel' href="">Cancel</button> */}
                     <button className='banner__btn-proceed'
                     onClick={handleProceed}>Proceed</button>
                 </div>
@@ -61,12 +56,14 @@ const MainWrapper = Styled.div`
     min-height: 100vh;
     width: 100%;
     position: relative;
-    background-image: url(${WarningBg});
+    background-image: url(${Bldg});
     background-size: cover;
     background-repeat: no-repeat; 
 
     // background-position: 100% 100%;
+    // background-size: 100% 100vh;
 
+    background-position: bottom;
 
     &__container {
         width: 100%;
@@ -75,6 +72,11 @@ const MainWrapper = Styled.div`
         align-items: center;
         justify-content: center;
         flex-direction: column;
+
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
     }
 
     &__header {
@@ -84,12 +86,12 @@ const MainWrapper = Styled.div`
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 0 50px;
+        padding: 0 74px;
 
         @media screen and (max-width: 1746px) {
             width: 94%;
             height: 80px;
-            padding: 0 36px;
+            padding: 0 60px;
           }
         
         h4 {
@@ -106,7 +108,8 @@ const MainWrapper = Styled.div`
     &__content {
         width: 1746px;
         // height:698px;
-        padding: 56px 74px 42px 74px;
+        // padding: 56px 74px 42px 74px;
+        padding: 80px 74px 80px 74px;;
         box-shadow: 0px 3px 6px #00000029;
         background: #fff;
 
@@ -117,7 +120,8 @@ const MainWrapper = Styled.div`
     }
 
     &__content-header {
-        font-size: 35px;
+        font-size: 32px;
+        
         color: #464646;
         letter-spacing: -0.88px;
         text-align: left;
@@ -130,9 +134,9 @@ const MainWrapper = Styled.div`
     }
 
     &__content-text {
-        font-size: 24px;
+        font-size: 28px;
         color: #464646;
-        letter-spacing: -0.6px;
+        letter-spacing: -0.7px;
         text-align: left;
         line-height: 2.4;
         @media screen and (max-width: 1600px) {
@@ -163,7 +167,7 @@ const MainWrapper = Styled.div`
     }
 
     &__btn-wrap {
-        margin-top: 42px;
+        margin-top: 76px;
         display: flex;
         justify-content: center;
     }

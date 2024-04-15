@@ -117,6 +117,7 @@ const MainWrapper = Styled.div`
     .showingPageDisplay{
         p{
             color: ${Colors.mediumGrey};
+            text-wrap: nowrap;
         }
     }
     .paginationWrapper{
@@ -126,6 +127,7 @@ const MainWrapper = Styled.div`
             &.active>.page-link{
                 background-color: ${Colors.grenadier};;
                 color: ${Colors.white};
+                z-index: 0;
             }
             .page-link{
                 border: none;
@@ -133,6 +135,8 @@ const MainWrapper = Styled.div`
                 color: ${Colors.mediumGrey};
                 font-size: 13px;
                 outline: none;
+                background: none;
+                // z-index: ;
                 &.disabled{
                     background: ${Colors.gainsboroSolid}; !important;
                 }

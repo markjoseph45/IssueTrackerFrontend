@@ -85,6 +85,13 @@ const Form = (props) => {
         return date12
     }
 
+    const handleDateTime = (e) => {
+        const date = e
+        const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('hh:mm A')
+        return date12
+    }
+
+
     return (
         <MainWrapper className='container-fluid'>
             <img src={Squares} alt="" className='SquareImg' />
@@ -116,7 +123,7 @@ const Form = (props) => {
                                             <th>Meeting Room</th>
                                             <th>Meeting type</th>
                                             <th>Meeting participants</th>
-                                            <th>Mark as present tim</th>
+                                            <th>Mark as present time</th>
                                             <th>Logout time</th>
                                             <th>Time in</th>
                                             <th>Time out</th>
@@ -132,8 +139,10 @@ const Form = (props) => {
                                                 <td>{data.meeting_room}</td>
                                                 <td>{data.meeting_type}</td>
                                                 <td>{data.participants}</td>
-                                                <td>{data.marked_present_date}</td>
-                                                <td>{data.leaving_date}</td>
+                                                <td>{((data.marked_present_date)) ? 
+                                                handleDateTime(data.marked_present_date) : null}</td>
+                                                <td>{(data.leaving_date) ? 
+                                                handleDateTime(data.leaving_date) : null}</td>
                                                 <td>{handleTime(data.start_time)}</td>
                                                 <td>{handleTime(data.end_time)}</td>
                                             </tr>
