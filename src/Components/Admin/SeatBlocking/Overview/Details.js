@@ -262,7 +262,6 @@ function Details(props) {
         <div className='modal'>
             <div className="modal__overlay"></div>
             <div className='modal__content'>
-                {/* <h3 className='modal__header'>Previous reservation will be cancelled</h3> */}
                 <p className='modal__text'>Do you want to proceed in canceling this seat blocking?<span className='asterisk'>*</span></p>
                 <div>
                     <p><span className='modal__text'>Booking number:</span> {overviewList.BookingRefNo}</p>
