@@ -263,7 +263,7 @@ function Details(props) {
             <div className="modal__overlay"></div>
             <div className='modal__content'>
                 {/* <h3 className='modal__header'>Previous reservation will be cancelled</h3> */}
-                <p className='modal__text'>Are you sure you want to cancel this seat blocking record?<span className='asterisk'>*</span></p>
+                <p className='modal__text'>Do you want to proceed in canceling this seat blocking?<span className='asterisk'>*</span></p>
                 <div>
                     <p><span className='modal__text'>Booking number:</span> {overviewList.BookingRefNo}</p>
                     <p><span className='modal__text'>Reserved to:</span> {overviewList.ReserveTo}</p>
@@ -280,7 +280,7 @@ function Details(props) {
                         onClick={submitCancelHandler}
                         // disabled={isTextareaEmpty}
                     >
-                            Confirm
+                            Proceed
                     </button>
                 </div>
         </div>

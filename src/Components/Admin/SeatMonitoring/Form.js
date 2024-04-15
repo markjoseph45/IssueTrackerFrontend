@@ -140,8 +140,10 @@ const Form = (props) => {
                                                 <td>{data.office_location}</td>
                                                 <td>{data.seat_code}</td>
                                                 <td>{data.seat_location}</td>
-                                                <td>{(data.marked_present_date) ? (handleTime(data.marked_present_date)) : null}</td>
-                                                <td>{(data.leaving_date) ? (handleTime(data.leaving_date)) : null}</td>
+                                                <td>{(data.marked_present_date) ? 
+                                                (handleDateTime(data.marked_present_date)) : null}</td>
+                                                <td>{(data.leaving_date) ? 
+                                                (handleDateTime(data.leaving_date)) : null}</td>
                                                 <td>{handleTime(data.start_time)}</td>
                                                 <td>{handleTime(data.end_time)}</td>
                                             </tr>

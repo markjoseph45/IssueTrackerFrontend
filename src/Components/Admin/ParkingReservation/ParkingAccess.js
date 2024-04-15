@@ -167,7 +167,7 @@ const ParkingAccess = (props) => {
                                     disabled={!Object.keys(activeOffice).length}
                                         type="text" 
                                         className="form-control" 
-                                        placeholder="Search for employee name of GUID" 
+                                        placeholder="Search for employee name or GUID" 
                                         onChange={handleSearch}
                                     />
                                 </div>
@@ -403,6 +403,7 @@ const MainWrapper = Styled.div`
     .showingPageDisplay{
         p{
             color: ${Colors.mediumGrey};
+            text-wrap: nowrap;
         }
     }
     .paginationWrapper{

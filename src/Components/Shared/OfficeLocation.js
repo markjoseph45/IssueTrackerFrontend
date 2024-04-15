@@ -8,28 +8,47 @@ import { _getOffices } from "./../../Store/Actions/User/SeatActions";
 
 
 
+
 const OfficeLocation = (props) => {
 
     const { officeList, activeOffice, seatData, seatBookingData, type, booking_type } = props;
 
-    const scrollRef = useRef(null);
+    const scrollRef = useRef(0);
 
-    const Scroll = (scrollOffset) => {
-        scrollRef.current.scrollLeft += scrollOffset;
+    const [scroll, setScroll] = useState(true);
+    const [scrollValue, setScrollValue] = useState(0);
 
-        // let scrollValue = scrollRef.current.scrollLeft;
-        // const canScrollRight = scrollRef.current.scrollWidth > scrollRef.current.scrollLeft + scrollRef.current.clientWidth;
+useEffect(() => {
+    if (scrollRef.current) {
 
-        // console.log(scrollRef.current.scrollLeft + canScrollRight)
-        // console.log(canScrollRight)
-        
+        if ((officeList.length * 254) > scrollRef.current.offsetWidth) {
+            setScroll(true)
+        } else {
+            setScroll(false)
+        }
+    }
+}, [officeList.length])
 
-        // if (scrollValue === 0) {
-        //     console.log('left is inactive')
-        // } else if (canScrollRight)  {
-        //     console.log('right is active')
-        // }
-    };
+const handleScroll = (scrollOffset) => {
+    const maxScroll = scrollRef.current.scrollWidth - scrollRef.current.clientWidth;
+    const currentScroll = scrollRef.current.scrollLeft;
+
+    scrollRef.current.scrollLeft += scrollOffset;
+    console.log(maxScroll)
+    console.log(scrollRef.current.scrollLeft)
+
+    if (scrollRef.current.scrollLeft === maxScroll) {
+        setScroll(false); // Set the scroll state to true
+    } else  {
+        setScroll(true); 
+    }
+    setScrollValue(scrollRef.current.scrollLeft += scrollOffset)
+
+};
+
+    useEffect(() => {
+    console.log(scroll)
+    }, [scroll])
 
     const officeHandler = (item) => {
         props.ACTIVE_OFFICE(item)
@@ -58,9 +77,10 @@ const OfficeLocation = (props) => {
         props.ACTIVE_OFFICE({})
         props.OFFICE_LIST([])
     }, [])
-    
 
     const OfficeList = () => {
+
+        
         return officeList.map((item, i) => (
             <div className={`card ${activeOffice.OfficeName === item.OfficeName ? 'active' : ''}`} key={i}
             onClick={() => officeHandler(item)}>
@@ -93,7 +113,9 @@ const OfficeLocation = (props) => {
                             <div className='me-3'>
                                 <button className='btn arrowBtn arrowBtn__left'
                                     id='arrowBtn__left'
-                                    onClick={() => Scroll(-100)}>
+                                    disabled={!scrollRef.current || scrollRef.current.scrollLeft === 0}
+                                    onClick={() => handleScroll(-250)}
+                                    >
                                     <FontAwesomeIcon icon='angle-left' />
                                 </button>
                             </div>
@@ -101,17 +123,13 @@ const OfficeLocation = (props) => {
                                 {OfficeList()}
                             </div>
                             <div className='ms-3'>
-                                <button className='btn arrowBtn arrowBtn__right'
-                                    onClick={() => Scroll(+100)}>
-                                    <FontAwesomeIcon icon='angle-right' />
-                                </button>
-                                {/* <button className='btn arrowBtn__right' 
-                                id='arrowBtn__right'
-                                onClick={() => Scroll(+100)} 
-                                style={arrowButtonStyle}
+                                <button 
+                                className='btn arrowBtn arrowBtn__right'
+                                disabled={!scrollRef.current || !scroll}
+                                onClick={() => handleScroll(+250)}
                                 >
                                     <FontAwesomeIcon icon='angle-right' />
-                                </button> */}
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -155,6 +173,10 @@ const mapDispatchToProps = (dispatch) => {
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(OfficeLocation)
+
+
+
+
 
 const MainWrapper = Styled.div`
     .tab-content{
@@ -203,19 +225,14 @@ const MainWrapper = Styled.div`
     .arrowBtn{
         border-radius: 50%;
         padding: 2px 10px;
-        background: ${Colors.gainsboroSolid};
-        color: ${Colors.white};
-    }
-
-    .arrowBtn__right {
         background: ${Colors.blackCow};
+        color: ${Colors.white};
+
+        &:disabled {
+            background: ${Colors.gainsboroSolid};
+        } 
     }
 
-
-
-    // .arrowBtn__active {
-    //     background: ${Colors.blackCow};
-    // }
     .menuOffice{
         width: 100%;
         overflow: hidden;
@@ -223,3 +240,4 @@ const MainWrapper = Styled.div`
         margin-right: 2px;
     }
 `
+

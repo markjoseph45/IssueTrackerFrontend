@@ -571,6 +571,7 @@ const MainWrapper = Styled.div`
     .showingPageDisplay{
         p{
             color: ${Colors.mediumGrey};
+            text-wrap: nowrap;
         }
     }
     .paginationWrapper{

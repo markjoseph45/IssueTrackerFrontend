@@ -20,10 +20,11 @@ const initEndTime = {
 
 const FormDate = (props) => {
 
-    const { activeOffice, seats, type, errors } = props;
+    const { activeOffice, seats, type, errors, bookingType } = props;
     const [startTime, setStartTime] = useState(initStartTime)
     const [endTime, setEndTime] = useState(initEndTime)
 
+    console.log(bookingType)
     // start handlers
     const dateHandler = (e) => {
         var date = new Date(e);
@@ -82,6 +83,7 @@ const FormDate = (props) => {
     // Get today to set mindate as today //
     let today = new Date();
     today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    let bookingLimit = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
 
     const getError = (e) => {
         // console.log(errors.indexOf(e))
@@ -103,6 +105,7 @@ const FormDate = (props) => {
                     editable
                     onChange={(e) => dateHandler(e)} 
                     minDate={today}
+                    maxDate={(bookingType === "Parking") ? bookingLimit : null}
                     disabled={!Object.keys(activeOffice).length} 
                 />
                 <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>
@@ -226,7 +229,7 @@ const MainWrapper = Styled.div`
     .startTimeWrapper{
         position: relative;
         display: flex;
-        z-index: 3;
+        z-index: 1;
 
         .colonSeparator{
             border: none;
@@ -236,7 +239,7 @@ const MainWrapper = Styled.div`
             border-radius: 0;
             /* padding: 0; */
             /* width: 15px; */
-            z-index: 3;
+            z-index: 1;
             &:hover{
                 cursor: default;
             }

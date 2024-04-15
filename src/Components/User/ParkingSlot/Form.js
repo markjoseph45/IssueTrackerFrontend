@@ -234,7 +234,7 @@ const Form = (props) => {
 
                     <div className='row formContent mt-4'>
                         <div className='col-sm-12 col-md-12'>
-                            <FormDate seats={parkingData} type={'user'} errors={errors} />
+                            <FormDate seats={parkingData} type={'user'} errors={errors} bookingType={'Parking'}/>
                         </div>
 
                         <div className='col-12 hrWrapper'>
