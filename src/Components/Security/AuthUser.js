@@ -19,7 +19,7 @@ export const checkUser = (data) => {
 
 
 export const UnthenticatedUser = (error) => {
-    if (error.response.data.errors.message === 'Unauthenticated') {
+    if (error.response.data.message === 'Unauthenticated') {
         window.location.href = '/unathorized'
     }
 }

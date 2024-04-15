@@ -75,16 +75,18 @@ const Form = (props) => {
     }
 
     const handleTime = (e) => {
-        const time = e
-        const time12 = moment(time, 'HH:mm:ss.SSSSSS').format('hh:mm A')
-        return time12
+        return moment(e).format('hh:mm A')
+        // const time = e
+        // const time12 = moment(time, 'HH:mm:ss.SSSSSS').format('hh:mm A')
+        // return time12
     }
 
     const handleDate = (e) => {
+        return moment(e).format('hh:mm A');
         // 2024-04-11 13:56:05.860
-        const date = e
-        const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('YYYY-MM-DD')
-        return date12
+        // const date = e
+        // const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('YYYY-MM-DD')
+        // return date12
     }
 
     const handleDateTime = (e) => {
@@ -138,8 +140,8 @@ const Form = (props) => {
                                                 <td>{data.office_location}</td>
                                                 <td>{data.seat_code}</td>
                                                 <td>{data.seat_location}</td>
-                                                <td>{(data.marked_present_date) ? (handleDateTime(data.marked_present_date)) : null}</td>
-                                                <td>{(data.leaving_date) ? (handleDateTime(data.leaving_date)) : null}</td>
+                                                <td>{(data.marked_present_date) ? (handleTime(data.marked_present_date)) : null}</td>
+                                                <td>{(data.leaving_date) ? (handleTime(data.leaving_date)) : null}</td>
                                                 <td>{handleTime(data.start_time)}</td>
                                                 <td>{handleTime(data.end_time)}</td>
                                             </tr>

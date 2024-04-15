@@ -116,6 +116,8 @@ const Form = (props) => {
                                             <th>Meeting Room</th>
                                             <th>Meeting type</th>
                                             <th>Meeting participants</th>
+                                            <th>Mark as present tim</th>
+                                            <th>Logout time</th>
                                             <th>Time in</th>
                                             <th>Time out</th>
                                         </tr>                                        
@@ -130,6 +132,8 @@ const Form = (props) => {
                                                 <td>{data.meeting_room}</td>
                                                 <td>{data.meeting_type}</td>
                                                 <td>{data.participants}</td>
+                                                <td>{data.marked_present_date}</td>
+                                                <td>{data.leaving_date}</td>
                                                 <td>{handleTime(data.start_time)}</td>
                                                 <td>{handleTime(data.end_time)}</td>
                                             </tr>
