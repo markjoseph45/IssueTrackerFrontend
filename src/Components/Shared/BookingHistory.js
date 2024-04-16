@@ -3,15 +3,15 @@ import Styled from 'styled-components';
 import { connect } from 'react-redux';
 import Download from "./../../Utilities/Images/Homepage/Icons-Outline-Download.svg";
 import Colors from "./../../Utilities/Styles/Colors";
-import { _userGetBookingHistory } from '../../Store/Actions/User/SeatActions';
-import { _adminGetBookingHistory } from '../../Store/Actions/Admin/SeatBookingActions';
+import { _userGetBookingHistory, _userDownloadBookingHistory } from '../../Store/Actions/User/SeatActions';
+import { _adminGetBookingHistory, _adminDownloadBookingHistory } from '../../Store/Actions/Admin/SeatBookingActions';
 import Select from 'react-select'
 import { CalendarPicker } from 'appkit-react-datepicker';
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import Pagination from "./Pagination";
 import { checkUserRole } from "./../Security/AuthUser";
-
+import DownloadExcel from "./DownloadExcel"
 
 let typeOptions = [
     { value: 1, label: 'All types' },
@@ -145,8 +145,10 @@ const BookingHistory = (props) => {
         };
         if (adminAccess){
             props._adminGetBookingHistory(data)
+            props._adminDownloadBookingHistory(data)
         }else{
             props._userGetBookingHistory(data)
+            props._userDownloadBookingHistory(data)
         }
         // props._getBookingHistory()
     }
@@ -207,10 +209,10 @@ const BookingHistory = (props) => {
 
                                 </div>
                                 <div className='col text-end downloadAllWrapper'>
-                                    <button className='btn'>
-                                        <img src={Download} alt="" className='me-3' />
-                                        Download all
-                                    </button>
+                                    <DownloadExcel 
+                                    props={props}
+                                    title={'Reservation_Management_System(Booking History)'}
+                                    />
                                 </div>
                             </div>
                             <div className='row'>
@@ -266,11 +268,21 @@ const mapDispatchToProps = (dispatch) => {
             type: "HISTORY_MODAL",
             payload: data
         }),
+        HISTORY_LISTDOWNLOAD: (data) => dispatch({
+            type: "HISTORY_LISTDOWNLOAD",
+            payload: data
+        }),
         _adminGetBookingHistory: (data) => dispatch(
             _adminGetBookingHistory(data)
         ),
+        _adminDownloadBookingHistory: (data) => dispatch(
+            _adminDownloadBookingHistory(data)
+        ),
         _userGetBookingHistory: (data) => dispatch(
             _userGetBookingHistory(data)
+        ),
+        _userDownloadBookingHistory: (data) => dispatch(
+            _userDownloadBookingHistory(data)
         ),
     }
 }

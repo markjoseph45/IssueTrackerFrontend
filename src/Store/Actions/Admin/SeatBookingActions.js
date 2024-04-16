@@ -1,5 +1,5 @@
 import axios from "../../../Utilities/HTTPClient/Axios";
-
+import { UnthenticatedUser } from "./../../../Components/Security/AuthUser";
 
 // getAllSeats
 export const _getSeatCodes = (data) => {
@@ -77,6 +77,31 @@ export const _adminGetBookingHistory = (data) => {
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
+            })
+    }
+}
+
+// admin/bookingHistory
+export const _adminDownloadBookingHistory = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/admin/downloadBookingHistory`,
+            data: {
+                ...data
+            }
+        })
+            .then(res => {
+                console.log(res)
+                dispatch({
+                    type: 'HISTORY_LISTDOWNLOAD',
+                    payload: res.data
+                })
+                return res
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
             })
     }
 }

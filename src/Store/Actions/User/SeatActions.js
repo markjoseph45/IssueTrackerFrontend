@@ -153,6 +153,32 @@ export const _userGetBookingHistory = (data) => {
     }
 }
 
+// user/bookingHistory
+export const _userDownloadBookingHistory = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `user/downloadBookingHistory`,
+            data: {
+                ...data
+            }
+        })
+            .then(res => {
+                console.log(res)
+                dispatch({
+                    type: 'HISTORY_LISTDOWNLOAD',
+                    payload: res.data
+                })
+                return res
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
+            })
+    }
+}
+
+
 // manuaLogin
 export const _login = (data) => {
     return (dispatch, getState) => {

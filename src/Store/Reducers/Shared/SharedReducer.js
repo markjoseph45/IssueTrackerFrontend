@@ -1,6 +1,7 @@
 const initState = {
     modalStatus: false,
     historyList: {},
+    historyListDownload: [],
 
     milestone_list: [
         {
@@ -47,6 +48,11 @@ const SharedReducer = (state = initState, action) => {
             return {
                 ...state,
                 historyList: action.payload
+            };
+        case "HISTORY_LISTDOWNLOAD":
+            return {
+                ...state,
+                historyListDownload: action.payload
             };
 
         // Milestones
