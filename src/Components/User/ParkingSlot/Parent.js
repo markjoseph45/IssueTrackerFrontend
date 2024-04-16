@@ -5,7 +5,7 @@ import Form from "./Form";
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import Colors from "./../../../Utilities/Styles/Colors";
 import Footer from "./../../Boilerplate/Footer";
-// import FloatingNotification from "./../../Shared/FloatingNotification";
+import FloatingNotification from "./../../Shared/FloatingNotification";
 import BookingHistory from "./../../Shared/BookingHistory";
 import Loader from "./../../../Utilities/Shared/Loader";
 
@@ -17,7 +17,7 @@ const Parent = () => {
             <BldgBackdrop booking_type={2}/>
             <Form/>
             <Footer/>
-            {/* <FloatingNotification/> */}
+            <FloatingNotification/>
             <BookingHistory/>
             <Helmet>
                 <style>{`body { background-color: ${Colors.whiteSolid} }`}</style>

@@ -308,22 +308,19 @@ const Details = (props) => {
                                         </div>
                                         : null
                                     }
+                                    {
+                                        ((timeDisplayChecker(item, 'cancel', 1) && item.isPresent === '0') && !item.ReqCancelDate) ?
+                                            <div className="alert alert-danger cancelledBooking" role="alert">
+                                                <FontAwesomeIcon icon='exclamation-triangle' className='fa-lg me-2' />
+                                                <span className='text-dark'>Booking will be automatically cancelled in </span>
+                                                <strong>
+                                                    <Countdown date={moment(`${item.Reqdate} ${item.ReqTimeIn}`).add(item.BookingType === 'PRK' ? 0.5 : 1, 'hours').format('YYYY-MM-DD HH:mm:ss')} renderer={(props) => rendererProp(props, { item: item })} />
+                                                </strong>
+                                            </div>
+                                            : null
+                                    }
                                     <div className='m-0 p-12 seatReservation__header-wrap'
                                     >
-
-                                        {
-                                            ((timeDisplayChecker(item, 'cancel', 1) && item.isPresent === '0') && !item.ReqCancelDate) ?
-                                                <div className="alert alert-danger cancelledBooking" role="alert">
-                                                    <FontAwesomeIcon icon='exclamation-triangle' className='fa-lg me-2' />
-                                                    <span className='text-dark'>Booking will be automatically cancelled in </span>
-                                                    <strong>
-                                                        <Countdown date={moment(`${item.Reqdate} ${item.ReqTimeIn}`).add(item.BookingType === 'PRK' ? 0.5 : 1, 'hours').format('YYYY-MM-DD HH:mm:ss')} renderer={(props) => rendererProp(props, { item: item })} />
-                                                    </strong>
-                                                </div>
-                                                : null
-                                        }
-
-             
 
                                         <div 
                                         // className='col-sm-12 col-md-8'

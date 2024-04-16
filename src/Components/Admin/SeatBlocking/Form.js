@@ -75,27 +75,27 @@ const Form = (props) => {
 
             // props.SEAT_BLOCKING_DATA(seatBlockDataInit)
             props._getSeatlocations(activeOffice.office_id)
-
         }
     }, [activeOffice])
+
+
+    const [startDateCustom, setStartDateCustom] = useState(null)
+    const [endDateCustom, setEndDateCustom] = useState(null)
 
     // DATE PICKER
     const dateHandler = (e, datePick) => {
         var date = new Date(e);
-
-        // End date validation
-        // let inputID = document.querySelector(".endDatePicker .a-date-picker-header-date-input");
-        // End date validation
-
         var reqDate = moment(date).format('YYYY-MM-DD');
+
         if(datePick === 'endDate') {
-            
+            setEndDateCustom(e)
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 endDate: reqDate
             })
         } else if (datePick === 'startDate' && selectedRepeat === 1){
             setEndDate(moment(date).format('MM/DD/YYYY'))
+            setStartDateCustom(e)
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 startDate: reqDate,
@@ -103,6 +103,7 @@ const Form = (props) => {
             })
         }  
         else {
+            setStartDateCustom(e)
             props.SEAT_BLOCKING_DATA({
                 ...seatBlockingData,
                 startDate: reqDate,
@@ -116,6 +117,7 @@ const Form = (props) => {
         const selected = repeatType.find(option => option.type === e.target.value)
         const selectedId = selected.id
         setCustomDates([])
+
         if(selectedId === 1 ) {
             clearCalendar()
             props.SEAT_BLOCKING_DATA({
@@ -148,8 +150,6 @@ const Form = (props) => {
         } else {
         }
     }
-
-
 
     // Repeat type listener
     // const [isSubscribed, setIsSubscribed] = useState(false);
@@ -259,7 +259,6 @@ const Form = (props) => {
                 }
                 // if 
                 if(seatBlockingData.repeatTypeId === 1) {
-                    console.log('Submit validation')
                     // If repeatTypeId is 1, disregard checking if endDate is empty or ""
                     if (key === 'endDate' && (obj[key] === '' || obj[key] === null)) {
                         continue;
@@ -303,7 +302,6 @@ const Form = (props) => {
             calendarRef.current.clearValue();
         }
     };
-
 
     return (
         <MainWrapper className='container-fluid'>
@@ -528,7 +526,9 @@ const Form = (props) => {
                                             selectRange={false} 
                                             format="mm/dd/yyyy"
                                             onChange={(e) => handleCustomCalendar(e)}
-                                            minDate={today}
+                                            disabled={!endDateCustom}
+                                            minDate={startDateCustom}
+                                            maxDate={(endDateCustom)}
                                             />                                   
                                         </div>                      
                                         <div className='custom__selected'>
@@ -566,7 +566,9 @@ const Form = (props) => {
                                         defaultValue={'default'}
                                         disabled={!seatBlockingData.startDate || !seatBlockingData.dates.length}
                                     >
-                                        <option value='default' className='d-none'>Select seat location</option>
+                                        <option 
+                                        // value='default' 
+                                        className='d-none'>Select seat location</option>
                                         {seatLocationList.map(option => (
                                             <option key={option.id} value={option.id}>
                                                 {option.SeatLocation}
