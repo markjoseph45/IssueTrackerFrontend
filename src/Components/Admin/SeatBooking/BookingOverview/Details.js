@@ -60,7 +60,7 @@ const Details = (props) => {
                             </button>
                         </div>
 
-                        <div className={`detailsMainWrapper mb-4 ${item.show ? 'd-block' : 'd-none'} `}>
+                        <div id={item.BookingID} className={`detailsMainWrapper mb-4 ${item.show ? 'd-block' : 'd-none'} `}>
                             <div className="row ReservationDetails">
                                 <div className='col-md-10 m-auto'>
 
@@ -71,7 +71,10 @@ const Details = (props) => {
                                                     <h5 className='reservationDetails__header'>Reservation details</h5>
                                                 </div>
                                                 <div className='col text-end DownloadBtnWrapper'>
-                                                    <DownloadPDF targetElementId={'reservationDetails'}/>
+                                                    <DownloadPDF 
+                                                    // targetElementId={'reservationDetails'}
+                                                    targetElementId={item.BookingID}
+                                                    />
                                                 </div>
                                             </div>
                                         </div>
