@@ -418,4 +418,42 @@ const MainWrapper = Styled.div`
         }
     }
 
+    .a-calendar {
+
+        .react-calendar {
+            width: 370px;
+            height: 332px;
+            padding: 30px;
+        }
+
+        .r-c-nav-bar {
+            margin-bottom: 12px;
+        }
+
+        .a-center-button {
+            font-size: 18px !important;
+            font-weight: 700  !important;
+        }
+
+        .r-c-tile {
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        .r-c-single-weekday {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .a-center-button {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .r-c-nav-prev-button,
+        .r-c-nav-next-button {
+            color: #D04A02;
+        }
+    }
+
 `

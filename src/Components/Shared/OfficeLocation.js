@@ -11,8 +11,39 @@ import { _getOffices } from "./../../Store/Actions/User/SeatActions";
 
 const OfficeLocation = (props) => {
 
-    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type } = props;
+    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type, locationMenu } = props;
 
+    const [locationMenuActive, setLocationMenuActive] = useState('');
+
+    useEffect(() => {
+        console.log(locationMenu)
+        switch(locationMenu) {
+            case "parking":
+                setLocationMenuActive("slots")
+                break;
+            case "meeting":
+                setLocationMenuActive("rooms")
+                break;
+            default:
+               setLocationMenuActive("seats")
+          }
+    }, [locationMenu])
+
+    // if(locationMenu) {
+    //     switch(locationMenu) {
+    //         case "Parking":
+    //             setLocationMenuActive("parking slots")
+    //             break;
+    //         case "meeting":
+    //             setLocationMenuActive("meeting rooms")
+    //             break;
+    //         default:
+    //             setLocationMenuActive("seats")
+    //     }
+    // }
+
+
+    console.log(locationMenu)
     const scrollRef = useRef(0);
 
     const [scroll, setScroll] = useState(true);
@@ -79,7 +110,7 @@ const handleScroll = (scrollOffset) => {
     }, [])
 
     const OfficeList = () => {
-
+        
         
         return officeList.map((item, i) => (
             <div className={`card ${activeOffice.OfficeName === item.OfficeName ? 'active' : ''}`} key={i}
@@ -92,7 +123,7 @@ const handleScroll = (scrollOffset) => {
                         </div>
                         <div className='col text-start'>
                             <strong>{ item.OfficeName }</strong>
-                            <small className='d-block'><b>{ item.AvailSeats }</b> available seats</small>
+                            <small className='d-block'><b>{ item.AvailSeats }</b> available {locationMenuActive}</small>
                         </div>
                     </div>
                 </div>
@@ -145,6 +176,7 @@ const mapStateToProps = (state, ownProps) => {
         activeOffice: state.shared.activeOffice,
         seatData: state.seats.seatData,
         seatBookingData: state.admin_seats.seatBookingData,
+        locationMenu: state.shared.activeMenu,
     }
 }
 

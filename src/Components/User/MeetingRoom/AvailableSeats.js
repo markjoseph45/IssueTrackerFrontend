@@ -77,7 +77,7 @@ const AvailableSeats = (props) => {
 
                     <React.Fragment>
                         <div className='col-12 tableTitle'>
-                            <h3>Available meeting room location</h3>
+                            <h3>Available meeting room</h3>
                             <p>Refer below for the available seats based on the selected date and location.</p>
                         </div>
                         <div className='col tableWrapper'>
