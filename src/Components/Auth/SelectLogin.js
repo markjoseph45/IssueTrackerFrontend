@@ -46,7 +46,7 @@ const SelectLogin = (props) => {
 
   return (
     <div className='container pt-5'>
-        <h2 className='text-center'>Hoteling Login</h2>
+        <h2 className='text-center'>Hoteling Login - Test prod</h2>
         <div className='row justify-content-md-center pt-5'>
             <div className='col-md-4 text-center'>
                 <button className='btn btn-dark'>
