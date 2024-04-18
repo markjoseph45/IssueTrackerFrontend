@@ -239,24 +239,12 @@ const MainWrapper = Styled.div`
             border-radius: 0;
             /* padding: 0; */
             /* width: 15px; */
-            z-index: 1;
+            z-index: 0;
             &:hover{
                 cursor: default;
             }
         }
     }
-
-    // .startTimeWrapper::after {
-    //     content: '';
-    //     position: absolute;
-    //     top: 0;
-    //     left: 0;
-    //     bottom: 0;
-    //     right: 4px;
-    //     z-index: 2;
-    //     background: #F2F2F2;
-    //     // opacity: 0.2;
-    // }
 
     .overlay {
             position: absolute;

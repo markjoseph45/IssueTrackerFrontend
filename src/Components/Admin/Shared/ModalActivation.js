@@ -11,6 +11,7 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
     const [errors, setErrors] = useState({});
     const [textareaValue, setTextareaValue] = useState('')
     const [showAlert, setShowAlert] = useState(false)
+    const [submitStatus, setSubmitStatus] = useState(false)
     const { toActivate } = props
 
     const handleTextareaChange = (e) => {
@@ -26,6 +27,7 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
     };
 
     const submitHandler =   () => {
+        setSubmitStatus(true)
         props.ACTIVATION_TOACTIVATE({
             ...toActivate, 
             remarks: textareaValue
@@ -34,12 +36,14 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
 
     useEffect(() => {
         // console.log(toActivate.remarks)
+        
         if (activationType === "Seat" && toActivate.remarks !== 'default') {
             props._save(toActivate)
             .then(res => {
                 if(res.data.passed === false) {
                     setErrors(res.data.errors);
                 } else {
+                    
                     setErrors({});
                     setModal(!modal);
                     handleAlert()
@@ -116,8 +120,9 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
                 <button 
                     className='modal__confirm btn'
                     onClick={submitHandler}
-                    disabled={isTextareaEmpty}
+                    disabled={isTextareaEmpty || submitStatus }
                 >
+                {(submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null}
                         Proceed
                 </button>
             </div>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import Select from 'react-select';
+import Select, { StylesConfig } from 'react-select';
 import Colors from "./../../Utilities/Styles/Colors";
+import Styled from 'styled-components';
 
 const minuteOptions = [
     { value: '00', label: '00' },
@@ -24,11 +25,12 @@ const Time = (props) => {
         background: Colors.white,
         // background: 'blue',
         // background: 'transparent',
-        'z-index': '3',
+        
         borderColor: Colors.cottonSeed,
         minHeight: '45px',
         height: '45px',
         boxShadow: 'none',
+        
         '&:hover': {
             borderColor: Colors.cottonSeed
         }
@@ -41,18 +43,22 @@ const Time = (props) => {
             borderRight: 'none',
             borderTopRightRadius: '0',
             borderBottomRightRadius: '0',
+            
         }),
         indicatorSeparator: state => ({
             display: 'none',
+            
         }),
         dropdownIndicator: state => ({
             ...state,
-            padding: '5px'
+            padding: '5px',
+            
         }),
         option: (provided, state) => ({
             ...provided,
             backgroundColor: state.isSelected ? Colors.grenadier : Colors.white,
             padding: '5px',
+            
             // textAlign: 'center'
         }),
     };
@@ -68,18 +74,21 @@ const Time = (props) => {
             borderBottomRightRadius: '0',
             borderTopLeftRadius: '0',
             borderBottomLeftRadius: '0',
+            
         }),
         indicatorSeparator: state => ({
             display: 'none',
         }),
         dropdownIndicator: state => ({
             ...state,
-            padding: '5px'
+            padding: '5px',
+            
         }),
         option: (provided, state) => ({
             ...provided,
             backgroundColor: state.isSelected ? Colors.grenadier : Colors.white,
             padding: '5px',
+            
         }),
     };
 
@@ -91,21 +100,24 @@ const Time = (props) => {
             borderLeft: 'none',
             borderTopLeftRadius: '0',
             borderBottomLeftRadius: '0',
+            
         }),
         indicatorSeparator: state => ({
             display: 'none',
         }),
         dropdownIndicator: state => ({
             ...state,
-            padding: '5px'
+            padding: '5px',
+            
         }),
         option: (provided, state) => ({
             ...provided,
             backgroundColor: state.isSelected ? Colors.grenadier : Colors.white,
             padding: '5px',
+            
         }),
     };
-
+<div class="dropdown-menu dropdownMenuWrapper" style="z-index: 100;"></div>
     const changeHandler = (e) => {
         props.changeTime(e)
     }
@@ -142,15 +154,28 @@ const Time = (props) => {
     }, [])
 
 return (
-    <Select options={optionsHandler()}
-        placeholder={options === "meridian" ? 'AM' : '00'}
-        styles={styleHandler()}
-        isSearchable={false}
-        onChange={changeHandler}
-        
-        defaultValue={options !== "meridian" ? time.hh : ""}
-        isDisabled={isDisabled} />
+    <MainWrapper>
+        <Select options={optionsHandler()}
+            placeholder={options === "meridian" ? 'AM' : '00'}
+            styles={styleHandler()}
+            isSearchable={false}
+            onChange={changeHandler}
+            
+            defaultValue={options !== "meridian" ? time.hh : ""}
+            isDisabled={isDisabled} />        
+    </MainWrapper>
+
 )
 }
 
 export default Time
+
+const MainWrapper = Styled.div`
+    .react-select-container {
+        zIndex: 100;
+    }
+    
+    .react-select__menu {
+        zIndex: 100;
+    }
+`

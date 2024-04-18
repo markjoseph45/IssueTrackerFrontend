@@ -35,11 +35,14 @@ const ModalReason =  ( { props, modal, setModal}) => {
     };
 
     const submitHandler = () => {
-        console.log(seatBlockingData)
+        setSubmitStatus(true)
+        // console.log(seatBlockingData)
+
         props._saveBlocking(seatBlockingData)
         .then(res => {
             if(res.data.passed === false) {
                 setErrors(res.data.errors);
+                setSubmitStatus(false)
                 if (res.data.duplicate){
                     alert('Sorry but a blocking request with the selected seats has already been saved previously, please refresh page.')
                     return window.location.reload();
@@ -91,9 +94,10 @@ const ModalReason =  ( { props, modal, setModal}) => {
                     <button 
                         className='modal__confirm btn'
                         onClick={submitHandler}
-                        disabled={isTextareaEmpty}
+                        disabled={isTextareaEmpty || submitStatus}
                     >
-                            Confirm
+                        {(submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null}
+                        Confirm
                     </button>
                 </div>
 
