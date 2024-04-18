@@ -60,21 +60,55 @@ useEffect(() => {
     }
 }, [officeList.length])
 
+// const handleScroll = (scrollOffset) => {
+//     const maxScroll = scrollRef.current.scrollWidth - scrollRef.current.clientWidth;
+//     const currentScroll = scrollRef.current.scrollLeft;
+//     const newScroll = currentScroll + scrollOffset;
+
+
+
+//     // scrollRef.current.scrollLeft += scrollOffset;
+//     // console.log(maxScroll)
+//     // console.log(scrollRef.current.scrollLeft)
+
+//     // if (scrollRef.current.scrollLeft === maxScroll) {
+//     //     setScroll(false); // Set the scroll state to true
+//     // } else  {
+//     //     setScroll(true); 
+//     // }
+//     // setScrollValue(scrollRef.current.scrollLeft += scrollOffset)
+
+//     scrollRef.current.scrollTo({
+//         left: newScroll,
+//         behavior: 'smooth'
+//     });
+
+//     if (newScroll === maxScroll) {
+//         setScroll(false)
+//     } else {
+//         setScroll(true)
+//     }
+//     setScrollValue(newScroll)
+
+// };
+
 const handleScroll = (scrollOffset) => {
     const maxScroll = scrollRef.current.scrollWidth - scrollRef.current.clientWidth;
     const currentScroll = scrollRef.current.scrollLeft;
+    const newScroll = currentScroll + scrollOffset;
 
-    scrollRef.current.scrollLeft += scrollOffset;
-    console.log(maxScroll)
-    console.log(scrollRef.current.scrollLeft)
+    // Smooth scroll animation
+    scrollRef.current.scrollTo({
+        left: newScroll,
+        behavior: 'smooth'
+    });
 
-    if (scrollRef.current.scrollLeft === maxScroll) {
+    if (newScroll === maxScroll) {
         setScroll(false); // Set the scroll state to true
-    } else  {
-        setScroll(true); 
+    } else {
+        setScroll(true);
     }
-    setScrollValue(scrollRef.current.scrollLeft += scrollOffset)
-
+    setScrollValue(newScroll);
 };
 
     useEffect(() => {
@@ -130,10 +164,6 @@ const handleScroll = (scrollOffset) => {
             </div>
         ));
     }
-
-  
-
-
 
     return (
             <MainWrapper className='row'>

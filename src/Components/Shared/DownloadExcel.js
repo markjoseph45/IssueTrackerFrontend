@@ -20,8 +20,8 @@ const ExcelReport = (props) => {
                 "Reference No.": entry.BookingRefNo,
                 "Type": entry.BookingTypeDesc,
                 "Date": entry.ReqDate,
-                "Start Time": moment(`${entry.ReqDate} ${entry.ReqTimeIn}`).format('hh:mm A') ,
-                "End Time":  moment(`${entry.ReqDate} ${entry.ReqTimeOUt}`).format('hh:mm A'),
+                "Start Time": (entry.ReqTimeIn == null) ? '' : moment(`${entry.ReqDate} ${entry.ReqTimeIn}`).format('hh:mm A') ,
+                "End Time":  (entry.ReqTimeIn == null) ? '' : moment(`${entry.ReqDate} ${entry.ReqTimeOUt}`).format('hh:mm A'),
                 "Status": entry.BookingStatus
             };
         });

@@ -1,10 +1,15 @@
 {
   "files": {
     "main.css": "/static/css/main.b5ee804e.css",
-    "main.js": "/static/js/main.d7cf0c3f.js",
+    "main.js": "/static/js/main.25fc2480.js",
     "static/js/703.7cbeaf93.chunk.js": "/static/js/703.7cbeaf93.chunk.js",
     "static/js/513.4621519c.chunk.js": "/static/js/513.4621519c.chunk.js",
     "static/js/787.17504209.chunk.js": "/static/js/787.17504209.chunk.js",
+    "static/media/8F Parking Level.jpg": "/static/media/8F Parking Level.b173d865609096c73b67.jpg",
+    "static/media/7F Parking Level.jpg": "/static/media/7F Parking Level.a301f96d391981b184ea.jpg",
+    "static/media/4F Parking Level.jpg": "/static/media/4F Parking Level.b5c734ac2a96d1bd90b3.jpg",
+    "static/media/5F Parking Level.jpg": "/static/media/5F Parking Level.ae6f9ef583fc710f047d.jpg",
+    "static/media/6F Parking Level.jpg": "/static/media/6F Parking Level.df5951bcce68c38c4b12.jpg",
     "static/media/B5-ParkingFloorPlanRev.jpg": "/static/media/B5-ParkingFloorPlanRev.32018e356868bdad3d1d.jpg",
     "static/media/B5 Parking Level.jpg": "/static/media/B5 Parking Level.87ce4e89017a1f4f845d.jpg",
     "static/media/B3-ParkingFloorPlan.jpg": "/static/media/B3-ParkingFloorPlan.86ba162519b5b8dafc1c.jpg",
@@ -139,11 +144,7 @@
     "static/media/BSP Ortigas - Virtuosity.jpg": "/static/media/BSP Ortigas - Virtuosity.fd318b3a877f1e715e1d.jpg",
     "static/media/BSP Ortigas Synergy Room.jpg": "/static/media/BSP Ortigas Synergy Room.fd318b3a877f1e715e1d.jpg",
     "static/media/Ortigas Office - Synergy Room.jpg": "/static/media/Ortigas Office - Synergy Room.fd318b3a877f1e715e1d.jpg",
-    "static/media/4F Parking Level.jpg": "/static/media/4F Parking Level.bb720704176f3fcae18c.jpg",
-    "static/media/5F Parking Level.jpg": "/static/media/5F Parking Level.bb720704176f3fcae18c.jpg",
-    "static/media/6F Parking Level.jpg": "/static/media/6F Parking Level.bb720704176f3fcae18c.jpg",
-    "static/media/7F Parking Level.jpg": "/static/media/7F Parking Level.bb720704176f3fcae18c.jpg",
-    "static/media/8F Parking Level.jpg": "/static/media/8F Parking Level.bb720704176f3fcae18c.jpg",
+    "static/media/B1 Parking Level.jpg": "/static/media/B1 Parking Level.bb720704176f3fcae18c.jpg",
     "static/media/BSP Ortigas.jpg": "/static/media/BSP Ortigas.bb720704176f3fcae18c.jpg",
     "static/media/warning-bg.png": "/static/media/warning-bg.ac9972bea34ab1ee3a31.png",
     "static/media/BSP Ortigas - Diversity Room.jpg": "/static/media/BSP Ortigas - Diversity Room.bd32ef68d5f4f8bbca60.jpg",
@@ -210,13 +211,13 @@
     "static/media/Download.svg": "/static/media/Download.1ddac35d8a2a9014a7d09d71aaf0e98a.svg",
     "static/media/IconsSolidClose.svg": "/static/media/IconsSolidClose.3861824a4bf05f22646295e7c27a41a6.svg",
     "main.b5ee804e.css.map": "/static/css/main.b5ee804e.css.map",
-    "main.d7cf0c3f.js.map": "/static/js/main.d7cf0c3f.js.map",
+    "main.25fc2480.js.map": "/static/js/main.25fc2480.js.map",
     "703.7cbeaf93.chunk.js.map": "/static/js/703.7cbeaf93.chunk.js.map",
     "513.4621519c.chunk.js.map": "/static/js/513.4621519c.chunk.js.map",
     "787.17504209.chunk.js.map": "/static/js/787.17504209.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.b5ee804e.css",
-    "static/js/main.d7cf0c3f.js"
+    "static/js/main.25fc2480.js"
   ]
 }
