@@ -165,7 +165,7 @@ const Form = (props) => {
                             {
                                 (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
                             }
-                            Submit request
+                            Reserve
                         </button>
                     </div>
                 </div>

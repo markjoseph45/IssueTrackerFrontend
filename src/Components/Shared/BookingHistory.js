@@ -181,13 +181,13 @@ const BookingHistory = (props) => {
                     <div className="modal-body p-4">
                         <div className='contentWrapper CalendarWrapper'>
                             <div className='row mb-4 d-flex align-items-center '>
-                                <div className='col-8'>
+                                <div className='col-10'>
                                     
                                     <div className='row'>
                                         <div className='col-4 d-flex align-items-center'>
                                             <h4 className='m-0'>Booking History</h4>
                                         </div>
-                                        <div className='col'>
+                                        <div className='col-3'>
                                             <Select options={typeOptions}
                                                 placeholder='Select type'
                                                 styles={selectStyles}
@@ -196,7 +196,7 @@ const BookingHistory = (props) => {
                                                 onChange={searchTypeHandler}
                                                 />
                                         </div>
-                                        <div className='col datePickerWrapper'>
+                                        <div className='col-3 datePickerWrapper'>
                                             <CalendarPicker 
                                             format="mm/dd/yyyy" 
                                             placeholder="MM/DD/YYYY" 
@@ -208,7 +208,7 @@ const BookingHistory = (props) => {
                                     
 
                                 </div>
-                                <div className='col text-end downloadAllWrapper'>
+                                <div className='col-2 text-end downloadAllWrapper'>
                                     <DownloadExcel 
                                     props={props}
                                     title={'Reservation_Management_System(Booking History)'}

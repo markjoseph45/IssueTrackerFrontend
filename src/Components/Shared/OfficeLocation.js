@@ -11,8 +11,39 @@ import { _getOffices } from "./../../Store/Actions/User/SeatActions";
 
 const OfficeLocation = (props) => {
 
-    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type } = props;
+    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type, locationMenu } = props;
 
+    const [locationMenuActive, setLocationMenuActive] = useState('');
+
+    useEffect(() => {
+        console.log(locationMenu)
+        switch(locationMenu) {
+            case "parking":
+                setLocationMenuActive("slots")
+                break;
+            case "meeting":
+                setLocationMenuActive("rooms")
+                break;
+            default:
+               setLocationMenuActive("seats")
+          }
+    }, [locationMenu])
+
+    // if(locationMenu) {
+    //     switch(locationMenu) {
+    //         case "Parking":
+    //             setLocationMenuActive("parking slots")
+    //             break;
+    //         case "meeting":
+    //             setLocationMenuActive("meeting rooms")
+    //             break;
+    //         default:
+    //             setLocationMenuActive("seats")
+    //     }
+    // }
+
+
+    console.log(locationMenu)
     const scrollRef = useRef(0);
 
     const [scroll, setScroll] = useState(true);
@@ -29,21 +60,55 @@ useEffect(() => {
     }
 }, [officeList.length])
 
+// const handleScroll = (scrollOffset) => {
+//     const maxScroll = scrollRef.current.scrollWidth - scrollRef.current.clientWidth;
+//     const currentScroll = scrollRef.current.scrollLeft;
+//     const newScroll = currentScroll + scrollOffset;
+
+
+
+//     // scrollRef.current.scrollLeft += scrollOffset;
+//     // console.log(maxScroll)
+//     // console.log(scrollRef.current.scrollLeft)
+
+//     // if (scrollRef.current.scrollLeft === maxScroll) {
+//     //     setScroll(false); // Set the scroll state to true
+//     // } else  {
+//     //     setScroll(true); 
+//     // }
+//     // setScrollValue(scrollRef.current.scrollLeft += scrollOffset)
+
+//     scrollRef.current.scrollTo({
+//         left: newScroll,
+//         behavior: 'smooth'
+//     });
+
+//     if (newScroll === maxScroll) {
+//         setScroll(false)
+//     } else {
+//         setScroll(true)
+//     }
+//     setScrollValue(newScroll)
+
+// };
+
 const handleScroll = (scrollOffset) => {
     const maxScroll = scrollRef.current.scrollWidth - scrollRef.current.clientWidth;
     const currentScroll = scrollRef.current.scrollLeft;
+    const newScroll = currentScroll + scrollOffset;
 
-    scrollRef.current.scrollLeft += scrollOffset;
-    console.log(maxScroll)
-    console.log(scrollRef.current.scrollLeft)
+    // Smooth scroll animation
+    scrollRef.current.scrollTo({
+        left: newScroll,
+        behavior: 'smooth'
+    });
 
-    if (scrollRef.current.scrollLeft === maxScroll) {
+    if (newScroll === maxScroll) {
         setScroll(false); // Set the scroll state to true
-    } else  {
-        setScroll(true); 
+    } else {
+        setScroll(true);
     }
-    setScrollValue(scrollRef.current.scrollLeft += scrollOffset)
-
+    setScrollValue(newScroll);
 };
 
     useEffect(() => {
@@ -79,7 +144,7 @@ const handleScroll = (scrollOffset) => {
     }, [])
 
     const OfficeList = () => {
-
+        
         
         return officeList.map((item, i) => (
             <div className={`card ${activeOffice.OfficeName === item.OfficeName ? 'active' : ''}`} key={i}
@@ -92,17 +157,13 @@ const handleScroll = (scrollOffset) => {
                         </div>
                         <div className='col text-start'>
                             <strong>{ item.OfficeName }</strong>
-                            <small className='d-block'><b>{ item.AvailSeats }</b> available seats</small>
+                            <small className='d-block'><b>{ item.AvailSeats }</b> available {locationMenuActive}</small>
                         </div>
                     </div>
                 </div>
             </div>
         ));
     }
-
-  
-
-
 
     return (
             <MainWrapper className='row'>
@@ -145,6 +206,7 @@ const mapStateToProps = (state, ownProps) => {
         activeOffice: state.shared.activeOffice,
         seatData: state.seats.seatData,
         seatBookingData: state.admin_seats.seatBookingData,
+        locationMenu: state.shared.activeMenu,
     }
 }
 

@@ -282,6 +282,17 @@ const Details = (props) => {
     }
 
 
+    const LocationLabelHandler = (item) => {
+        if(item.BookingType === 'PRK'){
+            return 'Parking';
+        } else if (item.BookingType === 'MTR'){
+            return 'Meeting';
+        }else{
+            return 'Seat';
+        }
+    }
+
+
 
 
 
@@ -398,7 +409,7 @@ const Details = (props) => {
                                                 <strong className='detailValue'>{item.OfficeName}</strong>
                                             </div>
                                             <div>
-                                                <span className='me-2 text-secondary'>Seat location:</span>
+                                                <span className='me-2 text-secondary'>{LocationLabelHandler(item)} location:</span>
                                                 <strong className='detailValue'>{item.Loc}</strong>
                                             </div>
                                         </div>
