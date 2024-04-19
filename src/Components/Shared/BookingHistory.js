@@ -46,6 +46,7 @@ const BookingHistory = (props) => {
         searchDate: null
     });
 
+
     const hideModal = () => { 
         // clear calendar picker
         if (calendarRef.current) {
@@ -75,6 +76,7 @@ const BookingHistory = (props) => {
         }),
     };
 
+    
 
     const tableList = () => {
         if (Object.keys(historyList).length){

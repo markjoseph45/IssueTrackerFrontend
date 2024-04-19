@@ -266,32 +266,29 @@ const FloatingNotification = (props) => {
             <button className="btn dropdownButton" data-bs-toggle="dropdown">
                   <FontAwesomeIcon icon='bell' className='' />
             </button>
-
-            <div className="dropdown-menu dropdownMenuWrapper" onClick={(e) => e.stopPropagation()}>
-
-                <div className='row m-0 p-2 titleWrapper'>
-                    <div className='col'>
-                        <h5 className='title'>Booking transaction</h5>
-                    </div>
-                </div>
-
-
-                {
-                    (noDisplayChecker()) ?
-                    listContent()
-                    :
-                    <div className='row m-0 p-2'>
+            
+                <div className="dropdown-menu dropdownMenuWrapper" onClick={(e) => e.stopPropagation()}>
+                <div className='dropdown__wrapper'>
+                    <div className='row m-0 p-2 titleWrapper'>
                         <div className='col'>
-                            <strong className='text-danger'>
-                                There are no booking transactions.
-                            </strong>
+                            <h5 className='title'>Booking transaction</h5>
                         </div>
                     </div>
-                }
-
-                
-
+                    {
+                        (noDisplayChecker()) ?
+                        listContent()
+                        :
+                        <div className='row m-0 p-2'>
+                            <div className='col'>
+                                <strong className='text-danger'>
+                                    There are no booking transactions.
+                                </strong>
+                            </div>
+                        </div>
+                    }
+                </div>
             </div>
+ 
         </div>
     </MainWrapper>
   )
@@ -406,5 +403,9 @@ const MainWrapper = Styled.div`
                 }
             }
         }
+    }
+
+    .dropdown__wrapper {
+        z-index: 2;
     }
 `

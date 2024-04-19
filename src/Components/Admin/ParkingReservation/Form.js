@@ -16,6 +16,7 @@ const Form = (props) => {
    const [modalCancel, setModalCancel] = useState(false)
    const [showAlert, setShowAlert] = useState(false)
    const [errors, setErrors] = useState({});
+   const [submitStatus, setSubmitStatus] = useState(false)
 
     
    const toggleModal = (btnType) => {
@@ -32,6 +33,7 @@ const Form = (props) => {
     }
 
     const submitHandler = () => {
+        setSubmitStatus(true)
         props._save({ParkingData: accessData})
         .then( res => {
             if(res.data.passed === false) {
@@ -113,7 +115,9 @@ const Form = (props) => {
                             <button 
                                 className='modal__confirm btn'
                                 onClick={submitHandler}
+                                disabled={submitStatus}
                             >
+                            {(submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null}
                                     Proceed
                             </button>
                         </div>

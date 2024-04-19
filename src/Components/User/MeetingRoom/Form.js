@@ -179,6 +179,15 @@ const Form = (props) => {
                     </div>
 
                     <div className='row formContent mt-4'>
+                    {
+                            ('meetingRoomID' in errors) ?
+                                <div className='col-sm-12 col-md-9'>
+                                    <div className='alert alert-danger'>
+                                        {errors.meetingRoomID[0]}
+                                    </div>
+                                </div>
+                                : null
+                        }
                         <div className='col-sm-12 col-md-12'>
                             <FormDate seats={meetingData} type={'user'} errors={errors} />
                         </div>
@@ -204,7 +213,9 @@ const Form = (props) => {
                                         value={meetingRoomLocation}
                                         isDisabled={disabledMeetingRoomLocation()}
                                     />
-                                    <small className='text-danger'>{('meetingRoomID' in errors) ? errors.meetingRoomID[0] : null}</small>
+                                    {/* <small className='text-danger'>
+                                        {('meetingRoomID' in errors) ? errors.meetingRoomID[0] : null}
+                                        </small> */}
 
                                 </div>
 

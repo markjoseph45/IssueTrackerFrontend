@@ -634,15 +634,6 @@ const Form = (props) => {
                         </div>
                     </div>
                     <div>
-                        {/* { (!seatBlockingData.seatLocationId) ?
-                        (<div className='row mt-5 mb-5 text-center noSeatsWrapper'>
-                            <div className='col'>
-                                <p>To view the available seats , please select a seat location.</p>
-                            </div>
-                        </div>) 
-                        : (<AvailableSeats selectedSeatLocation={selectedSeatLocation} props={props}/>)
-                        } */}
-                        
                     </div>
                     <AvailableSeats 
                     selectedSeatLocation={selectedSeatLocation} 
