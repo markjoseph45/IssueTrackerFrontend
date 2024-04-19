@@ -519,7 +519,7 @@ const Details = (props) => {
                             <FontAwesomeIcon icon='check-circle' className='fa-lg me-2' />
                             <span className='text-dark'>You have successfully marked yourself present, below are the gathered details for this action.</span>
                         </div>
-                        <TimeDetails />
+                        <TimeDetails timeConfirmation={"Time in"}/>
                     </div>
                 </div>
                 : null)
@@ -538,7 +538,7 @@ const Details = (props) => {
                                         available to other users.
                                     </span>
                                 </div>
-                                <TimeDetails />
+                                <TimeDetails timeConfirmation={"Time out"}/>
                             </div>
                         </div>
                     : null

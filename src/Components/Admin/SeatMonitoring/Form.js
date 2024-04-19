@@ -279,13 +279,13 @@ const MainWrapper = Styled.div`
 
             .download__btn{
                 background: #fff;
-                color: #7D7D7D;
+                color: ${Colors.black};
                 width: 131px;
                 height: 49px;
                 padding: 0 30px;
                 border-radius: 4px;
                 margin-left: 14px;
-                border: 1px solid #7D7D7D;
+                border: 1px solid ${Colors.black};
             }
         }
 
