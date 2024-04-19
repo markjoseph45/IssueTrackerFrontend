@@ -24,7 +24,6 @@ const FormDate = (props) => {
     const [startTime, setStartTime] = useState(initStartTime)
     const [endTime, setEndTime] = useState(initEndTime)
 
-    console.log(bookingType)
     // start handlers
     const dateHandler = (e) => {
         var date = new Date(e);

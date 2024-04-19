@@ -39,6 +39,8 @@ const AvailableSeats = (props) => {
 
     const [tempSeat, setTempSeat] = useState([])
     const [seatsList, setSeatsList] = useState([])
+    const [searchStatus, setSearchStatus] = useState(false)
+    const [searchKey, setSearchKey] = useState('')
 
     useEffect(() => {
       console.log('seatList: ',seatsList)
@@ -51,11 +53,13 @@ const AvailableSeats = (props) => {
             reqTimeIn: seatBookingData.reqTimeIn,
             reqTimeOut: seatBookingData.reqTimeOut,
             seatLocation: seatBookingData.reqSeatLocation,
+            searchKey: searchKey,
             page: page
         }
         props._getSeatCodes(data)
         .then(res => {
             setTempSeat(res.data)
+            setSearchStatus(false)
         })
     }
 
@@ -84,6 +88,14 @@ const AvailableSeats = (props) => {
                         </td>
                     </tr>
                 ));
+            }else{
+                return (
+                    <tr className='trWrapper'>
+                        <td colSpan={5}>
+                            <p className='text-danger fw-bold text-center pt-2'>No results found.</p>
+                        </td>
+                    </tr>
+                );
             }
         }
     }
@@ -108,6 +120,7 @@ const AvailableSeats = (props) => {
 
 
     const addedEmpList = () => {
+        console.log({ tempSeat })
         if (Object.keys(tempSeat).length) {
             if (tempSeat.data.length) {
                 let newSeatList = [...tempSeat.data];
@@ -121,9 +134,11 @@ const AvailableSeats = (props) => {
                     ...tempSeat,
                     data: newSeatList
                 })
+            }else{
+                setSeatsList({
+                    ...tempSeat,
+                })
             }
-        }else{
-            setSeatsList([])
         }
     }
 
@@ -151,10 +166,21 @@ const AvailableSeats = (props) => {
     const removeEditItemHandler = () => {
         setEditItem({})
     }
+    
     // end Handler
 
 
     // start useEffect
+
+    useEffect(() => {
+        const delayDebounceFn = setTimeout(() => {
+            setSearchStatus(true);
+            pageHandler(1);
+        }, 2000)
+        return () => clearTimeout(delayDebounceFn)
+    }, [searchKey])
+
+
     useEffect(() => {
         addedEmpList();
     }, [tempSeat])
@@ -211,7 +237,6 @@ const AvailableSeats = (props) => {
         {
             (Object.keys(seatsList).length) ?
             // (Object.keys(activeOffice).length) ?
-                (seatsList.data.length) ?
                     <React.Fragment>
                         
                         <ReserveTo editItem={editItem} removeEditItem={() => removeEditItemHandler()} addEmployee={(item) => addEmployeeHandler(item)} />
@@ -225,9 +250,16 @@ const AvailableSeats = (props) => {
                                 <div className='col-sm-12 col-md-4 searchWrapper'>
                                     <div className="input-group">
                                         <span className="input-group-text" >
-                                            <FontAwesomeIcon icon='search' />
+                                            {
+                                                (searchStatus) ?
+                                                    <FontAwesomeIcon icon='spinner' className='spinner' />
+                                                    :
+                                                    <FontAwesomeIcon icon='search' />
+                                            }
                                         </span>
-                                        <input type="text" className="form-control" placeholder="Search for seat no." />
+                                        <input type="text" className="form-control" placeholder="Search for seat no."
+                                        value={searchKey}
+                                        onChange={(e) => setSearchKey(e.target.value)} />
                                     </div>
                                 </div>
                                     {
@@ -294,7 +326,6 @@ const AvailableSeats = (props) => {
                     </div>
                 </div>
             </React.Fragment>
-                : null
             : 
             <React.Fragment>
                 <div className='col-12 tableTitle'>
@@ -338,6 +369,9 @@ const MainWrapper = Styled.div`
             font-size: 26px;
             font-weight: 600;
         }
+    }
+    .spinner {
+        animation: spin infinite 5s linear;
     }
     .tableWrapper{
         table{
