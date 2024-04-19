@@ -16,6 +16,7 @@ const OfficeLocation = (props) => {
     const [locationMenuActive, setLocationMenuActive] = useState('');
 
     useEffect(() => {
+        console.log(locationMenu)
         switch(locationMenu) {
             case "parking":
                 setLocationMenuActive("slots")
@@ -42,6 +43,7 @@ const OfficeLocation = (props) => {
     // }
 
 
+    console.log(locationMenu)
     const scrollRef = useRef(0);
 
     const [scroll, setScroll] = useState(true);
