@@ -234,9 +234,7 @@ const Form = (props) => {
                         <button type='button' className='btn btn-inline submit'
                               onClick={() => submitHandler()}
                               disabled={!submitReadyHandler() || submitStatus}>
-                              {
-                                (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
-                              }
+                              {(submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null}
                             Reserve
                         </button>
                     </div>

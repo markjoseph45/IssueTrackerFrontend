@@ -155,15 +155,18 @@ const Details = (props) => {
                                                 </div>
 
                                                 <div className='row m-0 align-items-center'>
-                                                    <div className='col'>
+                                                    <div className='col-7'>
                                                         <div className='CalendarWrapper'>
                                                             <div className='DateWrapper  me-4'>
-                                                                <span className='month'>
-                                                                    {moment(item.Reqdate).format('MMM')}
-                                                                </span>
-                                                                <span className='day'>
-                                                                    {moment(item.Reqdate).format('DD')}
-                                                                </span>
+                                                            <span className='month'>
+                                                                {/* {moment(item.Reqdate).format('MMM')} */}
+                                                                {moment(item.Reqdate).format('YYYY')}
+                                                            </span>
+                                                            <span className='day'>
+                                                                {moment(item.Reqdate).format('MMM').toUpperCase()} 
+                                                                &nbsp;
+                                                                {moment(item.Reqdate).format('DD')}
+                                                            </span>
                                                             </div>
                                                             <div className='TimeWrapper'>
                                                                 <div className='StartTime'>
@@ -458,25 +461,26 @@ const MainWrapper = Styled.div`
                 flex-direction: column;
                 align-items: center;
                 .month{
+                    font-size: 18px;
                     background: ${Colors.grenadier};
                     border-top-left-radius: 10px;
                     border-top-right-radius: 10px;
                     font-weight: 600;
                     color: ${Colors.white};
-                    width: 75px;
-                    height: 40px;
+                    width: 77px;
+                    height: 37px;
                     display: flex;
                     justify-content: center;
                     align-items: center;
                 }
                 .day{
+                    font-size: 18px;
                     border: 1px solid ${Colors.gray};;
                     border-bottom-left-radius: 10px;
                     border-bottom-right-radius: 10px;
                     font-weight: 700;
-                    font-size: 20px;
-                    width: 75px;
-                    height: 40px;
+                    width: 77px;
+                    height: 50px;
                     display: flex;
                     justify-content: center;
                     align-items: center;
