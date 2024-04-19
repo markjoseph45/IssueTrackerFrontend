@@ -6,14 +6,14 @@ import { connect } from 'react-redux';
 
 const TimeDetails = (props) => {
 
-    const { timeDetails } = props;
+    const { timeDetails, timeConfirmation } = props;
 
     return (
 
         <MainWrapper className="row m-0 mb-3">
             <div className='DateTimeDetails'>
                 <div className='row mb-2'>
-                    <h4>Time In confirmation details</h4>
+                    <h4>{timeConfirmation} confirmation details</h4>
                 </div>
                 <div className="mb-1 row">
                     <div className='col'>
