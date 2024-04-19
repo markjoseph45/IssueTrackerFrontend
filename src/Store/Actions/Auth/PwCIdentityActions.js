@@ -7,7 +7,7 @@ export const _pwcLogin = (data) => {
         return axios({
             method: 'post',
             url: `/pwcLogin`,
-            data: { ...data }
+            data: { code: data }
         })
             .then(res => {
                 return res;
