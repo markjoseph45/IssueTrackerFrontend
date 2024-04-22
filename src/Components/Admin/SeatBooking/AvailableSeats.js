@@ -39,9 +39,12 @@ const AvailableSeats = (props) => {
 
     const [tempSeat, setTempSeat] = useState([])
     const [seatsList, setSeatsList] = useState([])
-
+    const [searchStatus, setSearchStatus] = useState(false)
+    const [searchKey, setSearchKey] = useState(null)
+    const [submitStatus, setSubmitStatus] = useState(false)
+   
     useEffect(() => {
-      console.log('seatList: ',seatsList)
+      console.log('seatsList: ',seatsList)
     }, [seatsList])
     
 
@@ -51,11 +54,13 @@ const AvailableSeats = (props) => {
             reqTimeIn: seatBookingData.reqTimeIn,
             reqTimeOut: seatBookingData.reqTimeOut,
             seatLocation: seatBookingData.reqSeatLocation,
+            searchKey: searchKey,
             page: page
         }
         props._getSeatCodes(data)
         .then(res => {
             setTempSeat(res.data)
+            setSearchStatus(false)
         })
     }
 
@@ -84,6 +89,14 @@ const AvailableSeats = (props) => {
                         </td>
                     </tr>
                 ));
+            }else{
+                return (
+                    <tr className='trWrapper'>
+                        <td colSpan={5}>
+                            <p className='text-danger fw-bold text-center pt-2'>No results found.</p>
+                        </td>
+                    </tr>
+                );
             }
         }
     }
@@ -108,6 +121,7 @@ const AvailableSeats = (props) => {
 
 
     const addedEmpList = () => {
+        console.log({ tempSeat })
         if (Object.keys(tempSeat).length) {
             if (tempSeat.data.length) {
                 let newSeatList = [...tempSeat.data];
@@ -121,9 +135,11 @@ const AvailableSeats = (props) => {
                     ...tempSeat,
                     data: newSeatList
                 })
+            }else{
+                setSeatsList({
+                    ...tempSeat,
+                })
             }
-        }else{
-            setSeatsList([])
         }
     }
 
@@ -151,10 +167,38 @@ const AvailableSeats = (props) => {
     const removeEditItemHandler = () => {
         setEditItem({})
     }
+    
     // end Handler
 
 
     // start useEffect
+    useEffect(() => {
+        let data = {
+            reqDate: seatBookingData.reqDate,
+            reqTimeIn: seatBookingData.reqTimeIn,
+            reqTimeOut: seatBookingData.reqTimeOut,
+            seatLocation: seatBookingData.reqSeatLocation,
+            searchKey: searchKey,
+            page: 1
+        }
+
+        const delayDebounceFn = setTimeout(() => {
+            if(searchKey !== null) {
+                console.log("searchKey",searchKey)
+                setSubmitStatus(true);
+                props._getSeatCodes(data)
+                .then(res => {
+                    setSubmitStatus(false);
+                    setTempSeat(res.data)
+                    setSearchStatus(false)
+                })
+            }
+            
+        }, 2000)
+
+        return () => clearTimeout(delayDebounceFn)
+    }, [searchKey])
+
     useEffect(() => {
         addedEmpList();
     }, [tempSeat])
@@ -211,90 +255,101 @@ const AvailableSeats = (props) => {
         {
             (Object.keys(seatsList).length) ?
             // (Object.keys(activeOffice).length) ?
-                (seatsList.data.length) ?
-                    <React.Fragment>
-                        
-                        <ReserveTo editItem={editItem} removeEditItem={() => removeEditItemHandler()} addEmployee={(item) => addEmployeeHandler(item)} />
-                        
-                        <div className='col-12 tableTitle'>
-                            <h3>Available seats</h3>
-                            <p>Click the edit icon to select a seat number and assign the seat to an employee by inputting their name in the "Reserve to" pop-up.</p>
-                        </div>
-                        <div className='col-12 mb-3'>
-                            <div className='row align-items-center'>
-                                <div className='col-sm-12 col-md-4 searchWrapper'>
-                                    <div className="input-group">
-                                        <span className="input-group-text" >
-                                            <FontAwesomeIcon icon='search' />
-                                        </span>
-                                        <input type="text" className="form-control" placeholder="Search for seat no." />
-                                    </div>
+                <React.Fragment>
+                    
+                    <ReserveTo editItem={editItem} removeEditItem={() => removeEditItemHandler()} addEmployee={(item) => addEmployeeHandler(item)} />
+                    
+                    <div className='col-12 tableTitle'>
+                        <h3>Available seats</h3>
+                        <p>Click the edit icon to select a seat number and assign the seat to an employee by inputting their name in the "Reserve to" pop-up.</p>
+                    </div>
+                    <div className='col-12 mb-3'>
+                        <div className='row align-items-center'>
+                            <div className='col-sm-12 col-md-4 searchWrapper'>
+                                <div className="input-group">
+                                    <span className="input-group-text" >
+                                        {
+                                            (submitStatus) ?
+                                                <FontAwesomeIcon icon='spinner' className='spinner' />
+                                                :
+                                                <FontAwesomeIcon icon='search' />
+                                        }
+                                    </span>
+                                    <input 
+                                    type="text" 
+                                    className="form-control" 
+                                    placeholder="Search for seat no."
+                                    autoComplete='off'
+                                    onChange={(e) => setSearchKey(e.target.value)}
+                                    value={searchKey}
+                                    />
                                 </div>
-                                    {
-                                        ('ReqSeatIDArray' in errors) ?
-                                            <div className='col'>
-                                                <small className='text-danger'>Please add at least one employee.</small>
-                                            </div>
-                                            : null
-                                    }
                             </div>
-                        </div>
-                        <div className='col-8 tableWrapper'>
-                            <div className='table-responsive'>
-                                <table className="table">
-                                    <thead>
-                                        <tr>
-                                            <th width="20%" className='text-center'>Seat number</th>
-                                            <th>Employee name</th>
-                                            <th>Group</th>
-                                            <th>Status</th>
-                                            <th width="15%" className='text-center'>Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {listHandler()}
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <Pagination paginationData={seatsList} changePage={(page) => pageHandler(page)} />
-
-                        </div>
-                <div className='col-4'>
-                    <div className='row'>
-                        <div className='floorWrapper'>
-                            <div className='floor__zoom-container'>
-                                <div className='floor__zoom-wrapper'></div>
-                                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
-                                    onClick={showZoom}
-                                >
-                                    <img src={Magnify} alt=''/>
-                                </button>
-                                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
-                                onClick={() => (zoomImg('zoomOut'))}
-                                >
-                                    <img src={Minus} alt=''/>
-                                </button>
-                                <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
-                                onClick={() => (zoomImg('zoomIn'))}
-                                >
-                                    <img src={Plus} alt=''/>
-                                </button>
-                            </div>
-                            {(seatBookingData.reqSeatLocation.length) ? (<div className='floor__img-wrapper'>
-                                <img 
-                                src={require(`../../../Utilities/Images/Floor Plan/${seatBookingData.reqSeatLocation}.jpg`)}
-                                alt="floor plan" 
-                                className='floor__img'/>
-                            </div>) : (null)}
-                        </div>
-                        <div className='floorName'>
-                            <p>{seatBookingData.reqSeatLocation}</p>
+                                {
+                                    ('ReqSeatIDArray' in errors) ?
+                                        <div className='col'>
+                                            <small className='text-danger'>Please add at least one employee.</small>
+                                        </div>
+                                        : null
+                                }
                         </div>
                     </div>
+                    <div className='col-8 tableWrapper'>
+                        <div className='table-responsive'>
+                            <table className="table">
+                                <thead>
+                                    <tr>
+                                        <th width="20%" className='text-center'>Seat number</th>
+                                        <th>Employee name</th>
+                                        <th>Group</th>
+                                        <th>Status</th>
+                                        <th width="15%" className='text-center'>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {listHandler()}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <Pagination paginationData={seatsList} changePage={(page) => pageHandler(page)} />
+
+                    </div>
+            <div className='col-4'>
+                <div className='row'>
+                    <div className='floorWrapper'>
+                        <div className='floor__zoom-container'>
+                            <div className='floor__zoom-wrapper'></div>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--magnify'
+                                onClick={showZoom}
+                            >
+                                <img src={Magnify} alt=''/>
+                            </button>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--minus'
+                            onClick={() => (zoomImg('zoomOut'))}
+                            >
+                                <img src={Minus} alt=''/>
+                            </button>
+                            <button className='floor__zoom-icon-wrap floor__zoom-icon-wrap--plus'
+                            onClick={() => (zoomImg('zoomIn'))}
+                            >
+                                <img src={Plus} alt=''/>
+                            </button>
+                        </div>
+                        {(seatBookingData.reqSeatLocation.length) ? (<div className='floor__img-wrapper'>
+                            <img 
+                            src={require(`../../../Utilities/Images/Floor Plan/${seatBookingData.reqSeatLocation}.jpg`)}
+                            alt="floor plan" 
+                            className='floor__img'/>
+                        </div>) : (null)}
+                    </div>
+                    <div className='floorName'>
+                        <p>{seatBookingData.reqSeatLocation}</p>
+                    </div>
                 </div>
-            </React.Fragment>
-                : null
+            </div>
+                </React.Fragment>
+                // : null
             : 
             <React.Fragment>
                 <div className='col-12 tableTitle'>
@@ -338,6 +393,9 @@ const MainWrapper = Styled.div`
             font-size: 26px;
             font-weight: 600;
         }
+    }
+    .spinner {
+        animation: spin infinite 5s linear;
     }
     .tableWrapper{
         table{
