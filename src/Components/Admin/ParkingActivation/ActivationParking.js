@@ -166,21 +166,6 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
                     setActivateParking(prevSelected => prevSelected.filter(item =>item !== seat.parking_id)) 
                 }
             });
-
-        //     // console.log('UpdateData', updatedData)
-        //     // props.ACTIVATION_TOACTIVATE({
-        //     //     ...toActivate, 
-        //     //     seatCodes: selectedSeat,
-        //     //     status: "0"
-        //     // })
-
-        
-        // props.ACTIVATION_TOACTIVATE({
-        //     ...toActivate, 
-        //     seatCodesDeactivate: deactivateSeat
-        // })
-
-        
         }
 
         console.log('PROPS seatCodesDeactivate', deactivateParking)
@@ -251,7 +236,9 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
                     </td>
                     <td>
                         <Switch
-                            checked={option.status === '1'}
+                            checked={(deactivateParking.includes(option.parking_id) || 
+                                activateParking.includes(option.parking_id)) ? 
+                                !option.status : option.status}
                             onChange={handleSwitchChange(index, option.parking_id)}
                             onText="Activated  "
                             offText="Deactivated"

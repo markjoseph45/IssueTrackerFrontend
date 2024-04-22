@@ -40,6 +40,17 @@ const AvailableSeats = (props) => {
     }
 
     useEffect(() => {
+        props._getMeetingRoomsPaginated({
+            ...meetingData,
+            page: 1
+        })
+        .then(res => {
+            setItemData(res.data)
+        })
+    }, [meetingData.reqTimeOut])
+    
+
+    useEffect(() => {
         setItemData(room)
     }, [room])
 

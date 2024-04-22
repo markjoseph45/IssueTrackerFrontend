@@ -12,8 +12,10 @@ import { _getOffices } from "./../../Store/Actions/User/SeatActions";
 const OfficeLocation = (props) => {
 
     const { officeList, activeOffice, seatData, seatBookingData, type, booking_type, locationMenu } = props;
-
+    const scrollRef = useRef(0);
     const [locationMenuActive, setLocationMenuActive] = useState('');
+    const [scroll, setScroll] = useState(true);
+    const [scrollValue, setScrollValue] = useState(0);
 
     useEffect(() => {
         console.log(locationMenu)
@@ -29,29 +31,8 @@ const OfficeLocation = (props) => {
           }
     }, [locationMenu])
 
-    // if(locationMenu) {
-    //     switch(locationMenu) {
-    //         case "Parking":
-    //             setLocationMenuActive("parking slots")
-    //             break;
-    //         case "meeting":
-    //             setLocationMenuActive("meeting rooms")
-    //             break;
-    //         default:
-    //             setLocationMenuActive("seats")
-    //     }
-    // }
-
-
-    console.log(locationMenu)
-    const scrollRef = useRef(0);
-
-    const [scroll, setScroll] = useState(true);
-    const [scrollValue, setScrollValue] = useState(0);
-
 useEffect(() => {
     if (scrollRef.current) {
-
         if ((officeList.length * 254) > scrollRef.current.offsetWidth) {
             setScroll(true)
         } else {
@@ -60,37 +41,6 @@ useEffect(() => {
     }
 }, [officeList.length])
 
-// const handleScroll = (scrollOffset) => {
-//     const maxScroll = scrollRef.current.scrollWidth - scrollRef.current.clientWidth;
-//     const currentScroll = scrollRef.current.scrollLeft;
-//     const newScroll = currentScroll + scrollOffset;
-
-
-
-//     // scrollRef.current.scrollLeft += scrollOffset;
-//     // console.log(maxScroll)
-//     // console.log(scrollRef.current.scrollLeft)
-
-//     // if (scrollRef.current.scrollLeft === maxScroll) {
-//     //     setScroll(false); // Set the scroll state to true
-//     // } else  {
-//     //     setScroll(true); 
-//     // }
-//     // setScrollValue(scrollRef.current.scrollLeft += scrollOffset)
-
-//     scrollRef.current.scrollTo({
-//         left: newScroll,
-//         behavior: 'smooth'
-//     });
-
-//     if (newScroll === maxScroll) {
-//         setScroll(false)
-//     } else {
-//         setScroll(true)
-//     }
-//     setScrollValue(newScroll)
-
-// };
 
 const handleScroll = (scrollOffset) => {
     const maxScroll = scrollRef.current.scrollWidth - scrollRef.current.clientWidth;
@@ -125,7 +75,6 @@ const handleScroll = (scrollOffset) => {
                 reqOffice: item.OfficeName // uncomment
             })
         }
-        
     }
 
     useEffect(() => {

@@ -295,6 +295,7 @@ const MainWrapper = Styled.div`
             right: 0;
             bottom: 0;
             position: fixed;
+            // z-index: 1;
         }
         
         &__content {
@@ -340,6 +341,7 @@ const MainWrapper = Styled.div`
         bottom: 0;
         position: fixed;
         display: block;
+        z-index: 1;
     }
     
     .alert__overlay {
@@ -351,7 +353,6 @@ const MainWrapper = Styled.div`
         right: 0;
         bottom: 0;
         position: fixed;
-        z-index: 2;
     }
     
     .alert__content {

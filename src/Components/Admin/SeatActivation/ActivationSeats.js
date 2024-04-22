@@ -183,7 +183,7 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
         
         }
 
-        console.log('PROPS seatCodesDeactivate', deactivateSeat)
+        // console.log('PROPS seatCodesDeactivate', deactivateSeat)
         setData(updatedData)
     }
 
@@ -227,6 +227,12 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
             console.log(checkBoxAll)
         }
     }, [activationData])
+
+    const handleSwitchStatus = (code) => {
+        console.log(code)
+        // console.log("In the array deactivateSeat",deactivateSeat.includes(code))
+        // console.log("In the array activateSeat",activateSeat.includes(code))
+    }
     
     const trHandler = () => {
         return (
@@ -251,7 +257,12 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
                     </td>
                     <td>
                         <Switch
-                            checked={option.status === '1'}
+                            // checked={option.status === '1'}
+                            // checked={handleSwitchStatus(option.code)}
+                            checked={
+                                (deactivateSeat.includes(option.code) || 
+                                activateSeat.includes(option.code)) ? 
+                                !option.status : option.status}
                             onChange={handleSwitchChange(index, option.code)}
                             onText="Activated  "
                             offText="Deactivated"
