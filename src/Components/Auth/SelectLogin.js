@@ -6,7 +6,7 @@ import { checkUser } from "./../Security/AuthUser";
 
 const SelectLogin = (props) => {
 
-    const pwcIdentity = true;
+    const pwcIdentity = false;
 
     const PwcIdentityHandler = () => {
         let url = 'https://reservationmanagementsystem.ph.pwcinternal.com';
