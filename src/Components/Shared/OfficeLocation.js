@@ -16,7 +16,6 @@ const OfficeLocation = (props) => {
     const [locationMenuActive, setLocationMenuActive] = useState('');
     const [scroll, setScroll] = useState(true);
     const [scrollValue, setScrollValue] = useState(0);
-    
 
     useEffect(() => {
         console.log(locationMenu)
@@ -34,7 +33,6 @@ const OfficeLocation = (props) => {
 
 useEffect(() => {
     if (scrollRef.current) {
-
         if ((officeList.length * 254) > scrollRef.current.offsetWidth) {
             setScroll(true)
         } else {
@@ -43,32 +41,29 @@ useEffect(() => {
     }
 }, [officeList.length])
 
+
 const handleScroll = (scrollOffset) => {
-    const maxScroll = scrollRef.current.scrollWidth - (scrollRef.current.clientWidth);
+    const maxScroll = scrollRef.current.scrollWidth - scrollRef.current.clientWidth;
     const currentScroll = scrollRef.current.scrollLeft;
+    const newScroll = currentScroll + scrollOffset;
 
-    scrollRef.current.scrollLeft += scrollOffset;
-    console.log('width',scrollRef.current.clientWidth)
-    console.log('maxScroll', maxScroll)
-    console.log('maxScrollLeft',scrollRef.current.scrollLeft)
+    // Smooth scroll animation
+    scrollRef.current.scrollTo({
+        left: newScroll,
+        behavior: 'smooth'
+    });
 
-    if (Math.floor(scrollRef.current.scrollLeft) === maxScroll) {
+    if (newScroll === maxScroll) {
         setScroll(false); // Set the scroll state to true
-    } else  {
-        setScroll(true); 
+    } else {
+        setScroll(true);
     }
-    setScrollValue(scrollRef.current.scrollLeft += scrollOffset)
-
-
+    setScrollValue(newScroll);
 };
 
-    useEffect(() => {
-    console.log("scroll", scroll)
-    }, [scroll])
 
     const officeHandler = (item) => {
         props.ACTIVE_OFFICE(item)
-        console.log(type)
         if(type === 'admin'){
             props.SEAT_BOOKING_DATA({
                 ...seatBookingData,
@@ -80,7 +75,6 @@ const handleScroll = (scrollOffset) => {
                 reqOffice: item.OfficeName // uncomment
             })
         }
-        
     }
 
     useEffect(() => {
@@ -126,7 +120,7 @@ const handleScroll = (scrollOffset) => {
                                 <button className='btn arrowBtn arrowBtn__left'
                                     id='arrowBtn__left'
                                     disabled={!scrollRef.current || scrollRef.current.scrollLeft === 0}
-                                    onClick={() => handleScroll(-150)}
+                                    onClick={() => handleScroll(-250)}
                                     >
                                     <FontAwesomeIcon icon='angle-left' />
                                 </button>
@@ -138,7 +132,7 @@ const handleScroll = (scrollOffset) => {
                                 <button 
                                 className='btn arrowBtn arrowBtn__right'
                                 disabled={!scrollRef.current || !scroll}
-                                onClick={() => handleScroll(+150)}
+                                onClick={() => handleScroll(+250)}
                                 >
                                     <FontAwesomeIcon icon='angle-right' />
                                 </button>

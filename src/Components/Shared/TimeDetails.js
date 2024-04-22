@@ -22,13 +22,6 @@ const TimeDetails = (props) => {
                         <strong>{moment(timeDetails.date).format('DD MMM YYYY hh:mm:ss A')}</strong>
                     </div>
                 </div>
-                {/* <div className="mb-3 row">
-                    <div className='col'>
-                        <span>Location</span>
-                        <span className='m-3'>:</span>
-                        <strong>{timeDetails.location}</strong>
-                    </div>
-                </div> */}
             </div>
         </MainWrapper>
     )
