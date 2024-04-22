@@ -1,7 +1,107 @@
 {
   "files": {
     "main.css": "/static/css/main.b5ee804e.css",
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
     "main.js": "/static/js/main.b5bd86e6.js",
+=======
+    "main.js": "/static/js/main.d20f5891.js",
+>>>>>>> 23bdf72 (Merged PR 1926: Bugfix)
+=======
+    "main.js": "/static/js/main.59828fde.js",
+>>>>>>> cf939ef (Merged PR 1973: Bugfix)
+=======
+=======
+>>>>>>> ef03377 (Prod)
+=======
+>>>>>>> 8af2624 (prod)
+=======
+>>>>>>> 6fd175a (prod)
+=======
+>>>>>>> 1f91f1c (prod)
+=======
+>>>>>>> 9b3adea (Merged PR 1905: Update)
+=======
+>>>>>>> 5e460ff (update)
+=======
+>>>>>>> b5ef91d (Merged PR 1930: Prod)
+=======
+>>>>>>> 8e8553e (update)
+=======
+>>>>>>> 4876874 (Merged PR 1974: Prod)
+    "main.js": "/static/js/main.59828fde.js",
+=======
+    "main.js": "/static/js/main.a5471ad2.js",
+>>>>>>> 77ed3b4 (updtae)
+<<<<<<< HEAD
+>>>>>>> 5125bb2 (updtae)
+=======
+=======
+    "main.js": "/static/js/main.9175aa07.js",
+>>>>>>> 4772676 (Prod)
+<<<<<<< HEAD
+>>>>>>> ef03377 (Prod)
+=======
+=======
+    "main.js": "/static/js/main.cdcd04c0.js",
+>>>>>>> 2822aab (prod)
+<<<<<<< HEAD
+>>>>>>> 8af2624 (prod)
+=======
+=======
+    "main.js": "/static/js/main.93924ab3.js",
+>>>>>>> f911b5d (prod)
+<<<<<<< HEAD
+>>>>>>> 6fd175a (prod)
+=======
+=======
+    "main.js": "/static/js/main.cdcd04c0.js",
+>>>>>>> 1c65c28 (prod)
+<<<<<<< HEAD
+>>>>>>> 1f91f1c (prod)
+=======
+=======
+    "main.js": "/static/js/main.42667456.js",
+>>>>>>> 279a6b7 (Merged PR 1905: Update)
+<<<<<<< HEAD
+>>>>>>> 9b3adea (Merged PR 1905: Update)
+=======
+=======
+    "main.js": "/static/js/main.98a27fa4.js",
+>>>>>>> e983e55 (update)
+<<<<<<< HEAD
+>>>>>>> 5e460ff (update)
+=======
+=======
+    "main.js": "/static/js/main.98a27fa4.js",
+>>>>>>> 728c2a0 (Merged PR 1930: Prod)
+<<<<<<< HEAD
+>>>>>>> b5ef91d (Merged PR 1930: Prod)
+=======
+=======
+    "main.js": "/static/js/main.59da1f58.js",
+>>>>>>> eddea33 (update)
+<<<<<<< HEAD
+>>>>>>> 8e8553e (update)
+=======
+=======
+    "main.js": "/static/js/main.b5bd86e6.js",
+>>>>>>> c37a6f0 (Merged PR 1974: Prod)
+>>>>>>> 4876874 (Merged PR 1974: Prod)
+=======
+    "main.js": "/static/js/main.52e2127b.js",
+>>>>>>> c104442 (prod 20240422)
     "static/js/703.7cbeaf93.chunk.js": "/static/js/703.7cbeaf93.chunk.js",
     "static/js/513.4621519c.chunk.js": "/static/js/513.4621519c.chunk.js",
     "static/js/787.17504209.chunk.js": "/static/js/787.17504209.chunk.js",
@@ -212,13 +312,213 @@
     "static/media/Download.svg": "/static/media/Download.1ddac35d8a2a9014a7d09d71aaf0e98a.svg",
     "static/media/IconsSolidClose.svg": "/static/media/IconsSolidClose.3861824a4bf05f22646295e7c27a41a6.svg",
     "main.b5ee804e.css.map": "/static/css/main.b5ee804e.css.map",
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
     "main.b5bd86e6.js.map": "/static/js/main.b5bd86e6.js.map",
+=======
+    "main.d20f5891.js.map": "/static/js/main.d20f5891.js.map",
+>>>>>>> 23bdf72 (Merged PR 1926: Bugfix)
+=======
+    "main.59828fde.js.map": "/static/js/main.59828fde.js.map",
+>>>>>>> cf939ef (Merged PR 1973: Bugfix)
+=======
+=======
+>>>>>>> ef03377 (Prod)
+=======
+>>>>>>> 8af2624 (prod)
+=======
+>>>>>>> 6fd175a (prod)
+=======
+>>>>>>> 1f91f1c (prod)
+=======
+>>>>>>> 9b3adea (Merged PR 1905: Update)
+=======
+>>>>>>> 5e460ff (update)
+=======
+>>>>>>> b5ef91d (Merged PR 1930: Prod)
+=======
+>>>>>>> 8e8553e (update)
+=======
+>>>>>>> 4876874 (Merged PR 1974: Prod)
+    "main.59828fde.js.map": "/static/js/main.59828fde.js.map",
+=======
+    "main.a5471ad2.js.map": "/static/js/main.a5471ad2.js.map",
+>>>>>>> 77ed3b4 (updtae)
+<<<<<<< HEAD
+>>>>>>> 5125bb2 (updtae)
+=======
+=======
+    "main.9175aa07.js.map": "/static/js/main.9175aa07.js.map",
+>>>>>>> 4772676 (Prod)
+<<<<<<< HEAD
+>>>>>>> ef03377 (Prod)
+=======
+=======
+    "main.cdcd04c0.js.map": "/static/js/main.cdcd04c0.js.map",
+>>>>>>> 2822aab (prod)
+<<<<<<< HEAD
+>>>>>>> 8af2624 (prod)
+=======
+=======
+    "main.93924ab3.js.map": "/static/js/main.93924ab3.js.map",
+>>>>>>> f911b5d (prod)
+<<<<<<< HEAD
+>>>>>>> 6fd175a (prod)
+=======
+=======
+    "main.cdcd04c0.js.map": "/static/js/main.cdcd04c0.js.map",
+>>>>>>> 1c65c28 (prod)
+<<<<<<< HEAD
+>>>>>>> 1f91f1c (prod)
+=======
+=======
+    "main.42667456.js.map": "/static/js/main.42667456.js.map",
+>>>>>>> 279a6b7 (Merged PR 1905: Update)
+<<<<<<< HEAD
+>>>>>>> 9b3adea (Merged PR 1905: Update)
+=======
+=======
+    "main.98a27fa4.js.map": "/static/js/main.98a27fa4.js.map",
+>>>>>>> e983e55 (update)
+<<<<<<< HEAD
+>>>>>>> 5e460ff (update)
+=======
+=======
+    "main.98a27fa4.js.map": "/static/js/main.98a27fa4.js.map",
+>>>>>>> 728c2a0 (Merged PR 1930: Prod)
+<<<<<<< HEAD
+>>>>>>> b5ef91d (Merged PR 1930: Prod)
+=======
+=======
+    "main.59da1f58.js.map": "/static/js/main.59da1f58.js.map",
+>>>>>>> eddea33 (update)
+<<<<<<< HEAD
+>>>>>>> 8e8553e (update)
+=======
+=======
+    "main.b5bd86e6.js.map": "/static/js/main.b5bd86e6.js.map",
+>>>>>>> c37a6f0 (Merged PR 1974: Prod)
+>>>>>>> 4876874 (Merged PR 1974: Prod)
+=======
+    "main.52e2127b.js.map": "/static/js/main.52e2127b.js.map",
+>>>>>>> c104442 (prod 20240422)
     "703.7cbeaf93.chunk.js.map": "/static/js/703.7cbeaf93.chunk.js.map",
     "513.4621519c.chunk.js.map": "/static/js/513.4621519c.chunk.js.map",
     "787.17504209.chunk.js.map": "/static/js/787.17504209.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.b5ee804e.css",
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
+<<<<<<< HEAD
     "static/js/main.b5bd86e6.js"
+=======
+    "static/js/main.d20f5891.js"
+>>>>>>> 23bdf72 (Merged PR 1926: Bugfix)
+=======
+    "static/js/main.59828fde.js"
+>>>>>>> cf939ef (Merged PR 1973: Bugfix)
+=======
+=======
+>>>>>>> ef03377 (Prod)
+=======
+>>>>>>> 8af2624 (prod)
+=======
+>>>>>>> 6fd175a (prod)
+=======
+>>>>>>> 1f91f1c (prod)
+=======
+>>>>>>> 9b3adea (Merged PR 1905: Update)
+=======
+>>>>>>> 5e460ff (update)
+=======
+>>>>>>> b5ef91d (Merged PR 1930: Prod)
+=======
+>>>>>>> 8e8553e (update)
+=======
+>>>>>>> 4876874 (Merged PR 1974: Prod)
+    "static/js/main.59828fde.js"
+=======
+    "static/js/main.a5471ad2.js"
+>>>>>>> 77ed3b4 (updtae)
+<<<<<<< HEAD
+>>>>>>> 5125bb2 (updtae)
+=======
+=======
+    "static/js/main.9175aa07.js"
+>>>>>>> 4772676 (Prod)
+<<<<<<< HEAD
+>>>>>>> ef03377 (Prod)
+=======
+=======
+    "static/js/main.cdcd04c0.js"
+>>>>>>> 2822aab (prod)
+<<<<<<< HEAD
+>>>>>>> 8af2624 (prod)
+=======
+=======
+    "static/js/main.93924ab3.js"
+>>>>>>> f911b5d (prod)
+<<<<<<< HEAD
+>>>>>>> 6fd175a (prod)
+=======
+=======
+    "static/js/main.cdcd04c0.js"
+>>>>>>> 1c65c28 (prod)
+<<<<<<< HEAD
+>>>>>>> 1f91f1c (prod)
+=======
+=======
+    "static/js/main.42667456.js"
+>>>>>>> 279a6b7 (Merged PR 1905: Update)
+<<<<<<< HEAD
+>>>>>>> 9b3adea (Merged PR 1905: Update)
+=======
+=======
+    "static/js/main.98a27fa4.js"
+>>>>>>> e983e55 (update)
+<<<<<<< HEAD
+>>>>>>> 5e460ff (update)
+=======
+=======
+    "static/js/main.98a27fa4.js"
+>>>>>>> 728c2a0 (Merged PR 1930: Prod)
+<<<<<<< HEAD
+>>>>>>> b5ef91d (Merged PR 1930: Prod)
+=======
+=======
+    "static/js/main.59da1f58.js"
+>>>>>>> eddea33 (update)
+<<<<<<< HEAD
+>>>>>>> 8e8553e (update)
+=======
+=======
+    "static/js/main.b5bd86e6.js"
+>>>>>>> c37a6f0 (Merged PR 1974: Prod)
+>>>>>>> 4876874 (Merged PR 1974: Prod)
+=======
+    "static/js/main.52e2127b.js"
+>>>>>>> c104442 (prod 20240422)
   ]
 }
