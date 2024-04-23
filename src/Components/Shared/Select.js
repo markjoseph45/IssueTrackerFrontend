@@ -8,7 +8,7 @@ import SelectStyles from "./../../Utilities/Styles/SelectStyles";
 
 const Select = (props) => {
 
-    const { seats, type, activeOffice, seatLocationList, seatBookingData, errors } = props;
+    const { seats, type, activeOffice, seatLocationList, seatBookingData, errors, seatUserBookingData} = props;
 
     const [seatLocationOptions, setSeatLocationOptions] = useState([])
     const [reqSeatLocation, setReqSeatLocation] = useState('')
@@ -19,7 +19,9 @@ const Select = (props) => {
         setReqSeatLocation(selected);
     }
     // end handlers
-
+    useEffect(() => {
+        console.log('reqSeatLocation', reqSeatLocation)
+    }, [reqSeatLocation])
 
     // start useEffect
     useEffect(() => {
@@ -65,12 +67,14 @@ const Select = (props) => {
 
     useEffect(() => {
         if (Object.keys(activeOffice).length) {
+            console.log("RESET")
             setReqSeatLocation("");
             let newData = {
                 ...seats,
                 reqSeatLocation: '',
                 seatID: ''
             }
+            
             if (type === 'admin') {
                 props.SEAT_BOOKING_DATA(newData);
             } else {
@@ -79,7 +83,10 @@ const Select = (props) => {
             }
             props._getSeatlocations(activeOffice.OfficeLoc)
         }
-    }, [activeOffice])
+    }, [activeOffice, 
+        seatUserBookingData.reqDate, 
+        seatUserBookingData.reqTimeIn,
+        seatUserBookingData.reqTimeOut])
 
 return (
 <React.Fragment>
@@ -100,7 +107,9 @@ const mapStateToProps = (state, ownProps) => {
     return {
         seatLocationList: state.seats.seatLocationList,
         seatBookingData: state.admin_seats.seatBookingData,
+        seatUserBookingData: state.seats.seatData,
         activeOffice: state.shared.activeOffice,
+        activeMenu: state.shared.activeMenu,
     }
 }
 

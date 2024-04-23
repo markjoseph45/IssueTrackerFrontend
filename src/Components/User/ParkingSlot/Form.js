@@ -85,6 +85,8 @@ const Form = (props) => {
         return (!parkingData.reqDate || !parkingData.reqTimeIn || !parkingData.reqTimeOut) ? true : false;
     }
 
+    
+
     const disabledSlot = () => {
         return (!parkingData.parkingLocationID || !prkSlotOptions.length) ? true : false;
     }    
@@ -111,19 +113,13 @@ const Form = (props) => {
     }
 
     const locationHandler = (selected) => {
-
-        
-
         setParkingLocation(selected)
-
         props.MEETING_DATA({
             ...parkingData,
             parkingLocationID: selected.value,
             parkingID: ''
         });
-
         parkingSlotHandler()
-
     }
 
 
@@ -212,8 +208,18 @@ const Form = (props) => {
                     setPrkLocOptions(optionsArray)
                 })
         }
-    }, [activeOffice])
+    }, [activeOffice, parkingData.reqDate, parkingData.reqTimeIn, parkingData.reqTimeOut])
 
+
+    // removing the value for parking if the start/end time and date change
+    useEffect(() => {
+            setParkingLocation('')
+            props.MEETING_DATA({
+                ...parkingData,
+                parkingLocationID: '',
+                parkingID: ''
+            });
+    }, [parkingData.reqDate, parkingData.reqTimeIn, parkingData.reqTimeOut])
     // End UseEffect
 
 

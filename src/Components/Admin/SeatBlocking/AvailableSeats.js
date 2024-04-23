@@ -20,11 +20,15 @@ const AvailableSeats = ( props) => {
     const [selectAllAvailable, setSelectAllAvailable] = useState(false)
     // Added end 
     const [seatsList, setSeatsList] = useState([])
-    const [selectedReserve, setSelectedReserve] = useState(false)
+    const [selectedReserve, setSelectedReserve] = useState([])
     const [submitStatus, setSubmitStatus] = useState(false)
 
-    const handleAvailableSeats = () => {
+    useEffect(() => {
+        console.log(selectedReserve)
+    }, [selectedReserve])
+    
 
+    const handleAvailableSeats = () => {
         let endDate = (seatBlockingData.repeatTypeId === 1) ? (seatBlockingData.startDate) : (seatBlockingData.endDate)
 
         let seatData = {
@@ -64,22 +68,28 @@ const AvailableSeats = ( props) => {
         return () => clearTimeout(delayDebounceFn)
     }
 
-
     useEffect(() => {
         if(seatBlockingData.seatLocationId) {
             handleAvailableSeats()
         }
     }, [seatBlockingData.seatLocationId, seatBlockingData.startDate, seatBlockingData.endDate])
 
-
-    const handleCheckSeats = (e) => {
+    const handleCheckSeats = (e, status) => {
         const value = e.target.value;
         const isChecked = e.target.checked;
+
         if (isChecked) {
             setSelectedSeat(prevSelected => [...prevSelected, value])
+            if(status === "Reserved") {
+                setSelectedReserve(prevSelected => [...prevSelected, value])
+            }
+            
         } else {
             setSelectedSeat(prevSelected => prevSelected.filter(item =>item !== value))
             setSelectAllAvailable(false)
+            if(status === "Reserved") {
+                setSelectedReserve(prevSelected => prevSelected.filter(item =>item !== value))
+            }
         }
     }
     // Added Start
@@ -98,6 +108,10 @@ const AvailableSeats = ( props) => {
         // setSelectedSeat(availableSeatCodes)
         setSelectedSeat(prevSelected => [...prevSelected, ...availableSeatCodes])
         setSelectAllAvailable(true)
+
+        const reservedSeatCodes = availableSeats.filter(option => option.status === "Reserved").map(option => option.seat_code)
+
+        setSelectedReserve(prevSelected => [...prevSelected, ...reservedSeatCodes])
     }
     // Added end 
 
@@ -108,6 +122,14 @@ const AvailableSeats = ( props) => {
         })
 
     }, [selectedSeat])
+
+    useEffect(() => {
+        if(selectedReserve.length) {
+            props.HAS_RESERVE(true)
+        } else (
+            props.HAS_RESERVE(false)
+        )
+    }, [selectedReserve])
     
     const showZoom = () => {
         const magnify =  document.querySelector(".floor__zoom-icon-wrap--magnify")
@@ -146,7 +168,7 @@ const AvailableSeats = ( props) => {
                                     className="form-check-input" 
                                     type="checkbox" 
                                     value={option.seat_code} 
-                                    onChange={handleCheckSeats}
+                                    onChange={(e) => handleCheckSeats(e, option.status)}
                                     id={`inlineCheckbox${index}`}
                                     checked={selectedSeat.includes(option.seat_code)}
                                     disabled={option.status === "Blocked"}
@@ -308,6 +330,10 @@ const mapDispatchToProps = (dispatch) => {
         }),
         SEAT_BLOCKING_SEATS: (data) => dispatch({
             type: "SEAT_BLOCKING_SEATS",
+            payload: data
+        }),
+        HAS_RESERVE: (data) => dispatch({
+            type: "HAS_RESERVE",
             payload: data
         }),
     }

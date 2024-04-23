@@ -50,6 +50,7 @@ const Form = (props) => {
         repeatType, selectedRepeat, 
         seatLocationList, reserveOption,
         reserveTo, repeatValue, seatBookingData
+        ,hasReserve
     } = props;
     
     const [endDate, setEndDate] = useState(null)
@@ -670,7 +671,7 @@ const mapStateToProps = (state, ownProps) => {
         reserveOption: state.admin_seatblocking.reserveOption,
         reserveTo: state.admin_seatblocking.reserveTo,
         seatBookingData: state.admin_seats.seatBookingData,
-        
+        hasReserve: state.admin_seatblocking.hasReserve,
         // seatType: state
     }
 }
