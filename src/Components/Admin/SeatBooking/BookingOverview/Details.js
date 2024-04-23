@@ -12,7 +12,7 @@ import DownloadPDF from '../../../Shared/DownloadPDF';
 
 const mileStone = [
     {
-        circle_display: 1,
+        circle_display: 'check',
         text: 'Request form',
         status: 'active',
     },

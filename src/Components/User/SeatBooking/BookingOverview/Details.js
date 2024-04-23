@@ -84,6 +84,27 @@ const Details = (props) => {
         ]);
     }
 
+    const cancelledHandler = () => {
+        let newMilestone;
+        newMilestone = {
+            circle_display: 'xmark',
+            text: 'Cancelled',
+            status: 'cancelled',
+        };
+
+        let newMile = [...mileStone];
+        newMile.pop()
+        return props.MILESTONE_LIST([
+            ...newMile,
+            {
+                circle_display: 'check',
+                text: 'Booking confirmed',
+                status: 'active',
+            },
+            newMilestone
+        ]);
+    }
+
     const milestoneHandler = () => {
         let newMilestone;
         if (overviewList.length === 1){
@@ -91,12 +112,13 @@ const Details = (props) => {
                 case 'Completed':
                     return completedHandler();
                 case 'Cancelled':
-                    newMilestone = {
-                        circle_display: 'xmark',
-                        text: 'Cancelled',
-                        status: 'cancelled',
-                    };
-                    break;
+                    // newMilestone = {
+                    //     circle_display: 'xmark',
+                    //     text: 'Cancelled',
+                    //     status: 'cancelled',
+                    // };
+                    return cancelledHandler()
+                    // break;
                 default:
                     newMilestone = {
                         circle_display: 3,

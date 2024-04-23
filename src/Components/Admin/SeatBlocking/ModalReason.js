@@ -12,7 +12,7 @@ const ModalReason =  ( { props, modal, setModal}) => {
     const [submitStatus, setSubmitStatus] = useState(false)
 
     const {seatBlockingData, hasReserve} = props
-    console.log('hasReserve',hasReserve)
+    console.log('hasReserve', hasReserve)
 
     const navigate = useNavigate();
 
