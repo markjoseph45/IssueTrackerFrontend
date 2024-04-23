@@ -148,7 +148,7 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
         } else  {
             updatedData = data.map(seat => ({
                 ...seat, 
-                status: selectedCheck.includes(seat.code) ? "0" : seat.status
+                status: selectedCheck.includes(seat.code) ? 0 : seat.status
             }))
 
             const deactivateAndUpdate = (oldDeactivateSeat, newSeatCode) => {
@@ -224,14 +224,18 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
             default:
             }
 
-            console.log(checkBoxAll)
+            // console.log(checkBoxAll)
         }
     }, [activationData])
 
-    const handleSwitchStatus = (code) => {
-        console.log(code)
-        // console.log("In the array deactivateSeat",deactivateSeat.includes(code))
-        // console.log("In the array activateSeat",activateSeat.includes(code))
+    const handleSwitchStatus = (status, code) => {
+        if(activateSeat.includes(code) && status === "0") {
+            return true
+        } else if (deactivateSeat.includes(code) && status === "1") {
+            return false
+        } else {
+            return status === "1"
+        }
     }
     
     const trHandler = () => {
@@ -257,12 +261,7 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
                     </td>
                     <td>
                         <Switch
-                            // checked={option.status === '1'}
-                            // checked={handleSwitchStatus(option.code)}
-                            checked={
-                                (deactivateSeat.includes(option.code) || 
-                                activateSeat.includes(option.code)) ? 
-                                !option.status : option.status}
+                            checked={handleSwitchStatus(option.status, option.code)}
                             onChange={handleSwitchChange(index, option.code)}
                             onText="Activated  "
                             offText="Deactivated"

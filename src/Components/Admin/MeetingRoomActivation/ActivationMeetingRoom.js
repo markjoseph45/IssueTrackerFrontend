@@ -193,6 +193,16 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
     
         }
 
+    const handleSwitchStatus = (status, code) => {
+        if(activateMeetingRoom.includes(code) && status === "0") {
+            return true
+        } else if (deactivateMeetingRoom.includes(code) && status === "1") {
+            return false
+        } else {
+            return status === "1"
+        }
+    }
+
     useEffect(() => {
         setData(activationData.data)
         let setA = new Set()
@@ -242,9 +252,11 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
                     <td>
                         <Switch
                             // checked={option.status === '1'}
-                            checked={(deactivateMeetingRoom.includes(option.meeting_id) || 
-                                activateMeetingRoom.includes(option.meeting_id)) ? 
-                                !option.status : option.status}
+                            // checked={(deactivateMeetingRoom.includes(option.meeting_id) || 
+                            //     activateMeetingRoom.includes(option.meeting_id)) ? 
+                            //     !Number(option.status) : Number(option.status)}
+
+                            checked={handleSwitchStatus(option.status, option.meeting_id)}
                             onChange={handleSwitchChange(index, option.meeting_id)}
                             onText="Activated  "
                             offText="Deactivated"
