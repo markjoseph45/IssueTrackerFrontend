@@ -1,4 +1,4 @@
-import React, { useEffect, useState }  from 'react'
+import React, { useEffect, useState, useRef }  from 'react'
 import { connect } from 'react-redux';
 import Styled from 'styled-components'
 import Colors from "./../../../../Utilities/Styles/Colors";
@@ -18,7 +18,7 @@ const mileStone = [
         status: 'active',
     },
     {
-        circle_display: 2,
+        circle_display: "check",
         text: 'Booking confirmed',
         status: 'active',
     },
@@ -31,32 +31,49 @@ const mileStone = [
 
 function Details(props) {
 
-    const {milestone} = props
-    const navigate = useNavigate();
+    // const {milestone} = props
+    // const navigate = useNavigate();
 
     const { id } = useParams()
     const [errors, setErrors] = useState({})
     const [cancelled, setCancelled] = useState(false)
     const [modal, setModal] = useState(false)
-
-    useEffect(() => {
-        props._blockingOverview({
-            seat_blocking_id: id
-        })
-        .then(res => {
-            setOverviewList(res.data)
-        })
-    }, [])
-
     const [overviewList, setOverviewList] = useState([])
+    const [parentHeight, setParentHeight] = useState('auto');
+    const childRef = useRef(null);
 
-    useEffect(() => {
-        props.MILESTONE_LIST(mileStone)
-    }, [])
+    const cancelledHandler = () => {
+        let newMilestone;
+        newMilestone = {
+            circle_display: 'xmark',
+            text: 'Cancelled',
+            status: 'cancelled',
+        };
 
-    // useEffect(() => {
-    //     console.log(overviewList)
-    // }, [overviewList] )
+        let newMile = [...mileStone];
+        newMile.pop()
+        setCancelled(true)
+        return props.MILESTONE_LIST([
+            ...newMile,
+            newMilestone
+        ]);
+    }
+
+    const completedHandler = () => {
+        let newMilestone;
+        newMilestone = {
+            circle_display: 'check',
+            text: 'Completed',
+            status: 'active',
+        };
+
+        let newMile = [...mileStone];
+        newMile.pop()
+        return props.MILESTONE_LIST([
+            ...newMile,
+            newMilestone
+        ]);
+    }
 
     const handleCustomCalendar = (event) => {
         let date = new Date(event);
@@ -69,7 +86,6 @@ function Details(props) {
 
     const startDate = handleCustomCalendar(overviewList.startDate)
     const endDate = handleCustomCalendar(overviewList.endDate)
-    console.log('STARTDATE',overviewList.startDate)
     const handleCancelBlocking = () => {
         toggleModal()
     }
@@ -99,7 +115,7 @@ function Details(props) {
                         {
                             circle_display: 'xmark',
                             text: 'Cancelled',
-                            status: 'active',
+                            status: 'cancelled',
                         }
                     ])
                 // return navigate(`/admin/seat_blocking/`)
@@ -124,7 +140,38 @@ function Details(props) {
         document.body.classList.add('active-modal')
         } else {
         document.body.classList.remove('active-modal')
+    }
+
+
+    useEffect(() => {
+        props.MILESTONE_LIST(mileStone)
+    }, [])
+
+    useEffect(() => {
+        props._blockingOverview({
+            seat_blocking_id: id
+        })
+        .then(res => {
+            setOverviewList(res.data)
+            switch(res.data.BookingStatus) {
+                case 'Cancelled':
+                    setCancelled(true)
+                    return cancelledHandler()
+                case 'Completed':
+                    return completedHandler()
+                default:
+                    break;
+            }
+        })
+    }, [])
+
+    useEffect(() => {
+        if (childRef.current) {
+            setParentHeight(`${childRef.current.offsetHeight}px`);
         }
+    }, [overviewList, parentHeight]);
+
+
 
   return (
     <MainWrapper className='container-fluid mb-5'>
@@ -135,15 +182,20 @@ function Details(props) {
                 <div className='detailsMainWrapper d-block' id='detailsMainWrapper'>
                     <div className="row ReservationDetails">
                         <div className='col-md-10 m-auto'>
-                            <div className="box">
-                                <div className="boxBorder">
+                            <div className="box" 
+                            >
+                                <div className="boxBorder" id='boxBorder' 
+                                >
                                     <div className='row RowDownload'>
                                         <div className='col'>
                                             <h5 className='reservationDetails__header'>Reservation details</h5>
                                         </div>
                                         <div className='col text-end DownloadBtnWrapper'>
                                             <DownloadPDF targetElementId={'reservationDetails'}/>
-                                            {(cancelled) ? (null) : (                                           <button className='btn me-2' onClick={handleCancelBlocking} >
+                                            {(cancelled) ? 
+                                            (null) 
+                                            : 
+                                            (<button className='btn me-2' onClick={handleCancelBlocking} >
                                                 <img src={IconsSolidClose} alt="" />
                                                 <span className='ms-2'>Cancel booking</span>
                                             </button>)}
@@ -158,8 +210,8 @@ function Details(props) {
                 </div>
                 <div className="row EmployeeDetails">
                     <div className='col-md-10 m-auto'>
-                        <div className="box">
-                            <div className="boxBorder">
+                        <div className="box" style={{height: parentHeight}}>
+                            <div className="boxBorder" ref={childRef}>
                                 <div className='row RowDownload'>
                                     <div className='row mb-4'>
                                         <div className='col-12'>
@@ -273,11 +325,9 @@ function Details(props) {
         <div className='modal'>
             <div className="modal__overlay"></div>
             <div className='modal__content'>
-                <h5 className='modal__text'>Do you want to proceed in canceling this seat blocking?<span className='asterisk'>*</span></h5>
+                <h5 className='modal__header'>Cancel Blocking<span className='asterisk'>*</span></h5>
                 <div>
-                    <p><span className='modal__text'>Booking number:</span> {overviewList.BookingRefNo}</p>
-                    <p><span className='modal__text'>Reserved to:</span> {overviewList.ReserveTo}</p>
-                    <p><span className='modal__text'>Reservation Period:</span> {`${handleFormatDate(overviewList.startDate)} to ${handleFormatDate(overviewList.endDate)}`}</p>
+                    <p><span className='modal__text'>Are you sure you want to cancel this seat blocking record?</span></p>
                 </div>
                 <div className='modal__btn'>
                     <button 
@@ -546,6 +596,7 @@ body.active-modal {
         font-size: 20px;
         font-weight: bold;
         font-family: Arial;
+        margin-bottom:20px;
     }
 
     &__overlay {
@@ -567,7 +618,7 @@ body.active-modal {
         background: #FFFFFF;
         padding: 46px;
         border-radius: 8px;
-        width: 650px;
+        width: 555px;
         border: 1px solid #707070;
     }
 
@@ -596,7 +647,7 @@ body.active-modal {
     }
 
     &__text {
-        font-weight: 700;
+        // font-weight: 700;
         margin-bottom: 24px;
     }
 
