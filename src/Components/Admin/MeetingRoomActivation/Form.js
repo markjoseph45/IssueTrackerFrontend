@@ -78,7 +78,7 @@ const Form = (props) => {
                 <div className='formWrapper'>
                     <div className='row formHeader'>
                             <div className='col mt-5'>
-                                <h4>Meeting room activation and deactivation Test prod</h4>
+                                <h4>Meeting room activation and deactivation</h4>
                                 <p>This module will handle the activation and deactivation of meeting rooms on a selected location.
                                 </p>
                             </div>

@@ -6,7 +6,8 @@ const initState = {
     reserveTo: [],
     reserveOption: {},
     hasReserve: (false),
-    seats: {}
+    seats: {},
+    hasErrors: {}
 }
 
 
@@ -46,6 +47,11 @@ const SeatBlockingReducer = (state = initState, action) => {
             return {
                 ...state,
                 hasReserve: action.payload
+            }
+        case "HAS_ERRORS":
+            return {
+                ...state,
+                hasErrors: action.payload
             }
 
         default: return state;

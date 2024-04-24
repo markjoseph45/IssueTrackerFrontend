@@ -16,13 +16,11 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
     const { activationData, toActivate } = props
 
     const [data, setData] = useState(activationData.data)
-    // const [selectedSeat, setSelectedSeat] = useState([])
     const [selectedCheck, setSelectedCheck] = useState([])
     const [checkBoxAll, setCheckBoxAll] = useState([])
     const [status, setStatus] = useState('')
     const [deactivateMeetingRoom, setDeactivateMeetingRoom] = useState([])
     const [activateMeetingRoom, setActivateMeetingRoom] = useState([])
-    // const [searchKey, setSearchKey] = useState('')
     const [submitStatus, setSubmitStatus] = useState(false)
 
     // only for checkinf of data
@@ -155,24 +153,8 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
                     setActivateMeetingRoom(prevSelected => prevSelected.filter(item =>item !== seat.meeting_id)) 
                 }
             });
-
-        //     // console.log('UpdateData', updatedData)
-        //     // props.ACTIVATION_TOACTIVATE({
-        //     //     ...toActivate, 
-        //     //     seatCodes: selectedSeat,
-        //     //     status: "0"
-        //     // })
-
-        
-        // props.ACTIVATION_TOACTIVATE({
-        //     ...toActivate, 
-        //     seatCodesDeactivate: deactivateMeetingRoom
-        // })
-
-        
         }
 
-        console.log('PROPS seatCodesDeactivate', deactivateMeetingRoom)
         setData(updatedData)
     }
 

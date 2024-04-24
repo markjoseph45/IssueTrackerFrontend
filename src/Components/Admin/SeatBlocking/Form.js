@@ -42,24 +42,18 @@ const seatBlockDataInit = {
     seatsData: [],
 }
 
-
 const Form = (props) => {
     
     const { 
         activeOffice, seatBlockingData, 
         repeatType, selectedRepeat, 
         seatLocationList, reserveOption,
-        reserveTo, repeatValue, seatBookingData
-        ,hasReserve
+        reserveTo, repeatValue, seatBookingData, 
+        hasReserve, hasErrors,
     } = props;
     
     const [endDate, setEndDate] = useState(null)
     const [selectedSeatLocation, setSelectedSeatLocation] = useState("")
-
-    // const endDateFormat = moment(endDate).format('MM-DD-YYYY')
-    // useEffect(() => {
-    //     console.log(endDate)
-    // }, [endDate])
 
     // Initialized fetch data needed
     useEffect(() => {
@@ -354,6 +348,7 @@ const Form = (props) => {
                                     onChange={(e) => dateHandler(e, 'endDate')} 
                                     disabled={!seatBlockingData.startDate || seatBlockingData.repeatTypeId === 1}
                                     />
+                                    <small className='text-danger'>{('endDate' in hasErrors) ? hasErrors.endDate[0] : null}</small>
                                     
                                 </div>
                                 <div className='col-sm-12 col-md-4 col-lg-4 mb-3 repeatWrapper'>
@@ -672,6 +667,7 @@ const mapStateToProps = (state, ownProps) => {
         reserveTo: state.admin_seatblocking.reserveTo,
         seatBookingData: state.admin_seats.seatBookingData,
         hasReserve: state.admin_seatblocking.hasReserve,
+        hasErrors: state.admin_seatblocking.hasErrors,
         // seatType: state
     }
 }
@@ -700,6 +696,10 @@ const mapDispatchToProps = (dispatch) => {
         }),
         SEAT_BOOKING_DATA: (data) => dispatch({
             type: "SEAT_BOOKING_DATA",
+            payload: data
+        }),
+        HAS_ERRORS: (data) => dispatch({
+            type: "HAS_ERRORS",
             payload: data
         }),
         _getSeatlocations: (data) => dispatch(

@@ -24,8 +24,8 @@ const AvailableSeats = ( props) => {
     const [submitStatus, setSubmitStatus] = useState(false)
 
     useEffect(() => {
-        console.log(selectedReserve)
-    }, [selectedReserve])
+        console.log('selectedSeat', selectedSeat)
+    }, [selectedSeat])
     
 
     const handleAvailableSeats = () => {
@@ -73,6 +73,10 @@ const AvailableSeats = ( props) => {
             handleAvailableSeats()
         }
     }, [seatBlockingData.seatLocationId, seatBlockingData.startDate, seatBlockingData.endDate])
+
+    useEffect(() => {
+        setSelectedSeat([])
+    }, [seatBlockingData.seatLocationId, activeOffice])
 
     const handleCheckSeats = (e, status) => {
         const value = e.target.value;
