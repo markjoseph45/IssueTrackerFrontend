@@ -32,27 +32,27 @@ const MenuBtn = (props) => {
 
     const parkingHandler = () => {
         return (
-            <button className={`btn menuBtn parking ${activeMenu === 'parking' ? 'active' : null}`}
-                onClick={() => linkHandler('parking')}>
+            <a href="/user/parking_slot" className={`btn menuBtn parking ${activeMenu === 'parking' ? 'active' : null}`}
+                >
                 <img src={`${activeMenu === 'parking' ? CarBlk : CarWht}`} alt="" className='me-2' />
                 <span className='d-none d-md-inline'>Book a parking slot</span>
-            </button>
+            </a>
         )
     }
 
     return (
         <MainWrapper className='row menuBtnWrapper'>
             <div className='col-12'>
-                <button className={`btn menuBtn seat ${activeMenu === 'seat' ? 'active' : null}`}
-                    onClick={() => linkHandler('seat')}>
+                <a href="/user/seat_booking" className={`btn menuBtn seat ${activeMenu === 'seat' ? 'active' : null}`}
+                    >
                     <img src={`${activeMenu === 'seat' ? SeatBlk : SeatWht}`} alt="" className='me-2' />
                     <span className='d-none d-md-inline'>Book a seat</span>
-                </button>
-                <button className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}
-                    onClick={() => linkHandler('meeting')}>
+                </a>
+                <a href="/user/meeting_room" className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}
+                    >
                     <img src={`${activeMenu === 'meeting' ? MeetRoomBlk : MeetRoomWht}`} alt="" className='me-2' />
                     <span className='d-none d-md-inline'>Book a meeting room</span>
-                </button>
+                </a>
 
 
                 {

@@ -421,7 +421,12 @@ const Details = (props) => {
                                                         (item.isPresent === '1' && !item.isEarlyOutDate) ?
                                                         <button className='btn leavingOffice' onClick={() => leavingOfficeHandler(item)}>
                                                             <FontAwesomeIcon icon='check' className='' />
-                                                            <span className='ms-2'>I am leaving the office</span>
+                                                            <span className='ms-2'>I am leaving the {
+                                                            (item.BookingType === "MTR") ?
+                                                            ('meeting room')
+                                                            : 
+                                                            ('office')
+                                                            }</span>
                                                         </button>
                                                         : null
                                                     }
