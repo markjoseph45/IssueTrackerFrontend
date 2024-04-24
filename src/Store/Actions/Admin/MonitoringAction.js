@@ -50,7 +50,7 @@ export const _getMeetingRoomLocation = (data) => {
         return axios({
             method: 'post',
             url: `/admin/meetingMonitoring/getMeetingRooms`,
-            data: { office_id: 7}
+            data: { office_id: data }
         })
             .then(res => {
                 return dispatch({
