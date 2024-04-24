@@ -5,7 +5,9 @@ const initState = {
     repeatType: [],
     reserveTo: [],
     reserveOption: {},
-    seats: {}
+    hasReserve: (false),
+    seats: {},
+    hasErrors: {}
 }
 
 
@@ -41,12 +43,17 @@ const SeatBlockingReducer = (state = initState, action) => {
                 seats: action.payload
             }
 
-        case "SEAT_BLOCKING_REPEATVALUE":
+        case "HAS_RESERVE":
             return {
                 ...state,
-                seatBlockingData: action.payload
+                hasReserve: action.payload
             }
-        
+        case "HAS_ERRORS":
+            return {
+                ...state,
+                hasErrors: action.payload
+            }
+
         default: return state;
     }
 }

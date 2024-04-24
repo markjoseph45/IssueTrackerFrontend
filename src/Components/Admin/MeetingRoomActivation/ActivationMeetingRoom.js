@@ -16,13 +16,11 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
     const { activationData, toActivate } = props
 
     const [data, setData] = useState(activationData.data)
-    // const [selectedSeat, setSelectedSeat] = useState([])
     const [selectedCheck, setSelectedCheck] = useState([])
     const [checkBoxAll, setCheckBoxAll] = useState([])
     const [status, setStatus] = useState('')
     const [deactivateMeetingRoom, setDeactivateMeetingRoom] = useState([])
     const [activateMeetingRoom, setActivateMeetingRoom] = useState([])
-    // const [searchKey, setSearchKey] = useState('')
     const [submitStatus, setSubmitStatus] = useState(false)
 
     // only for checkinf of data
@@ -155,24 +153,8 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
                     setActivateMeetingRoom(prevSelected => prevSelected.filter(item =>item !== seat.meeting_id)) 
                 }
             });
-
-        //     // console.log('UpdateData', updatedData)
-        //     // props.ACTIVATION_TOACTIVATE({
-        //     //     ...toActivate, 
-        //     //     seatCodes: selectedSeat,
-        //     //     status: "0"
-        //     // })
-
-        
-        // props.ACTIVATION_TOACTIVATE({
-        //     ...toActivate, 
-        //     seatCodesDeactivate: deactivateMeetingRoom
-        // })
-
-        
         }
 
-        console.log('PROPS seatCodesDeactivate', deactivateMeetingRoom)
         setData(updatedData)
     }
 
@@ -192,6 +174,16 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
         return () => clearTimeout(delayDebounceFn)
     
         }
+
+    const handleSwitchStatus = (status, code) => {
+        if(activateMeetingRoom.includes(code) && status === "0") {
+            return true
+        } else if (deactivateMeetingRoom.includes(code) && status === "1") {
+            return false
+        } else {
+            return status === "1"
+        }
+    }
 
     useEffect(() => {
         setData(activationData.data)
@@ -242,9 +234,11 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
                     <td>
                         <Switch
                             // checked={option.status === '1'}
-                            checked={(deactivateMeetingRoom.includes(option.meeting_id) || 
-                                activateMeetingRoom.includes(option.meeting_id)) ? 
-                                !option.status : option.status}
+                            // checked={(deactivateMeetingRoom.includes(option.meeting_id) || 
+                            //     activateMeetingRoom.includes(option.meeting_id)) ? 
+                            //     !Number(option.status) : Number(option.status)}
+
+                            checked={handleSwitchStatus(option.status, option.meeting_id)}
                             onChange={handleSwitchChange(index, option.meeting_id)}
                             onText="Activated  "
                             offText="Deactivated"

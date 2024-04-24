@@ -147,6 +147,15 @@ const Form = (props) => {
         setSeatCodeOptions([])
         props.ACTIVE_MENU('seat')
     }, [])
+
+        // removing the value for parking if the start/end time and date change
+        useEffect(() => {
+            props.SEAT_DATA({
+                ...seatData,
+                reqSeatLocation: '',
+                seatID: ''
+            });
+    }, [seatData.reqDate, seatData.reqTimeIn, seatData.reqTimeOut])
     // End useEffect
 
     

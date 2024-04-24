@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 
 const mileStone = [
     {
-        circle_display: 1,
+        circle_display: 'check',
         text: 'Request form',
         status: 'active',
     },
@@ -69,7 +69,7 @@ function Details(props) {
 
     const startDate = handleCustomCalendar(overviewList.startDate)
     const endDate = handleCustomCalendar(overviewList.endDate)
-
+    console.log('STARTDATE',overviewList.startDate)
     const handleCancelBlocking = () => {
         toggleModal()
     }
@@ -87,12 +87,12 @@ function Details(props) {
                 setErrors({});
                 props.MILESTONE_LIST([
                         {
-                            circle_display: 1,
+                            circle_display: 'check',
                             text: 'Request form',
                             status: 'active',
                         },
                         {
-                            circle_display: 2,
+                            circle_display: 'check',
                             text: 'Booking confirmed',
                             status: 'active',
                         },
@@ -191,12 +191,6 @@ function Details(props) {
                                         </div>
                                     </div>
                                     <div className='details__row row'>
-                                        {/* <div className='details__col'>
-                                            <span className='text-gray '>Reserve to</span>
-                                            <p className='detailValue mt-2'>{overviewList.ReserveTo}</p>
-                                            <span className='text-gray'>Start date</span>
-                                            <p className='detailValue mt-2'>{startDate}</p>
-                                        </div> */}
                                         <div className='col'>
                                             <div className='details__reserveTo'>
                                                 <div className='details__reserveTo__wrap'>
@@ -225,14 +219,31 @@ function Details(props) {
                                             <span className='text-gray'>Assigned admin</span>
                                             <p className='detailValue mt-2'>{overviewList.AssignedAdmin}</p>
                                             <span className='text-gray '>Repeat</span>
-                                            <p className='detailValue detailValue--wrap mt-2'><span className='details__repeat '>{overviewList.RepeatType === "No repeat" ? (overviewList.RepeatType) : (overviewList.RepeatType + ":")} </span>
+                                            <p className='detailValue detailValue--wrap mt-2'><span className='details__repeat '>{overviewList.RepeatType === "No repeat" ? 
+                                            (overviewList.RepeatType) 
+                                            : 
+                                            (overviewList.RepeatType + ":")} </span>
                                             {
-                                                Array.isArray(overviewList.RepeatValue) ? (
-                                                    overviewList.RepeatValue.map((repeat, index) => (
-                                                        index === overviewList.RepeatValue.length -1 ? repeat :
-                                                        `${repeat}, `
-                                                    )).join("")
-                                                ) : ("")
+                                                ((overviewList.RepeatType === "Custom") ? 
+                                                (
+                                                    Array.isArray(overviewList.RepeatValue) ? (
+                                                        overviewList.RepeatValue.map((repeat, index) => (
+                                                            index === overviewList.RepeatValue.length -1 ? handleCustomCalendar(repeat) :
+                                                            `${handleCustomCalendar(repeat)}, `
+                                                        )).join("")
+                                                    ) : ("")
+                                                ) 
+                                                : 
+                                                (
+                                                    Array.isArray(overviewList.RepeatValue) ? (
+                                                        overviewList.RepeatValue.map((repeat, index) => (
+                                                            index === overviewList.RepeatValue.length -1 ? repeat :
+                                                            `${repeat}, `
+                                                        )).join("")
+                                                    ) : ("")
+                                                )
+                                                )
+
                                             }
                                             </p>
                                         </div>
@@ -262,12 +273,7 @@ function Details(props) {
         <div className='modal'>
             <div className="modal__overlay"></div>
             <div className='modal__content'>
-                <p className='modal__text'>Do you want to proceed in canceling this seat blocking?<span className='asterisk'>*</span></p>
-                <div>
-                    <p><span className='modal__text'>Booking number:</span> {overviewList.BookingRefNo}</p>
-                    <p><span className='modal__text'>Reserved to:</span> {overviewList.ReserveTo}</p>
-                    <p><span className='modal__text'>Reservation Period:</span> {`${handleFormatDate(overviewList.startDate)} to ${handleFormatDate(overviewList.endDate)}`}</p>
-                </div>
+                <p className='modal__text'>Are you sure you want to cancel this seat blocking record?<span className='asterisk'>*</span></p>
                 <div className='modal__btn'>
                     <button 
                         className='modal__close'
@@ -517,7 +523,7 @@ body.active-modal {
     &__btn {
         display: flex;
         justify-content: space-between;
-        margin-top: 50px;
+        margin-top: 40px;
     }
 
     &__textarea {
@@ -557,7 +563,7 @@ body.active-modal {
         padding: 46px;
         border-radius: 8px;
         width: 580px;
-        height: 335px;
+        // height: 335px;
         border: 1px solid #707070;
     }
 

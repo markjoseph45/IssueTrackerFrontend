@@ -11,8 +11,26 @@ const ModalReason =  ( { props, modal, setModal}) => {
     // const [addedEmp, setAddedEmp] = useState([])
     const [submitStatus, setSubmitStatus] = useState(false)
 
-    const {seatBlockingData} = props
+    const {seatBlockingData, hasReserve} = props
 
+    useEffect(() => {
+        // if (errors.length) {
+        //     toggleModal()
+
+        //     console.log(errors)
+        // }
+
+        if (Object.keys(errors).length) {
+            props.HAS_ERRORS(
+                errors
+            )
+            toggleModal()
+        }
+
+
+        console.log(errors)
+    }, [errors])
+    
     const navigate = useNavigate();
 
     const handleTextareaChange = (e) => {
@@ -54,9 +72,6 @@ const ModalReason =  ( { props, modal, setModal}) => {
         })
     }
 
-
-    
-
     if(modal) {
     document.body.classList.add('active-modal')
     } else {
@@ -71,7 +86,11 @@ const ModalReason =  ( { props, modal, setModal}) => {
             <div className="modal__overlay"></div>
             <div className='modal__content'>
                 <h3 className='modal__header'>Confirm seat blocking</h3>
-                <p className='modal__text'>Are you sure you want to proceed? Kindly enter your reason for blocking the seat.<span className='asterisk'>*</span></p>
+                {(hasReserve) ? 
+                (<p className='modal__text'>Previous reservation will be cancelled. Are you sure you want to proceed? Kindly enter your reason for blocking the seat.<span className='asterisk'>*</span></p>) 
+                : 
+                (<p className='modal__text'>Are you sure you want to proceed? Kindly enter your reason for blocking the seat.<span className='asterisk'>*</span></p>)}
+
                 <div>
                 <form className='modal__form'>
                     <textarea 
@@ -113,6 +132,7 @@ const ModalReason =  ( { props, modal, setModal}) => {
 const mapStateToProps = (state, ownProps) => {
     return {
         seatBlockingData: state.admin_seatblocking.seatBlockingData,
+        hasReserve: state.admin_seatblocking.hasReserve,
     }
 }
 
@@ -125,7 +145,14 @@ const mapDispatchToProps = (dispatch) => {
             type: "SEAT_BLOCKING_DATA",
             payload: data
         }),
-
+        HAS_RESERVE: (data) => dispatch({
+            type: "HAS_RESERVE",
+            payload: data
+        }),
+        HAS_ERRORS: (data) => dispatch({
+            type: "HAS_ERRORS",
+            payload: data
+        }),
     }
 }
 

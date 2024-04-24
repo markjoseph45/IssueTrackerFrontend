@@ -76,7 +76,7 @@ const AvailableSeats = (props) => {
                     <h3>Available seats</h3>
                     <p>Refer below for the available seats based on the selected date and location.</p>
                 </div>
-                <div className='col tableWrapper'>
+                <div className='col-md-12 col-xl-7 col-sm-12 tableWrapper'>
                     <div className='table-responsive'>
                         <table className="table">
                             <thead>
@@ -94,7 +94,7 @@ const AvailableSeats = (props) => {
                         <Pagination paginationData={paginationData} changePage={(page) => pageHandler(page)} />
 
                 </div>
-                <div className='col'>
+                <div className='col-md-12 col-xl-5 col-sm-12'>
                     <div className='floorWrapper'>
                         <div className='floor__zoom-container'>
                             <div className='floor__zoom-wrapper'></div>
@@ -179,14 +179,22 @@ const MainWrapper = Styled.div`
     }
     .floorWrapper{
         position: relative;
-        width: 615px;
+        max-width: 615px;
         height: 561px;
-        // overflow: hidden;
+
+        @media screen and (max-width: 1400px) {
+            height: 398px;
+        }
+        
 
         .floor__img-wrapper{
             width: 100%;
             height: 561px;
             overflow: scroll;
+
+            @media screen and (max-width: 1400px) {
+                height: 398px;
+            }
         }
 
         .floor__img{

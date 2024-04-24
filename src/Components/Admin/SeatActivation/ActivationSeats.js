@@ -16,13 +16,11 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
     const { activationData, toActivate } = props
 
     const [data, setData] = useState(activationData.data)
-    // const [selectedSeat, setSelectedSeat] = useState([])
     const [selectedCheck, setSelectedCheck] = useState([])
     const [checkBoxAll, setCheckBoxAll] = useState([])
     const [status, setStatus] = useState('')
     const [deactivateSeat, setDeactivateSeat] = useState([])
     const [activateSeat, setActivateSeat] = useState([])
-    // const [searchKey, setSearchKey] = useState('')
     const [submitStatus, setSubmitStatus] = useState(false)
 
     // only for checkinf of data
@@ -53,7 +51,7 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
             seatCodesDeactivate: deactivateSeat,
             seatCodesActivate: activateSeat
         }) 
-    }, [deactivateSeat,activateSeat])
+    }, [deactivateSeat, activateSeat])
 
     const pageHandler = (page) => {
         let activationData = {
@@ -87,7 +85,6 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
     const handleCheckbox = (e) => {
         const value = e.target.value
         const isChecked = e.target.checked;
-        console.log(data)
         if(value === "selectAll") {
             const allSeatCodes = data.map(option => option.code)
             if(isChecked) {
@@ -135,20 +132,10 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
                 }
             });
 
-            // props.ACTIVATION_TOACTIVATE({
-            //     ...toActivate, 
-            //     seatCodes: selectedSeat,
-            //     status: "1"
-            // })
-
-            // props.ACTIVATION_TOACTIVATE({
-            //     ...toActivate, 
-            //     seatCodesActivate: activateSeat
-            // })
         } else  {
             updatedData = data.map(seat => ({
                 ...seat, 
-                status: selectedCheck.includes(seat.code) ? "0" : seat.status
+                status: selectedCheck.includes(seat.code) ? '0': seat.status
             }))
 
             const deactivateAndUpdate = (oldDeactivateSeat, newSeatCode) => {
@@ -166,24 +153,8 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
                     setActivateSeat(prevSelected => prevSelected.filter(item =>item !== seat.code)) 
                 }
             });
-
-        //     // console.log('UpdateData', updatedData)
-        //     // props.ACTIVATION_TOACTIVATE({
-        //     //     ...toActivate, 
-        //     //     seatCodes: selectedSeat,
-        //     //     status: "0"
-        //     // })
-
-        
-        // props.ACTIVATION_TOACTIVATE({
-        //     ...toActivate, 
-        //     seatCodesDeactivate: deactivateSeat
-        // })
-
-        
         }
 
-        // console.log('PROPS seatCodesDeactivate', deactivateSeat)
         setData(updatedData)
     }
 
@@ -224,14 +195,18 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
             default:
             }
 
-            console.log(checkBoxAll)
+            // console.log(checkBoxAll)
         }
     }, [activationData])
 
-    const handleSwitchStatus = (code) => {
-        console.log(code)
-        // console.log("In the array deactivateSeat",deactivateSeat.includes(code))
-        // console.log("In the array activateSeat",activateSeat.includes(code))
+    const handleSwitchStatus = (status, code) => {
+        if(activateSeat.includes(code) && status === "0") {
+            return true
+        } else if (deactivateSeat.includes(code) && status === "1") {
+            return false
+        } else {
+            return status === "1"
+        }
     }
     
     const trHandler = () => {
@@ -257,12 +232,7 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
                     </td>
                     <td>
                         <Switch
-                            // checked={option.status === '1'}
-                            // checked={handleSwitchStatus(option.code)}
-                            checked={
-                                (deactivateSeat.includes(option.code) || 
-                                activateSeat.includes(option.code)) ? 
-                                !option.status : option.status}
+                            checked={handleSwitchStatus(option.status, option.code)}
                             onChange={handleSwitchChange(index, option.code)}
                             onText="Activated  "
                             offText="Deactivated"

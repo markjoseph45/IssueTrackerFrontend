@@ -42,7 +42,16 @@ const AvailableSeats = (props) => {
                         <td>{item.desc}</td>
                     </tr>
                 ));
+            } else{
+                return (
+                    <tr className='trWrapper'>
+                        <td colSpan={5}>
+                            <p className='text-danger fw-bold text-center pt-2'>No available parking slots</p>
+                        </td>
+                    </tr>
+                );
             }
+
         }
     }
 
