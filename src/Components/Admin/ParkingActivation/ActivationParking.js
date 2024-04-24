@@ -213,6 +213,17 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
             }
         }, [activationData])
 
+
+    const handleSwitchStatus = (status, code) => {
+        if(activateParking.includes(code) && status === "0") {
+            return true
+        } else if (deactivateParking.includes(code) && status === "1") {
+            return false
+        } else {
+            return status === "1"
+        }
+    }
+
     const trHandler = () => {
         return (
             Array.isArray(data) ? (
@@ -236,9 +247,7 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
                     </td>
                     <td>
                         <Switch
-                            checked={(deactivateParking.includes(option.parking_id) || 
-                                activateParking.includes(option.parking_id)) ? 
-                                !option.status : option.status}
+                            checked={handleSwitchStatus(option.status, option.parking_id)}
                             onChange={handleSwitchChange(index, option.parking_id)}
                             onText="Activated  "
                             offText="Deactivated"

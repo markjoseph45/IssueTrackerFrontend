@@ -17,10 +17,8 @@ const AvailableSeats = (props) => {
         parkingData, 
         parkingLocation
     } = props;
-    // console.log('prkLocOptions', prkLocOptions)
 
     const [slotsData, setSlotsData] = useState([])
-
 
     const pageHandler = (page) => {
         props._getParkingSlotsPaginate({

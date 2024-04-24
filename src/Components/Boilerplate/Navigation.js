@@ -23,7 +23,7 @@ const Navigation = (props) => {
 
         // Clean localstorage
         window.localStorage.clear()
-        window.location.href = '/';
+        window.location.replace("https://login.pwc.com/openam/UI/Logout");
     }
 
     // need to clean this, start

@@ -57,7 +57,7 @@ const Details = (props) => {
     const [userInfo, setUserInfo] = useState({})
     const [markPresentStatus, setMarkPresentStatus] = useState(false)
     const [leavingStatus, setLeavingStatus] = useState(false)
-    const [showLocationStatus, setShowLocationStatus] = useState(true)
+    const [showLocationStatus, setShowLocationStatus] = useState(false)
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
     const [leavingItem, setLeavingItem] = useState({})
@@ -84,6 +84,25 @@ const Details = (props) => {
         ]);
     }
 
+    const presentHandler = () => {
+        let newMile = [...mileStone];
+        newMile.pop()
+        
+        return props.MILESTONE_LIST([
+            ...newMile,
+            {
+                circle_display: 'check',
+                text: 'Booking confirmed',
+                status: 'active',
+            },
+            {
+                circle_display: 3,
+                text: 'Completed',
+                status: 'inactive',
+            },
+        ]);
+    }
+
     const cancelledHandler = () => {
         let newMilestone;
         newMilestone = {
@@ -105,7 +124,10 @@ const Details = (props) => {
         ]);
     }
 
+
+
     const milestoneHandler = () => {
+        console.log('overviewList', overviewList)
         let newMilestone;
         if (overviewList.length === 1){
             switch (overviewList[0].BookingStatus) {
@@ -113,6 +135,8 @@ const Details = (props) => {
                     return completedHandler();
                 case 'Cancelled':
                     return cancelledHandler();
+                case 'Present':
+                    return presentHandler();
                 default:
                     newMilestone = {
                         circle_display: 3,
@@ -247,14 +271,14 @@ const Details = (props) => {
         .then(res => {
             setLeavingStatus(true);
             setTimeLabelType('out');
-            setShowLocationStatus(true);
+            // setShowLocationStatus(true);
             reloadTimeout();
         })
     }
 
     const showLocationHandler = () => {
         setTimeLabelType('in');
-        setShowLocationStatus(true);
+        // setShowLocationStatus(true);
     }
 
     const showCancelAlertHandler = () => {
@@ -685,12 +709,6 @@ const Details = (props) => {
         <MainWrapper className='container-fluid mb-5'>
             {/* <button className='btn' onClick={printDetails}>Print details</button> */}
             <div className='container'>
-
-                {
-                    (showLocationStatus) ?
-                    <LocationTracker timeLabel={timeLabelType} />
-                    : null
-                }
 
                 <CancelBooking showCancelAlert={() => showCancelAlertHandler()} reloadOverview={() => reloadTimeout()} />
                 <MarkPresent reloadOverview={() => reloadTimeout()} showPresentAlert={() => showPresentAlertHandler()}

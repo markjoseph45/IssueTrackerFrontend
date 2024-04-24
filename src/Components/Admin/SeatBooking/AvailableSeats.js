@@ -416,6 +416,14 @@ const MainWrapper = Styled.div`
             }
         }
     }
+
+    .btn {
+        color: black;
+
+        &:disabled {
+            color: #999999;
+        }
+    }
     .noDisplay{
         p{
             text-align: center;

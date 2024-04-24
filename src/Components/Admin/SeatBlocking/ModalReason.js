@@ -12,8 +12,25 @@ const ModalReason =  ( { props, modal, setModal}) => {
     const [submitStatus, setSubmitStatus] = useState(false)
 
     const {seatBlockingData, hasReserve} = props
-    console.log('hasReserve',hasReserve)
 
+    useEffect(() => {
+        // if (errors.length) {
+        //     toggleModal()
+
+        //     console.log(errors)
+        // }
+
+        if (Object.keys(errors).length) {
+            props.HAS_ERRORS(
+                errors
+            )
+            toggleModal()
+        }
+
+
+        console.log(errors)
+    }, [errors])
+    
     const navigate = useNavigate();
 
     const handleTextareaChange = (e) => {
@@ -54,9 +71,6 @@ const ModalReason =  ( { props, modal, setModal}) => {
             }
         })
     }
-
-
-    
 
     if(modal) {
     document.body.classList.add('active-modal')
@@ -133,6 +147,10 @@ const mapDispatchToProps = (dispatch) => {
         }),
         HAS_RESERVE: (data) => dispatch({
             type: "HAS_RESERVE",
+            payload: data
+        }),
+        HAS_ERRORS: (data) => dispatch({
+            type: "HAS_ERRORS",
             payload: data
         }),
     }
