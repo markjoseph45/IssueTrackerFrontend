@@ -92,7 +92,6 @@ export const _adminDownloadBookingHistory = (data) => {
             }
         })
             .then(res => {
-                console.log(res)
                 dispatch({
                     type: 'HISTORY_LISTDOWNLOAD',
                     payload: res.data

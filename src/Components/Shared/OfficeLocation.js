@@ -16,7 +16,6 @@ const OfficeLocation = (props) => {
     const [locationMenuActive, setLocationMenuActive] = useState('');
 
     useEffect(() => {
-        console.log(locationMenu)
         switch(locationMenu) {
             case "parking":
                 setLocationMenuActive("slots")
@@ -43,7 +42,6 @@ const OfficeLocation = (props) => {
     // }
 
 
-    console.log(locationMenu)
     const scrollRef = useRef(0);
 
     const [scroll, setScroll] = useState(true);
@@ -77,13 +75,8 @@ const handleScroll = (scrollOffset) => {
 
 };
 
-    useEffect(() => {
-    console.log(scroll)
-    }, [scroll])
-
     const officeHandler = (item) => {
         props.ACTIVE_OFFICE(item)
-        console.log(type)
         if(type === 'admin'){
             props.SEAT_BOOKING_DATA({
                 ...seatBookingData,

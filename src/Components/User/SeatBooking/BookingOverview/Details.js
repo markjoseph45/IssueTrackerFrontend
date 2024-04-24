@@ -57,7 +57,7 @@ const Details = (props) => {
     const [userInfo, setUserInfo] = useState({})
     const [markPresentStatus, setMarkPresentStatus] = useState(false)
     const [leavingStatus, setLeavingStatus] = useState(false)
-    const [showLocationStatus, setShowLocationStatus] = useState(true)
+    const [showLocationStatus, setShowLocationStatus] = useState(false)
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
     const [leavingItem, setLeavingItem] = useState({})
@@ -166,11 +166,7 @@ const Details = (props) => {
                 if(finalArray[0] === 'Completed'){
                     return completedHandler();
                 } else if (finalArray[0] === 'Cancelled'){
-                    newMilestone = {
-                        circle_display: 'xmark',
-                        text: 'Cancelled',
-                        status: 'cancelled',
-                    };
+                    return cancelledHandler();
                 }
             }
         }
@@ -275,14 +271,14 @@ const Details = (props) => {
         .then(res => {
             setLeavingStatus(true);
             setTimeLabelType('out');
-            setShowLocationStatus(true);
+            // setShowLocationStatus(true);
             reloadTimeout();
         })
     }
 
     const showLocationHandler = () => {
         setTimeLabelType('in');
-        setShowLocationStatus(true);
+        // setShowLocationStatus(true);
     }
 
     const showCancelAlertHandler = () => {
@@ -718,12 +714,6 @@ const Details = (props) => {
         <MainWrapper className='container-fluid mb-5'>
             {/* <button className='btn' onClick={printDetails}>Print details</button> */}
             <div className='container'>
-
-                {
-                    (showLocationStatus) ?
-                    <LocationTracker timeLabel={timeLabelType} />
-                    : null
-                }
 
                 <CancelBooking showCancelAlert={() => showCancelAlertHandler()} reloadOverview={() => reloadTimeout()} />
                 <MarkPresent reloadOverview={() => reloadTimeout()} showPresentAlert={() => showPresentAlertHandler()}

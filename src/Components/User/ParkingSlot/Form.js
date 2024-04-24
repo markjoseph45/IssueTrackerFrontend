@@ -119,7 +119,7 @@ const Form = (props) => {
             parkingLocationID: selected.value,
             parkingID: ''
         });
-        parkingSlotHandler()
+        // parkingSlotHandler()
     }
 
 
@@ -144,6 +144,7 @@ const Form = (props) => {
     }
 
     const getParkingSlotPaginate = () => {
+        setSlotsData([])
         props._getParkingSlotsPaginate({
             ...parkingData,
             // parkingLocationID: selected.value,
