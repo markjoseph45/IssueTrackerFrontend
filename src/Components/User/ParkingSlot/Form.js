@@ -240,6 +240,15 @@ const Form = (props) => {
                     </div>
 
                     <div className='row formContent mt-4'>
+                        {
+                            ('parkingID' in errors) ?
+                                <div className='col-sm-12 col-md-9'>
+                                    <div className='alert alert-danger'>
+                                {errors.parkingID[0]}
+                                    </div>
+                                </div>
+                                : null
+                        }
                         <div className='col-sm-12 col-md-12'>
                             <FormDate seats={parkingData} type={'user'} errors={errors} bookingType={'Parking'}/>
                         </div>
@@ -281,8 +290,6 @@ const Form = (props) => {
                                         onChange={slotHandler}
                                         value={slotID}
                                         isDisabled={disabledSlot()} />
-                                    <small className='text-danger'>{('parkingID' in errors) ? errors.parkingID[0] : null}</small>
-
                                 </div>
 
                             </div>

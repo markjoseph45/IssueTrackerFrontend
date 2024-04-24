@@ -273,7 +273,12 @@ function Details(props) {
         <div className='modal'>
             <div className="modal__overlay"></div>
             <div className='modal__content'>
-                <p className='modal__text'>Are you sure you want to cancel this seat blocking record?<span className='asterisk'>*</span></p>
+                <h5 className='modal__text'>Do you want to proceed in canceling this seat blocking?<span className='asterisk'>*</span></h5>
+                <div>
+                    <p><span className='modal__text'>Booking number:</span> {overviewList.BookingRefNo}</p>
+                    <p><span className='modal__text'>Reserved to:</span> {overviewList.ReserveTo}</p>
+                    <p><span className='modal__text'>Reservation Period:</span> {`${handleFormatDate(overviewList.startDate)} to ${handleFormatDate(overviewList.endDate)}`}</p>
+                </div>
                 <div className='modal__btn'>
                     <button 
                         className='modal__close'
@@ -288,8 +293,8 @@ function Details(props) {
                             Proceed
                     </button>
                 </div>
+            </div>
         </div>
-    </div>
     )}
     </MainWrapper>
   )
@@ -562,8 +567,7 @@ body.active-modal {
         background: #FFFFFF;
         padding: 46px;
         border-radius: 8px;
-        width: 580px;
-        // height: 335px;
+        width: 650px;
         border: 1px solid #707070;
     }
 
@@ -593,6 +597,7 @@ body.active-modal {
 
     &__text {
         font-weight: 700;
+        margin-bottom: 24px;
     }
 
     .text-end {
