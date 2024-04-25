@@ -462,6 +462,7 @@ const MainWrapper = Styled.div`
         border-radius: 5px;
         border: 1px solid ${Colors.gainsboroSolid};
         padding: 4rem;
+
         .formHeader{
             h4{
                 font-size: 26px;

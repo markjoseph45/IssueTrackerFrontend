@@ -327,6 +327,9 @@ const MainWrapper = Styled.div`
         border-radius: 5px;
         border: 1px solid ${Colors.gainsboroSolid};
         padding: 4rem;
+        @media only screen and (max-width: 1400px) {
+            padding: 3rem;
+        }
         .formHeader{
             h4{
                 font-size: 26px;

@@ -109,7 +109,8 @@ const FormDate = (props) => {
                 />
                 <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>
             </div>
-            <div className='col-sm-12 col-md-4 col-lg-3 mb-3 timepickerWrapper'>
+            {/* <div className='col-sm-12 col-md-4 col-lg-3 mb-3 timepickerWrapper'> */}
+            <div className='mb-3 timepickerWrapper'>
                 <label className="form-label">
                     Start time
                     <span className='asterisk'>*</span>
@@ -250,13 +251,18 @@ const MainWrapper = Styled.div`
             top: 0;
             left: 0;
             bottom: 0;
-            right: 5px;
+            right: 3px;
             z-index: 10;
             background: #727272;
             opacity: 0.1;
     }
 
     .datePickerWrapper{
+        width: 41.66666667%;
+        @media only screen and (max-width: 1400px) {
+            flex: 0 0 auto;
+            width: 33.33333333%;
+        }
         .a-calendar{
             height: 45px;
             .react-date-picker{
@@ -300,6 +306,9 @@ const MainWrapper = Styled.div`
 
 
     .timepickerWrapper{
+        width: 295px;
+
+
         .dateGroupWrapper{
             height: 45px;
         }
