@@ -31,10 +31,12 @@ const AvailableSeats = ( props) => {
     const handleAvailableSeats = () => {
         let endDate = (seatBlockingData.repeatTypeId === 1) ? (seatBlockingData.startDate) : (seatBlockingData.endDate)
 
+        console.log('zzxx', seatBlockingData)
         let seatData = {
             startDate: seatBlockingData.startDate,
             endDate: endDate,
             seatLocation: seatBlockingData.seatLocationId,
+            dates: seatBlockingData.dates
         }
         props._getAvailableSeats(seatData)
     }
@@ -44,6 +46,7 @@ const AvailableSeats = ( props) => {
             startDate: seatBlockingData.startDate,
             endDate: seatBlockingData.endDate,
             seatLocation: seatBlockingData.seatLocationId,
+            dates: seatBlockingData.dates,
             page: page
         }
         props._getAvailableSeats(seatData)
