@@ -46,6 +46,7 @@ const Form = (props) => {
     let tempData = { ...meetingData };
     delete tempData.meetingRoomID
     delete tempData.participants
+    delete tempData.type
 
     useEffect(() => {
         meetingRoomIDHandler()
