@@ -3,6 +3,7 @@ import { _pwcLogin } from "./../../Store/Actions/Auth/PwCIdentityActions";
 import { Link } from "react-router-dom";
 import { connect } from 'react-redux';
 import { checkUser } from "./../Security/AuthUser";
+import Styled from 'styled-components'
 
 const SelectLogin = (props) => {
 
@@ -45,9 +46,9 @@ const SelectLogin = (props) => {
     
 
   return (
-    <div className='container pt-5'>
-
-    </div>
+    <MainWrapper className='container pt-5'>
+        {/* <h2 className='main-text'>Reservation management system is ongoing maintenance .....</h2> */}
+    </MainWrapper>
   )
 }
 
@@ -66,3 +67,10 @@ const mapDispatchToProps = (dispatch) => {
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(SelectLogin)
+
+const MainWrapper = Styled.div`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+`
