@@ -143,7 +143,7 @@ const BookingHistory = (props) => {
     const pageHandler = (page) => {
 
         let user = JSON.parse(localStorage.getItem('user'));
-        let adminAccess = user.roles.find(obj => obj.id === 1);
+        let adminAccess = user.roles.find(obj => obj.id === 1 || obj.id === 3);
 
         let data = {
             searchDate: historyParams.searchDate,
