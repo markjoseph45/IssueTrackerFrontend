@@ -58,7 +58,7 @@ const Navigation = (props) => {
 
                         <ul className="navbar-nav ms-auto mb-2 mb-lg-0 d-sm-block d-md-flex align-items-md-center">
                             <li className="nav-item nav-item--dnone">
-                                <Link className={isActive('/user/seat_booking')} aria-current="page" to="/user/seat_booking">Home</Link>
+                                <a className={isActive('/user/seat_booking')} aria-current="page" href="/user/seat_booking">Home</a>
                             </li>
                             <li className="nav-item nav-item--dnone">
                                 <a className="nav-link" aria-current="page" href="history"

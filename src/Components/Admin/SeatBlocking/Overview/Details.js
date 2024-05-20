@@ -10,6 +10,8 @@ import { _blockingOverview, _cancelBlocking } from '../../../../Store/Actions/Ad
 import moment from "moment";
 import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+
 
 const mileStone = [
     {
@@ -40,6 +42,7 @@ function Details(props) {
     const [modal, setModal] = useState(false)
     const [overviewList, setOverviewList] = useState([])
     const [parentHeight, setParentHeight] = useState('auto');
+    const [cancelStatus, setCancelStatus] = useState(false)
     const childRef = useRef(null);
 
     const cancelledHandler = () => {
@@ -92,6 +95,7 @@ function Details(props) {
     
     const submitCancelHandler = () => {
         toggleModal()
+        setCancelStatus(true)
         props._cancelBlocking({
             seat_blocking_id: id
         })
@@ -99,28 +103,31 @@ function Details(props) {
             if(res.data.passed === false) {
                 setErrors(res.data.errors);
             } else {
+
+                blockingHandler()
+
                 setCancelled(true)
                 setErrors({});
-                props.MILESTONE_LIST([
-                        {
-                            circle_display: 'check',
-                            text: 'Request form',
-                            status: 'active',
-                        },
-                        {
-                            circle_display: 'check',
-                            text: 'Booking confirmed',
-                            status: 'active',
-                        },
-                        {
-                            circle_display: 'xmark',
-                            text: 'Cancelled',
-                            status: 'cancelled',
-                        }
-                    ])
+                setCancelStatus(false)
+                // props.MILESTONE_LIST([
+                //         {
+                //             circle_display: 'check',
+                //             text: 'Request form',
+                //             status: 'active',
+                //         },
+                //         {
+                //             circle_display: 'check',
+                //             text: 'Booking confirmed',
+                //             status: 'active',
+                //         },
+                //         {
+                //             circle_display: 'xmark',
+                //             text: 'Cancelled',
+                //             status: 'cancelled',
+                //         }
+                //     ])
                 // return navigate(`/admin/seat_blocking/`)
             }
-            
         })
     }
 
@@ -143,26 +150,30 @@ function Details(props) {
     }
 
 
+    const blockingHandler = () => {
+        props._blockingOverview({
+            seat_blocking_id: id
+        })
+            .then(res => {
+                setOverviewList(res.data)
+                switch (res.data.BookingStatus) {
+                    case 'Cancelled':
+                        setCancelled(true)
+                        return cancelledHandler()
+                    case 'Completed':
+                        return completedHandler()
+                    default:
+                        break;
+                }
+            })
+    }
+
     useEffect(() => {
         props.MILESTONE_LIST(mileStone)
     }, [])
 
     useEffect(() => {
-        props._blockingOverview({
-            seat_blocking_id: id
-        })
-        .then(res => {
-            setOverviewList(res.data)
-            switch(res.data.BookingStatus) {
-                case 'Cancelled':
-                    setCancelled(true)
-                    return cancelledHandler()
-                case 'Completed':
-                    return completedHandler()
-                default:
-                    break;
-            }
-        })
+        blockingHandler();
     }, [])
 
     useEffect(() => {
@@ -171,6 +182,7 @@ function Details(props) {
         }
     }, [overviewList, parentHeight]);
 
+    console.log({ overviewList })
 
 
   return (
@@ -215,7 +227,23 @@ function Details(props) {
                                 <div className='row RowDownload'>
                                     <div className='row mb-4'>
                                         <div className='col-12'>
-                                            <h5 className='employeeDetails__header'>Seat Blocking details</h5>
+                                            {
+                                                (cancelStatus) ?
+                                                <div className="alert alert-danger cancelledBooking" role="alert">
+                                                    <FontAwesomeIcon icon='xmark-circle' className='fa-lg me-2' />
+                                                    Booking request has been cancelled.
+                                                </div>
+                                                :
+                                                null
+                                            }
+                                            
+                                            <h5 className='employeeDetails__header'>Seat Blocking details 
+                                                  {
+                                                      (overviewList.book_status_id === '4') ?
+                                                        <span className='text-danger ms-2'>(Cancelled)</span>
+                                                        : null
+                                                  } 
+                                            </h5>
                                         </div>
                                     </div>
                                     <div className='row mb-3'>
@@ -434,6 +462,11 @@ const MainWrapper = Styled.div`
         button{
             background: ${Colors.porcelain};
         }
+    }
+    .cancelledBooking{
+        background-color: ${Colors.vistaWhite};
+        border: 1px solid ${Colors.redSolid};
+        color: ${Colors.redSolid};
     }
 }
 

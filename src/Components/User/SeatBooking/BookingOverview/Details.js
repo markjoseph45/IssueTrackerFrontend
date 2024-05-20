@@ -49,7 +49,7 @@ const Details = (props) => {
     // console.log('width: ', windowWidth.current);
     // console.log('height: ', windowHeight.current);
 
-    const { cancelData, markPresentData } = props;
+    const { cancelData, markPresentData, timeDetails } = props;
 
     const { all_bookings_id, bookingType, transID } = useParams()
 
@@ -264,6 +264,14 @@ const Details = (props) => {
 
     const leavingOfficeHandler = (item) => {
         setLeavingItem(item)
+
+        props.TIME_DETAILS({
+            ...timeDetails,
+            label: 'out',
+            date: new Date(),
+            location: ''
+        })
+
         props._leavingOffice({
             bookingType: item.BookingType,
             transID: item.TransID
@@ -740,6 +748,7 @@ const mapStateToProps = (state, ownProps) => {
         cancelData: state.seats.cancelData,
         seatData: state.seats.seatData,
         markPresentData: state.seats.markPresentData,
+        timeDetails: state.seats.timeDetails,
     }
 }
 
