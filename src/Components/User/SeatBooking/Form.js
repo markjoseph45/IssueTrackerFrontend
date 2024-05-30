@@ -7,7 +7,7 @@ import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import { connect } from 'react-redux';
 // import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from './../../Store/Actions/User/SeatActions';
 import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from "./../../../Store/Actions/User/SeatActions";
-import { _saveParking, _saveParkingAndSeats } from "./../../../Store/Actions/User/ParkingAction";
+import { _saveParking, _saveParkingAndSeats, _storeParking } from "./../../../Store/Actions/User/ParkingAction";
 import Sel from 'react-select'
 import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
@@ -55,17 +55,22 @@ const Form = (props) => {
 
                 // save parking
                 if (Object.keys(parkingSeatData).length){
-                    props._saveParking(parkingSeatData)
+                    props._storeParking(parkingSeatData)
                         .then(parkingRes => {
-                            // save parking and seats
-                            props._saveParkingAndSeats({
-                                parking_ref: parkingRes.data.allBooking.id,
-                                seat_ref: seatRes.data.allBooking.id
-                            })
-                            .then(res => {
-                                props.PARKING_SEAT_DATA({}) // clear parking seat data
-                                return navigate(`/user/seat_booking/overview/${parkingRes.data.allBooking.id}`)
-                            })
+                            if (parkingRes.data.passed){
+                                // save parking and seats
+                                props._saveParkingAndSeats({
+                                    parking_ref: parkingRes.data.allBooking.id,
+                                    seat_ref: seatRes.data.allBooking.id
+                                })
+                                    .then(res => {
+                                        props.PARKING_SEAT_DATA({}) // clear parking seat data
+                                        return navigate(`/user/seat_booking/overview/${parkingRes.data.allBooking.id}`)
+                                    })
+                            }else{
+                                alert('Cant save parking! sorry but a booking request with this timestamp and parking slot has already been saved.')
+                                window.location.href = '/user/parking_slot';
+                            }
                         })
                 }else{
                     return navigate(`/user/seat_booking/overview/${seatRes.data.allBooking.id}`)
@@ -286,6 +291,9 @@ const mapDispatchToProps = (dispatch) => {
         ),
         _saveParking: (data) => dispatch(
             _saveParking(data)
+        ),
+        _storeParking: (data) => dispatch(
+            _storeParking(data)
         ),
         _saveParkingAndSeats: (data) => dispatch(
             _saveParkingAndSeats(data)

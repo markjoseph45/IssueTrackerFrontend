@@ -75,6 +75,24 @@ export const _saveParking = (data) => {
 }
 
 
+export const _storeParking = (data) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/user/parking/storeParking`,
+            data: { ...data }
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
+            })
+    }
+}
+
+
 export const _validateParking = (data) => {
     return (dispatch, getState) => {
         return axios({
