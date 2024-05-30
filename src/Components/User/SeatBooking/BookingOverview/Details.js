@@ -127,7 +127,6 @@ const Details = (props) => {
 
 
     const milestoneHandler = () => {
-        console.log('overviewList', overviewList)
         let newMilestone;
         if (overviewList.length === 1){
             switch (overviewList[0].BookingStatus) {
@@ -421,23 +420,25 @@ const Details = (props) => {
                                                         : null
                                                     }
 
-                                                    {
-                                                        (item.isPresent === '1' && !item.isEarlyOutDate) ?
-                                                        <button className='btn leavingOffice' onClick={() => leavingOfficeHandler(item)}>
-                                                            <FontAwesomeIcon icon='check' className='' />
-                                                            <span className='ms-2'>I am leaving the {
-                                                            (item.BookingType === "MTR") ?
-                                                            ('meeting room')
-                                                            : 
-                                                            ('office')
-                                                            }</span>
-                                                        </button>
-                                                        : null
-                                                    }
+                                                    
 
                                                 </React.Fragment>
                                                 )
 
+                                            }
+
+                                            {
+                                                (item.isPresent === '1' && !item.isEarlyOutDate && item.BookingStatus !== 'Completed') ?
+                                                    <button className='btn leavingOffice' onClick={() => leavingOfficeHandler(item)}>
+                                                        <FontAwesomeIcon icon='check' className='' />
+                                                        <span className='ms-2'>I am leaving the {
+                                                            (item.BookingType === "MTR") ?
+                                                                ('meeting room')
+                                                                :
+                                                                ('office')
+                                                        }</span>
+                                                    </button>
+                                                    : null
                                             }
 
                                         </div>
