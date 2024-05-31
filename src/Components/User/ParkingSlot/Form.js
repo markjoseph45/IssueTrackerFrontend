@@ -58,6 +58,7 @@ const Form = (props) => {
             setTextareaValue('')
             setModalReason(!modalReason)
         }  else if (btnType === 'proceed') {
+            setSubmitStatus(true)
             props._saveParking({
                 ...parkingData,
                 parkingID: parkingData.parkingID
@@ -67,6 +68,7 @@ const Form = (props) => {
                     reason: textareaValue,
                     all_booking_id: all_booking_id
                 })
+                setSubmitStatus(false)
                 return navigate(`/user/seat_booking/overview/${all_booking_id}`)
             })
         } else {
@@ -382,7 +384,10 @@ const Form = (props) => {
                                 <button 
                                     className='modal__confirm btn'
                                     onClick={() => toggleModal('proceed')}
-                                    disabled={!textareaValue}>
+                                    disabled={!textareaValue || submitStatus}>
+                                {
+                                    (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
+                                }
                                 Proceed</button>
                             </div>
                         </div>
