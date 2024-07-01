@@ -43,7 +43,7 @@ const Login = (props) => {
         <div className='col-4 mt-4'>
             <h3 className='mb-4'>Login</h3>
             <div className="form-group mb-3">
-              <input type="text" className="form-control" placeholder="Enter email"
+              <input type="text" className="form-control" placeholder="Enter pwc email"
               value={guid}
               onChange={(e) => setguid(e.target.value)} />
             </div>
