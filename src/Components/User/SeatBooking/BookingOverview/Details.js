@@ -49,7 +49,7 @@ const Details = (props) => {
     // console.log('width: ', windowWidth.current);
     // console.log('height: ', windowHeight.current);
 
-    const { cancelData, markPresentData } = props;
+    const { cancelData, markPresentData, timeDetails } = props;
 
     const { all_bookings_id, bookingType, transID } = useParams()
 
@@ -57,7 +57,7 @@ const Details = (props) => {
     const [userInfo, setUserInfo] = useState({})
     const [markPresentStatus, setMarkPresentStatus] = useState(false)
     const [leavingStatus, setLeavingStatus] = useState(false)
-    const [showLocationStatus, setShowLocationStatus] = useState(true)
+    const [showLocationStatus, setShowLocationStatus] = useState(false)
     const [timeLabelType, setTimeLabelType] = useState('')
     const [cancelItem, setCancelItem] = useState({})
     const [leavingItem, setLeavingItem] = useState({})
@@ -166,11 +166,7 @@ const Details = (props) => {
                 if(finalArray[0] === 'Completed'){
                     return completedHandler();
                 } else if (finalArray[0] === 'Cancelled'){
-                    newMilestone = {
-                        circle_display: 'xmark',
-                        text: 'Cancelled',
-                        status: 'cancelled',
-                    };
+                    return cancelledHandler();
                 }
             }
         }
@@ -268,6 +264,14 @@ const Details = (props) => {
 
     const leavingOfficeHandler = (item) => {
         setLeavingItem(item)
+
+        props.TIME_DETAILS({
+            ...timeDetails,
+            label: 'out',
+            date: new Date(),
+            location: ''
+        })
+
         props._leavingOffice({
             bookingType: item.BookingType,
             transID: item.TransID
@@ -275,14 +279,14 @@ const Details = (props) => {
         .then(res => {
             setLeavingStatus(true);
             setTimeLabelType('out');
-            setShowLocationStatus(true);
+            // setShowLocationStatus(true);
             reloadTimeout();
         })
     }
 
     const showLocationHandler = () => {
         setTimeLabelType('in');
-        setShowLocationStatus(true);
+        // setShowLocationStatus(true);
     }
 
     const showCancelAlertHandler = () => {
@@ -417,18 +421,25 @@ const Details = (props) => {
                                                         : null
                                                     }
 
-                                                    {
-                                                        (item.isPresent === '1' && !item.isEarlyOutDate) ?
-                                                        <button className='btn leavingOffice' onClick={() => leavingOfficeHandler(item)}>
-                                                            <FontAwesomeIcon icon='check' className='' />
-                                                            <span className='ms-2'>I am leaving the office</span>
-                                                        </button>
-                                                        : null
-                                                    }
+                                                    
 
                                                 </React.Fragment>
                                                 )
 
+                                            }
+
+                                            {
+                                                (item.isPresent === '1' && !item.isEarlyOutDate && item.BookingStatus !== 'Completed') ?
+                                                    <button className='btn leavingOffice' onClick={() => leavingOfficeHandler(item)}>
+                                                        <FontAwesomeIcon icon='check' className='' />
+                                                        <span className='ms-2'>I am leaving the {
+                                                            (item.BookingType === "MTR") ?
+                                                                ('meeting room')
+                                                                :
+                                                                ('office')
+                                                        }</span>
+                                                    </button>
+                                                    : null
                                             }
 
                                         </div>
@@ -714,12 +725,6 @@ const Details = (props) => {
             {/* <button className='btn' onClick={printDetails}>Print details</button> */}
             <div className='container'>
 
-                {
-                    (showLocationStatus) ?
-                    <LocationTracker timeLabel={timeLabelType} />
-                    : null
-                }
-
                 <CancelBooking showCancelAlert={() => showCancelAlertHandler()} reloadOverview={() => reloadTimeout()} />
                 <MarkPresent reloadOverview={() => reloadTimeout()} showPresentAlert={() => showPresentAlertHandler()}
                     showLocation={() => showLocationHandler()}/>
@@ -745,6 +750,7 @@ const mapStateToProps = (state, ownProps) => {
         cancelData: state.seats.cancelData,
         seatData: state.seats.seatData,
         markPresentData: state.seats.markPresentData,
+        timeDetails: state.seats.timeDetails,
     }
 }
 

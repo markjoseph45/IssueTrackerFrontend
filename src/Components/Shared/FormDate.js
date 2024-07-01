@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { CalendarPicker } from 'appkit-react-datepicker';
 import { connect } from 'react-redux';
 import moment from "moment";
 import Time from "./../Shared/Time";
 import Styled from 'styled-components';
 import Colors from "./../../Utilities/Styles/Colors";
+import { checkUserRole, checkUser } from "./../Security/AuthUser";
 
 const initStartTime = {
     hh: { label: '00', value: '00' },
@@ -20,15 +21,17 @@ const initEndTime = {
 
 const FormDate = (props) => {
 
-    const { activeOffice, seats, type, errors, bookingType } = props;
+    
+    const { activeOffice, seats, type, errors, parkingSeatData } = props;
     const [startTime, setStartTime] = useState(initStartTime)
     const [endTime, setEndTime] = useState(initEndTime)
+
+    let reqDateInit = Object.keys(parkingSeatData).length ? new Date(parkingSeatData.reqDate) : null
 
     // start handlers
     const dateHandler = (e) => {
         var date = new Date(e);
         var reqDate = moment(date).format('YYYY-MM-DD');
-
         if(type === 'admin'){
             props.SEAT_BOOKING_DATA({
                 ...seats,
@@ -40,7 +43,6 @@ const FormDate = (props) => {
                 reqDate: reqDate
             });
         }
-        
     }
 
     const timeHandlers = (timeType) => {
@@ -83,12 +85,14 @@ const FormDate = (props) => {
     let today = new Date();
     today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     let bookingLimit = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
-
-    const getError = (e) => {
-        // console.log(errors.indexOf(e))
-        // return errors.indexOf(e)
+    if (checkUserRole([1]) && ['GOS', 'BWN'].includes(checkUser().Group)){
+        bookingLimit = null;
     }
 
+
+    const calendarDisableHandler = () => {
+        return (!Object.keys(activeOffice).length || Object.keys(parkingSeatData).length) ? true : false
+    }
 
   return (
         <MainWrapper className='row'>
@@ -104,12 +108,15 @@ const FormDate = (props) => {
                     editable
                     onChange={(e) => dateHandler(e)} 
                     minDate={today}
-                    maxDate={(bookingType === "Parking") ? bookingLimit : null}
-                    disabled={!Object.keys(activeOffice).length} 
+                    maxDate={bookingLimit}
+                    value={reqDateInit}
+                    disabled={calendarDisableHandler()} 
                 />
+
                 <small className='text-danger'>{('reqDate' in errors) ? errors.reqDate[0] : null}</small>
             </div>
-            <div className='col-sm-12 col-md-4 col-lg-3 mb-3 timepickerWrapper'>
+            {/* <div className='col-sm-12 col-md-4 col-lg-3 mb-3 timepickerWrapper'> */}
+            <div className='mb-3 timepickerWrapper'>
                 <label className="form-label">
                     Start time
                     <span className='asterisk'>*</span>
@@ -201,6 +208,7 @@ const FormDate = (props) => {
 const mapStateToProps = (state, ownProps) => {
     return {
         activeOffice: state.shared.activeOffice,
+        parkingSeatData: state.seats.parkingSeatData,
     }
 }
 
@@ -250,13 +258,18 @@ const MainWrapper = Styled.div`
             top: 0;
             left: 0;
             bottom: 0;
-            right: 5px;
+            right: 3px;
             z-index: 10;
             background: #727272;
             opacity: 0.1;
     }
 
     .datePickerWrapper{
+        width: 41.66666667%;
+        @media only screen and (max-width: 1400px) {
+            flex: 0 0 auto;
+            width: 33.33333333%;
+        }
         .a-calendar{
             height: 45px;
             .react-date-picker{
@@ -300,6 +313,9 @@ const MainWrapper = Styled.div`
 
 
     .timepickerWrapper{
+        width: 295px;
+
+
         .dateGroupWrapper{
             height: 45px;
         }

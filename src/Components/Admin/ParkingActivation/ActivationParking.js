@@ -24,21 +24,7 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
     const [activateParking, setActivateParking] = useState([])
     // const [searchKey, setSearchKey] = useState('')
     const [submitStatus, setSubmitStatus] = useState(false)
-
-    // only for checkinf of data
-    useEffect(() => {
-        console.log("activateParking", activateParking)
-        console.log("deactivateParking", deactivateParking)
-    }, [activateParking, deactivateParking])
-
-    useEffect(() => {
-        return console.log("selectedCheck", selectedCheck)
-    }, [selectedCheck])
     
-    // useEffect(() => {
-    //     return console.log("data", data)
-    // }, [data])
-
     // useEffect(() => {
     //     props.ACTIVATION_TOACTIVATE({
     //         ...toActivate, 
@@ -87,7 +73,6 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
     const handleCheckbox = (e) => {
         const value = e.target.value
         const isChecked = e.target.checked;
-        console.log(data)
         if(value === "selectAll") {
             const allSeatCodes = data.map(option => option.parking_id)
             if(isChecked) {
@@ -167,8 +152,6 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
                 }
             });
         }
-
-        console.log('PROPS seatCodesDeactivate', deactivateParking)
         setData(updatedData)
     }
 
@@ -208,8 +191,6 @@ const ActivationParking = ({props, locationId , seatDesc}) => {
                     break;
                 default:
                 }
-    
-                console.log(checkBoxAll)
             }
         }, [activationData])
 

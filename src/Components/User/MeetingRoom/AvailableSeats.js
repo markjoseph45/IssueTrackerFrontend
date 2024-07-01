@@ -80,6 +80,14 @@ const AvailableSeats = (props) => {
         } else { return zoomEvent}
     }
 
+    const imageHandler = () => {
+        try {
+            return require(`../../../Utilities/Images/Floor Plan/${meetingRoomLocation.label}.jpg`);
+        } catch (error) {
+            return null;
+        }
+    }
+
     return (
         <MainWrapper className='row mt-4'>
 
@@ -89,7 +97,7 @@ const AvailableSeats = (props) => {
                     <React.Fragment>
                         <div className='col-12 tableTitle'>
                             <h3>Available meeting room</h3>
-                            <p>Refer below for the available seats based on the selected date and location.</p>
+                            <p>Refer below for the available meeting rooms based on the selected date and location.</p>
                         </div>
                         <div className='col tableWrapper'>
                             <div className='table-responsive'>
@@ -130,7 +138,7 @@ const AvailableSeats = (props) => {
                                 </div>
                                 <div className='floor__img-wrapper'>
                                     <img 
-                                    src={require(`../../../Utilities/Images/Floor Plan/${meetingRoomLocation.label}.jpg`)}
+                                    src={imageHandler()}
                                     alt="floor plan" 
                                     className='floor__img'/>
                                 </div>

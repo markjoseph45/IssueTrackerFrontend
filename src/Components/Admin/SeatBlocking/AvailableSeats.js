@@ -14,7 +14,6 @@ import Plus from "./../../../Utilities/Images/Homepage/plus-fill.svg";
 const AvailableSeats = ( props) => {
 
     const {seatBlockingData, seatBlockingSeats, selectedSeatLocation, activeOffice, seatBookingData} = props
-    console.log("AvailableSeats", seatBlockingData)
     const [ selectedSeat, setSelectedSeat] = useState([])
     // Added Start
     const [selectAllAvailable, setSelectAllAvailable] = useState(false)
@@ -22,19 +21,15 @@ const AvailableSeats = ( props) => {
     const [seatsList, setSeatsList] = useState([])
     const [selectedReserve, setSelectedReserve] = useState([])
     const [submitStatus, setSubmitStatus] = useState(false)
-
-    useEffect(() => {
-        console.log('selectedSeat', selectedSeat)
-    }, [selectedSeat])
     
 
     const handleAvailableSeats = () => {
         let endDate = (seatBlockingData.repeatTypeId === 1) ? (seatBlockingData.startDate) : (seatBlockingData.endDate)
-
         let seatData = {
             startDate: seatBlockingData.startDate,
             endDate: endDate,
             seatLocation: seatBlockingData.seatLocationId,
+            dates: seatBlockingData.dates
         }
         props._getAvailableSeats(seatData)
     }
@@ -44,6 +39,7 @@ const AvailableSeats = ( props) => {
             startDate: seatBlockingData.startDate,
             endDate: seatBlockingData.endDate,
             seatLocation: seatBlockingData.seatLocationId,
+            dates: seatBlockingData.dates,
             page: page
         }
         props._getAvailableSeats(seatData)

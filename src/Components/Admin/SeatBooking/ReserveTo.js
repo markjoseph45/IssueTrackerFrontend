@@ -50,6 +50,10 @@ const ReserveTo = (props) => {
                     {item.EmployeeName}
                 </span>
             ));
+        }else{
+            return (
+                <span className='dropdown-item'>No results found</span>
+            )
         }
     }
 

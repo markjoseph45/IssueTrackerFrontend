@@ -3,10 +3,11 @@ import { _pwcLogin } from "./../../Store/Actions/Auth/PwCIdentityActions";
 import { Link } from "react-router-dom";
 import { connect } from 'react-redux';
 import { checkUser } from "./../Security/AuthUser";
+import Styled from 'styled-components'
 
 const SelectLogin = (props) => {
 
-    const pwcIdentity = false;
+    const pwcIdentity = true;
 
     const PwcIdentityHandler = () => {
         let url = 'https://reservationmanagementsystem.ph.pwcinternal.com';
@@ -45,21 +46,9 @@ const SelectLogin = (props) => {
     
 
   return (
-    <div className='container pt-5'>
-        <h2 className='text-center'>Hoteling Login</h2>
-        <div className='row justify-content-md-center pt-5'>
-            <div className='col-md-4 text-center'>
-                <button className='btn btn-dark'>
-                    PwC Identity Login
-                </button>
-            </div>
-            <div className='col-md-4 text-center'>
-                <Link to={'/manual_login'} className='btn btn-danger'>
-                    Manual Login
-                </Link>
-            </div>
-        </div>
-    </div>
+    <MainWrapper className='container pt-5'>
+        {/* <h2 className='main-text'>Reservation management system is ongoing maintenance .....</h2> */}
+    </MainWrapper>
   )
 }
 
@@ -78,3 +67,10 @@ const mapDispatchToProps = (dispatch) => {
 }
 
 export default connect(mapStateToProps, mapDispatchToProps)(SelectLogin)
+
+const MainWrapper = Styled.div`
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+`

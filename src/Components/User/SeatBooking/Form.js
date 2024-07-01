@@ -7,7 +7,7 @@ import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import { connect } from 'react-redux';
 // import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from './../../Store/Actions/User/SeatActions';
 import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from "./../../../Store/Actions/User/SeatActions";
-import { _saveParking, _saveParkingAndSeats } from "./../../../Store/Actions/User/ParkingAction";
+import { _saveParking, _saveParkingAndSeats, _storeParking } from "./../../../Store/Actions/User/ParkingAction";
 import Sel from 'react-select'
 import { useNavigate } from "react-router-dom";
 import FormDate from "./../../Shared/FormDate";
@@ -30,7 +30,26 @@ const seatDataInit = {
 
 const Form = (props) => {
 
-    const { seatData, seatCodeList, parkingSeatData } = props;
+    const { seatData, seatCodeList, parkingSeatData, officeList } = props;
+
+    const mainFocus = useRef(null);
+
+    useEffect(() => {
+        if (Object.keys(parkingSeatData).length) {
+            if (officeList.length) {
+                let officeItem = officeList.find(item => item.OfficeName === parkingSeatData.reqOffice);
+                props.ACTIVE_OFFICE(officeItem)
+                props.SEAT_DATA({
+                    ...seatData,
+                    reqOffice: parkingSeatData.reqOffice,
+                    reqDate: parkingSeatData.reqDate,
+                    reqTimeIn: '',
+                    reqTimeOut: ''
+                });
+            }
+        }
+    }, [officeList])
+    
 
     const navigate = useNavigate();
 
@@ -55,17 +74,22 @@ const Form = (props) => {
 
                 // save parking
                 if (Object.keys(parkingSeatData).length){
-                    props._saveParking(parkingSeatData)
+                    props._storeParking(parkingSeatData)
                         .then(parkingRes => {
-                            // save parking and seats
-                            props._saveParkingAndSeats({
-                                parking_ref: parkingRes.data.allBooking.id,
-                                seat_ref: seatRes.data.allBooking.id
-                            })
-                            .then(res => {
-                                props.PARKING_SEAT_DATA({}) // clear parking seat data
-                                return navigate(`/user/seat_booking/overview/${parkingRes.data.allBooking.id}`)
-                            })
+                            if (parkingRes.data.passed){
+                                // save parking and seats
+                                props._saveParkingAndSeats({
+                                    parking_ref: parkingRes.data.allBooking.id,
+                                    seat_ref: seatRes.data.allBooking.id
+                                })
+                                    .then(res => {
+                                        props.PARKING_SEAT_DATA({}) // clear parking seat data
+                                        return navigate(`/user/seat_booking/overview/${parkingRes.data.allBooking.id}`)
+                                    })
+                            }else{
+                                alert('Cant save parking! sorry but a booking request with this timestamp and parking slot has already been saved.')
+                                window.location.href = '/user/parking_slot';
+                            }
                         })
                 }else{
                     return navigate(`/user/seat_booking/overview/${seatRes.data.allBooking.id}`)
@@ -73,6 +97,7 @@ const Form = (props) => {
             } else {
                 setErrors(seatRes.data.errors)
                 setSubmitStatus(false)
+                mainFocus.current?.scrollIntoView({ behavior: 'smooth' })
             }
         })
     }
@@ -123,13 +148,22 @@ const Form = (props) => {
     }, [seatCodeList])
 
 
-    let tempSeatData = {...seatData};
-    delete tempSeatData.seatID
+    // let tempSeatData = {...seatData};
+    // delete tempSeatData.seatID
+
+    // useEffect(() => {
+    //     seatCodeHandler()
+    // }, [...Object.keys(tempSeatData).map(key => seatData[key])])
 
     useEffect(() => {
         seatCodeHandler()
-    }, [...Object.keys(tempSeatData).map(key => seatData[key])])
-
+    }, [
+        seatData.reqDate,
+        seatData.reqOffice,
+        seatData.reqSeatLocation,
+        seatData.reqTimeIn,
+        seatData.reqTimeOut
+    ])
     
     useEffect(() => {
         if (seatID) {
@@ -143,7 +177,7 @@ const Form = (props) => {
 
     useEffect(() => {
         props.MILESTONE_LIST(mileStoneOne)
-        props.SEAT_DATA(seatDataInit);
+        // props.SEAT_DATA(seatDataInit);
         setSeatCodeOptions([])
         props.ACTIVE_MENU('seat')
     }, [])
@@ -162,7 +196,7 @@ const Form = (props) => {
   return (
     <MainWrapper className='container-fluid'>
         <img src={Squares} alt="" className='SquareImg' />
-        <div className='container'>
+        <div className='container' ref={mainFocus}>
             <div className='formWrapper'>
                 
                 <Milestone/>
@@ -262,6 +296,7 @@ const mapStateToProps = (state, ownProps) => {
         seatLocationList: state.seats.seatLocationList,
         seatCodeList: state.seats.seatCodeList,
         activeOffice: state.shared.activeOffice,
+        officeList: state.shared.officeList,
         parkingSeatData: state.seats.parkingSeatData,
     }
 }
@@ -287,6 +322,9 @@ const mapDispatchToProps = (dispatch) => {
         _saveParking: (data) => dispatch(
             _saveParking(data)
         ),
+        _storeParking: (data) => dispatch(
+            _storeParking(data)
+        ),
         _saveParkingAndSeats: (data) => dispatch(
             _saveParkingAndSeats(data)
         ),
@@ -306,6 +344,10 @@ const mapDispatchToProps = (dispatch) => {
             type: "PARKING_SEAT_DATA",
             payload: data
         }),
+        ACTIVE_OFFICE: (data) => dispatch({
+            type: "ACTIVE_OFFICE",
+            payload: data
+        })
     }
 }
 
@@ -327,6 +369,9 @@ const MainWrapper = Styled.div`
         border-radius: 5px;
         border: 1px solid ${Colors.gainsboroSolid};
         padding: 4rem;
+        @media only screen and (max-width: 1400px) {
+            padding: 3rem;
+        }
         .formHeader{
             h4{
                 font-size: 26px;

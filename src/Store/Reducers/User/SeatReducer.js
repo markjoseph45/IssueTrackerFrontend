@@ -17,7 +17,14 @@ const initState = {
         date: new Date(),
         location: ''
     },
-    parkingSeatData: {}
+    parkingSeatData: {
+        // parkingID: '59',
+        // parkingLocationID: '2',
+        // reqDate: '2024-06-14',
+        // reqOffice: 'Makati',
+        // reqTimeIn: '03:00 AM',
+        // reqTimeOut: '04:00 AM',
+    }
 };
 
 const HistoryReducer = (state = initState, action) => {

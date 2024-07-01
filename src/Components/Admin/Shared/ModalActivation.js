@@ -35,8 +35,6 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
     }
 
     useEffect(() => {
-        // console.log(toActivate.remarks)
-        
         if (activationType === "Seat" && toActivate.remarks !== 'default') {
             props._save(toActivate)
             .then(res => {

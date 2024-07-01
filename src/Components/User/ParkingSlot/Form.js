@@ -29,6 +29,7 @@ const Form = (props) => {
     const { activeOffice, parkingData } = props;
 
     const navigate = useNavigate();
+    const mainFocus = useRef(null);
 
     const [submitStatus, setSubmitStatus] = useState(false)
     const [errors, setErrors] = useState([]);
@@ -58,6 +59,7 @@ const Form = (props) => {
             setTextareaValue('')
             setModalReason(!modalReason)
         }  else if (btnType === 'proceed') {
+            setSubmitStatus(true)
             props._saveParking({
                 ...parkingData,
                 parkingID: parkingData.parkingID
@@ -67,6 +69,7 @@ const Form = (props) => {
                     reason: textareaValue,
                     all_booking_id: all_booking_id
                 })
+                setSubmitStatus(false)
                 return navigate(`/user/seat_booking/overview/${all_booking_id}`)
             })
         } else {
@@ -103,6 +106,7 @@ const Form = (props) => {
                 }
             }else{
                 setErrors(res.data.errors)
+                mainFocus.current?.scrollIntoView({ behavior: 'smooth' })
             }
             setSubmitStatus(false)
         })
@@ -119,7 +123,7 @@ const Form = (props) => {
             parkingLocationID: selected.value,
             parkingID: ''
         });
-        parkingSlotHandler()
+        // parkingSlotHandler()
     }
 
 
@@ -144,6 +148,7 @@ const Form = (props) => {
     }
 
     const getParkingSlotPaginate = () => {
+        setSlotsData([])
         props._getParkingSlotsPaginate({
             ...parkingData,
             // parkingLocationID: selected.value,
@@ -180,13 +185,23 @@ const Form = (props) => {
     }, [])
 
 
-    let tempParkingData = { ...parkingData };
-    delete tempParkingData.parkingID
+    // let tempParkingData = { ...parkingData };
+    // delete tempParkingData.parkingID
+
+    // useEffect(() => {
+    //     parkingSlotHandler()
+    // }, [...Object.keys(tempParkingData).map(key => parkingData[key])])
+
 
     useEffect(() => {
         parkingSlotHandler()
-    }, [...Object.keys(tempParkingData).map(key => parkingData[key])])
-
+    }, [
+        parkingData.reqOffice,
+        parkingData.reqDate,
+        parkingData.reqTimeIn,
+        parkingData.reqTimeOut,
+        parkingData.parkingLocationID
+    ])
 
     useEffect(() => {
         if (Object.keys(activeOffice).length) {
@@ -226,7 +241,7 @@ const Form = (props) => {
     return (
         <MainWrapper className='container-fluid'>
             <img src={Squares} alt="" className='SquareImg' />
-            <div className='container'>
+            <div className='container' ref={mainFocus}>
                 <div className='formWrapper'>
 
                     <Milestone />
@@ -239,6 +254,15 @@ const Form = (props) => {
                     </div>
 
                     <div className='row formContent mt-4'>
+                        {
+                            ('parkingID' in errors) ?
+                                <div className='col-sm-12 col-md-9'>
+                                    <div className='alert alert-danger'>
+                                {errors.parkingID[0]}
+                                    </div>
+                                </div>
+                                : null
+                        }
                         <div className='col-sm-12 col-md-12'>
                             <FormDate seats={parkingData} type={'user'} errors={errors} bookingType={'Parking'}/>
                         </div>
@@ -280,8 +304,6 @@ const Form = (props) => {
                                         onChange={slotHandler}
                                         value={slotID}
                                         isDisabled={disabledSlot()} />
-                                    <small className='text-danger'>{('parkingID' in errors) ? errors.parkingID[0] : null}</small>
-
                                 </div>
 
                             </div>
@@ -374,7 +396,10 @@ const Form = (props) => {
                                 <button 
                                     className='modal__confirm btn'
                                     onClick={() => toggleModal('proceed')}
-                                    disabled={!textareaValue}>
+                                    disabled={!textareaValue || submitStatus}>
+                                {
+                                    (submitStatus) ? <span className="spinner-border spinner-border-sm me-2"></span> : null
+                                }
                                 Proceed</button>
                             </div>
                         </div>
@@ -454,6 +479,7 @@ const MainWrapper = Styled.div`
         border-radius: 5px;
         border: 1px solid ${Colors.gainsboroSolid};
         padding: 4rem;
+
         .formHeader{
             h4{
                 font-size: 26px;

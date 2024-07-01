@@ -42,11 +42,6 @@ const AvailableSeats = (props) => {
     const [searchStatus, setSearchStatus] = useState(false)
     const [searchKey, setSearchKey] = useState(null)
     const [submitStatus, setSubmitStatus] = useState(false)
-   
-    useEffect(() => {
-      console.log('seatsList: ',seatsList)
-    }, [seatsList])
-    
 
     const pageHandler = (page) => {
         let data = {
@@ -184,7 +179,6 @@ const AvailableSeats = (props) => {
 
         const delayDebounceFn = setTimeout(() => {
             if(searchKey !== null) {
-                console.log("searchKey",searchKey)
                 setSubmitStatus(true);
                 props._getSeatCodes(data)
                 .then(res => {

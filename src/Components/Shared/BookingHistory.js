@@ -10,7 +10,7 @@ import { CalendarPicker } from 'appkit-react-datepicker';
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import Pagination from "./Pagination";
-import { checkUserRole } from "./../Security/AuthUser";
+import { checkUserRole, checkUser } from "./../Security/AuthUser";
 import DownloadExcel from "./DownloadExcel"
 
 let typeOptions = [
@@ -104,6 +104,7 @@ const BookingHistory = (props) => {
     }
 
 
+
     const historyOverviewHandler = (item) => {
         hideModal()
         if (item.BookingType === 'SBL'){
@@ -111,7 +112,11 @@ const BookingHistory = (props) => {
             return window.location.href = `/admin/seat_blocking/overview/${item.seat_blocking_id}`;
         }else if (item.BookingType === 'STB' && checkUserRole([1, 3])) {
             // return navigate(`/admin/seat_booking/overview/${item.booking_id}`)
-            return window.location.href = `/admin/seat_booking/overview/${item.booking_id}`;
+            if (item.employee_code === checkUser().employee_code){
+                return window.location.href = `/user/seat_booking/overview/${item.all_booking_id}`;
+            }else{
+                return window.location.href = `/admin/seat_booking/overview/${item.booking_id}`;
+            }
         }else{
             // return navigate(`/user/history_booking/overview/${item.BookingType}/${item.all_booking_id}`)
             // return navigate(`/user/seat_booking/overview/${item.all_booking_id}`)
@@ -138,7 +143,7 @@ const BookingHistory = (props) => {
     const pageHandler = (page) => {
 
         let user = JSON.parse(localStorage.getItem('user'));
-        let adminAccess = user.roles.find(obj => obj.id === 1);
+        let adminAccess = user.roles.find(obj => obj.id === 1 || obj.id === 3);
 
         let data = {
             searchDate: historyParams.searchDate,

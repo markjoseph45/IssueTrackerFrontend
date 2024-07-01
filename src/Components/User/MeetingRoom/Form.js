@@ -20,7 +20,7 @@ const dataInit = {
     reqTimeIn: '',
     reqTimeOut: '',
     meetingRoomID: '',
-    type: '1',
+    type: '',
     participants: ''
 };
 
@@ -30,6 +30,7 @@ const Form = (props) => {
     const navigate = useNavigate();
 
     const { meetingData, activeOffice } = props;
+    const mainFocus = useRef(null);
 
     // Start useState
 
@@ -41,15 +42,25 @@ const Form = (props) => {
 
     // End useState
 
-    console.log({ meetingData })
+    // let tempData = { ...meetingData };
+    // delete tempData.meetingRoomID
+    // delete tempData.participants
+    // delete tempData.type
 
-    let tempData = { ...meetingData };
-    delete tempData.meetingRoomID
-    delete tempData.participants
+    // useEffect(() => {
+    //     meetingRoomIDHandler()
+    // }, [...Object.keys(tempData).map(key => meetingData[key])])
+
 
     useEffect(() => {
         meetingRoomIDHandler()
-    }, [...Object.keys(tempData).map(key => meetingData[key])])
+    }, [
+        meetingData.reqOffice,
+        meetingData.reqDate,
+        meetingData.reqTimeIn,
+        meetingData.reqTimeOut
+    ])
+    
 
     const meetingRoomIDHandler = () => {
         setMeetingRoomOptions([])
@@ -99,6 +110,7 @@ const Form = (props) => {
                     return navigate(`/user/seat_booking/overview/${res.data.allBooking.id}`)
                 } else {
                     setErrors(res.data.errors)
+                    mainFocus.current?.scrollIntoView({ behavior: 'smooth' })
                 }
                 setSubmitStatus(false)
             })
@@ -166,7 +178,7 @@ const Form = (props) => {
     return (
         <MainWrapper className='container-fluid'>
             <img src={Squares} alt="" className='SquareImg' />
-            <div className='container'>
+            <div className='container' ref={mainFocus}>
                 <div className='formWrapper'>
 
                     <Milestone />
@@ -233,7 +245,8 @@ const Form = (props) => {
                                         id="internal" 
                                         value="1"
                                         onChange={(e) => changeHandler(e, 'type')}
-                                        checked={meetingData.type === "1"} />
+                                        checked={meetingData.type === "1"}
+                                        disabled={!meetingData.meetingRoomID} />
                                         <label className="form-check-label" htmlFor="internal">Internal</label>
                                     </div>
                                     <div className="form-check form-check-inline">
@@ -244,7 +257,8 @@ const Form = (props) => {
                                         id="client" 
                                         value="2"
                                         onChange={(e) => changeHandler(e, 'type')}
-                                        checked={meetingData.type === "2"} />
+                                        checked={meetingData.type === "2"}
+                                        disabled={!meetingData.meetingRoomID} />
                                         <label className="form-check-label" htmlFor="client">Client</label>
                                     </div>
 
@@ -254,7 +268,8 @@ const Form = (props) => {
                                         rows="5" 
                                         className='form-control textarea' 
                                         maxLength={240}
-                                        onChange={(e) => changeHandler(e, 'participants')}></textarea>
+                                        onChange={(e) => changeHandler(e, 'participants')}
+                                        disabled={!meetingData.type}></textarea>
                                         <span className='d-block text-end'>
                                             {(meetingData.participants) ? meetingData.participants.length : 0}/{240}
                                         </span>
@@ -348,6 +363,10 @@ const MainWrapper = Styled.div`
         
         .textarea {
             resize: none;
+            &:disabled {
+                background: #F2F2F2;
+                border: 1px solid #BDBDBD
+            }
         }
 
         .text-end {

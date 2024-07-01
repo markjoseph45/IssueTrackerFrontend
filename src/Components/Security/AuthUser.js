@@ -6,13 +6,12 @@ if (user) {
 
 export const checkUserRole = (data) => {
     return data.some(role => {
-        // console.log(roles.find(obj => obj.id === role))
         return roles.find(obj => obj.id === role);
     })
 }
 
 
-export const checkUser = (data) => {
+export const checkUser = () => {
     return user;
 }
 
