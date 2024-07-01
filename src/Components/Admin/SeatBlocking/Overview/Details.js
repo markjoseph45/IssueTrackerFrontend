@@ -648,7 +648,12 @@ body.active-modal {
         background: #FFFFFF;
         padding: 46px;
         border-radius: 8px;
+<<<<<<< HEAD
         width: 555px;
+=======
+        width: 580px;
+        // height: 335px;
+>>>>>>> 146bec4e931d2bedfd415c46318bd701e8d4a003
         border: 1px solid #707070;
     }
 

@@ -116,6 +116,7 @@ const AvailableSeats = (props) => {
 
 
     const addedEmpList = () => {
+        console.log({ tempSeat })
         if (Object.keys(tempSeat).length) {
             if (tempSeat.data.length) {
                 let newSeatList = [...tempSeat.data];

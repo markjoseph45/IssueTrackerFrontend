@@ -127,6 +127,7 @@ const Details = (props) => {
 
 
     const milestoneHandler = () => {
+        console.log('overviewList', overviewList)
         let newMilestone;
         if (overviewList.length === 1){
             switch (overviewList[0].BookingStatus) {
