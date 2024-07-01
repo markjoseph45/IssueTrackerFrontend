@@ -5,6 +5,7 @@ import Colors from "./../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { connect } from 'react-redux';
 import { Link, useLocation } from "react-router-dom";
+import { checkUser } from "./../Security/AuthUser";
 
 const Navigation = (props) => {
 
@@ -14,13 +15,6 @@ const Navigation = (props) => {
     }
 
     const submitSignout = () => {
-        // for (let i = 0; i < localStorage.length; i++) {
-        //     console.log(localStorage.getItem(localStorage.key(i)))
-        //     console.log(localStorage.key(i) + "=[" + localStorage.getItem(localStorage.key(i)) + "]")
-        // }
-        // console.log(localStorage.ge)
-        
-
         // Clean localstorage
         window.localStorage.clear()
         window.location.replace("https://login.pwc.com/openam/UI/Logout");
@@ -38,6 +32,22 @@ const Navigation = (props) => {
     // Bold HOME if active
     const isActive = (pathname) => {
         return location.pathname === pathname ? 'nav-link active' : 'nav-link'
+    }
+
+    const homeActiveHandler = (pathname) => {
+        if (checkUser().Group === 'BWN'){
+            return 'nav-link active';
+        }else{
+            return location.pathname === pathname ? 'nav-link active' : 'nav-link'
+        }
+    }
+
+    const homeLinkHandler = () => {
+        if (checkUser().Group === 'BWN') {
+            return '/user/meeting_room';
+        } else {
+            return '/user/seat_booking';
+        }
     }
 
 
@@ -58,7 +68,7 @@ const Navigation = (props) => {
 
                         <ul className="navbar-nav ms-auto mb-2 mb-lg-0 d-sm-block d-md-flex align-items-md-center">
                             <li className="nav-item nav-item--dnone">
-                                <a className={isActive('/user/seat_booking')} aria-current="page" href="/user/seat_booking">Home</a>
+                                <a className={homeActiveHandler('/user/seat_booking')} aria-current="page" href={homeLinkHandler()}>Home</a>
                             </li>
                             <li className="nav-item nav-item--dnone">
                                 <a className="nav-link" aria-current="page" href="history"

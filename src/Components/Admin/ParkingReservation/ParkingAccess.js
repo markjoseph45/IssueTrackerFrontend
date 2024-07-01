@@ -16,12 +16,6 @@ const ParkingAccess = (props) => {
     const [data, setData] = useState(searchEmployeeData.data)
     const [selectedUser, setSelectedUser] = useState([])
 
-
-        // only for checkinf of data
-    useEffect(() => {
-        return console.log("selectedUser:", selectedUser)
-    }, [selectedUser])
-
     useEffect(() => {
         setData(searchEmployeeData.data)
     }, [searchEmployeeData])
@@ -114,6 +108,8 @@ const ParkingAccess = (props) => {
                         <td>{item.Name}</td>
                         <td>{item.GUID}</td>
                         <td>{item.Email}</td>
+                        <td>{item.Position}</td>
+                        <td>{item.Group}</td>
                         <td className='switch'>
                             <Switch
                                 checked={item.Transponder === '1'}
@@ -197,6 +193,8 @@ const ParkingAccess = (props) => {
                                 <th>Name</th>
                                 <th>GUID</th>
                                 <th>Email</th>
+                                <th>Postion</th>
+                                <th>Group</th>
                                 <th className='txt-center'>Shared Transponder</th>
                                 <th className='txt-center'>Parking Access</th>
                             </tr>

@@ -61,10 +61,6 @@ const Form = (props) => {
         setMeetingRoomID(meetingRoomLocId)
         let location = seatLocationList.find(item => item.meeting_floor_id === meetingRoomLocId)?.desc
         setSeatDesc(location)
-        console.log('setSeatDesc', seatLocationList)
-        console.log('setSeatDesc', location)
-        console.log('meetingRoomLocId',meetingRoomLocId)
-
         let activationData = {
             meeting_floor_id: meetingRoomLocId
         }

@@ -182,9 +182,6 @@ function Details(props) {
         }
     }, [overviewList, parentHeight]);
 
-    console.log({ overviewList })
-
-
   return (
     <MainWrapper className='container-fluid mb-5'>
         <div className='container'>

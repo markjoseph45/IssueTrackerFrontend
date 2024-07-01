@@ -10,7 +10,7 @@ import Colors from "./../../Utilities/Styles/Colors";
 import { useNavigate } from "react-router-dom";
 import { connect } from 'react-redux';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { checkUserRole } from "../Security/AuthUser";
+import { checkUserRole, checkUser } from "../Security/AuthUser";
 
 
 const MenuBtn = (props) => {
@@ -43,11 +43,17 @@ const MenuBtn = (props) => {
     return (
         <MainWrapper className='row menuBtnWrapper'>
             <div className='col-12'>
-                <a href="/user/seat_booking" className={`btn menuBtn seat ${activeMenu === 'seat' ? 'active' : null}`}
-                    >
-                    <img src={`${activeMenu === 'seat' ? SeatBlk : SeatWht}`} alt="" className='me-2' />
-                    <span className='d-none d-md-inline'>Book a seat</span>
-                </a>
+
+                {
+                    (checkUser().Group === 'BWN') ? 
+                    null
+                    :
+                    <a href="/user/seat_booking" className={`btn menuBtn seat ${activeMenu === 'seat' ? 'active' : null}`}>
+                        <img src={`${activeMenu === 'seat' ? SeatBlk : SeatWht}`} alt="" className='me-2' />
+                        <span className='d-none d-md-inline'>Book a seat</span>
+                    </a>
+                }
+                
                 <a href="/user/meeting_room" className={`btn menuBtn meeting ${activeMenu === 'meeting' ? 'active' : null}`}
                     >
                     <img src={`${activeMenu === 'meeting' ? MeetRoomBlk : MeetRoomWht}`} alt="" className='me-2' />
@@ -56,7 +62,7 @@ const MenuBtn = (props) => {
 
 
                 {
-                    (checkUserRole([1, 4])) ? // Admin
+                    (checkUserRole([1, 4]) && checkUser().Group !== 'BWN') ? // Admin
                         parkingHandler()
                     :
                         null
@@ -71,18 +77,39 @@ const MenuBtn = (props) => {
                                 <span className='d-none d-md-inline'>Admin utilities</span>
                             </button>
                             <ul className="dropdown-menu">
-                                <li className={(checkUserRole([1, 3])) ? 'd-block' : ''}><a className="dropdown-item" href="/admin/seat_booking">Admin Seat Booking</a></li>
+                                <li className={(checkUserRole([1, 3]) && checkUser().Group !== 'BWN') ? 'd-block' : 'd-none'}>
+                                    <a className="dropdown-item" href="/admin/seat_booking">Admin Seat Booking</a>
+                                </li>
                                 {
                                     (checkUserRole([1])) ? 
                                         <React.Fragment>
-                                            <li><a className="dropdown-item" href="/admin/seat_blocking">Seat Blocking</a></li>
-                                            <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a></li>
+
+                                            {
+                                                (checkUser().Group === 'BWN') ?
+                                                null
+                                                :
+                                                <React.Fragment>
+                                                    <li><a className="dropdown-item" href="/admin/seat_blocking">Seat Blocking</a></li>
+                                                    <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a></li>
+                                                </React.Fragment>
+                                            }
+                                            
+
                                             <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting Room Monitoring</a></li>
-                                            <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
-                                            <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
                                             <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
-                                            <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
-                                            <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
+
+                                            {
+                                                (checkUser().Group === 'BWN') ?
+                                                null
+                                                :
+                                                <React.Fragment>
+                                                    <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
+                                                    <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
+                                                    <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
+                                                    <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
+                                                </React.Fragment>
+                                            }
+                                        
                                         </React.Fragment>
                                     : null
                                 }

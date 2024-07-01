@@ -14,21 +14,12 @@ const ModalReason =  ( { props, modal, setModal}) => {
     const {seatBlockingData, hasReserve} = props
 
     useEffect(() => {
-        // if (errors.length) {
-        //     toggleModal()
-
-        //     console.log(errors)
-        // }
-
         if (Object.keys(errors).length) {
             props.HAS_ERRORS(
                 errors
             )
             toggleModal()
         }
-
-
-        console.log(errors)
     }, [errors])
     
     const navigate = useNavigate();
@@ -54,8 +45,6 @@ const ModalReason =  ( { props, modal, setModal}) => {
 
     const submitHandler = () => {
         setSubmitStatus(true)
-        // console.log(seatBlockingData)
-
         props._saveBlocking(seatBlockingData)
         .then(res => {
             if(res.data.passed === false) {

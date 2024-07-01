@@ -30,7 +30,26 @@ const seatDataInit = {
 
 const Form = (props) => {
 
-    const { seatData, seatCodeList, parkingSeatData } = props;
+    const { seatData, seatCodeList, parkingSeatData, officeList } = props;
+
+    const mainFocus = useRef(null);
+
+    useEffect(() => {
+        if (Object.keys(parkingSeatData).length) {
+            if (officeList.length) {
+                let officeItem = officeList.find(item => item.OfficeName === parkingSeatData.reqOffice);
+                props.ACTIVE_OFFICE(officeItem)
+                props.SEAT_DATA({
+                    ...seatData,
+                    reqOffice: parkingSeatData.reqOffice,
+                    reqDate: parkingSeatData.reqDate,
+                    reqTimeIn: '',
+                    reqTimeOut: ''
+                });
+            }
+        }
+    }, [officeList])
+    
 
     const navigate = useNavigate();
 
@@ -78,6 +97,7 @@ const Form = (props) => {
             } else {
                 setErrors(seatRes.data.errors)
                 setSubmitStatus(false)
+                mainFocus.current?.scrollIntoView({ behavior: 'smooth' })
             }
         })
     }
@@ -128,13 +148,22 @@ const Form = (props) => {
     }, [seatCodeList])
 
 
-    let tempSeatData = {...seatData};
-    delete tempSeatData.seatID
+    // let tempSeatData = {...seatData};
+    // delete tempSeatData.seatID
+
+    // useEffect(() => {
+    //     seatCodeHandler()
+    // }, [...Object.keys(tempSeatData).map(key => seatData[key])])
 
     useEffect(() => {
         seatCodeHandler()
-    }, [...Object.keys(tempSeatData).map(key => seatData[key])])
-
+    }, [
+        seatData.reqDate,
+        seatData.reqOffice,
+        seatData.reqSeatLocation,
+        seatData.reqTimeIn,
+        seatData.reqTimeOut
+    ])
     
     useEffect(() => {
         if (seatID) {
@@ -148,7 +177,7 @@ const Form = (props) => {
 
     useEffect(() => {
         props.MILESTONE_LIST(mileStoneOne)
-        props.SEAT_DATA(seatDataInit);
+        // props.SEAT_DATA(seatDataInit);
         setSeatCodeOptions([])
         props.ACTIVE_MENU('seat')
     }, [])
@@ -167,7 +196,7 @@ const Form = (props) => {
   return (
     <MainWrapper className='container-fluid'>
         <img src={Squares} alt="" className='SquareImg' />
-        <div className='container'>
+        <div className='container' ref={mainFocus}>
             <div className='formWrapper'>
                 
                 <Milestone/>
@@ -267,6 +296,7 @@ const mapStateToProps = (state, ownProps) => {
         seatLocationList: state.seats.seatLocationList,
         seatCodeList: state.seats.seatCodeList,
         activeOffice: state.shared.activeOffice,
+        officeList: state.shared.officeList,
         parkingSeatData: state.seats.parkingSeatData,
     }
 }
@@ -314,6 +344,10 @@ const mapDispatchToProps = (dispatch) => {
             type: "PARKING_SEAT_DATA",
             payload: data
         }),
+        ACTIVE_OFFICE: (data) => dispatch({
+            type: "ACTIVE_OFFICE",
+            payload: data
+        })
     }
 }
 
