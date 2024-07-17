@@ -32,7 +32,7 @@ const AvailableSeats = (props) => {
                 return itemData.data.map((item, i) => (
                     <tr key={i}>
                         <td>{item.code}</td>
-                        <td>{item.description}</td>
+                        <td>{item.description} <span class="capacity">(Capacity {item.capacity})</span></td>
                     </tr>
                 ));
             }
@@ -187,6 +187,9 @@ export default connect(mapStateToProps, mapDispatchToProps)(AvailableSeats)
 
 
 const MainWrapper = Styled.div`
+    .capacity{
+        color: ${Colors.muted}
+    }
     .tableTitle{
         h3{
             font-size: 26px;
