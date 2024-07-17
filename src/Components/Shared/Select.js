@@ -19,9 +19,6 @@ const Select = (props) => {
         setReqSeatLocation(selected);
     }
     // end handlers
-    useEffect(() => {
-        console.log('reqSeatLocation', reqSeatLocation)
-    }, [reqSeatLocation])
 
     // start useEffect
     useEffect(() => {

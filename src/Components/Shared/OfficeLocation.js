@@ -63,8 +63,6 @@ const handleScroll = (scrollOffset) => {
     const currentScroll = scrollRef.current.scrollLeft;
 
     scrollRef.current.scrollLeft += scrollOffset;
-    console.log(maxScroll)
-    console.log(scrollRef.current.scrollLeft)
 
     if (scrollRef.current.scrollLeft === maxScroll) {
         setScroll(false); // Set the scroll state to true

@@ -7,12 +7,14 @@ import Colors from "./../../../Utilities/Styles/Colors";
 import Footer from "./../../Boilerplate/Footer";
 import FloatingNotification from "./../../Shared/FloatingNotification";
 import BookingHistory from "./../../Shared/BookingHistory";
+import Loader from "./../../../Utilities/Shared/Loader";
 
 const Parent = () => {
   return (
       <HelmetProvider>
+          <Loader />
           <Navigation />
-          <BldgBackdrop booking_type={1} />
+          <BldgBackdrop booking_type={1} type={'admin'} />
           <Form />
           <Footer />
           <FloatingNotification/>

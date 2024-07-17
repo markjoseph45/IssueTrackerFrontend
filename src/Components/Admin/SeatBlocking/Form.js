@@ -216,7 +216,6 @@ const Form = (props) => {
         const reserveToOptionsId = Number(e.target.value)
         const reserveTo = {reserveTo: reserveToOptionsId}
         if (reserveToOptionsId === 2) {
-            // console.log('reserveToOptionsId is 2')
             // props.SEAT_BLOCKING_RESERVETO(
             //     [{option: "Visitor"}]
             // )

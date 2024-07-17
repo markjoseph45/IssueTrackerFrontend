@@ -9,14 +9,16 @@ function Banner() {
         const storedData = localStorage.getItem('user')
         
         const parsedData = JSON.parse(storedData)
-        let access = parsedData.roles.find(obj => obj.id === 1 || obj.id === 3)
-        // console.log(parsedData)
-        if (access) {
-            window.location.href = '/admin/seat_booking';
-            // return navigate(`/admin/seat_booking`)
-        } else {
-            window.location.href = '/user/seat_booking';
-        // return navigate(`/user/seat_booking`)
+
+        if (parsedData.Group === 'BWN'){
+            window.location.href = '/user/meeting_room';
+        }else{
+            let access = parsedData.roles.find(obj => obj.id === 1 || obj.id === 3)
+            if (access) {
+                window.location.href = '/admin/seat_booking';
+            } else {
+                window.location.href = '/user/seat_booking';
+            }
         }
     }
 

@@ -31,9 +31,6 @@ const Form = (props) => {
     const [toActivateValue, setToActivateValue] = useState(toActivateInit);
     const [seatDesc, setSeatDesc] = useState(null)
 
-    useEffect(() => {
-        console.log(toActivateValue)
-    }, [toActivateValue])
 
     // Initialized fetch data needed
     useEffect(() => {
@@ -65,8 +62,6 @@ const Form = (props) => {
         setParkingID(parkingLocId)
         let location = seatLocationList.find(item => item.parkingLocationID === parkingLocId)?.desc
         setSeatDesc(location)
-        console.log('seatDesc', seatDesc)
-        console.log('parkingLocId',parkingLocId)
         let activationData = {
             parkingLocationID: parkingLocId
         }

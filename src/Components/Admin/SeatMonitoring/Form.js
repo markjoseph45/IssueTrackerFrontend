@@ -58,7 +58,6 @@ const Form = (props) => {
         props._getMonitoring(monitoringData)
         .then(res => {
             if (res.data.passed) {
-                console.log(errors)
                 setErrors([])
                     if (res.data.seats.length === 0) {
                         return setNoData(true)

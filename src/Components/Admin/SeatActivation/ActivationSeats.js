@@ -23,20 +23,6 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
     const [activateSeat, setActivateSeat] = useState([])
     const [submitStatus, setSubmitStatus] = useState(false)
 
-    // only for checkinf of data
-    useEffect(() => {
-        console.log("activateSeat", activateSeat)
-        console.log("deactivateSeat", deactivateSeat)
-    }, [activateSeat, deactivateSeat])
-
-    useEffect(() => {
-        return console.log("selectedCheck", selectedCheck)
-    }, [selectedCheck])
-    
-    useEffect(() => {
-        return console.log("data", data)
-    }, [data])
-
     // useEffect(() => {
     //     props.ACTIVATION_TOACTIVATE({
     //         ...toActivate, 
@@ -194,8 +180,6 @@ const ActivationSeats = ( {props, locationId, seatDesc}) => {
                 break;
             default:
             }
-
-            // console.log(checkBoxAll)
         }
     }, [activationData])
 

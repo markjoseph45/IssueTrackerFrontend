@@ -29,6 +29,7 @@ const Form = (props) => {
     const { activeOffice, parkingData } = props;
 
     const navigate = useNavigate();
+    const mainFocus = useRef(null);
 
     const [submitStatus, setSubmitStatus] = useState(false)
     const [errors, setErrors] = useState([]);
@@ -105,6 +106,7 @@ const Form = (props) => {
                 }
             }else{
                 setErrors(res.data.errors)
+                mainFocus.current?.scrollIntoView({ behavior: 'smooth' })
             }
             setSubmitStatus(false)
         })
@@ -183,13 +185,23 @@ const Form = (props) => {
     }, [])
 
 
-    let tempParkingData = { ...parkingData };
-    delete tempParkingData.parkingID
+    // let tempParkingData = { ...parkingData };
+    // delete tempParkingData.parkingID
+
+    // useEffect(() => {
+    //     parkingSlotHandler()
+    // }, [...Object.keys(tempParkingData).map(key => parkingData[key])])
+
 
     useEffect(() => {
         parkingSlotHandler()
-    }, [...Object.keys(tempParkingData).map(key => parkingData[key])])
-
+    }, [
+        parkingData.reqOffice,
+        parkingData.reqDate,
+        parkingData.reqTimeIn,
+        parkingData.reqTimeOut,
+        parkingData.parkingLocationID
+    ])
 
     useEffect(() => {
         if (Object.keys(activeOffice).length) {
@@ -229,7 +241,7 @@ const Form = (props) => {
     return (
         <MainWrapper className='container-fluid'>
             <img src={Squares} alt="" className='SquareImg' />
-            <div className='container'>
+            <div className='container' ref={mainFocus}>
                 <div className='formWrapper'>
 
                     <Milestone />
