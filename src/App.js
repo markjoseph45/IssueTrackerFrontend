@@ -1,6 +1,6 @@
 import './App.css';
 import React from 'react';
-import { HashRouter, BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 
 // User Components
@@ -24,6 +24,7 @@ import AdminSeatActivationParent from "./../src/Components/Admin/SeatActivation/
 import AdminMeetingRoomActivationParent from "./../src/Components/Admin/MeetingRoomActivation/Parent";
 import AdminParkingActivationParent from "./../src/Components/Admin/ParkingActivation/Parent";
 import AdminParkingReservationParent from "./../src/Components/Admin/ParkingReservation/Parent";
+
 
 // Auth
 import Login from "./Components/Auth/Login";

@@ -262,5 +262,10 @@ const MainWrapper = Styled.div`
         scroll-behavior: smooth;
         margin-right: 2px;
     }
+    @media only screen and (max-width: 600px) {
+        .tab-content{
+            padding: 20px;
+        }
+    }
 `
 

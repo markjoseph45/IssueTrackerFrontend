@@ -57,7 +57,7 @@ const Navigation = (props) => {
 
                     <div className="navbar-brand">
                         <img src={PwCLogo} alt="" className="d-inline-block align-text-top me-2"/>
-                        <span>Reservation Management System</span>
+                        <span className='d-none d-sm-block'>Reservation Management System</span>
                     </div>
 
                     <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,7 +74,7 @@ const Navigation = (props) => {
                                 <a className="nav-link" aria-current="page" href="history"
                                 onClick={(e) => historyModalHandler(e)}>Booking history</a>
                             </li>
-                            <div className="vr ms-4 me-4 "></div>
+                            <div className="vr ms-4 me-4 d-none d-sm-block"></div>
                             <li className="nav-item dropdown profileWrapper">
                                 <div className="nav-link" id="profileMenu" data-bs-toggle="dropdown">
                                     <button className='btn profileMenu me-2'>
@@ -234,5 +234,13 @@ const NavWrapper = Styled.nav`
     .vr{
         height: 30px;
         margin: auto;
+    }
+
+    @media only screen and (max-width: 600px) {
+        .profileWrapper{
+            .dropdown-menu{
+                width: 100%;
+            }
+        }
     }
 `

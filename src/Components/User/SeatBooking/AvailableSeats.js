@@ -311,5 +311,15 @@ const MainWrapper = Styled.div`
     background: #555;
     }
 
+    @media only screen and (max-width: 600px) {
+        .floorWrapper{
+            margin-top: 2rem;
+            height: auto;
+            .floor__img-wrapper{
+                height: auto;
+            }
+        }
+    }
+
 
 `

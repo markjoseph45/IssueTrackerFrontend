@@ -78,7 +78,7 @@ const Pagination = (props) => {
           { 
             (Object.keys(paginationData).length && paginationData.data.length) ?
                 <React.Fragment>
-                    <div className='col-4 showingPageDisplay'>
+                    <div className='col-4 d-none d-sm-block showingPageDisplay'>
                         <p>Showing {paginationData.from} to {paginationData.to} of {paginationData.total}</p>
                     </div>
                     <div className='col paginationWrapper'>
@@ -154,5 +154,8 @@ const MainWrapper = Styled.div`
             }
         }
 
+    }
+
+    @media only screen and (max-width: 600px) {
     }
 `

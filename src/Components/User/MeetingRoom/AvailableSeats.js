@@ -32,7 +32,7 @@ const AvailableSeats = (props) => {
                 return itemData.data.map((item, i) => (
                     <tr key={i}>
                         <td>{item.code}</td>
-                        <td>{item.description}</td>
+                        <td>{item.description} <span class="capacity">(Capacity {item.capacity})</span></td>
                     </tr>
                 ));
             }
@@ -187,6 +187,9 @@ export default connect(mapStateToProps, mapDispatchToProps)(AvailableSeats)
 
 
 const MainWrapper = Styled.div`
+    .capacity{
+        color: ${Colors.muted}
+    }
     .tableTitle{
         h3{
             font-size: 26px;
@@ -254,7 +257,7 @@ const MainWrapper = Styled.div`
 
     .floorWrapper{
         position: relative;
-        width: 615px;
+        max-width: 615px;
         height: 561px;
         // overflow: hidden;
 
@@ -377,5 +380,15 @@ const MainWrapper = Styled.div`
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
     background: #555;
+    }
+
+    @media only screen and (max-width: 600px) {
+        .floorWrapper{
+            margin-top: 2rem;
+            height: auto;
+            .floor__img-wrapper{
+                height: auto;
+            }
+        }
     }
 `
