@@ -12,7 +12,7 @@ const CurvedTitle = () => {
                     </div>
                 </div>
             </OverviewTitleWrapper>
-            <CurvedWrapper className='container-fluid mb-5'>
+            <CurvedWrapper className='container-fluid'>
             </CurvedWrapper>
         </React.Fragment>
     )
@@ -22,8 +22,7 @@ const CurvedWrapper = Styled.div`
     position: relative;
     overflow: hidden;
     height: 100px;
-    
-
+    margin-bottom: 3rem;
 
     &:before{
         border-radius: 100%;
@@ -35,6 +34,11 @@ const CurvedWrapper = Styled.div`
         content: '';
         bottom: 0;
     }
+
+    @media only screen and (max-width: 600px) {
+        height: 20px;
+        margin-bottom: 1rem;
+    }
 `
 
 const OverviewTitleWrapper = Styled.div`
@@ -44,6 +48,9 @@ const OverviewTitleWrapper = Styled.div`
         font-size: 2rem;
         font-weight: 700;
         color: ${Colors.white};
+    }
+    @media only screen and (max-width: 600px) {
+        padding-top: 1rem;
     }
 `
 

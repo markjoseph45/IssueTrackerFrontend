@@ -339,8 +339,7 @@ const Form = (props) => {
             <div>
             {modal ? 
                 (<div className='modal'>
-                    <div className='modal__overlay' 
-                    ></div>
+                    <div className='modal__overlay' ></div>
                     <div className='modal__content'>
                         <div className='modal__content-wrap'>
                             <h3 className='modal__header'>You haven't book a seat yet.                        
@@ -380,10 +379,11 @@ const Form = (props) => {
                             <h3 className='modal__header'>Please state your reason<span className='asterisk'>*</span></h3>
                             <form className='modal__form'>
                                 <textarea 
-                                className='modal__textarea'
+                                className='form-control'
                                 placeholder='Type here...'
                                 onChange={handleTextareaChange}
                                 value={textareaValue}
+                                rows={5}
                                 maxLength={140}
                                 />
                                 <p className='text-end'>{textCount}/140</p>   
@@ -636,5 +636,15 @@ const MainWrapper = Styled.div`
 
     .asterisk{
         color: ${Colors.grenadier};
+    }
+
+    @media only screen and (max-width: 600px) {
+        .formWrapper{
+            padding: 20px;
+        }
+        .modal__content{
+            width: 100%;
+            height: auto;
+        }
     }
 `

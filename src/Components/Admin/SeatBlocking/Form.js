@@ -1049,6 +1049,12 @@ const MainWrapper = Styled.div`
             color: #D04A02;
         }
     }
+
+    @media only screen and (max-width: 600px) {
+        .formWrapper{
+            padding: 20px;
+        }
+    }
 `
 
 

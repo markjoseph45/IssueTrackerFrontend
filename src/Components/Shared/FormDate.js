@@ -236,7 +236,7 @@ const MainWrapper = Styled.div`
     .startTimeWrapper{
         position: relative;
         display: flex;
-        z-index: 1;
+        /* z-index: 1; */
 
         .colonSeparator{
             border: none;
@@ -416,4 +416,16 @@ const MainWrapper = Styled.div`
         }
     }
     
+    @media only screen and (max-width: 600px) {
+        .a-calendar{
+            .react-date-picker{
+                min-width: 340%;
+                .react-calendar{
+                    height: auto;
+                    padding: 0;
+                    width: 100%;
+                }
+            }
+        }
+    }
 `

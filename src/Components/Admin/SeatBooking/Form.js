@@ -269,4 +269,10 @@ const MainWrapper = Styled.div`
             }
         }
     }
+
+    @media only screen and (max-width: 600px) {
+        .formWrapper{
+            padding: 20px;
+        }
+    }
 `

@@ -1,6 +1,6 @@
 import './App.css';
 import React from 'react';
-import { HashRouter, BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 
 // User Components
