@@ -127,7 +127,6 @@ const Details = (props) => {
 
 
     const milestoneHandler = () => {
-        console.log('overviewList', overviewList)
         let newMilestone;
         if (overviewList.length === 1){
             switch (overviewList[0].BookingStatus) {
@@ -385,10 +384,7 @@ const Details = (props) => {
                                     }
                                     <div className='row m-0 mb-3 p-0'>
 
-                                        <div 
-                                        className='col-sm-12 col-md'
-                                        // className=''
-                                        >
+                                        <div className={`col-sm-12 ${item.ReqCancelDate ? 'col-md-12' : 'col-md'}`}>
                                             <h5 className='seatReservation__header'>
                                                 {bookingTypeHandler(item.BookingType)}
                                                 {

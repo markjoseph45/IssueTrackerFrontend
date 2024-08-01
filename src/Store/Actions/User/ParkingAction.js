@@ -9,7 +9,6 @@ export const _getParkingLocation = (data) => {
             data: { ...data }
         })
             .then(res => {
-                console.log('getParkingLocation', res.data)
                 return res;
             })
             .catch(error => {
@@ -28,7 +27,6 @@ export const _getParkingSlots = (data) => {
             data: { ...data }
         })
             .then(res => {
-                console.log('getParkingSlots', res.data)
                 return res;
             })
             .catch(error => {

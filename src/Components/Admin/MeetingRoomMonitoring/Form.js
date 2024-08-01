@@ -120,7 +120,7 @@ const Form = (props) => {
                                             <th>Date</th>
                                             <th>Employee name</th>
                                             <th>Office location</th>
-                                            <th>Meeting Room</th>
+                                            <th>Meeting room</th>
                                             <th>Meeting type</th>
                                             <th>Meeting participants</th>
                                             <th>Mark as present time</th>

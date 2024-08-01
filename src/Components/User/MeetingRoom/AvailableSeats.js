@@ -12,7 +12,7 @@ import { connect } from 'react-redux';
 const AvailableSeats = (props) => {
 
 
-    const { room, meetingData, activeOffice, meetingRoomLocation } = props;
+    const { room, meetingData, activeOffice, meetingRoomLocation, avLoading } = props;
 
     const [itemData, setItemData] = useState([])
 
@@ -27,6 +27,17 @@ const AvailableSeats = (props) => {
     }
 
     const availableSeatsList = () => {
+
+        if (avLoading) {
+            return (
+                <tr>
+                    <td colSpan={2}>
+                        <p className='text-dark fw-bold fst-italic pt-2'>Loading...</p>
+                    </td>
+                </tr>
+            )
+        }
+
         if (Object.keys(itemData).length) {
             if (itemData.data.length) {
                 return itemData.data.map((item, i) => (
@@ -35,6 +46,14 @@ const AvailableSeats = (props) => {
                         <td>{item.description} <span class="capacity">(Capacity {item.capacity})</span></td>
                     </tr>
                 ));
+            } else {
+                return (
+                    <tr>
+                        <td colSpan={2}>
+                            <p className='text-danger fw-bold text-center pt-2'>No available meeting room.</p>
+                        </td>
+                    </tr>
+                )
             }
         }
     }
@@ -113,7 +132,11 @@ const AvailableSeats = (props) => {
                                     </tbody>
                                 </table>
                             </div>
-                            <Pagination paginationData={itemData} changePage={(page) => pageHandler(page)} />
+                            {
+                                (!avLoading) ?
+                                    <Pagination paginationData={itemData} changePage={(page) => pageHandler(page)} />
+                                    : null
+                            }
                         </div>
                         {(meetingData.meetingRoomID) ? (                        
                         <div className='col'>

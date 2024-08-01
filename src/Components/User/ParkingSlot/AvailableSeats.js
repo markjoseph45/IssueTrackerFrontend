@@ -15,7 +15,8 @@ const AvailableSeats = (props) => {
     const { 
         slots, 
         parkingData, 
-        parkingLocation
+        parkingLocation,
+        avLoading
     } = props;
 
     const [slotsData, setSlotsData] = useState([])
@@ -32,6 +33,16 @@ const AvailableSeats = (props) => {
     }
 
     const availableSeatsList = () => {
+        if (avLoading) {
+            return (
+                <tr>
+                    <td colSpan={5}>
+                        <p className='text-dark fw-bold fst-italic pt-2'>Loading...</p>
+                    </td>
+                </tr>
+            )
+        }
+
         if (Object.keys(slotsData).length) {
             if (slotsData.data.length) {
                 return slotsData.data.map((item, i) => (
@@ -44,7 +55,7 @@ const AvailableSeats = (props) => {
                 return (
                     <tr className='trWrapper'>
                         <td colSpan={5}>
-                            <p className='text-danger fw-bold text-center pt-2'>No available parking slots</p>
+                            <p className='text-danger fw-bold text-center pt-2'>No available parking slots.</p>
                         </td>
                     </tr>
                 );
@@ -109,7 +120,11 @@ const AvailableSeats = (props) => {
                                 </tbody>
                             </table>
                         </div>
-                        <Pagination paginationData={slotsData} changePage={(page) => pageHandler(page)} />
+                        {
+                            (!avLoading) ?
+                                <Pagination paginationData={slotsData} changePage={(page) => pageHandler(page)} />
+                                : null
+                        }
                     </div>
                 <div className='col-md-12 col-xl-5 col-sm-12'>
                     <div className='floorWrapper'>

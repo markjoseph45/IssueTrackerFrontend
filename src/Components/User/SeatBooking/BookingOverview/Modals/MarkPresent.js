@@ -102,7 +102,7 @@ const MarkPresent = (props) => {
                             <div className='btnWrapper mt-5'>
                                 <button className='btn goBack' onClick={() => hideModal()}
                                     disabled={submitStatus}>
-                                    Cancel
+                                    Go back
                                 </button>
                                 <button className='btn confirm'
                                     onClick={() => submitHandler()}
