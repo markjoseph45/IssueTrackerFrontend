@@ -41,6 +41,7 @@ const Form = (props) => {
     const [modal, setModal] = useState(false);
     const [modalReason, setModalReason] = useState(false);
     const [textareaValue, setTextareaValue] = useState('')
+    const [avLoading, setavLoading] = useState(false)
     const textCount = textareaValue.length
     
 
@@ -149,12 +150,14 @@ const Form = (props) => {
 
     const getParkingSlotPaginate = () => {
         setSlotsData([])
+        setavLoading(true);
         props._getParkingSlotsPaginate({
             ...parkingData,
             // parkingLocationID: selected.value,
             page: 1
         })
         .then(res => {
+            setavLoading(false);
             setSlotsData(res.data)
         })
     }
@@ -319,6 +322,7 @@ const Form = (props) => {
                     slots={slotsData} 
                     parkingData={parkingData} 
                     parkingLocation={parkingLocation}
+                    avLoading={avLoading}
                     />
 
                     <div className='row submitBtn mt-5'>

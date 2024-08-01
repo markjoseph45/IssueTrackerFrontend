@@ -32,7 +32,6 @@ export const _getSeats = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res)
                 return dispatch({
                     type: 'ACTIVATION_SEATS',
                     payload: res.data

@@ -64,7 +64,6 @@ const Select = (props) => {
 
     useEffect(() => {
         if (Object.keys(activeOffice).length) {
-            console.log("RESET")
             setReqSeatLocation("");
             let newData = {
                 ...seats,
