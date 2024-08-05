@@ -53,6 +53,7 @@ const BookingHistory = (props) => {
     const navigate = useNavigate();
     const calendarRef = useRef(null);
     const [show, setShow] = useState(modalStatus);
+    const [loading, setLoading] = useState(false)
     const [historyParams, setHistoryParams] = useState({
         searchType: searchType,
         searchDate: null
@@ -91,6 +92,17 @@ const BookingHistory = (props) => {
     
 
     const tableList = () => {
+
+        if(loading){
+            return (
+                <tr>
+                    <td colSpan={6} className='text-center'>
+                        <strong className='text-dark fst-italic'>Loading...</strong>
+                    </td>
+                </tr>
+            )
+        }
+
         if (Object.keys(historyList).length){
             if (historyList.data.length){
                 return historyList.data.map((item, i) => (
@@ -162,11 +174,18 @@ const BookingHistory = (props) => {
             searchType: historyParams.searchType.value,
             page: page
         };
+        setLoading(true);
         if (adminAccess){
             props._adminGetBookingHistory(data)
+            .then(res => {
+                setLoading(false);
+            })
             props._adminDownloadBookingHistory(data)
         }else{
             props._userGetBookingHistory(data)
+            .then(res => {
+                setLoading(false);
+            })
             props._userDownloadBookingHistory(data)
         }
         // props._getBookingHistory()

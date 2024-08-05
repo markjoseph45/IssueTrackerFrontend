@@ -22,7 +22,7 @@ const initEndTime = {
 const FormDate = (props) => {
 
     
-    const { activeOffice, seats, type, errors, parkingSeatData } = props;
+    const { activeOffice, seats, type, errors, parkingSeatData, bookingType } = props;
     const [startTime, setStartTime] = useState(initStartTime)
     const [endTime, setEndTime] = useState(initEndTime)
 
@@ -83,11 +83,14 @@ const FormDate = (props) => {
 
     // Get today to set mindate as today //
     let today = new Date();
+    let bookingLimit = null;
     today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    let bookingLimit = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
-    if (checkUserRole([1]) && ['GOS', 'BWN'].includes(checkUser().Group)){
-        bookingLimit = null;
+    if(bookingType === 'Parking'){
+        bookingLimit = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
     }
+    // if (checkUserRole([1]) && ['GOS', 'BWN'].includes(checkUser().Group)){
+    //     bookingLimit = null;
+    // }
 
 
     const calendarDisableHandler = () => {

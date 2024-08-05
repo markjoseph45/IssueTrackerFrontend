@@ -23,6 +23,7 @@ const Form = (props) => {
     const {activeOffice, seatLocationList, monitoringData, monitoringTableData } = props;
     const [noData, setNoData] = useState(false)
     const [errors, setErrors] = useState({})
+    const [loading, setLoading] = useState(false)
 
     useEffect(() => {
         props.MONITORING_DATA(monitoringDataInit)
@@ -55,8 +56,10 @@ const Form = (props) => {
     const allHaveValue = allPropertiesHaveValue(monitoringData);
 
     const submitRequest = () => {
+        setLoading(true);
         props._getMeetingRoomMonitoring(monitoringData)
         .then(res => {
+            setLoading(false);
             if (res.data.passed) {
                 setErrors([])
                     if (res.data.meetings.length === 0) {
@@ -104,9 +107,17 @@ const Form = (props) => {
                             className='btn search__btn'
                             
                             onClick={submitRequest}
-                            disabled={!allHaveValue}
+                            disabled={!allHaveValue || loading}
                         >
-                            Search
+                            {(loading) ? 
+                            <React.Fragment>
+                                <span className="spinner-border spinner-border-sm me-2"></span>
+                                Searching...
+                            </React.Fragment>
+                            : 
+                            'Search'
+                            }
+                            
                         </button>
                         <DownloadExcel allHaveVal={allHaveValue} title={'Reservation Management System_Meeting room Monitoring'} props={props}/>
                     </div>
@@ -270,12 +281,13 @@ const MainWrapper = Styled.div`
             margin-bottom: 61px;
 
             .search__btn{
-                width: 111px;
+                /* width: 111px; */
+                padding-left: 30px;
+                padding-right: 30px;
                 height: 49px;
                 background: ${Colors.grenadier};
                 color: ${Colors.white};
                 border-radius: 4px;
-                
             }
 
             .download__btn{
