@@ -11,7 +11,7 @@ import Pagination from "./../../Shared/Pagination";
 
 const AvailableSeats = (props) => {
 
-    const { seatData, paginationData, activeOffice } = props;
+    const { seatData, paginationData, activeOffice, avLoading } = props;
 
     // Start Handlers
     const pageHandler = (page) => {
@@ -23,8 +23,18 @@ const AvailableSeats = (props) => {
     }
 
     const availableSeatsList = () => {
-        if (Object.keys(paginationData).length){
 
+        if (avLoading) {
+            return (
+                <tr>
+                    <td colSpan={2}>
+                        <p className='text-dark fw-bold fst-italic pt-2'>Loading...</p>
+                    </td>
+                </tr>
+            )
+        }
+        
+        if (Object.keys(paginationData).length){
             if (paginationData.data.length){
                 return paginationData.data.map((item, i) => (
                     
@@ -33,7 +43,15 @@ const AvailableSeats = (props) => {
                         <td>{item.SeatDesc}</td>
                     </tr>
                 ));
-            }            
+            }else{
+                return (
+                    <tr>
+                        <td colSpan={2}>
+                            <p className='text-danger fw-bold text-center pt-2'>No available seats.</p>
+                        </td>
+                    </tr>
+                )
+            }
         }
     }
     // End Handlers
@@ -90,7 +108,11 @@ const AvailableSeats = (props) => {
                         </table>
                     </div>
 
+                    {
+                        (!avLoading) ? 
                         <Pagination paginationData={paginationData} changePage={(page) => pageHandler(page)} />
+                        : null
+                    }
 
                 </div>
                 <div className='col-md-12 col-xl-5 col-sm-12'>
@@ -309,6 +331,16 @@ const MainWrapper = Styled.div`
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
     background: #555;
+    }
+
+    @media only screen and (max-width: 600px) {
+        .floorWrapper{
+            margin-top: 2rem;
+            height: auto;
+            .floor__img-wrapper{
+                height: auto;
+            }
+        }
     }
 
 

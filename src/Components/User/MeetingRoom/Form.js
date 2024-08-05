@@ -39,6 +39,7 @@ const Form = (props) => {
     const [meetingRoomOptions, setMeetingRoomOptions] = useState([]);
     const [meetingRoomLocation, setMeetingRoomLocation] = useState('');
     const [roomData, setRoomData] = useState([])
+    const [avLoading, setavLoading] = useState(false)
 
     // End useState
 
@@ -123,8 +124,10 @@ const Form = (props) => {
             ...meetingData,
             meetingRoomID: selected.value
         });
+        setavLoading(true);
         props._getMeetingRoomsPaginated(meetingData)
         .then(res => {
+            setavLoading(false);
             setRoomData(res.data)
         })
     }
@@ -186,7 +189,7 @@ const Form = (props) => {
                     <div className='row formHeader'>
                         <div className='col mt-5'>
                             <h4>Book a meeting room</h4>
-                            <p>Fill-out the required inputs to be able to proceed with the booking,all available meeting rooms will be displayed after providing the desired date and time.</p>
+                            <p>Fill out the required inputs to be able to proceed with the booking, all available meeting rooms will be displayed after providing the desired date and time.</p>
                         </div>
                     </div>
 
@@ -286,7 +289,8 @@ const Form = (props) => {
                     <AvailableSeats 
                     room={roomData} 
                     meetingData={meetingData} 
-                    meetingRoomLocation={meetingRoomLocation}/>
+                    meetingRoomLocation={meetingRoomLocation}
+                    avLoading={avLoading} />
 
                     <div className='row submitBtn mt-5'>
                         <div className='col text-end'>
@@ -447,6 +451,12 @@ const MainWrapper = Styled.div`
             }
         }      
 
+    }
+
+    @media only screen and (max-width: 600px) {
+        .formWrapper{
+            padding: 20px;
+        }
     }
 
 

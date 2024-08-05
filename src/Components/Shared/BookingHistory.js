@@ -34,6 +34,18 @@ if (checkUserRole([1])) {
     ]
 }
 
+let searchType = { value: 1, label: 'All types' };
+if (checkUser()){
+    if (checkUser().Group === 'BWN') {
+        typeOptions = [
+            { value: 3, label: 'Meeting room' }
+        ];
+        searchType = { value: 3, label: 'Meeting room' };
+    }
+}
+
+
+
 const BookingHistory = (props) => {
 
     const { modalStatus, historyList } = props;
@@ -41,8 +53,9 @@ const BookingHistory = (props) => {
     const navigate = useNavigate();
     const calendarRef = useRef(null);
     const [show, setShow] = useState(modalStatus);
+    const [loading, setLoading] = useState(false)
     const [historyParams, setHistoryParams] = useState({
-        searchType: { value: 1, label: 'All types' },
+        searchType: searchType,
         searchDate: null
     });
 
@@ -79,6 +92,17 @@ const BookingHistory = (props) => {
     
 
     const tableList = () => {
+
+        if(loading){
+            return (
+                <tr>
+                    <td colSpan={6} className='text-center'>
+                        <strong className='text-dark fst-italic'>Loading...</strong>
+                    </td>
+                </tr>
+            )
+        }
+
         if (Object.keys(historyList).length){
             if (historyList.data.length){
                 return historyList.data.map((item, i) => (
@@ -150,11 +174,18 @@ const BookingHistory = (props) => {
             searchType: historyParams.searchType.value,
             page: page
         };
+        setLoading(true);
         if (adminAccess){
             props._adminGetBookingHistory(data)
+            .then(res => {
+                setLoading(false);
+            })
             props._adminDownloadBookingHistory(data)
         }else{
             props._userGetBookingHistory(data)
+            .then(res => {
+                setLoading(false);
+            })
             props._userDownloadBookingHistory(data)
         }
         // props._getBookingHistory()
@@ -171,7 +202,7 @@ const BookingHistory = (props) => {
         setShow(modalStatus)
         if (modalStatus) {
             setHistoryParams({
-                searchType: { value: 1, label: 'All types' },
+                searchType: searchType,
                 searchDate: null
             })
         }
@@ -182,19 +213,19 @@ const BookingHistory = (props) => {
     }, [historyParams])
 
     return (
-        <MainWrapper className={` modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
-            <div className="modal-dialog modal-xl">
+        <MainWrapper className={`mainWrap modal fade ${show ? 'show d-block' : ''}`}>
+            <div className="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
                 <div className="modal-content">
                     <div className="modal-body p-4">
-                        <div className='contentWrapper CalendarWrapper'>
+                        <div className='contentWrapper'>
                             <div className='row mb-4 d-flex align-items-center '>
                                 <div className='col-10'>
                                     
                                     <div className='row'>
-                                        <div className='col-4 d-flex align-items-center'>
+                                        <div className='col-xs-12 col-sm-4 d-flex align-items-center mb-2 mb-sm-0'>
                                             <h4 className='m-0'>Booking History</h4>
                                         </div>
-                                        <div className='col-3'>
+                                        <div className='col-xs-12 col-sm-3 mb-2 mb-sm-0'>
                                             <Select options={typeOptions}
                                                 placeholder='Select type'
                                                 styles={selectStyles}
@@ -203,7 +234,7 @@ const BookingHistory = (props) => {
                                                 onChange={searchTypeHandler}
                                                 />
                                         </div>
-                                        <div className='col-3 datePickerWrapper'>
+                                        <div className='col-xs-12 col-sm-3 datePickerWrapper'>
                                             <CalendarPicker 
                                             format="mm/dd/yyyy" 
                                             placeholder="MM/DD/YYYY" 
@@ -215,7 +246,7 @@ const BookingHistory = (props) => {
                                     
 
                                 </div>
-                                <div className='col-2 text-end downloadAllWrapper'>
+                                <div className='col-xs-12 col-sm-2 text-md-end mt-2 mt-sm-0 downloadAllWrapper'>
                                     <DownloadExcel 
                                     props={props}
                                     title={'Reservation_Management_System(Booking History)'}
@@ -297,6 +328,7 @@ const mapDispatchToProps = (dispatch) => {
 export default connect(mapStateToProps, mapDispatchToProps)(BookingHistory)
 
 const MainWrapper = Styled.div`
+    z-index: 9999;
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
     .datePickerWrapper{
@@ -392,5 +424,14 @@ const MainWrapper = Styled.div`
         left: 50%;
         transform: translate(-50%, -50%)!important;
         width: 1184px;
+    }
+
+    @media only screen and (max-width: 600px) {
+        &.mainWrap{
+            .modal-dialog{
+                width: 100%;
+                margin: auto;
+            }
+        }
     }
 `

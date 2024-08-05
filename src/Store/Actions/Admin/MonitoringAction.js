@@ -27,7 +27,6 @@ export const _getMonitoring = (data) => {
             data: data
         })
             .then(res => {
-                console.log(res.data)
                 if (res.data.passed) {
                     dispatch({
                         type: 'MONITORING_TABLE_DATA',

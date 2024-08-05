@@ -22,7 +22,7 @@ const initEndTime = {
 const FormDate = (props) => {
 
     
-    const { activeOffice, seats, type, errors, parkingSeatData } = props;
+    const { activeOffice, seats, type, errors, parkingSeatData, bookingType } = props;
     const [startTime, setStartTime] = useState(initStartTime)
     const [endTime, setEndTime] = useState(initEndTime)
 
@@ -83,11 +83,14 @@ const FormDate = (props) => {
 
     // Get today to set mindate as today //
     let today = new Date();
+    let bookingLimit = null;
     today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    let bookingLimit = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
-    if (checkUserRole([1]) && ['GOS', 'BWN'].includes(checkUser().Group)){
-        bookingLimit = null;
+    if(bookingType === 'Parking'){
+        bookingLimit = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 5);
     }
+    // if (checkUserRole([1]) && ['GOS', 'BWN'].includes(checkUser().Group)){
+    //     bookingLimit = null;
+    // }
 
 
     const calendarDisableHandler = () => {
@@ -236,7 +239,7 @@ const MainWrapper = Styled.div`
     .startTimeWrapper{
         position: relative;
         display: flex;
-        z-index: 1;
+        /* z-index: 1; */
 
         .colonSeparator{
             border: none;
@@ -416,4 +419,16 @@ const MainWrapper = Styled.div`
         }
     }
     
+    @media only screen and (max-width: 600px) {
+        .a-calendar{
+            .react-date-picker{
+                min-width: 340%;
+                .react-calendar{
+                    height: auto;
+                    padding: 0;
+                    width: 100%;
+                }
+            }
+        }
+    }
 `

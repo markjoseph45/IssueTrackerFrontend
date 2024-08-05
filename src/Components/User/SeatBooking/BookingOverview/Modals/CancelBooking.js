@@ -52,13 +52,13 @@ const CancelBooking = (props) => {
 
   return (
     <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
-        <div className="modal-dialog">
+        <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content">
                 <div className="modal-body">
                     <div className='bodyWrapper'>
                         <p className='fw-bold mb-2'>Are you sure you want to cancel this booking?
                         <span className='asterisk'>*</span></p>
-                        <textarea name="" id="" cols="30" rows="5" className='form-control shadow-none'
+                        <textarea cols={3} rows="5" className='form-control shadow-none'
                               value={cancelData.reasonForCancel} 
                               onChange={(e) => changeHandler(e)}
                               onKeyUp={countChar}
@@ -113,11 +113,12 @@ export default connect(mapStateToProps, mapDispatchToProps)(CancelBooking)
 
 
 const MainWrapper = Styled.div`
+    z-index: 9999;
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
     
 
-    .modal-dialog {
+    /* .modal-dialog {
         position: absolute;
         top: 50%;
         left: 50%;
@@ -128,15 +129,15 @@ const MainWrapper = Styled.div`
         width: 556px;
         height: 354px;
         padding: 20px;
-    }
+    } */
     
     .bodyWrapper{
         position: relative;
 
         textarea{
-            resize: none;
+            /* resize: none;
             width: 484px;
-            height: 126px;
+            height: 126px; */
 
             &:focus{
                 border: 1px solid ${Colors.gray};

@@ -196,6 +196,7 @@ export default connect(null, mapDispatchToProps)(ReserveTo)
 
 
 const MainWrapper = Styled.div`
+    z-index: 9999;
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
     .spinner {

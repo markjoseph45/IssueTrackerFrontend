@@ -92,8 +92,8 @@ const MarkPresent = (props) => {
     }, [markPresent])
 
     return (
-        <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`} id="exampleModal">
-            <div className="modal-dialog">
+        <MainWrapper className={`modal fade ${show ? 'show d-block' : ''}`}>
+            <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                 <div className="modal-content">
                     <div className="modal-body">
                         <div className='bodyWrapper'>
@@ -102,7 +102,7 @@ const MarkPresent = (props) => {
                             <div className='btnWrapper mt-5'>
                                 <button className='btn goBack' onClick={() => hideModal()}
                                     disabled={submitStatus}>
-                                    Cancel
+                                    Go back
                                 </button>
                                 <button className='btn confirm'
                                     onClick={() => submitHandler()}
@@ -152,10 +152,10 @@ export default connect(mapStateToProps, mapDispatchToProps)(MarkPresent)
 
 
 const MainWrapper = Styled.div`
+    z-index: 9999;
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
-
-    .modal-dialog {
+    /* .modal-dialog {
         position: absolute;
         top: 50%;
         left: 50%;
@@ -166,7 +166,7 @@ const MainWrapper = Styled.div`
         width: 555px;
         height: 240px;
         padding: 20px;
-    }
+    } */
 
     .bodyWrapper {
         p {

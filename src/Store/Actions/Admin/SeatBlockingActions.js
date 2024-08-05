@@ -89,7 +89,6 @@ export const _getReserveTo = (data) => {
 export const _getAvailableSeats = (data) => {
     
     return (dispatch, getState) => {
-        console.log("Available seats",data)
         return axios({
             method: 'post',
             url: `/admin/blocking/getSeats`,
@@ -117,9 +116,7 @@ export const _saveBlocking = (data) => {
             data: {...data}
         })
             .then(res => {
-                console.log(res)
                 return res
-                
             })
             .catch(error => {
                 console.log(`Error => ${error}`);
@@ -157,7 +154,6 @@ export const _cancelBlocking = (data) => {
             data: { ...data }
         })
             .then(res => {
-                console.log(res)
                 // res.data.forEach((item, i) => {
                 //     let showStatus = (i === 0) ? true : false;
                 //     item.show = showStatus;

@@ -5,7 +5,6 @@ import Milestone from "./../../Shared/Milestone";
 import AvailableSeats from "./AvailableSeats";
 import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import { connect } from 'react-redux';
-// import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from './../../Store/Actions/User/SeatActions';
 import { _getSeatCode, _getSeatCodePagination, _getSeatlocations, _saveSeatBooking } from "./../../../Store/Actions/User/SeatActions";
 import { _saveParking, _saveParkingAndSeats, _storeParking } from "./../../../Store/Actions/User/ParkingAction";
 import Sel from 'react-select'
@@ -57,6 +56,7 @@ const Form = (props) => {
     const [seatCodeOptions, setSeatCodeOptions] = useState([])
     const [seatID, setSeatID] = useState('')
     const [submitStatus, setSubmitStatus] = useState(false)
+    const [avLoading, setavLoading] = useState(false)
 
     const handleSelectChange = (selected) => {
         setSeatID(selected);
@@ -126,10 +126,15 @@ const Form = (props) => {
                 ...seatData,
                 seatlocation: seatData.reqSeatLocation
             });
+
+            setavLoading(true);
             props._getSeatCodePagination({
                 ...seatData,
                 seatlocation: seatData.reqSeatLocation,
                 page: 1
+            })
+            .then( res => {
+                setavLoading(false);
             })
         }
     }
@@ -261,7 +266,7 @@ const Form = (props) => {
 
                 </div>
 
-                <AvailableSeats/>
+                <AvailableSeats avLoading={avLoading} />
 
                 <div className='row submitBtn mt-5'>
                     {
@@ -418,6 +423,12 @@ const MainWrapper = Styled.div`
                     color: ${Colors.black};
                 }
             }
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+        .formWrapper{
+            padding: 20px;
         }
     }
 `

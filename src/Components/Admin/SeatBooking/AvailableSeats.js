@@ -116,7 +116,6 @@ const AvailableSeats = (props) => {
 
 
     const addedEmpList = () => {
-        console.log({ tempSeat })
         if (Object.keys(tempSeat).length) {
             if (tempSeat.data.length) {
                 let newSeatList = [...tempSeat.data];
@@ -288,7 +287,7 @@ const AvailableSeats = (props) => {
                                 }
                         </div>
                     </div>
-                    <div className='col-8 tableWrapper'>
+                    <div className='col-md-12 col-xl-7 col-sm-12 tableWrapper'>
                         <div className='table-responsive'>
                             <table className="table">
                                 <thead>
@@ -309,7 +308,7 @@ const AvailableSeats = (props) => {
                         <Pagination paginationData={seatsList} changePage={(page) => pageHandler(page)} />
 
                     </div>
-            <div className='col-4'>
+            <div className='col-md-12 col-xl-5 col-sm-12'>
                 <div className='row'>
                     <div className='floorWrapper'>
                         <div className='floor__zoom-container'>
@@ -608,6 +607,16 @@ const MainWrapper = Styled.div`
     /* Handle on hover */
     ::-webkit-scrollbar-thumb:hover {
     background: #555;
+    }
+
+    @media only screen and (max-width: 600px) {
+        .floorWrapper{
+            margin-top: 2rem;
+            height: auto;
+            .floor__img-wrapper{
+                height: auto;
+            }
+        }
     }
     
 `

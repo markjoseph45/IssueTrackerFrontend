@@ -202,4 +202,19 @@ const MainWrapper = Styled.div`
             }
         }
     }
+
+    @media only screen and (max-width: 600px) {
+        .menuBtn{
+            &.seat, &.meeting, &.parking{
+                width: auto;
+                height: auto;
+            }
+            padding: 15px 20px !important;
+        }
+        .utilitiesWrapper{
+            button{
+                height: auto;
+            }
+        }
+    }
 `

@@ -127,7 +127,6 @@ const Details = (props) => {
 
 
     const milestoneHandler = () => {
-        console.log('overviewList', overviewList)
         let newMilestone;
         if (overviewList.length === 1){
             switch (overviewList[0].BookingStatus) {
@@ -338,6 +337,14 @@ const Details = (props) => {
 
 
 
+    const boxClass = (i) => {
+        if (overviewList.length){
+            if (i === (overviewList.length - 1)){
+                return 'dualBox';
+            }
+        }
+        return '';
+    }
 
 
 
@@ -345,15 +352,16 @@ const Details = (props) => {
         if (overviewList.length){
             return overviewList.map((item, i) => (
                 <div 
-                // className="row SeatReservation" 
-                className="SeatReservation" 
+                className="row SeatReservation" 
+                // className="SeatReservation" 
                 key={i}>
                     <div 
-                    // className='col-md-8 m-auto SeatReservation__col'
-                    className='SeatReservation__col'
+                    className='col-md-8 m-auto'
+                    // className='SeatReservation__col'
                     >
+                        {/* (i === (overviewList.length - 1)) ? 'dualBox' : null  */}
                         <div className="box">
-                            <div className="boxBorder">
+                            <div className={`boxBorder ${boxClass(i)}`}>
                             <div className='row RowDownload RowDownload--p0'>
                                     {
                                         (item.cancelState) ?
@@ -374,13 +382,9 @@ const Details = (props) => {
                                             </div>
                                             : null
                                     }
-                                    <div className='m-0 p-12 seatReservation__header-wrap'
-                                    >
+                                    <div className='row m-0 mb-3 p-0'>
 
-                                        <div 
-                                        // className='col-sm-12 col-md-8'
-                                        className=''
-                                        >
+                                        <div className={`col-sm-12 ${item.ReqCancelDate ? 'col-md-12' : 'col-md'}`}>
                                             <h5 className='seatReservation__header'>
                                                 {bookingTypeHandler(item.BookingType)}
                                                 {
@@ -390,8 +394,9 @@ const Details = (props) => {
                                                 } 
                                             </h5>
                                         </div>
-                                        <div className='text-end DownloadBtnWrapper'
-                                        // className='col-sm-12 col-md-4 text-end DownloadBtnWrapper'
+                                        <div 
+                                        className='col-sm-12 col-md text-md-end DownloadBtnWrapper'
+                                        // className='text-end DownloadBtnWrapper'
                                         >
 
                                             {
@@ -444,8 +449,8 @@ const Details = (props) => {
 
                                         </div>
                                     </div>
-                                    <div className='row m-0 mb-4'>
-                                        <div className='col SeatInfo'>
+                                    <div className='row m-auto mb-3 p-0'>
+                                        <div className='col-xs-12 col-md SeatInfo'>
                                             <div className='BookingIcon'>
                                                 <img src={Bldg} alt="" />
                                             </div>
@@ -454,7 +459,7 @@ const Details = (props) => {
                                                 <strong className='detailValue'>{item.BookingRefNo}</strong>
                                             </div>
                                         </div>
-                                        <div className='col'>
+                                        <div className='col-xs-12 col-md'>
                                             <div>
                                                 <span className='me-2 text-secondary'>Office location:</span>
                                                 <strong className='detailValue'>{item.OfficeName}</strong>
@@ -466,8 +471,8 @@ const Details = (props) => {
                                         </div>
                                     </div>
 
-                                    <div className='row m-0 align-items-center'>
-                                        <div className='col-7'>
+                                    <div className='row p-0 m-0 align-items-center'>
+                                        <div className='col-xs-12 col-md-7'>
                                             <div className='CalendarWrapper'>
                                                 <div className='DateWrapper  me-4'>
                                                     <span className='month'>
@@ -509,8 +514,8 @@ const Details = (props) => {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className='col'>
-                                            <div>
+                                        <div className='col-xs-12 col-md-5'>
+                                            <div className='seatNumberWrapper'>
                                                 <span className='me-2 text-secondary d-block'>{bookingTypeNumber(item.BookingType)}:</span>
                                                 <strong className='detailValue'>{item.BookingID}</strong>
                                             </div>
@@ -630,9 +635,6 @@ const Details = (props) => {
                                         <div className='col'>
                                             <span className='text-secondary'>Employee name:</span>
                                             <p className='detailValue'>{userInfo.StaffName}</p>
-
-                                            <span className='text-secondary'>Department:</span>
-                                            <p className='detailValue'>{userInfo.vcGroupDesc}</p>
                                         </div>
                                         <div className='col'>
                                             <span className='text-secondary'>Position:</span>
@@ -641,6 +643,10 @@ const Details = (props) => {
                                         <div className='col'>
                                             <span className='text-secondary'>Line of Service:</span>
                                             <p className='detailValue'>{userInfo.LoS}</p>
+                                        </div>
+                                        <div className='col-12'>
+                                            <span className='text-secondary'>Department:</span>
+                                            <p className='detailValue'>{userInfo.vcGroupDesc}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -729,7 +735,7 @@ const Details = (props) => {
                 <MarkPresent reloadOverview={() => reloadTimeout()} showPresentAlert={() => showPresentAlertHandler()}
                     showLocation={() => showLocationHandler()}/>
 
-                <div className='row mb-5 mt-5'>
+                <div className='row titleMarker'>
                     <h3 className='bookingDetails'>Booking details</h3>
                     <p>
                         Below are the details of your reservation, note that during the reserved date you are required to mark yourself present up until an allowable period of time after your reserved start time, <br /> 
@@ -810,47 +816,24 @@ const MainWrapper = Styled.div`
         font-size: 26px;
         font-weight: 700;
     }
+    .titleMarker{
+        margin-top: 3rem;
+        margin-bottom: 3rem;
+    }
     .box {
         position: relative;
         overflow: hidden;
-        min-height: 315px;
+        /* min-height: 315px; */
         height: auto;
-
     }
     .boxBorder {
         height: 100%;
         width: 100%;
-        position: absolute;
         border: 1px solid ${Colors.gray};
         transition: border 300ms ease;
-    }
-    .scoop {
-        background: ${Colors.white};
-        border: 1px solid ${Colors.gray};
-        position: absolute;
-        border-radius: 50%;
-        height: 40px;
-        width: 40px;
-        transition: border 300ms ease;
-    }
-    .scoop1 {
-        left: -20px;
-        top: -20px;
-    }
-    .scoop2 {
-        right: -20px;
-        top: -20px;
-    }
-    .scoop3 {
-        left: -20px;
-        bottom: -20px;
-    }
-    .scoop4 {
-        right: -20px;
-        bottom: -20px;
     }
     .RowDownload{
-        padding: 2rem;
+        padding: 1rem;
         .DownloadBtnWrapper{
             button{
                 background: ${Colors.porcelain};
@@ -937,11 +920,11 @@ const MainWrapper = Styled.div`
                 height: 105px;
             }
         }
-        @media only screen and (max-width: 600px) {
+        /* @media only screen and (max-width: 600px) {
             .box {
                 height: 150px;
             }
-        }
+        } */
         .RowDownload{
             display: flex;
             align-items: center;
@@ -958,7 +941,7 @@ const MainWrapper = Styled.div`
     }
 
     .EmployeeDetails{
-        @media only screen and (min-width: 600px) {
+        /* @media only screen and (min-width: 600px) {
             .box {
                 height: 250px;
             }
@@ -967,7 +950,7 @@ const MainWrapper = Styled.div`
             .box {
                 height: 350px;
             }
-        }
+        } */
         .boxBorder{
             border-top: none;
             border-bottom: none;
@@ -992,11 +975,13 @@ const MainWrapper = Styled.div`
         
         .boxBorder{
             border-top: none;
-            border-bottom-left-radius: 15px;
-            border-bottom-right-radius: 15px;
             overflow-y: auto;
             overflow-x: hidden;
             position: relative;
+            &.dualBox{
+                border-bottom-left-radius: 15px;
+                border-bottom-right-radius: 15px;
+            }
         }
 
         .SeatInfo{
@@ -1016,7 +1001,6 @@ const MainWrapper = Styled.div`
         }
         .CalendarWrapper{
             display: flex;
-            border-right: 1px solid ${Colors.gray};
             .DateWrapper{
                 display: flex;
                 flex-direction: column;
@@ -1057,20 +1041,90 @@ const MainWrapper = Styled.div`
                         font-size: 18px;
                     }
                 }
-                .DividerLine{
-                    margin-left: 10px;
-                    margin-right: 10px;
-                    hr{
-                        width: 50px;
-                    }
-                }
             }
         }
     }
 
-    .SeatReservation__col {
-        padding: 0 5px;
-        width: 66.66666667%;
-        margin: 0 auto !important;
+    
+
+
+    @media only screen and (min-width: 992px) {
+        .scoop {
+            background: ${Colors.white};
+            border: 1px solid ${Colors.gray};
+            position: absolute;
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            transition: border 300ms ease;
+        }
+        .scoop1 {
+            left: -20px;
+            top: -20px;
+        }
+        .scoop2 {
+            right: -20px;
+            top: -20px;
+        }
+        .scoop3 {
+            left: -20px;
+            bottom: -20px;
+        }
+        .scoop4 {
+            right: -20px;
+            bottom: -20px;
+        }
+        .boxBorder {
+            position: absolute;
+        }
+        .RowDownload{
+            padding: 2rem;
+        }
+
+        .SeatReservation__col {
+            padding: 0 5px;
+            width: 66.66666667%;
+            margin: 0 auto !important;
+        }
+        .CalendarWrapper{
+            border-right: 1px solid ${Colors.gray};
+        }
+        .DividerLine{
+            margin-left: 10px;
+            margin-right: 10px;
+            hr{
+                width: 50px;
+            }
+        }
+        .EmployeeDetails{
+            .box{
+                min-height: 250px;
+            }
+        }
+    }
+
+
+    @media only screen and (max-width: 600px) {
+        .markPresent, .leavingOffice{
+            margin-top: 5px;
+        }
+        .SeatInfo{
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .DividerLine{
+            margin-left: 10px;
+            margin-right: 10px;
+            hr{
+                width: 20px;
+            }
+        }
+        .seatNumberWrapper{
+            margin-top: 15px;
+        }
+        .titleMarker{
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
     }
 `
