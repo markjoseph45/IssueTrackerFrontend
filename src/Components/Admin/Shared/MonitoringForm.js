@@ -267,6 +267,7 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
                                 onChange={(e) => dateHandler(e, 'startDate')}
                             />
                             {/* <small className='text-danger'>Date error</small> */}
+                            <small className='text-danger'>{('start_date' in errors) ? errors.start_date[0] : null}</small>
                         </div>
                         <div className='col-sm-12   mb-3 datePickerWrapper'>
                             <label className="form-label">
