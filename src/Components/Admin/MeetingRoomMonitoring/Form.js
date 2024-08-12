@@ -119,7 +119,7 @@ const Form = (props) => {
                             }
                             
                         </button>
-                        <DownloadExcel allHaveVal={allHaveValue} title={'Reservation Management System_Meeting room Monitoring'} props={props}/>
+                        <DownloadExcel allHaveVal={allHaveValue} title={'Reservation Management System_Meeting Room Monitoring'} props={props}/>
                     </div>
                     <div className='table_container'>
                         <div className='table-responsive'>
@@ -169,7 +169,7 @@ const Form = (props) => {
                                             <th>Cancellation date</th>
                                             <th>Employee name</th>
                                             <th>Office location</th>
-                                            <th>Meeting Room</th>
+                                            <th>Meeting room</th>
                                             <th>Meeting type</th>
                                             <th>Meeting participants</th>
                                             <th>Reason for cancellation</th>
