@@ -738,8 +738,7 @@ const Details = (props) => {
                 <div className='row titleMarker'>
                     <h3 className='bookingDetails'>Booking details</h3>
                     <p>
-                        Below are the details of your reservation, note that during the reserved date you are required to mark yourself present up until an allowable period of time after your reserved start time, <br /> 
-                        if unable to comply the reservation will be cancelled.
+                        Below are the details of your reservation. Note that during the reserved date, you are required to mark yourself present up until an allowable period of time after your reserved start time. If unable to comply, the reservation will be cancelled.
                     </p>
                 </div>
 
