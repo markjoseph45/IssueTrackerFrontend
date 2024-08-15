@@ -7,40 +7,21 @@ import { connect } from 'react-redux';
 import { _getOffices } from "./../../Store/Actions/User/SeatActions";
 
 
-
-
 const OfficeLocation = (props) => {
 
-    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type, locationMenu } = props;
+    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type } = props;
 
-    const [locationMenuActive, setLocationMenuActive] = useState('');
-
-    useEffect(() => {
-        switch(locationMenu) {
-            case "parking":
-                setLocationMenuActive("slots")
-                break;
-            case "meeting":
-                setLocationMenuActive("rooms")
-                break;
-            default:
-               setLocationMenuActive("seats")
-          }
-    }, [locationMenu])
-
-    // if(locationMenu) {
-    //     switch(locationMenu) {
-    //         case "Parking":
-    //             setLocationMenuActive("parking slots")
-    //             break;
-    //         case "meeting":
-    //             setLocationMenuActive("meeting rooms")
-    //             break;
-    //         default:
-    //             setLocationMenuActive("seats")
-    //     }
-    // }
-
+    let locationMenuActive;
+    switch (booking_type) {
+        case 2:
+            locationMenuActive = "slots";
+            break;
+        case 3:
+            locationMenuActive = "rooms";
+            break;
+        default:
+            locationMenuActive = "seats";
+    }
 
     const scrollRef = useRef(0);
 

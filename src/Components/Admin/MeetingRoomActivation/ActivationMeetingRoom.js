@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import Styled from "styled-components";
 import Colors from "../../../Utilities/Styles/Colors";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import FloorImg from "./../../../Utilities/Images/Floor Plan/29th floor Rev 12122022.jpg";
 import { Switch } from 'appkit-react';
 import { connect } from 'react-redux';
 import {_getSeatlocations, _saveMeetingRoom} from "../../../Store/Actions/Admin/ActivationAction"
