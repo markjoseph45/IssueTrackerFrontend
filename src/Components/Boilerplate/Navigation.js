@@ -74,6 +74,16 @@ const Navigation = (props) => {
                                 <a className="nav-link" aria-current="page" href="history"
                                 onClick={(e) => historyModalHandler(e)}>Booking history</a>
                             </li>
+                            <li className="nav-item dropdown helpWrapper">
+                                <div className="nav-link" data-bs-toggle="dropdown">
+                                    <span>Help</span>
+                                </div>
+                                <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuClickableOutside">
+                                    <a class="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/1YHdcwOBmPU6XQYNIMg8DZxU8MJHHgGCV/view">Quick Reference Card</a>
+                                    <a class="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/125RA6Hh8MtmwkSwNVUVU5WxW8gy_KJP3/view">Manual (Users)</a>
+                                    <a class="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/1DxU8ib59Y53pLTIkRNfgfVpa4BdxZOBh/view">Manual (Admin)</a>
+                                </ul>
+                            </li>
                             <div className="vr ms-4 me-4 d-none d-sm-block"></div>
                             <li className="nav-item dropdown profileWrapper">
                                 <div className="nav-link" id="profileMenu" data-bs-toggle="dropdown">
@@ -144,6 +154,13 @@ const NavWrapper = Styled.nav`
         align-items: end;
         img{
             width: 60px;
+        }
+    }
+    .helpWrapper{
+        span{
+            &:hover{
+                cursor: pointer;
+            }
         }
     }
     .navbar-nav{

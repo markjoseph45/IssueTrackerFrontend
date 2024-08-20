@@ -7,7 +7,7 @@ import Squares from "./../../../Utilities/Images/Homepage/Squares.svg";
 import MonitoringForm from "../Shared/MonitoringForm"
 import {_getMeetingRoomLocation, _getMeetingRoomMonitoring} from "../../../Store/Actions/Admin/MonitoringAction"
 import moment from "moment";
-import { connect } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import DownloadExcel from "../Shared/DownloadExcel"
 
 const monitoringDataInit = {
@@ -20,10 +20,12 @@ const monitoringDataInit = {
 }
 
 const Form = (props) => {
-    const {activeOffice, seatLocationList, monitoringData, monitoringTableData } = props;
-    const [noData, setNoData] = useState(false)
+    const {activeOffice, monitoringData, monitoringTableData } = props;
+    const [startSearch, setStartSearch] = useState(false)
     const [errors, setErrors] = useState({})
     const [loading, setLoading] = useState(false)
+
+    const dispatch = useDispatch();
 
     useEffect(() => {
         props.MONITORING_DATA(monitoringDataInit)
@@ -56,23 +58,20 @@ const Form = (props) => {
     const allHaveValue = allPropertiesHaveValue(monitoringData);
 
     const submitRequest = () => {
+        dispatch({
+            type: 'MONITORING_TABLE_DATA',
+            payload: []
+        })
         setLoading(true);
+        setStartSearch(true);
         props._getMeetingRoomMonitoring(monitoringData)
         .then(res => {
             setLoading(false);
             if (res.data.passed) {
                 setErrors([])
-                    if (res.data.meetings.length === 0) {
-                        return setNoData(true)
-                    } else {
-                        return res
-                    }
-            } else if (!res.data.passed) {
+            }else {
                 setErrors(res.data.errors)
-            } else {
-                setErrors([])
             }
-            
         })
     }
 
@@ -95,6 +94,122 @@ const Form = (props) => {
     }
 
 
+    const noDataHandler = () => {
+        if (startSearch){
+            if(loading){
+                return (
+                    <div className='no_required_data'>
+                        <p className='fst-italic'>Loading...</p>
+                    </div>
+                )
+            }else{
+                if (!monitoringTableData.length){
+                    return (
+                        <div className='no_required_data'>
+                            <p className='text-danger'>No results found</p>
+                        </div>
+                    )
+                }
+            }
+        }else{
+            return (
+                <div className='no_required_data'>
+                    <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
+                </div>
+            )
+        }
+    }
+
+    const tableHandler = () => {
+        if (monitoringData.monitoring_type === '1'){
+            return (
+            <React.Fragment>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Employee name</th>
+                        <th>Office location</th>
+                        <th>Meeting room</th>
+                        <th>Meeting type</th>
+                        <th>Meeting participants</th>
+                        <th>Mark as present time</th>
+                        <th>Logout time</th>
+                        <th>Time in</th>
+                        <th>Time out</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        (monitoringTableData.length) ? 
+                        (
+                            monitoringTableData.map((data, index) => (
+                                <tr key={index}>
+                                    <td>{data.booking_date}</td>
+                                    <td>{data.employee_name}</td>
+                                    <td>{data.office_location}</td>
+                                    <td>{data.meeting_room}</td>
+                                    <td>{data.meeting_type}</td>
+                                    <td>{data.participants}</td>
+                                    <td>{((data.marked_present_date)) ?
+                                        handleDateTime(data.marked_present_date) : null}</td>
+                                    <td>{(data.leaving_date) ?
+                                        handleDateTime(data.leaving_date) : null}</td>
+                                    <td>{handleTime(data.start_time)}</td>
+                                    <td>{handleTime(data.end_time)}</td>
+                                </tr>
+                            ))
+                        ) 
+                        : 
+                        (<tr></tr>)
+                    }
+                </tbody>
+            </React.Fragment>
+            )
+        }else{
+            return (
+            <React.Fragment>
+                <thead>
+                    <tr>
+                        <th>Cancellation date</th>
+                        <th>Employee name</th>
+                        <th>Office location</th>
+                        <th>Meeting room</th>
+                        <th>Meeting type</th>
+                        <th>Meeting participants</th>
+                        <th>Reason for cancellation</th>
+                        <th>Booking date</th>
+                        <th>Time in</th>
+                        <th>Time out</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        (monitoringTableData.length) ? 
+                        (
+                            monitoringTableData.map((data, index) => (
+                                <tr key={index}>
+                                    <td>{handleDate(data.cancel_date)}</td>
+                                    <td>{data.employee_name}</td>
+                                    <td>{data.office_location}</td>
+                                    <td>{data.meeting_room}</td>
+                                    <td>{data.meeting_type}</td>
+                                    <td>{data.participants}</td>
+                                    <td>{data.cancel_reason}</td>
+                                    <td>{data.booking_date}</td>
+                                    <td>{handleTime(data.start_time)}</td>
+                                    <td>{handleTime(data.end_time)}</td>
+                                </tr>
+                            ))
+                        ) 
+                        : 
+                        (<tr></tr>)
+                    }
+                </tbody>  
+            </React.Fragment>
+            )
+        }
+    }
+
     return (
         <MainWrapper className='container-fluid'>
             <img src={Squares} alt="" className='SquareImg' />
@@ -105,7 +220,6 @@ const Form = (props) => {
                         <button 
                             type='button'
                             className='btn search__btn'
-                            
                             onClick={submitRequest}
                             disabled={!allHaveValue || loading}
                         >
@@ -119,101 +233,18 @@ const Form = (props) => {
                             }
                             
                         </button>
-                        <DownloadExcel allHaveVal={allHaveValue} title={'Reservation Management System_Meeting room Monitoring'} props={props}/>
+                        <DownloadExcel allHaveVal={allHaveValue} title={'Reservation Management System_Meeting Room Monitoring'} props={props}/>
                     </div>
                     <div className='table_container'>
                         <div className='table-responsive'>
                             <table className='table'  id='table__data'>
-                                {(monitoringData.monitoring_type === '1') ? 
-                                (<>
-                                    <thead>
-                                        <tr>
-                                            <th>Date</th>
-                                            <th>Employee name</th>
-                                            <th>Office location</th>
-                                            <th>Meeting room</th>
-                                            <th>Meeting type</th>
-                                            <th>Meeting participants</th>
-                                            <th>Mark as present time</th>
-                                            <th>Logout time</th>
-                                            <th>Time in</th>
-                                            <th>Time out</th>
-                                        </tr>                                        
-                                    </thead>
-                                    <tbody>
-                                    {(monitoringTableData.length) ? (
-                                        monitoringTableData.map((data, index) => (
-                                            <tr key={index}>
-                                                <td>{data.booking_date}</td>
-                                                <td>{data.employee_name}</td>
-                                                <td>{data.office_location}</td>
-                                                <td>{data.meeting_room}</td>
-                                                <td>{data.meeting_type}</td>
-                                                <td>{data.participants}</td>
-                                                <td>{((data.marked_present_date)) ? 
-                                                handleDateTime(data.marked_present_date) : null}</td>
-                                                <td>{(data.leaving_date) ? 
-                                                handleDateTime(data.leaving_date) : null}</td>
-                                                <td>{handleTime(data.start_time)}</td>
-                                                <td>{handleTime(data.end_time)}</td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr></tr>
-                                    )
-                                    }
-                                    </tbody>                                
-                                </>) : (<>
-                                    <thead>
-                                        <tr>
-                                            <th>Cancellation date</th>
-                                            <th>Employee name</th>
-                                            <th>Office location</th>
-                                            <th>Meeting Room</th>
-                                            <th>Meeting type</th>
-                                            <th>Meeting participants</th>
-                                            <th>Reason for cancellation</th>
-                                            <th>Booking date</th>
-                                            <th>Time in</th>
-                                            <th>Time out</th>
-                                        </tr>                                        
-                                    </thead>
-                                    <tbody>
-                                    {(monitoringTableData.length) ? (
-                                        monitoringTableData.map((data, index) => (
-                                            <tr key={index}>
-                                                <td>{handleDate(data.cancel_date)}</td>
-                                                <td>{data.employee_name}</td>
-                                                <td>{data.office_location}</td>
-                                                <td>{data.meeting_room}</td>
-                                                <td>{data.meeting_type}</td>
-                                                <td>{data.participants}</td>
-                                                <td>{data.cancel_reason}</td>
-                                                <td>{data.booking_date}</td>
-                                                <td>{handleTime(data.start_time)}</td>
-                                                <td>{handleTime(data.end_time)}</td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr></tr>
-                                    )
-                                    }
-                                    </tbody>  
-                                </>)}
-
+                                {tableHandler()}
                             </table>
                         </div>
                     </div>
-                    {(monitoringTableData.length) ? (
-                        null
- 
-                    ) : (
-                    (noData) ? 
-                        (<div className='no_required_data'>No matching record found.</div>) : 
-                        (<div className='no_required_data'>
-                            <p>To view the reservations or cancellations by staff, kindly input the required data.</p>
-                        </div>)
-                    )}
+
+                    {noDataHandler()}
+
                 </div>
             </div>
 
@@ -225,8 +256,7 @@ const mapStateToProps = (state, ownProps) => {
         seatLocationList: state.seats.seatLocationList,
         activeOffice: state.shared.activeOffice,
         monitoringData: state.admin_monitoring.monitoringData,
-        monitoringTableData: state.admin_monitoring.monitoringTableData,
-
+        monitoringTableData: state.admin_monitoring.monitoringTableData
     }
 }
 

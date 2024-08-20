@@ -198,6 +198,31 @@ const BookingHistory = (props) => {
         });
     }
 
+
+    const bookingTypeDisplay = () => {
+        if (checkUser()) {
+            if (checkUser().Group === 'BWN') {
+                return (
+                    <div className='text-end'>
+                        <button className='btn bruneiBtn'>
+                            Meeting room
+                        </button>
+                    </div>
+                )
+            }
+        }
+
+        return (
+            <Select options={typeOptions}
+                placeholder='Select type'
+                styles={selectStyles}
+                isSearchable={false}
+                value={historyParams.searchType}
+                onChange={searchTypeHandler}
+            />
+        )
+    }
+
     useEffect(() => {
         setShow(modalStatus)
         if (modalStatus) {
@@ -226,13 +251,11 @@ const BookingHistory = (props) => {
                                             <h4 className='m-0'>Booking History</h4>
                                         </div>
                                         <div className='col-xs-12 col-sm-3 mb-2 mb-sm-0'>
-                                            <Select options={typeOptions}
-                                                placeholder='Select type'
-                                                styles={selectStyles}
-                                                isSearchable={false}
-                                                value={historyParams.searchType}
-                                                onChange={searchTypeHandler}
-                                                />
+
+                                            {
+                                                bookingTypeDisplay()
+                                            }
+                                            
                                         </div>
                                         <div className='col-xs-12 col-sm-3 datePickerWrapper'>
                                             <CalendarPicker 
@@ -331,6 +354,11 @@ const MainWrapper = Styled.div`
     z-index: 9999;
     background-color: rgba(0, 0, 0, .5);
     padding: 20px;
+    .bruneiBtn{
+        background-color: ${Colors.platinumSolid};
+        border: 1px solid ${Colors.gainsboroSolid};
+        height: 45px;
+    }
     .datePickerWrapper{
         .a-calendar{
             height: 45px;

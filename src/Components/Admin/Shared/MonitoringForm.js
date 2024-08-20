@@ -10,6 +10,7 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
     const { monitoringData, activeOffice, seatLocationList,  } = props
     const [monitoringType, setMonitoringType] = useState('1')
     const [searchDate, setSearchDate] = useState('')
+    const [startDateVal, setStartDateVal] = useState(monitoringData.start_date)
 
     const handleMonitoringType = (e) => {
         const selectedValue = e.target.value;
@@ -170,6 +171,13 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
 
     
 
+    const formChangeHandler = () => {
+        setStartDateVal('')
+        // props.MONITORING_DATA({
+        //     ...monitoringData,
+        //     start_date: '',
+        // })
+    }
 
 
     return (
@@ -255,7 +263,7 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
                 <div className=' mb-3'>
                     <div className='row'>
                         <div className='col-sm-12   mb-3 datePickerWrapper'>
-                            <label className="form-label">
+                            <label className="form-label" onClick={formChangeHandler}>
                                 Start Date
                                 <span className='asterisk'>*</span>
                             </label>
@@ -265,8 +273,10 @@ const MonitoringForm = ({props, monitoringTitle, errors }) => {
                                 placeholder="MM/DD/YYYY" 
                                 editable 
                                 onChange={(e) => dateHandler(e, 'startDate')}
+                                value={startDateVal}
                             />
                             {/* <small className='text-danger'>Date error</small> */}
+                            <small className='text-danger'>{('start_date' in errors) ? errors.start_date[0] : null}</small>
                         </div>
                         <div className='col-sm-12   mb-3 datePickerWrapper'>
                             <label className="form-label">

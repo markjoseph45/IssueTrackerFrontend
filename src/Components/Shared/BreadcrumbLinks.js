@@ -2,15 +2,25 @@ import React from 'react';
 import Styled from "styled-components";
 import Colors from "./../../Utilities/Styles/Colors";
 import { Link } from "react-router-dom";
+import { checkUser } from "./../Security/AuthUser";
 
 const BreadcrumbLinks = () => {
+
+    const homeLinkHandler = () => {
+        if (checkUser().Group === 'BWN') {
+            return '/user/meeting_room';
+        } else {
+            return '/user/seat_booking';
+        }
+    }
+
   return (
     <MainWrapper className='container-fluid'>
         <div className='container containerBreadcrumb'>
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb">
                     <li className="breadcrumb-item">
-                        <Link to="/user/seat_booking">Home</Link>
+                        <Link to={homeLinkHandler()}>Home</Link>
                     </li>
                     <li className="breadcrumb-item">
                         <Link to="" className='active'>Booking Overview</Link>

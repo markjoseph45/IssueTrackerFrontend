@@ -10,14 +10,31 @@ const ExcelReport = ({allHaveVal, title, props}) => {
     useEffect(() => {
         setAllHaveValue(allHaveVal)
     }, [allHaveVal])
-    
+
+    const sheetName = () => {
+        let monitoringType = ""
+        if(monitoringTableData[0].hasOwnProperty('meeting_room')) { // check if this is for meeting room
+            if(monitoringTableData[0].cancel_date != null) { // check if this is for monitoring type
+                monitoringType = "Booking cancellation"
+            } else {
+                monitoringType = "Meeting room booking"
+            }
+            
+        }
+        return monitoringType
+    }
+
+
+
     const handleDownload = () => {
         let table = document.getElementById('table__data');
         let headers = table.querySelectorAll('th');
         // Convert table to workbook
-        let file = XLSX.utils.table_to_book(table);
+        let file = XLSX.utils.table_to_book(table, {sheet: sheetName()});
         // Access the first sheet
         let ws = file.Sheets[file.SheetNames[0]];
+
+
         // Add bold style to header cells
         headers.forEach(header => {
             let cell_ref = XLSX.utils.encode_cell({ r: 0, c: header.cellIndex });
