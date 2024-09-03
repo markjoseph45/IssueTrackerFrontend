@@ -3,6 +3,7 @@ import Styled from "styled-components";
 import Colors from "./../../../Utilities/Styles/Colors";
 import WarningBg from "../../../Utilities/Images/Homepage/warning-bg.png"
 import Bldg from "../../../Utilities/Images/Homepage/Bgbanner.png";
+import { checkUser, LnEAdmins } from "./../../Security/AuthUser";
 
 function Banner() {
     const handleProceed = () => {
@@ -11,13 +12,16 @@ function Banner() {
         const parsedData = JSON.parse(storedData)
 
         if (parsedData.Group === 'BWN'){
-            window.location.href = '/user/meeting_room';
+            return window.location.href = '/user/meeting_room';
         }else{
             let access = parsedData.roles.find(obj => obj.id === 1 || obj.id === 3)
             if (access) {
-                window.location.href = '/admin/seat_booking';
+                if (LnEAdmins().includes(checkUser().employee_code)){
+                    return window.location.href = '/user/meeting_room';
+                }
+                return window.location.href = '/admin/seat_booking';
             } else {
-                window.location.href = '/user/seat_booking';
+                return window.location.href = '/user/seat_booking';
             }
         }
     }
