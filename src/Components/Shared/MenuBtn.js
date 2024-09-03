@@ -10,7 +10,7 @@ import Colors from "./../../Utilities/Styles/Colors";
 import { useNavigate } from "react-router-dom";
 import { connect } from 'react-redux';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { checkUserRole, checkUser } from "../Security/AuthUser";
+import { checkUserRole, checkUser, LnEAdmins } from "../Security/AuthUser";
 
 
 const MenuBtn = (props) => {
@@ -62,7 +62,7 @@ const MenuBtn = (props) => {
 
 
                 {
-                    (checkUserRole([1, 4]) && checkUser().Group !== 'BWN') ? // Admin
+                    (checkUserRole([1, 4]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ? // Admin
                         parkingHandler()
                     :
                         null
@@ -77,7 +77,7 @@ const MenuBtn = (props) => {
                                 <span className='d-none d-md-inline'>Admin utilities</span>
                             </button>
                             <ul className="dropdown-menu">
-                                <li className={(checkUserRole([1, 3]) && checkUser().Group !== 'BWN') ? 'd-block' : 'd-none'}>
+                                <li className={(checkUserRole([1, 3]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ? 'd-block' : 'd-none'}>
                                     <a className="dropdown-item" href="/admin/seat_booking">Admin Seat Booking</a>
                                 </li>
                                 {
@@ -85,7 +85,7 @@ const MenuBtn = (props) => {
                                         <React.Fragment>
 
                                             {
-                                                (checkUser().Group === 'BWN') ?
+                                                (checkUser().Group === 'BWN' || LnEAdmins().includes(checkUser().employee_code)) ?
                                                 null
                                                 :
                                                 <React.Fragment>
@@ -99,7 +99,7 @@ const MenuBtn = (props) => {
                                             <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
 
                                             {
-                                                (checkUser().Group === 'BWN') ?
+                                                (checkUser().Group === 'BWN' || LnEAdmins().includes(checkUser().employee_code)) ?
                                                 null
                                                 :
                                                 <React.Fragment>

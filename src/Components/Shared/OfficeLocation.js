@@ -5,11 +5,13 @@ import OutlineBldg from "./../../Utilities/Images/Homepage/OutlineBldg.png";
 import Colors from "./../../Utilities/Styles/Colors";
 import { connect } from 'react-redux';
 import { _getOffices } from "./../../Store/Actions/User/SeatActions";
-
+import { checkUser, LnEAdmins } from "./../Security/AuthUser";
 
 const OfficeLocation = (props) => {
 
-    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type } = props;
+    const { officeList, activeOffice, seatData, seatBookingData, type, booking_type, activeMenu } = props;
+
+    const lneAdmin = (LnEAdmins().includes(checkUser().employee_code) && activeMenu === 'utilities') ?  true : false;
 
     let locationMenuActive;
     switch (booking_type) {
@@ -71,10 +73,13 @@ const handleScroll = (scrollOffset) => {
     }
 
     useEffect(() => {
-      props._getOffices({
-        booking_type: booking_type
-      });
-    }, [])
+        if (activeMenu){
+            props._getOffices({
+                booking_type,
+                lneAdmin
+            });
+        }
+    }, [activeMenu])
 
     useEffect(() => {
         props.ACTIVE_OFFICE({})
@@ -149,6 +154,7 @@ const mapStateToProps = (state, ownProps) => {
         seatData: state.seats.seatData,
         seatBookingData: state.admin_seats.seatBookingData,
         locationMenu: state.shared.activeMenu,
+        activeMenu: state.shared.activeMenu,
     }
 }
 

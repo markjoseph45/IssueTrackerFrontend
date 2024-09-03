@@ -160,7 +160,7 @@ const Form = (props) => {
                             className="a-example-alert"
                             duration={5}
                             message={'You have successfully updated the shared transponder or parking access for the selected staffs.'}
-                            icon={<span class="appkiticon icon-circle-checkmark-fill" style={{fontSize: "22px"}}></span>}
+                            icon={<span className="appkiticon icon-circle-checkmark-fill" style={{fontSize: "22px"}}></span>}
                         />  
                     </div>
                 </div>

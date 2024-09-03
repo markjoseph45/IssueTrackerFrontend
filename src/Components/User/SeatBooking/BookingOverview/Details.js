@@ -116,9 +116,9 @@ const Details = (props) => {
         return props.MILESTONE_LIST([
             ...newMile,
             {
-                circle_display: 'check',
+                circle_display: 'xmark',
                 text: 'Booking confirmed',
-                status: 'active',
+                status: 'cancelled',
             },
             newMilestone
         ]);
@@ -689,6 +689,7 @@ const Details = (props) => {
                 return { ...object, cancelState: false };
             });
             setOverviewList(newArray)
+            props.loaderStatus()
         })
     }
 

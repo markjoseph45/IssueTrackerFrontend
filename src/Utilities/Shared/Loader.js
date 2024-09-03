@@ -5,13 +5,20 @@ import { connect } from 'react-redux';
 
 const Loader = (props) => {
 
-    const { officeList } = props;
+    const { officeList, loader } = props;
 
-    const loaderStatus = (officeList.length) ? false : true;
-    // const loaderStatus = false;
+    const loaderStatus = () => {
+        if (officeList.length){
+            return false;
+        }
+        if (loader === false){
+            return false;
+        }
+        return true;
+    }
 
     return (
-        <MainWrapper className="overlay-loader" style={{ display: (loaderStatus) ? 'block' : 'none'}}>
+        <MainWrapper className="overlay-loader" style={{ display: (loaderStatus()) ? 'block' : 'none'}}>
             <div id="text" className="text-center d-flex align-items-center">
                 <div className="spinner-border me-2 text-yellow" role="status">
                 </div>

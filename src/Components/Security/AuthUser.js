@@ -21,3 +21,8 @@ export const UnthenticatedUser = (error) => {
         window.location.href = '/unathorized'
     }
 }
+
+
+export const LnEAdmins = () => {
+    return ['MENAL10', 'ATAVO20', '101375757'];
+}

@@ -79,9 +79,9 @@ const Navigation = (props) => {
                                     <span>Help</span>
                                 </div>
                                 <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuClickableOutside">
-                                    <a class="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/1YHdcwOBmPU6XQYNIMg8DZxU8MJHHgGCV/view">Quick Reference Card</a>
-                                    <a class="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/125RA6Hh8MtmwkSwNVUVU5WxW8gy_KJP3/view">Manual (Users)</a>
-                                    <a class="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/1DxU8ib59Y53pLTIkRNfgfVpa4BdxZOBh/view">Manual (Admin)</a>
+                                    <a className="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/1YHdcwOBmPU6XQYNIMg8DZxU8MJHHgGCV/view">Quick Reference Card</a>
+                                    <a className="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/125RA6Hh8MtmwkSwNVUVU5WxW8gy_KJP3/view">Manual (Users)</a>
+                                    <a className="dropdown-item" target='_blank' rel="noreferrer" href="https://drive.google.com/file/d/1DxU8ib59Y53pLTIkRNfgfVpa4BdxZOBh/view">Manual (Admin)</a>
                                 </ul>
                             </li>
                             <div className="vr ms-4 me-4 d-none d-sm-block"></div>

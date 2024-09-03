@@ -117,7 +117,7 @@ const Time = (props) => {
             
         }),
     };
-<div class="dropdown-menu dropdownMenuWrapper" style="z-index: 100;"></div>
+    <div className="dropdown-menu dropdownMenuWrapper" style="z-index: 100;"></div>
     const changeHandler = (e) => {
         props.changeTime(e)
     }
