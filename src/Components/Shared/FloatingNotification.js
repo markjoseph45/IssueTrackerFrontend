@@ -176,7 +176,7 @@ const FloatingNotification = (props) => {
                                     <hr />
                                 </div>
                                 <div className='arrowWrapper'>
-                                    <FontAwesomeIcon className='arrowIcon' icon='chevron-up' onClick={() => setSeatNotif(!seatNotif)} />
+                                    <FontAwesomeIcon className={`arrowIcon ${seatNotif ? 'fa-rotate-180' : ''}`} icon='chevron-up' onClick={() => setSeatNotif(!seatNotif)} />
                                 </div>
                             </div>
                         </div>
@@ -200,7 +200,7 @@ const FloatingNotification = (props) => {
                                     <hr />
                                 </div>
                                 <div className='arrowWrapper'>
-                                    <FontAwesomeIcon className='arrowIcon' icon='chevron-up' onClick={() => setParkingNotif(!parkingNotif)} />
+                                        <FontAwesomeIcon className={`arrowIcon ${parkingNotif ? 'fa-rotate-180' : ''}`} onClick={() => setParkingNotif(!parkingNotif)} />
                                 </div>
                             </div>
                         </div>
@@ -223,7 +223,7 @@ const FloatingNotification = (props) => {
                                         <hr />
                                     </div>
                                     <div className='arrowWrapper'>
-                                        <FontAwesomeIcon className='arrowIcon' icon='chevron-up' onClick={() => setMeetingNotif(!meetingNotif)} />
+                                        <FontAwesomeIcon className={`arrowIcon ${meetingNotif ? 'fa-rotate-180' : ''}`} icon='chevron-up' onClick={() => setMeetingNotif(!meetingNotif)} />
                                     </div>
                                 </div>
                             </div>
