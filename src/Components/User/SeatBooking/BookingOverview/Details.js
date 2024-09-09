@@ -213,7 +213,7 @@ const Details = (props) => {
             case 'PRK':
                 return 'Parking number'
             case 'MTR':
-                return 'Meeting room number'
+                return 'Meeting room name'
             default:
                 return 'Seat number'
         }
@@ -329,7 +329,7 @@ const Details = (props) => {
         if(item.BookingType === 'PRK'){
             return 'Parking';
         } else if (item.BookingType === 'MTR'){
-            return 'Meeting';
+            return 'Meeting room';
         }else{
             return 'Seat';
         }
