@@ -87,6 +87,24 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
         }
     }
 
+
+    const deactivateBtnStatusHandler = () => {
+        if (!selectedCheck.length) return true;
+        let res = selectedCheck.some(item => {
+            return data.find(d => d.meeting_id === item && d.status === "1") ? true : false;
+        })
+        return !res;
+    }
+
+    const activateBtnStatusHandler = () => {
+        if (!selectedCheck.length) return true;
+        let res = selectedCheck.some(item => {
+            return data.find(d => d.meeting_id === item && d.status === "0") ? true : false;
+        })
+        return !res;
+    }
+
+
     const handleActivateBtn = (e) => {
         const btnAction = e.target.value
         let updatedData = data
@@ -293,7 +311,7 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
                                     className='btn me-2'
                                     onClick={handleActivateBtn}
                                     value={'setToActivate'}
-                                    disabled={!selectedCheck.length}
+                                    disabled={activateBtnStatusHandler()}
                                 >
                                     Set to activate
                                 </button>
@@ -301,7 +319,7 @@ const ActivationSeats = ({props, locationId, seatDesc}) => {
                                     className='btn'
                                     onClick={handleActivateBtn}
                                     value={'setToDeactivate'}
-                                    disabled={!selectedCheck.length}
+                                    disabled={deactivateBtnStatusHandler()}
                                 >
                                     Set to deactivate
                                 </button>
