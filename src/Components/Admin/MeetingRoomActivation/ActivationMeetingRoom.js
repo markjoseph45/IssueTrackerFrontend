@@ -589,12 +589,12 @@ to {
     .floorWrapper{
         position: relative;
         width: 615px;
-        height: 561px;
+        /* height: 561px; */
         // overflow: hidden;
 
         .floor__img-wrapper{
             width: 100%;
-            height: 561px;
+            /* height: 561px; */
             overflow: scroll;
         }
 

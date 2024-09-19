@@ -10,7 +10,7 @@ import { CalendarPicker } from 'appkit-react-datepicker';
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import Pagination from "./Pagination";
-import { checkUserRole, checkUser } from "./../Security/AuthUser";
+import { checkUserRole, checkUser, LnEAdmins } from "./../Security/AuthUser";
 import DownloadExcel from "./DownloadExcel"
 
 let typeOptions = [
@@ -20,14 +20,14 @@ let typeOptions = [
     { value: 4, label: 'Parking' }
 ]
 
-if (checkUserRole([1, 3])) {
+if (checkUserRole([1, 3]) && !LnEAdmins().includes(checkUser().employee_code)) {
     typeOptions = [
         ...typeOptions,
         { value: 5, label: 'Admin Seat Booking' }
     ]
 }
 
-if (checkUserRole([1])) {
+if (checkUserRole([1]) && !LnEAdmins().includes(checkUser().employee_code)) {
     typeOptions = [
         ...typeOptions,
         { value: 6, label: 'Seat Blocking' }

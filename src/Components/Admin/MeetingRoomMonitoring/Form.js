@@ -106,7 +106,7 @@ const Form = (props) => {
                 if (!monitoringTableData.length){
                     return (
                         <div className='no_required_data'>
-                            <p className='text-danger'>No results found</p>
+                            <p className='text-danger'>No matching record found.</p>
                         </div>
                     )
                 }

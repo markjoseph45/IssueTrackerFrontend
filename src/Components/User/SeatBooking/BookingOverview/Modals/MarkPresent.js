@@ -168,9 +168,13 @@ const MainWrapper = Styled.div`
         padding: 20px;
     } */
 
+    .modal-body{
+        padding: 30px;   
+    }
+
     .bodyWrapper {
         p {
-            font-size: 20px;
+            font-size: 18px;
             letter-spacing: 0px;
             color: #000000;
             opacity: 1;
