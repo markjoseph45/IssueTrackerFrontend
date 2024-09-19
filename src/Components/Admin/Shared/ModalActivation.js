@@ -88,6 +88,15 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
         }, 5000)
     }
 
+    const statusHandlerTxt = (activationType) => {
+        switch (activationType) {
+            case 'Meeting room':
+                return 'meeting rooms'
+            default:
+                return activationType.toLowerCase()
+        }
+    }
+
     return (
     <MainWrapper>
         {modal && (
@@ -135,7 +144,7 @@ const ModalActivation =  ( { props, activationType, modal, setModal }) => {
             <Alert
                 className="a-example-alert"
                 duration={5}
-                message={`You have successfully changed the status of the ${activationType}.`}
+                message={`You have successfully changed the status of the ${statusHandlerTxt(activationType)}.`}
                 icon={<span className="appkiticon icon-circle-checkmark-fill" style={{fontSize: "22px"}}></span>}
             />  
         </div>
