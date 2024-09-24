@@ -130,7 +130,9 @@ const MainWrapper = Styled.div`
         height: 354px;
         padding: 20px;
     } */
-    
+    .modal-body{
+        padding: 30px;
+    }
     .bodyWrapper{
         position: relative;
 
