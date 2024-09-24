@@ -272,7 +272,7 @@ const BookingHistory = (props) => {
                                 <div className='col-xs-12 col-sm-2 text-md-end mt-2 mt-sm-0 downloadAllWrapper'>
                                     <DownloadExcel 
                                     props={props}
-                                    title={'Reservation_Management_System(Booking History)'}
+                                    title={'Reservation Management System_Booking History'}
                                     />
                                 </div>
                             </div>
