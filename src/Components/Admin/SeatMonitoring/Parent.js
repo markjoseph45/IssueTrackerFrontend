@@ -20,10 +20,7 @@ const Parent = () => {
             <FloatingNotification/>
             <BookingHistory/>
             <Helmet>
-                <style>{`
-                body { background-color: ${Colors.whiteSolid} }
-                .container { max-width: 1710px;}
-                `}</style>
+                <style>{`body { background-color: ${Colors.whiteSolid} }`}</style>
             </Helmet>
         </HelmetProvider>
     )

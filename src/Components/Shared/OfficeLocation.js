@@ -230,6 +230,9 @@ const MainWrapper = Styled.div`
         &:hover{
             cursor: pointer;
         }
+        .card-body{
+            padding-left: 30px;
+        }
     }
     
     .arrowBtn{

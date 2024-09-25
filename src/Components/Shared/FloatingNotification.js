@@ -280,7 +280,7 @@ const FloatingNotification = (props) => {
                         :
                         <div className='row m-0 p-2'>
                             <div className='col'>
-                                <strong className='text-danger'>
+                                <strong>
                                     There are no booking transactions.
                                 </strong>
                             </div>
