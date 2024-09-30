@@ -217,7 +217,7 @@ const FloatingNotification = (props) => {
                                 <div className='accordionWrapper mb-3'>
                                     <div className=''>
                                         <img src={Meeting} alt='' />
-                                        <span className='ms-2 fw-bold'>Meeting</span>
+                                        <span className='ms-2 fw-bold'>Meeting room</span>
                                     </div>
                                     <div className='hrWrapper' style={{ width: '40%' }}>
                                         <hr />
