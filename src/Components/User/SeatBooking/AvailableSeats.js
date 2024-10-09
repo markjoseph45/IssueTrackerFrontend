@@ -83,6 +83,15 @@ const AvailableSeats = (props) => {
     }
 
 
+    const handleImage = (seatData) => {
+        try {
+            return require(`../../../Utilities/Images/Floor Plan/${seatData.reqSeatLocation}.jpg`);
+        } catch (error) {
+            return false;
+        }
+    }
+
+
     return (
     <MainWrapper className='row mt-4'>
 
@@ -138,7 +147,7 @@ const AvailableSeats = (props) => {
                         <div className='floor__img-wrapper'>
                             <img 
                             // src={'src/Utilities/Images/Floor Plan/25th Floor Open Area 1.jpg'} 
-                            src={require(`../../../Utilities/Images/Floor Plan/${seatData.reqSeatLocation}.jpg`)}
+                            src={handleImage(seatData)}
                             alt="floor plan" 
                             className='floor__img'/>
                         </div>
@@ -201,7 +210,7 @@ const MainWrapper = Styled.div`
     .floorWrapper{
         position: relative;
         max-width: 615px;
-        height: 561px;
+        /* height: 561px; */
 
         @media screen and (max-width: 1400px) {
             height: 398px;
@@ -210,7 +219,7 @@ const MainWrapper = Styled.div`
 
         .floor__img-wrapper{
             width: 100%;
-            height: 561px;
+            /* height: 561px; */
             overflow: scroll;
 
             @media screen and (max-width: 1400px) {
