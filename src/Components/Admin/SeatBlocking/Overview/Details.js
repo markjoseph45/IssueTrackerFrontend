@@ -46,20 +46,25 @@ function Details(props) {
     const childRef = useRef(null);
 
     const cancelledHandler = () => {
-        let newMilestone;
-        newMilestone = {
-            circle_display: 'xmark',
-            text: 'Cancelled',
-            status: 'cancelled',
-        };
-
-        let newMile = [...mileStone];
-        newMile.pop()
+        const newMileStone = [
+            {
+                circle_display: 'check',
+                text: 'Request form',
+                status: 'active',
+            },
+            {
+                circle_display: "xmark",
+                text: 'Booking confirmed',
+                status: 'cancelled',
+            },
+            {
+                circle_display: 'xmark',
+                text: 'Cancelled',
+                status: 'cancelled',
+            }
+        ];
         setCancelled(true)
-        return props.MILESTONE_LIST([
-            ...newMile,
-            newMilestone
-        ]);
+        return props.MILESTONE_LIST(newMileStone);
     }
 
     const completedHandler = () => {
