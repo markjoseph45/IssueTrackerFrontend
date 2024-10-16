@@ -81,7 +81,7 @@ const Form = (props) => {
     }
 
     const handleDate = (e) => {
-        return moment(e).format('hh:mm A');
+        return moment(e).format('YYYY-MM-DD');
         // 2024-04-11 13:56:05.860
         // const date = e
         // const date12 = moment(date, 'YYYY-MM-DD HH:mm:ss.SSS').format('YYYY-MM-DD')
