@@ -62,63 +62,53 @@ const MenuBtn = (props) => {
 
 
                 {
-                    (checkUserRole([1, 4]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ? // Admin
+                    ((checkUserRole([1, 4]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) || checkUser().parkingAccessID) ? // Admin
                         parkingHandler()
                     :
                         null
                 }
 
 
-                {
-                    (checkUserRole([1, 3])) ? // Admin
-                        <div className="btn-group utilitiesWrapper">
-                            <button className={`btn dropdown-toggle menuBtn ${activeMenu === 'utilities' ? 'active' : null}`} type="button" data-bs-toggle="dropdown">
-                                <FontAwesomeIcon icon='gear' className='me-2 gearIcon' />
-                                <span className='d-none d-md-inline'>Admin utilities</span>
-                            </button>
-                            <ul className="dropdown-menu">
-                                <li className={(checkUserRole([1, 3]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ? 'd-block' : 'd-none'}>
-                                    <a className="dropdown-item" href="/admin/seat_booking">Admin Seat Booking</a>
-                                </li>
-                                {
-                                    (checkUserRole([1])) ? 
-                                        <React.Fragment>
+                <div className="btn-group utilitiesWrapper">
+                    <button className={`btn dropdown-toggle menuBtn ${activeMenu === 'utilities' ? 'active' : null}`} type="button" data-bs-toggle="dropdown">
+                        <FontAwesomeIcon icon='gear' className='me-2 gearIcon' />
+                        <span className='d-none d-md-inline'>Utilities</span>
+                    </button>
+                    <ul className="dropdown-menu">
 
-                                            {
-                                                (checkUser().Group === 'BWN' || LnEAdmins().includes(checkUser().employee_code)) ?
-                                                null
-                                                :
-                                                <React.Fragment>
-                                                    <li><a className="dropdown-item" href="/admin/seat_blocking">Seat Blocking</a></li>
-                                                    <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a></li>
-                                                </React.Fragment>
-                                            }
-                                            
+                        <li className={(checkUserRole([1, 3]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ? 'd-block' : 'd-none'}>
+                            <a className="dropdown-item" href="/admin/seat_booking">Admin Seat Booking</a>
+                        </li>
 
-                                            <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting Room Monitoring</a></li>
-                                            <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
+                        <React.Fragment>
 
-                                            {
-                                                (checkUser().Group === 'BWN' || LnEAdmins().includes(checkUser().employee_code)) ?
-                                                null
-                                                :
-                                                <React.Fragment>
-                                                    <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
-                                                    <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
-                                                    <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
-                                                    <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
-                                                </React.Fragment>
-                                            }
-                                        
-                                        </React.Fragment>
-                                    : null
-                                }
-                            </ul>
-                        </div>
-                    :
-                    null
-                }
-                
+                            <li className={(checkUserRole([1]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ? 'd-block' : 'd-none'}>
+                                <a className="dropdown-item" href="/admin/seat_blocking">Seat Blocking</a>
+                            </li>
+                            <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a></li>
+                            <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting Room Monitoring</a></li>
+
+                            <li className={((checkUserRole([1]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) || checkUser().parkingAccessID) ? 'd-block' : 'd-none'}>
+                                <a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a>
+                            </li>
+
+                            {
+                                (checkUserRole([1]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ?
+                                    <React.Fragment>
+                                        <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
+                                        <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
+                                        <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
+                                        <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
+                                        <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
+                                    </React.Fragment>
+                                :
+                                null
+                            }
+                        
+                        </React.Fragment>
+
+                    </ul>
+                </div>
             </div>
         </MainWrapper>
     )
