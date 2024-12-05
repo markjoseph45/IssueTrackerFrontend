@@ -18,3 +18,19 @@ export const _pwcLogin = (data) => {
             })
     }
 }
+
+export const logOut = () => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/logout`,
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+                UnthenticatedUser(error);
+            })
+    }
+}

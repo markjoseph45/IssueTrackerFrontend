@@ -85,8 +85,18 @@ const MenuBtn = (props) => {
                             <li className={(checkUserRole([1]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ? 'd-block' : 'd-none'}>
                                 <a className="dropdown-item" href="/admin/seat_blocking">Seat Blocking</a>
                             </li>
-                            <li><a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a></li>
-                            <li><a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting Room Monitoring</a></li>
+
+                            <li className={(checkUser().Group !== 'BWN') ? 'd-block' : 'd-none'}>
+                                <a className="dropdown-item" href="/admin/seat_monitoring">Seat Monitoring</a>
+                            </li>
+
+                            <li>
+                                <a className="dropdown-item" href="/admin/meetingroom_monitoring">Meeting Room Monitoring</a>
+                            </li>
+
+                            <li className={(checkUserRole([1]) || LnEAdmins().includes(checkUser().employee_code)) ? 'd-block' : 'd-none'}>
+                                <a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a>
+                            </li>
 
                             <li className={((checkUserRole([1]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) || checkUser().parkingAccessID) ? 'd-block' : 'd-none'}>
                                 <a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a>
@@ -97,7 +107,6 @@ const MenuBtn = (props) => {
                                     <React.Fragment>
                                         <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
                                         <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
-                                        <li><a className="dropdown-item" href="/admin/meetingroom_activation">Meeting Room Activation/Deactivation</a></li>
                                         <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
                                         <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
                                     </React.Fragment>
