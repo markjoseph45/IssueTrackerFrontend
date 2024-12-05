@@ -1,5 +1,6 @@
 import './App.css';
 import React from 'react';
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 
@@ -37,10 +38,14 @@ import ManagerRoute from "./Components/Security/ManagerRoute";
 import PrivateRoutes from "./Components/Security/PrivateRoutes";
 import PublicRoutes from "./Components/Security/PublicRoutes";
 
+import Idle from "./Components/Shared/Idle";
 
 function App() {
   return (
     <BrowserRouter>
+
+      <Idle/>
+
       <Routes>
 
         <Route element={<PublicRoutes />}>

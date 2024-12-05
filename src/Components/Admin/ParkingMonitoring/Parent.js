@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import Navigation from "./../../Boilerplate/Navigation";
 import BldgBackdrop from "./../../Shared/BldgBackdrop";
@@ -8,8 +8,19 @@ import Footer from "./../../Boilerplate/Footer";
 import BookingHistory from "./../../Shared/BookingHistory";
 import FloatingNotification from "./../../Shared/FloatingNotification";
 import Loader from "./../../../Utilities/Shared/Loader";
+import { useDispatch } from 'react-redux';
 
 const Parent = () => {
+
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch({
+            type: 'ACTIVE_MENU',
+            payload: 'utilities'
+        })
+    }, [])
+
     return (
         <HelmetProvider>
             <Loader />

@@ -72,6 +72,8 @@ const handleScroll = (scrollOffset) => {
         
     }
 
+    console.log({ activeMenu })
+
     useEffect(() => {
         if (activeMenu){
             props._getOffices({
