@@ -66,15 +66,15 @@ function App() {
 
           {/* Admin */}
           <Route path="/admin/seat_booking/overview/:id" element={<AdminSeatBookingOverviewParent />} />
+          <Route path="/admin/seat_monitoring" element={<AdminSeatMonitoringParent />} />
+          <Route path="/admin/meetingroom_monitoring" element={<AdminMeetingRoomMonitoringParent />} />
+          <Route path="/admin/parking_monitoring" element={<AdminParkingMonitoringParent />} />
 
           <Route element={<AdminRoute />}>
             <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
             <Route path="/admin/seat_blocking" element={<AdminSeatBlockingParent />} />
             <Route path="/admin/seat_blocking/overview/:id" element={<AdminSeatBlockingOverviewParent />} />
             {/* <Route path="/admin/seat_monitoring/" element={<AdminSeatMonitoringParent />} /> */}
-            <Route path="/admin/seat_monitoring" element={<AdminSeatMonitoringParent />} />
-            <Route path="/admin/meetingroom_monitoring" element={<AdminMeetingRoomMonitoringParent />} />
-            <Route path="/admin/parking_monitoring" element={<AdminParkingMonitoringParent />} />
             <Route path="/admin/seat_activation" element={<AdminSeatActivationParent />} />
             <Route path="/admin/meetingroom_activation" element={<AdminMeetingRoomActivationParent />} />
             <Route path="/admin/parking_activation" element={<AdminParkingActivationParent />} />
