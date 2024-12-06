@@ -11,11 +11,10 @@ const Idle = (props) => {
 
         props.logOut()
         .then(res => {
-            console.log(res)
             console.log("You are idle.")
             window.localStorage.clear()
             window.location.replace("https://login.pwc.com/openam/UI/Logout");
-            alert('Youve been idle for a while, logging you out!');
+            // alert('Youve been idle for a while, logging you out!');
         })
         
     }
