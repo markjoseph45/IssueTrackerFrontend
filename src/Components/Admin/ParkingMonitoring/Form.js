@@ -23,6 +23,7 @@ const Form = (props) => {
     const {activeOffice, seatLocationList, monitoringData,monitoringTableData } = props;
     const [noData, setNoData] = useState(false)
     const [errors, setErrors] = useState({})
+    const [loading, setLoading] = useState(false)
 
     useEffect(() => {
         props.MONITORING_DATA(monitoringDataInit)
@@ -56,8 +57,10 @@ const Form = (props) => {
     const allHaveValue = allPropertiesHaveValue(monitoringData);
 
     const submitRequest = () => {
+        setLoading(true);
         props._getParkingMonitoring(monitoringData)
         .then(res => {
+            setLoading(false);
             if (res.data.passed) {
                 setErrors([])
                     if (res.data.parking.length === 0) {
@@ -98,9 +101,18 @@ const Form = (props) => {
                             className='btn search__btn'
                             
                             onClick={submitRequest}
-                            disabled={!allHaveValue}
+                            disabled={!allHaveValue || loading}
                         >
-                            Search
+                            
+                            {(loading) ?
+                                <React.Fragment>
+                                    <span className="spinner-border spinner-border-sm me-2"></span>
+                                    Searching...
+                                </React.Fragment>
+                                :
+                                'Search'
+                            }
+
                         </button>
                         <DownloadExcel allHaveVal={allHaveValue} title={'Reservation Management System_Parking Monitoring Parking'} props={props}/>
                     </div>
@@ -111,26 +123,26 @@ const Form = (props) => {
                                 (<>
                                     <thead>
                                         <tr>
-                                            <th>Date</th>
+                                            <th className='text-center'>Date</th>
                                             <th>Employee name</th>
-                                            <th>Office location</th>
-                                            <th>Parking Slot</th>
+                                            <th className='text-center'>Office location</th>
+                                            <th className='text-center'>Parking Slot</th>
                                             <th>Reason for no seat booking</th>
-                                            <th>Time in</th>
-                                            <th>Time out</th>
+                                            <th className='text-center'>Time in</th>
+                                            <th className='text-center'>Time out</th>
                                         </tr>                                        
                                     </thead>
                                     <tbody>
                                         {(monitoringTableData.length) ? (
                                             monitoringTableData.map((data, index) => (
                                                 <tr key={index}>
-                                                    <td>{data.booking_date}</td>
+                                                    <td className='text-center'>{data.booking_date}</td>
                                                     <td>{data.employee_name}</td>
-                                                    <td>{data.office_location}</td>
-                                                    <td>{data.parking_slot}</td>
+                                                    <td className='text-center'>{data.office_location}</td>
+                                                    <td className='text-center'>{data.parking_slot}</td>
                                                     <td>{data.no_seat_booking_reason}</td>
-                                                    <td>{handleTime(data.start_time)}</td>
-                                                    <td>{handleTime(data.end_time)}</td>
+                                                    <td className='text-center'>{handleTime(data.start_time)}</td>
+                                                    <td className='text-center'>{handleTime(data.end_time)}</td>
                                                 </tr>
                                             ))
                                         ) : (
@@ -141,28 +153,28 @@ const Form = (props) => {
                                 </>) : (<>
                                     <thead>
                                         <tr>
-                                            <th>Cancellation date</th>
+                                            <th className='text-center'>Cancellation date</th>
                                             <th>Employee name</th>
-                                            <th>Office location</th>
-                                            <th>Parking Slot</th>
+                                            <th className='text-center'>Office location</th>
+                                            <th className='text-center'>Parking Slot</th>
                                             <th>Reason for cancellation</th>
-                                            <th>Booking date</th>
-                                            <th>Time in</th>
-                                            <th>Time out</th>
+                                            <th className='text-center'>Booking date</th>
+                                            <th className='text-center'>Time in</th>
+                                            <th className='text-center'>Time out</th>
                                         </tr>                                        
                                     </thead>
                                     <tbody>
                                         {(monitoringTableData.length) ? (
                                             monitoringTableData.map((data, index) => (
                                                 <tr key={index}>
-                                                    <td>{handleDate(data.cancel_date)}</td>
+                                                    <td className='text-center'>{handleDate(data.cancel_date)}</td>
                                                     <td>{data.employee_name}</td>
-                                                    <td>{data.office_location}</td>
-                                                    <td>{data.parking_slot}</td>
+                                                    <td className='text-center'>{data.office_location}</td>
+                                                    <td className='text-center'>{data.parking_slot}</td>
                                                     <td>{data.cancel_reason}</td>
-                                                    <td>{data.booking_date}</td>
-                                                    <td>{handleTime(data.start_time)}</td>
-                                                    <td>{handleTime(data.end_time)}</td>
+                                                    <td className='text-center'>{data.booking_date}</td>
+                                                    <td className='text-center'>{handleTime(data.start_time)}</td>
+                                                    <td className='text-center'>{handleTime(data.end_time)}</td>
                                                 </tr>
                                             ))
                                         ) : (
@@ -251,12 +263,12 @@ const MainWrapper = Styled.div`
             margin-bottom: 61px;
 
             .search__btn{
-                width: 111px;
+                padding-left: 30px;
+                padding-right: 30px;
                 height: 49px;
                 background: ${Colors.grenadier};
                 color: ${Colors.white};
                 border-radius: 4px;
-                
             }
 
             .download__btn{

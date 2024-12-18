@@ -128,14 +128,14 @@ const Form = (props) => {
                     <tr>
                         <th>Date</th>
                         <th>Employee name</th>
-                        <th>Office location</th>
-                        <th>Meeting room</th>
-                        <th>Meeting type</th>
+                        <th className='text-center'>Office location</th>
+                        <th className='text-center'>Meeting room</th>
+                        <th className='text-center'>Meeting type</th>
                         <th>Meeting participants</th>
-                        <th>Mark as present time</th>
-                        <th>Logout time</th>
-                        <th>Time in</th>
-                        <th>Time out</th>
+                        <th className='text-center'>Mark as present time</th>
+                        <th className='text-center'>Logout time</th>
+                        <th className='text-center'>Time in</th>
+                        <th className='text-center'>Time out</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -146,16 +146,16 @@ const Form = (props) => {
                                 <tr key={index}>
                                     <td>{data.booking_date}</td>
                                     <td>{data.employee_name}</td>
-                                    <td>{data.office_location}</td>
-                                    <td>{data.meeting_room}</td>
-                                    <td>{data.meeting_type}</td>
+                                    <td className='text-center'>{data.office_location}</td>
+                                    <td className='text-center'>{data.meeting_room}</td>
+                                    <td className='text-center'>{data.meeting_type}</td>
                                     <td>{data.participants}</td>
-                                    <td>{((data.marked_present_date)) ?
+                                    <td className='text-center'>{((data.marked_present_date)) ?
                                         handleDateTime(data.marked_present_date) : null}</td>
-                                    <td>{(data.leaving_date) ?
+                                    <td className='text-center'>{(data.leaving_date) ?
                                         handleDateTime(data.leaving_date) : null}</td>
-                                    <td>{handleTime(data.start_time)}</td>
-                                    <td>{handleTime(data.end_time)}</td>
+                                    <td className='text-center'>{handleTime(data.start_time)}</td>
+                                    <td className='text-center'>{handleTime(data.end_time)}</td>
                                 </tr>
                             ))
                         ) 
@@ -170,16 +170,16 @@ const Form = (props) => {
             <React.Fragment>
                 <thead>
                     <tr>
-                        <th>Cancellation date</th>
+                        <th className='text-center'>Cancellation date</th>
                         <th>Employee name</th>
-                        <th>Office location</th>
-                        <th>Meeting room</th>
-                        <th>Meeting type</th>
+                        <th className='text-center'>Office location</th>
+                        <th className='text-center'>Meeting room</th>
+                        <th className='text-center'>Meeting type</th>
                         <th>Meeting participants</th>
                         <th>Reason for cancellation</th>
-                        <th>Booking date</th>
-                        <th>Time in</th>
-                        <th>Time out</th>
+                        <th className='text-center'>Booking date</th>
+                        <th className='text-center'>Time in</th>
+                        <th className='text-center'>Time out</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -188,16 +188,16 @@ const Form = (props) => {
                         (
                             monitoringTableData.map((data, index) => (
                                 <tr key={index}>
-                                    <td>{handleDate(data.cancel_date)}</td>
+                                    <td className='text-center'>{handleDate(data.cancel_date)}</td>
                                     <td>{data.employee_name}</td>
-                                    <td>{data.office_location}</td>
-                                    <td>{data.meeting_room}</td>
-                                    <td>{data.meeting_type}</td>
+                                    <td className='text-center'>{data.office_location}</td>
+                                    <td className='text-center'>{data.meeting_room}</td>
+                                    <td className='text-center'>{data.meeting_type}</td>
                                     <td>{data.participants}</td>
                                     <td>{data.cancel_reason}</td>
-                                    <td>{data.booking_date}</td>
-                                    <td>{handleTime(data.start_time)}</td>
-                                    <td>{handleTime(data.end_time)}</td>
+                                    <td className='text-center'>{data.booking_date}</td>
+                                    <td className='text-center'>{handleTime(data.start_time)}</td>
+                                    <td className='text-center'>{handleTime(data.end_time)}</td>
                                 </tr>
                             ))
                         ) 
