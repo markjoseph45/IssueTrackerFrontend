@@ -37,7 +37,8 @@ const Login = (props) => {
         //   }
 
       }else{
-        alert('Credentials not found')
+        // alert('Credentials not found')
+        window.location.href = '/unathorized';
       }
     })
   }
