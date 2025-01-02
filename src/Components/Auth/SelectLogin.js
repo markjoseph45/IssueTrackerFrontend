@@ -28,9 +28,16 @@ const SelectLogin = (props) => {
                 .then(res => {
                     window.history.pushState("", "", url);
                     if (res.data.passed) {
-                        localStorage.setItem('token', res.data.result.token);
-                        localStorage.setItem('user', JSON.stringify(res.data.result.user));
-                        window.location.href = '/user/warning_banner';
+
+                        let user = res.data.result.user;
+                        if (user.Group === 'CON') {
+                            window.location.href = '/unathorized';
+                        }else{
+                            localStorage.setItem('token', res.data.result.token);
+                            localStorage.setItem('user', JSON.stringify(user));
+                            window.location.href = '/user/warning_banner';
+                        }
+                        
                     } else {
                         window.location.href = '/unathorized';
                     }
