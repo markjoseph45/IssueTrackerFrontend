@@ -16,9 +16,15 @@ const Login = (props) => {
     .then( res => {
       if(res.data.passed){
         let result = res.data.result;
-        localStorage.setItem('user', JSON.stringify(result.user));
-        localStorage.setItem('token', result.token);
-        window.location.href = '/user/warning_banner'
+
+        let user = result.user;
+        if (user.Group === 'CON') {
+          window.location.href = '/unathorized';
+        }else{
+          localStorage.setItem('user', JSON.stringify(result.user));
+          localStorage.setItem('token', result.token);
+          window.location.href = '/user/warning_banner'
+        }
 
         // let access = result.user.roles.find(obj => obj.id === 1);
         // if (access) {

@@ -1,5 +1,5 @@
 import './App.css';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -41,6 +41,18 @@ import PublicRoutes from "./Components/Security/PublicRoutes";
 import Idle from "./Components/Shared/Idle";
 
 function App() {
+
+  useEffect(() => {
+    let getUser = localStorage.getItem('user');
+    if (getUser){
+      let user = JSON.parse(getUser);
+      if (user.Group === 'CON') {
+        window.location.href = '/unathorized';
+      }
+    }
+  }, [])
+  
+
   return (
     <BrowserRouter>
 

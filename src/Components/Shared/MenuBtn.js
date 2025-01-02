@@ -105,7 +105,7 @@ const MenuBtn = (props) => {
                             {
                                 (checkUserRole([1]) && checkUser().Group !== 'BWN' && !LnEAdmins().includes(checkUser().employee_code)) ?
                                     <React.Fragment>
-                                        <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li>
+                                        {/* <li><a className="dropdown-item" href="/admin/parking_monitoring">Parking Monitoring</a></li> */}
                                         <li><a className="dropdown-item" href="/admin/seat_activation">Seat Activation/Deactivation</a></li>
                                         <li><a className="dropdown-item" href="/admin/parking_activation">Parking Slot Activation/Deactivation</a></li>
                                         <li><a className="dropdown-item" href="/admin/parking_reservation">Parking Reservation Access</a></li>
