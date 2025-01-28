@@ -9,8 +9,8 @@ const store = createStore(
         applyMiddleware(thunk),
     )
 );
-store.subscribe(() => {
+// store.subscribe(() => {
     
-})
-// store.subscribe(() => console.log("Updated stated ", store.getState()))
+// })
+store.subscribe(() => console.log("Updated stated ", store.getState()))
 export default store;

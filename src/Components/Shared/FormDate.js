@@ -32,6 +32,8 @@ const FormDate = (props) => {
     const dateHandler = (e) => {
         var date = new Date(e);
         var reqDate = moment(date).format('YYYY-MM-DD');
+        console.log('reqDate',reqDate)
+
         if(type === 'admin'){
             props.SEAT_BOOKING_DATA({
                 ...seats,
@@ -169,7 +171,7 @@ const FormDate = (props) => {
                 </label>
 
                 <div className='startTimeWrapper'>
-                {(!seats.reqTimeIn) ? (<div className='overlay'></div>) : ('')}
+                {(!seats.reqDate) ? (<div className='overlay'></div>) : ('')}
                     
                     <Time time={endTime}
                         options={'hour'}
@@ -178,7 +180,7 @@ const FormDate = (props) => {
                             hh: { label: e.value, value: e.value }
                         })}
                         timeStyles={'hour'}
-                        isDisabled={!seats.reqTimeIn} />
+                        isDisabled={!seats.reqDate} />
                     <button className='btn colonSeparator'>
                         :
                     </button>
