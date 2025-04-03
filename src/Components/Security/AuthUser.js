@@ -26,3 +26,7 @@ export const UnthenticatedUser = (error) => {
 export const LnEAdmins = () => {
     return ['MENAL10', 'ATAVO20', '101375757'];
 }
+
+export const isAdmin = () => {
+    return roles.some(role => role.id === 1 || role.name.toLowerCase() === 'admin');
+};

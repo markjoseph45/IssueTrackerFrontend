@@ -1,7 +1,9 @@
 import React, { useEffect } from 'react'
 import { Outlet, Navigate } from 'react-router-dom'
-import { checkUserRole } from "./AuthUser";
+import { checkUserRole, isAdmin } from "./AuthUser";
 import { connect } from 'react-redux';
+
+
 
 const AdminRoute = (props) => {
 
@@ -9,9 +11,12 @@ const AdminRoute = (props) => {
         props.ACTIVE_MENU('utilities')
     }, [])
     
+    // return (
+    //     (checkUserRole([1, 3])) ? <Outlet /> : <Navigate to="/admin/seat_booking" />
+    // )
     return (
-        (checkUserRole([1, 3])) ? <Outlet /> : <Navigate to="/admin/seat_booking" />
-    )
+        isAdmin() ? <Outlet /> : <Navigate to="/admin/seat_booking" />
+    );
 }
 
 const mapDispatchToProps = (dispatch) => {
