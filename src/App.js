@@ -39,6 +39,7 @@ import PrivateRoutes from "./Components/Security/PrivateRoutes";
 import PublicRoutes from "./Components/Security/PublicRoutes";
 
 import Idle from "./Components/Shared/Idle";
+import AdminEARoute from './Components/Security/AdminEARoute';
 
 function App() {
 
@@ -87,6 +88,11 @@ function App() {
           <Route path="/admin/meetingroom_monitoring" element={<AdminMeetingRoomMonitoringParent />} />
           <Route path="/admin/parking_monitoring" element={<AdminParkingMonitoringParent />} />
           <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
+
+          {/* Admin & EA */}
+          <Route element={<AdminEARoute/>}>
+            <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
+          </Route>
 
           <Route element={<AdminRoute />}>
             <Route path="/admin/seat_blocking" element={<AdminSeatBlockingParent />} />

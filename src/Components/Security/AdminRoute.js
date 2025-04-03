@@ -15,8 +15,8 @@ const AdminRoute = (props) => {
     //     (checkUserRole([1, 3])) ? <Outlet /> : <Navigate to="/admin/seat_booking" />
     // )
     return (
-        isAdmin() ? <Outlet /> : <Navigate to="/admin/seat_booking" />
-    );
+        (checkUserRole([1])) ? <Outlet /> : <Navigate to="/unathorized" />
+    )
 }
 
 const mapDispatchToProps = (dispatch) => {
