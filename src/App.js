@@ -87,7 +87,12 @@ function App() {
           <Route path="/admin/seat_monitoring" element={<AdminSeatMonitoringParent />} />
           <Route path="/admin/meetingroom_monitoring" element={<AdminMeetingRoomMonitoringParent />} />
           <Route path="/admin/parking_monitoring" element={<AdminParkingMonitoringParent />} />
-          <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
+          {/* <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} /> */}
+
+          {/* Admin & EA */}
+          <Route element={<AdminEARoute/>}>
+            <Route path="/admin/seat_booking" element={<AdminSeatBookingParent />} />
+          </Route>
 
           {/* Admin & EA */}
           <Route element={<AdminEARoute/>}>

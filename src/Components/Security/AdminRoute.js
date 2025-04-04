@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { Outlet, Navigate } from 'react-router-dom'
-import { checkUserRole, isAdmin } from "./AuthUser";
+import { checkUserRole } from "./AuthUser";
 import { connect } from 'react-redux';
 
 
