@@ -7,7 +7,7 @@ import Styled from 'styled-components'
 
 const SelectLogin = (props) => {
 
-    const pwcIdentity = true;
+    const pwcIdentity = false;
 
     const PwcIdentityHandler = () => {
         let url = 'https://reservationmanagementsystem.ph.pwcinternal.com';

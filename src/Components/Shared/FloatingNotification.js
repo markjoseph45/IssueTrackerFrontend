@@ -200,7 +200,7 @@ const FloatingNotification = (props) => {
                                     <hr />
                                 </div>
                                 <div className='arrowWrapper'>
-                                        <FontAwesomeIcon className={`arrowIcon ${parkingNotif ? 'fa-rotate-180' : ''}`} onClick={() => setParkingNotif(!parkingNotif)} />
+                                        <FontAwesomeIcon className={`arrowIcon ${parkingNotif ? 'fa-rotate-180' : ''}`} icon='chevron-up' onClick={() => setParkingNotif(!parkingNotif)} />
                                 </div>
                             </div>
                         </div>
