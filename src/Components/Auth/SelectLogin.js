@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { connect } from 'react-redux';
 import { checkUser } from "./../Security/AuthUser";
 import Styled from 'styled-components'
+import MaintenancePage from '../Shared/MaintenancePage';
 
 const SelectLogin = (props) => {
 
@@ -55,6 +56,7 @@ const SelectLogin = (props) => {
   return (
     <MainWrapper className='container pt-5'>
         {/* <h2 className='main-text'>Reservation management system is ongoing maintenance .....</h2> */}
+        <MaintenancePage/>
     </MainWrapper>
   )
 }

@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.b5ee804e.css",
-    "main.js": "/static/js/main.2fb9ac2d.js",
+    "main.js": "/static/js/main.f6994c7c.js",
     "static/js/703.7cbeaf93.chunk.js": "/static/js/703.7cbeaf93.chunk.js",
     "static/js/513.4621519c.chunk.js": "/static/js/513.4621519c.chunk.js",
     "static/js/787.17504209.chunk.js": "/static/js/787.17504209.chunk.js",
@@ -183,6 +183,7 @@
     "static/media/PwC Iloilo.jpg": "/static/media/PwC Iloilo.9b078ee41c3974845df5.jpg",
     "static/media/appkit-font.woff?69687303": "/static/media/appkit-font.26fd03e8ca72beae82c9.woff",
     "static/media/appkit-font.woff2?69687303": "/static/media/appkit-font.1e3670dd560fc663ce3e.woff2",
+    "static/media/PwC_Repre_Illus_Iso_Education-Coding-Online-Education.png": "/static/media/PwC_Repre_Illus_Iso_Education-Coding-Online-Education.ff81029f2ae844a3f9ed.png",
     "static/media/556d95c6-2352-4272-9422-83d53f66cfa3.ttf": "/static/media/556d95c6-2352-4272-9422-83d53f66cfa3.e5b59c479a0de99dd871.ttf",
     "static/media/logo4.png": "/static/media/logo4.b24e7382f3a768f74708.png",
     "static/media/fdf10d5e-4ce0-45e5-a6c1-5eaff6cb1c11.ttf": "/static/media/fdf10d5e-4ce0-45e5-a6c1-5eaff6cb1c11.d4600fe3563f55feb504.ttf",
@@ -234,13 +235,13 @@
     "static/media/Download.svg": "/static/media/Download.1ddac35d8a2a9014a7d09d71aaf0e98a.svg",
     "static/media/IconsSolidClose.svg": "/static/media/IconsSolidClose.3861824a4bf05f22646295e7c27a41a6.svg",
     "main.b5ee804e.css.map": "/static/css/main.b5ee804e.css.map",
-    "main.2fb9ac2d.js.map": "/static/js/main.2fb9ac2d.js.map",
+    "main.f6994c7c.js.map": "/static/js/main.f6994c7c.js.map",
     "703.7cbeaf93.chunk.js.map": "/static/js/703.7cbeaf93.chunk.js.map",
     "513.4621519c.chunk.js.map": "/static/js/513.4621519c.chunk.js.map",
     "787.17504209.chunk.js.map": "/static/js/787.17504209.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.b5ee804e.css",
-    "static/js/main.2fb9ac2d.js"
+    "static/js/main.f6994c7c.js"
   ]
 }
