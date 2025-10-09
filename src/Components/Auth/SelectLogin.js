@@ -8,10 +8,10 @@ import MaintenancePage from '../Shared/MaintenancePage';
 
 const SelectLogin = (props) => {
 
-    const pwcIdentity = false;
+    const pwcIdentity = true;
 
     const PwcIdentityHandler = () => {
-        let url = 'https://reservationmanagementsystem.ph.pwcinternal.com';
+        let url = 'hotelingph-stage.asia.pwcinternal.com';
         let query = window.location.search;
         let params = new URLSearchParams(query);
         let code = params.get("code") || localStorage.getItem("code");
@@ -20,10 +20,11 @@ const SelectLogin = (props) => {
         if (codeStatus.includes(code)) { // initial load and no code
             localStorage.clear();
 
-            let clientID = 'urn:reservationmanagementsystem.ph.pwcinternal.com';
-            let redirectURI = 'https%3A%2F%2Freservationmanagementsystem.ph.pwcinternal.com';
-            window.location.replace(`https://login.pwc.com/openam/oauth2/authorize?response_type=code&state=A763B2&client_id=${clientID}&redirect_uri=${redirectURI}&scope=profile+openid+email`)
-        } else {
+            let clientID = '75b1fdfc-8ad8-4751-8ff0-7da618051af2';
+            let redirectURI = 'https://hotelingph-stage.asia.pwcinternal.com';
+            let tenantID = '831f8b7b-7bbc-4d34-a62b-7baf9792d24a';
+            window.location.replace(`https://login.microsoftonline.com/${tenantID}/oauth2/v2.0/authorize?client_id=${clientID}&response_type=code&state=R09AC49&redirect_uri=${encodeURIComponent(redirectURI)}&response_mode=query&scope=openid+profile+email`);
+            } else {
             localStorage.setItem("code", code);
             props._pwcLogin(code)
                 .then(res => {
