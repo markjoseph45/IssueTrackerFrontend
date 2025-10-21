@@ -8,7 +8,7 @@ import MaintenancePage from '../Shared/MaintenancePage';
 
 const SelectLogin = (props) => {
 
-    const pwcIdentity = false;
+    const pwcIdentity = true;
 
     const PwcIdentityHandler = () => {
         let url = 'https://hotelingph-stage.asia.pwcinternal.com';
