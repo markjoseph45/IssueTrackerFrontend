@@ -8,10 +8,10 @@ import MaintenancePage from '../Shared/MaintenancePage';
 
 const SelectLogin = (props) => {
 
-    const pwcIdentity = true;
+    const pwcIdentity = false;
 
     const PwcIdentityHandler = () => {
-        let url = 'hotelingph-stage.asia.pwcinternal.com';
+        let url = 'https://hotelingph-stage.asia.pwcinternal.com';
         let query = window.location.search;
         let params = new URLSearchParams(query);
         let code = params.get("code") || localStorage.getItem("code");
@@ -57,7 +57,7 @@ const SelectLogin = (props) => {
   return (
     <MainWrapper className='container pt-5'>
         {/* <h2 className='main-text'>Reservation management system is ongoing maintenance .....</h2> */}
-        <MaintenancePage/>
+        {/* <MaintenancePage/> */}
     </MainWrapper>
   )
 }
