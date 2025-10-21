@@ -17,7 +17,7 @@ const Navigation = (props) => {
     const submitSignout = () => {
         // Clean localstorage
         window.localStorage.clear()
-        window.location.replace("https://login.pwc.com/openam/UI/Logout");
+        window.location.replace("https://hotelingph-stage.asia.pwcinternal.com/signout");
     }
 
     // need to clean this, start

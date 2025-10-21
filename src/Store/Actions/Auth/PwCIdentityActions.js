@@ -6,7 +6,7 @@ export const _pwcLogin = (data) => {
     return (dispatch, getState) => {
         return axios({
             method: 'post',
-            url: `/pwcLogin`,
+            url: `/entraIDLogin`,
             data: { code: data }
         })
             .then(res => {

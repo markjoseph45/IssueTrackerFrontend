@@ -13,7 +13,7 @@ const Idle = (props) => {
         .then(res => {
             console.log("You are idle.")
             window.localStorage.clear()
-            window.location.replace("https://login.pwc.com/openam/UI/Logout");
+            window.location.replace("https://hotelingph-stage.asia.pwcinternal.com/signout");
             // alert('Youve been idle for a while, logging you out!');
         })
         
