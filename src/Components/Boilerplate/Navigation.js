@@ -17,7 +17,7 @@ const Navigation = (props) => {
     const submitSignout = () => {
         // Clean localstorage
         window.localStorage.clear()
-        window.location.replace("https://hotelingph-stage.asia.pwcinternal.com/signout");
+        window.location.replace("https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=https://hotelingph-stage.asia.pwcinternal.com");
     }
 
     // need to clean this, start
