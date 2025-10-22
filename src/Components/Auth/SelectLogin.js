@@ -26,24 +26,24 @@ const SelectLogin = (props) => {
             window.location.replace(`https://login.microsoftonline.com/${tenantID}/oauth2/v2.0/authorize?client_id=${clientID}&response_type=code&state=R09AC49&redirect_uri=${encodeURIComponent(redirectURI)}&response_mode=query&scope=openid+profile+email`);
             } else {
             localStorage.setItem("code", code);
-            props._pwcLogin(code)
-                .then(res => {
-                    window.history.pushState("", "", url);
-                    if (res.data.passed) {
+            // props._pwcLogin(code)
+            //     .then(res => {
+            //         window.history.pushState("", "", url);
+            //         if (res.data.passed) {
 
-                        let user = res.data.result.user;
-                        if (user.Group === 'CON') {
-                            window.location.href = '/unathorized';
-                        }else{
-                            localStorage.setItem('token', res.data.result.token);
-                            localStorage.setItem('user', JSON.stringify(user));
-                            window.location.href = '/user/warning_banner';
-                        }
+            //             let user = res.data.result.user;
+            //             if (user.Group === 'CON') {
+            //                 window.location.href = '/unathorized';
+            //             }else{
+            //                 localStorage.setItem('token', res.data.result.token);
+            //                 localStorage.setItem('user', JSON.stringify(user));
+            //                 window.location.href = '/user/warning_banner';
+            //             }
                         
-                    } else {
-                        window.location.href = '/unathorized';
-                    }
-                })
+            //         } else {
+            //             window.location.href = '/unathorized';
+            //         }
+            //     })
         }
     }
 
