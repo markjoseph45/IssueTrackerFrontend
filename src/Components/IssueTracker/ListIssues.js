@@ -8,9 +8,9 @@ import Table from 'react-bootstrap/Table';
 import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import Dropdown from 'react-bootstrap/Dropdown';
 import DropdownButton from 'react-bootstrap/DropdownButton';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { connect } from 'react-redux';
-import { _getIssues, _getCategory } from '../../Store/Actions/Issues/IssuesActions';
+import { _getIssues, _getCategory, _escalate } from '../../Store/Actions/Issues/IssuesActions';
 
 export const PRIORITY_HOURS = {
   Critical: 4,
@@ -20,6 +20,8 @@ export const PRIORITY_HOURS = {
 };
 
 const ListIssues = (props) => {
+
+    const navigate = useNavigate();
 
     const { issuesList, categories } = props;
     const [filterBy, setFilterBy] = useState('');
@@ -71,10 +73,12 @@ const ListIssues = (props) => {
 
     const escalationHandler = (item) => {
         let timer = getEscalationTime(item.created_at, item.priority);
+        console.log({timer})
         if(item.status == 'Resolved' || item.status == 'Closed'){
             return item.status;
         }else{
             if(timer.isOverdue){
+                props._escalate(item.id)
                 return 'Overdue';
             }else{
                 return `Remaining time before escalation ${timer.hours}hh,${timer.minutes}min,${timer.seconds}sec`;
@@ -114,8 +118,6 @@ const ListIssues = (props) => {
             }
         }
     }
-
-    console.log({categories})
 
     const categoryHandler = () => {
         if (Object.keys(categories).length) {
@@ -207,6 +209,9 @@ const mapDispatchToProps = (dispatch) => {
         _getCategory: () => dispatch(
             _getCategory()
         ),
+        _escalate: (id) => dispatch(
+            _escalate(id)
+        )
     }
 }
 

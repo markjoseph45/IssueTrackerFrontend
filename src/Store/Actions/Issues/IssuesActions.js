@@ -107,3 +107,19 @@ export const _updateIssue = (data) => {
             })
     }
 }
+
+export const _escalate = (id) => {
+    return (dispatch, getState) => {
+        return axios({
+            method: 'post',
+            url: `/escalate`,
+            data: {id}
+        })
+            .then(res => {
+                return res;
+            })
+            .catch(error => {
+                console.log(`Error => ${error}`);
+            })
+    }
+}

@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Issue Tracker — React Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React-based frontend for the Issue Intake & Smart Summary System. Provides a clean, responsive interface to submit, view, filter, and manage support issues with live escalation timers and AI-generated summaries.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+- ✅ **Dashboard** with real-time issue statistics (total, open, critical, escalated)
+- ✅ **Create, view, edit** issues with full validation
+- ✅ **Smart filters** — by status, priority, category
+- ✅ **AI summary display** — shows auto-generated summary and suggested action
+- ✅ **Bootstrap 5 UI** — clean, modern, professional look
+- ✅ **React Router** — fast client-side navigation without page reloads
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📋 Requirements
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Node.js** ≥ 18 (LTS recommended)
+- **npm** ≥ 9 (comes with Node.js)
+- **Issue Tracker Laravel API** running at `http://localhost:8000`
+  ([Backend Repo](https://github.com/markjoseph45/IssueTrackerAPI))
 
-### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## ⚙️ Installation & Setup
 
-### `npm run build`
+### 1. Clone the Repository
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/markjoseph45/IssueTrackerFrontend.git
+cd IssueTrackerFrontend
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Install Dependencies
+npm install
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+This installs:
+react & react-dom
+react-router-dom — client-side routing
+react-bootstrap & bootstrap — UI components
+bootstrap-icons — icon set
 
-### `npm run eject`
+3. Configure API Base URL in Utilities/HTTPClient/Axios.js
+axios.defaults.baseURL = 'http://localhost:8000/api/'
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. Start the Development Server
+npm start
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+#Testing the App
+1. Make sure the Laravel API is running:
+cd ../IssueTrackerAPI
+php artisan serve
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+2. Start the React app:
+npm start
 
-## Learn More
+3. Navigate to http://localhost:3000
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+4. Try these actions:
+View the dashboard with seeded sample issues
+Click + New Issue to create one
+Filter by priority: "critical" to see escalated items
+Click an issue to see details
+Edit an issue and change its status
