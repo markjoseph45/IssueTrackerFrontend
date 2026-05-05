@@ -12,5 +12,5 @@ const store = createStore(
 // store.subscribe(() => {
     
 // })
-store.subscribe(() => console.log("Updated stated ", store.getState()))
+store.subscribe(() => {})
 export default store;

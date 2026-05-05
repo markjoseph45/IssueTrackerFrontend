@@ -2,11 +2,9 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 
 // Bootstrap CSS
-import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/css/bootstrap.css";
 // Bootstrap Bundle JS
 import "bootstrap/dist/js/bootstrap.bundle.min";
-
-import 'appkit-react/style/appkit-react.default.css';
 
 import "./Utilities/FontAwesome/Icons";
 

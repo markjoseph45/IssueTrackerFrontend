@@ -1,20 +1,8 @@
 import { combineReducers } from 'redux';
-import SeatReducer from "./User/SeatReducer";
-import SeatBookingReducer from "./Admin/SeatBookingReducer";
-import SeatBlockingReducer from './Admin/SeatBlockingReducer';
-import ActivationReducers from './Admin/ActivationReducers';
-import SharedReducer from "./Shared/SharedReducer";
-import MonitoringReducers from "./Admin/MonitoringReducers";
-import ParkingAccessReducers from "./Admin/ParkingAccessReducers";
+import IssuesReducer from './Issues/IssuesReducer';
 
 const appReducer = combineReducers({
-    seats: SeatReducer,
-    admin_seats: SeatBookingReducer,
-    shared: SharedReducer,
-    admin_seatblocking: SeatBlockingReducer,
-    activation: ActivationReducers,
-    admin_monitoring: MonitoringReducers,
-    admin_parkingAccess: ParkingAccessReducers,
+    issues: IssuesReducer
 });
 
 const RootReducer = (state, action) => {
